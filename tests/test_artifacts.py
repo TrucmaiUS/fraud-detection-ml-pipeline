@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 
 from experiments.config import estimator_for,load_config
-from fraud_pipeline.artifacts import ArtifactLoadError,ROOT,build_manifest,file_sha,load_artifact
+from fraud_pipeline.artifacts import ArtifactLoadError,ROOT,build_manifest,file_sha,load_artifact,estimator_state_hash
 from fraud_pipeline.inference import FittedInference
 from fraud_pipeline.preprocessing import ModelPreprocessor
 from fraud_pipeline.features import extract_record
@@ -137,3 +137,17 @@ def test_recovered_eligible_missing_value_produces_genuine_analytic_score(artifa
     assert outcome.eligible and outcome.quality=='recovered'
     # Median=4 -> standardized value=0 -> logistic(0)=0.5; no fabricated score path.
     assert loaded.score_outcome(outcome)==.5
+
+
+def test_sklearn_singleton_stride_roundtrip_hash_is_value_stable(artifact,tmp_path):
+    _,_,frame,bundle=artifact;est=bundle.estimator
+    vector=np.r_[est.coef_[0],est.intercept_]
+    est.coef_=vector[:-1][None,:];est.intercept_=vector[-1:]
+    assert est.coef_.strides[0]==0  # Actual sklearn1.8 binary fit representation.
+    state=estimator_state_hash(est);before=est.coef_.copy();path=tmp_path/'stride.joblib'
+    joblib.dump(est,path);restored=joblib.load(path)
+    assert restored.coef_.strides[0]!=0
+    assert estimator_state_hash(restored)==state
+    np.testing.assert_equal(restored.coef_,before)
+    np.testing.assert_allclose(restored.predict_proba(bundle.preprocessor.transform(frame)),est.predict_proba(bundle.preprocessor.transform(frame)),rtol=0,atol=0)
+    assert est.coef_.strides[0]==0  # Hashing did not alter the estimator.

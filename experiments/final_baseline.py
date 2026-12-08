@@ -68,6 +68,8 @@ def run(args):
     scores=timed(trace,'full_training_score_invariants_only',lambda:positive_class_scores(estimator,matrix))
     require(joblib.hash(bundle)==state,'Scoring mutated final fitted state')
     np.save(private/'training_scores.npy',scores)
+    write_json(private/'fit_checkpoint.json',{'classifier_fits':1,'status':'FITTED','timings':trace['timings'],
+        'warnings':warning_rows,'n_iter':estimator.n_iter_.tolist(),'canonical_shape':list(frame.shape),'transformed_shape':list(matrix.shape)})
     schema_path=output/'feature_schema.json';schema_path.write_bytes((ROOT/'configs/feature_schema.v1.json').read_bytes())
     timed(trace,'serialize_final_model',lambda:joblib.dump(bundle,output/'model.joblib',compress=3))
     metadata={'source_sha256':config['training_source_sha256'],'rows':len(frame),'labels':config['expected_labels'],

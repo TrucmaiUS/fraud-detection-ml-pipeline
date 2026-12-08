@@ -1,5 +1,6 @@
 """Versioned trusted-joblib loading; no training, repair or ingestion side effects."""
 from dataclasses import dataclass
+from copy import copy
 from datetime import datetime
 import hashlib
 from importlib.metadata import version
@@ -48,6 +49,19 @@ def runtime():return {'python':platform.python_version(),'system':platform.syste
 def bindings():return {name:file_sha(ROOT/name) for name in CORE+('configs/feature_schema.v1.json','configs/preprocessing.v1.json')}
 
 
+def estimator_state_hash(estimator):
+    """Hash identical learned arrays independently of serialization memory strides.
+
+    sklearn binary LR creates coef_ with a zero singleton-axis stride. Joblib
+    reloads an equivalent C-order array. Normalize copies for hashing only;
+    neither the fitted estimator nor its predictive values are modified.
+    """
+    normalized=copy(estimator)
+    for name,value in vars(estimator).items():
+        if isinstance(value,np.ndarray):setattr(normalized,name,np.array(value,order='C',copy=True))
+    return {'algorithm':'joblib.hash-array-c-order-v1','value':joblib.hash(normalized)}
+
+
 def build_manifest(bundle,model_path,schema_path,training,release_id,created_utc):
     """Describe fitted inference state only; training code owns the explicit refit boundary."""
     pre=bundle.preprocessor;layout=pre.manifest();est=bundle.estimator
@@ -63,7 +77,7 @@ def build_manifest(bundle,model_path,schema_path,training,release_id,created_utc
             'fitted_manifest_sha256':fingerprint(layout),'fitted_state_hash':joblib.hash(pre),
             'transformed_names':layout['output_names'],'transformed_dimension':layout['output_dimension'],
             'output_dtype':layout['output_dtype'],'provenance':layout['provenance']},
-        'estimator_state_hash':joblib.hash(est),
+        'estimator_state_hash':estimator_state_hash(est),
         'positive_class':{'classes':classes,'label':1,'index':positive_index,'method':'predict_proba',
             'semantics':'Continuous positive-class ranking score in [0,1]; not a calibrated probability or serving decision threshold'},
         'components':{name:{'sha256':file_sha(path),'bytes':Path(path).stat().st_size} for name,path in [('model.joblib',model_path),('feature_schema.json',schema_path)]}})
@@ -121,7 +135,7 @@ def validate_fitted(bundle,manifest):
     require(layout['provenance']==declared['provenance'] and layout['output_dtype']==declared['output_dtype']=='float64_dense','Transformed provenance/dtype mismatch')
     require(class_path(est)==manifest['model']['class_path'] and class_path(est).startswith('sklearn.'),'Estimator class mismatch')
     require(json_value(est.get_params(deep=True))==manifest['model']['effective_parameters'],'Estimator effective configuration mismatch')
-    require(joblib.hash(est)==manifest['estimator_state_hash'],'Fitted estimator state mismatch')
+    require(estimator_state_hash(est)==manifest['estimator_state_hash'],'Fitted estimator state mismatch')
     require(est.n_features_in_==dimension,'Estimator input dimension differs')
     require(pre.scaler_ is None or int(pre.scaler_.n_samples_seen_)==manifest['training']['rows'],'Preprocessing is not fitted on declared full training rows')
     classes=np.asarray(est.classes_);positive=manifest['positive_class']
