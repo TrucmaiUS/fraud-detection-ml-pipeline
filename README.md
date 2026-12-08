@@ -1,10 +1,10 @@
 # Fraud Detection ML Streaming Pipeline
 
-**Status: Phase 2 shared features and model-specific preprocessing implemented and verified.**
-The production path enforces the approved 69-slot contract and source-state eligibility.
-Read-only supplied-data extraction and frozen-fold preprocessing checks are available;
-no classifier has been fitted and no risk scores or predictive metrics have been produced.
-Training and streaming runtime implementation remain behind their execution gates.
+**Status: Phase 3 Stage A screening completed; remaining Phase 3 work awaits review.**
+All 15 fixed I00/F01 fits on frozen S03 folds passed, with no warnings. The shared
+production path retains the approved 69-slot contract and A9 preprocessing. Per-fold
+predictive results and limits are in the [Stage A review](reports/phase3/stage_a/review.md).
+There is no selected final model, committed final artifact or streaming runtime yet.
 Evaluation assignments are frozen privately; public evidence contains aggregates and fingerprints only.
 This is not a runnable submission yet.
 
@@ -214,7 +214,8 @@ orchestration is separate from the inference-only positive-class score adapter.
 
 ```sh
 make experiment-test
-make stage-a INPUT_DIR=data PRIVATE_DIR=../internal-evidence/phase1 EXPERIMENT_PRIVATE_DIR=../internal-evidence/phase3
+make stage-a INPUT_DIR=data PRIVATE_DIR=../internal-evidence/phase1 EXPERIMENT_PRIVATE_DIR=../internal-evidence/phase3 STAGE_A_REPORT_DIR=../reproduced-stage-a-results
+make stage-a-report STAGE_A_REPORT_DIR=../reproduced-stage-a-results
 ```
 
 The first target uses independent synthetic fixtures only and does not rerun the retained
@@ -230,6 +231,12 @@ Existing reports are never overwritten. To explicitly reproduce a published run,
 a new report location, for example `STAGE_A_REPORT_DIR=../reproduced-stage-a-results`.
 Stage B-E, final refit/artifact and streaming are separate gates.
 
+The accepted run produced 15/15 PASS fits and 41/41 new synthetic experiment tests.
+LR had the highest AP on all three folds (mean 0.894352, descriptive sample SD 0.062468).
+LR + HGB are proposed representatives for later imbalance experiments; that recommendation
+does not select a final model or authorize the next stage. The aggregate report gives
+all candidates/folds, convergence, exact metrics, CPU/timing conditions and limitations.
+
 The shared feature pipeline extracts UTC cycles, sensor coverage and measurements,
 permission sets/counts and UA version components, alongside all structured fields.
 Training and future serving use the same deterministic extraction and fitted preprocessing. Identifiers, target labels
@@ -244,7 +251,8 @@ The main evaluation target is unseen accounts. A8 approves S03 SGKF3/shuffle=Tru
 under scikit-learn 1.8.0; exact assignments are frozen and verified. Average Precision is primary and
 ROC-AUC secondary; validation samples stay unchanged and learned transforms/resampling
 are confined to training partitions. Model and imbalance selection remain pending.
-There are no measured predictive results or claims about hidden stream performance.
+Stage A provides development grouped-CV results, with label-aware EDA and model-family
+screening limitations. There is no measured hidden-stream performance or future-time guarantee.
 
 ## Artifact and reproducibility
 
@@ -267,6 +275,7 @@ remain to be verified. A successful image build alone will not establish reprodu
 Dockerfile                  Separate serving / experiment environment targets
 Makefile                    Analysis, feature checks, environment builds and explicit run guard
 analysis/                   Shared descriptive audit, EDA, split and notebook tools
+experiments/                Fixed Stage A training, metrics and private evidence orchestration
 src/fraud_pipeline/          Production schema, validation, extraction and preprocessing
 verification/               Actual-data feature and preprocessing verification command
 configs/                    Versioned evaluation, feature and preprocessing contracts
@@ -274,12 +283,13 @@ tests/                      Independent synthetic analytical and production feat
 notebooks/                  Executed aggregate-only research narrative
 reports/phase1/             Aggregate JSON, figures and review proposals
 reports/phase2/             Safe aggregate feature/preprocessing verification evidence
+reports/phase3/stage_a/     Aggregate Stage A results, effective defaults and review report
 requirements/serving.txt     Provisional serving dependency closure
 requirements/experiment.txt Tested exact experiment dependency freeze
 requirements/analysis.txt   Experiment-only notebook and plotting pins
 ```
 
-Predictive training, streaming runtime and the approved final artifact remain future
+Further predictive experiments, streaming runtime and the approved final artifact remain future
 work behind the review gates. Raw records, private identifiers, raw predictions, internal
 logs and intermediate models remain outside the public repository.
 

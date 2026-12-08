@@ -1,0 +1,273 @@
+{
+  "approval": "A10",
+  "created_utc_before_predictive_fits": "2026-12-08T13:10:24.350818+00:00",
+  "effective_estimators": {
+    "M01": {
+      "class": "DummyClassifier",
+      "parameters": {
+        "constant": null,
+        "random_state": 42,
+        "strategy": "prior"
+      }
+    },
+    "M02": {
+      "class": "LogisticRegression",
+      "parameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 1000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "M03": {
+      "class": "RandomForestClassifier",
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "M04": {
+      "class": "HistGradientBoostingClassifier",
+      "parameters": {
+        "categorical_features": null,
+        "class_weight": null,
+        "early_stopping": false,
+        "interaction_cst": null,
+        "l2_regularization": 0.0,
+        "learning_rate": 0.1,
+        "loss": "log_loss",
+        "max_bins": 255,
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_iter": 100,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "random_state": 42,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "M08": {
+      "class": "MLPClassifier",
+      "parameters": {
+        "activation": "relu",
+        "alpha": 0.0001,
+        "batch_size": "auto",
+        "beta_1": 0.9,
+        "beta_2": 0.999,
+        "early_stopping": false,
+        "epsilon": 1e-08,
+        "hidden_layer_sizes": [
+          64,
+          32
+        ],
+        "learning_rate": "constant",
+        "learning_rate_init": 0.001,
+        "max_fun": 15000,
+        "max_iter": 200,
+        "momentum": 0.9,
+        "n_iter_no_change": 10,
+        "nesterovs_momentum": true,
+        "power_t": 0.5,
+        "random_state": 42,
+        "shuffle": true,
+        "solver": "adam",
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": false,
+        "warm_start": false
+      }
+    }
+  },
+  "evaluation_config_sha256": "c10a7fcc10b36ed129e03c2778834ebb834083017fbdea5fad18fb74a9596c71",
+  "experiment_config": {
+    "approval": "A10",
+    "cpu": {
+      "container_quota": 1,
+      "execution": "sequential",
+      "numeric_threads": 1,
+      "random_forest_jobs": 1
+    },
+    "distribution": "Original unweighted training distribution; no resampling",
+    "estimators": {
+      "M01": {
+        "class": "DummyClassifier",
+        "parameters": {
+          "random_state": 42,
+          "strategy": "prior"
+        }
+      },
+      "M02": {
+        "class": "LogisticRegression",
+        "parameters": {
+          "C": 1.0,
+          "fit_intercept": true,
+          "l1_ratio": 0.0,
+          "max_iter": 1000,
+          "random_state": 42,
+          "solver": "lbfgs"
+        }
+      },
+      "M03": {
+        "class": "RandomForestClassifier",
+        "parameters": {
+          "bootstrap": true,
+          "max_depth": null,
+          "max_features": "sqrt",
+          "min_samples_leaf": 1,
+          "n_estimators": 100,
+          "n_jobs": 1,
+          "oob_score": false,
+          "random_state": 42
+        }
+      },
+      "M04": {
+        "class": "HistGradientBoostingClassifier",
+        "parameters": {
+          "categorical_features": null,
+          "early_stopping": false,
+          "learning_rate": 0.1,
+          "loss": "log_loss",
+          "max_iter": 100,
+          "max_leaf_nodes": 31,
+          "min_samples_leaf": 20,
+          "random_state": 42
+        }
+      },
+      "M08": {
+        "class": "MLPClassifier",
+        "parameters": {
+          "activation": "relu",
+          "alpha": 0.0001,
+          "early_stopping": false,
+          "hidden_layer_sizes": [
+            64,
+            32
+          ],
+          "learning_rate_init": 0.001,
+          "max_iter": 200,
+          "random_state": 42,
+          "solver": "adam"
+        }
+      }
+    },
+    "evaluation_config": "configs/evaluation.v1.json",
+    "expected_classifier_fits": 15,
+    "features": "F01",
+    "folds": [
+      1,
+      2,
+      3
+    ],
+    "imbalance": "I00",
+    "logistic_l2": "scikit-learn 1.8 l1_ratio=0.0 with C=1.0; do not pass deprecated penalty argument. get_params includes the library's default penalty sentinel.",
+    "model_order": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M08"
+    ],
+    "preprocessing_config": "configs/preprocessing.v1.json",
+    "scope": "Stage A only. No tuning/calibration/serving threshold, Stage B-E, final refit, final artifact or streaming implementation.",
+    "seed": 42,
+    "stage": "A",
+    "version": "1.0.0"
+  },
+  "experiment_config_sha256": "67fd7f8cee26a7add6f45b625a3765c95099440cc231cb2f87a240229996a886",
+  "frozen_document_sha256": "54cd9ae3f528fb256b9c829183739a9717d5f8e1df1cb960dc04f515e23c57ed",
+  "hardware_and_cpu_control": {
+    "cgroup_cpu_max": "100000 100000",
+    "cpu_model": "AMD Ryzen 7 8845H w/ Radeon 780M Graphics",
+    "machine": "x86_64",
+    "system": "Linux",
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "threadpools": [
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas",
+        "version": "0.3.31.dev"
+      },
+      {
+        "architecture": null,
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "user_api": "openmp",
+        "version": null
+      },
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas",
+        "version": "0.3.34.237.2"
+      }
+    ],
+    "visible_logical_cpus": 16
+  },
+  "implementation_sha256": {
+    "experiments/__init__.py": "83fa14501f6a92281995f57eb94442ddf5492004006eb1bf1fb0e114a0359c2a",
+    "experiments/config.py": "387ce351daf4b2be2e4f93f3c4afffdc6e6c385c179207f0b51d1d47e890aafe",
+    "experiments/metrics.py": "fff8baf16973ec4cd5cc5f209b18db00c3b48048b07e02da3e54639956ae895a",
+    "experiments/stage_a.py": "9d02628184d060703c8247d04c1ef1230f3bbb0c0c99b35543b8ad6a8358ebe4",
+    "src/fraud_pipeline/__init__.py": "18a36b675e40dafe02c5a138411360cc3e10722601de192e6c4f2bbc5b5598a9",
+    "src/fraud_pipeline/features.py": "0d3158fb0700efa8c5b0372ca5814d2ec0347d7c23e78caa2f08a380de7d8870",
+    "src/fraud_pipeline/inference.py": "17e041bdbeca8022de712520ecdfdb91853ec98b72bba36bdaed6352fd397646",
+    "src/fraud_pipeline/preprocessing.py": "1405cf16ef6420697e7e41e5d0c85f791d28b4192467ecba13809919381ad0fb",
+    "src/fraud_pipeline/schema.py": "3e9bcad33d8e1386efe2b5c22f68c7a9c0485c1abd70e7513cede7116975e0fd",
+    "src/fraud_pipeline/validation.py": "7fd214e512b846502999165660430151d1d60aba4d4e15b12a9082856a200808"
+  },
+  "partition_set_sha256": "30223ea2bfa56a651d8223b51b0508893897488ea34849a0108fbb1e96ac4490",
+  "preprocessing_config_sha256": "279d88db96dc1fe467d8148ef4df52a9b09d75fbae06339042f077532c079856",
+  "runtime": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.12.16",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "schema_sha256": "4ff7c7690249c08a52f94ca1a05095ddf21a5efe1bcd8ec15056b97061d08061",
+  "source_sha256": "2cb1b464d706010b75d61e134142b4140bd9797a2f221c13231a9257a070d853",
+  "timing_boundaries": "perf_counter wall / process_time CPU per phase. Estimator fit excludes extraction/preprocessing/scoring/serialization. Total includes setup and IO. No serving latency benchmark."
+}

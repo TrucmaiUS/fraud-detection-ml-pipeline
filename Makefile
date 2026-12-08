@@ -21,7 +21,7 @@ ANALYSIS_RUN = docker run --rm --platform linux/amd64 \
 	-e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MPLCONFIGDIR=/tmp/mpl \
 	"$(EXPERIMENT_IMAGE)"
 
-.PHONY: help build dev-build run prepare-analysis audit splits charts notebooks analysis-check freeze-splits verify-splits closure-check feature-test feature-verify feature-notebook experiment-test stage-a
+.PHONY: help build dev-build run prepare-analysis audit splits charts notebooks analysis-check freeze-splits verify-splits closure-check feature-test feature-verify feature-notebook experiment-test stage-a stage-a-report
 
 help:
 	@printf '%s\n' \
@@ -41,8 +41,9 @@ help:
 	  'make feature-notebook  Fresh-kernel feature walkthrough using synthetic rows and accepted aggregates only.' \
 	  'make experiment-test  Independent Stage A score/metric/fitting-boundary tests; no private data.' \
 	  'make stage-a    Authorized A10 I00/F01 screening only; existing private S03 required.' \
+	  'make stage-a-report  Render existing Stage A aggregates without fitting.' \
 	  'make run        Unavailable until the serving application is implemented.' \
-	  'Overrides: SERVING_IMAGE, EXPERIMENT_IMAGE, MODEL_DIR, INPUT_DIR, PRIVATE_DIR, FEATURE_PRIVATE_DIR.'
+	  'Overrides: SERVING_IMAGE, EXPERIMENT_IMAGE, MODEL_DIR, INPUT_DIR, PRIVATE_DIR, FEATURE_PRIVATE_DIR, EXPERIMENT_PRIVATE_DIR, STAGE_A_REPORT_DIR.'
 
 build:
 	docker build --platform linux/amd64 --target serving -t "$(SERVING_IMAGE)" .
@@ -90,6 +91,12 @@ feature-test:
 
 experiment-test:
 	$(FEATURE_TEST_RUN) python -m pytest -q -p no:cacheprovider tests/test_experiments.py
+
+stage-a-report:
+	docker run --rm --platform linux/amd64 \
+	  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
+	  --mount "type=bind,source=$(abspath $(STAGE_A_REPORT_DIR)),target=/app/reports/phase3/stage_a" \
+	  -e PYTHONPATH=/app/src:/app -e MPLCONFIGDIR=/tmp/mpl "$(EXPERIMENT_IMAGE)" python -m analysis.stage_a_report
 
 stage-a:
 	@mkdir -p "$(EXPERIMENT_PRIVATE_DIR)" "$(STAGE_A_REPORT_DIR)"

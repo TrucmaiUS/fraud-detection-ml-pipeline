@@ -1,0 +1,2387 @@
+{
+  "aggregate": {
+    "M01": {
+      "average_precision": {
+        "fold_values": [
+          0.041455819384974696,
+          0.04296413086322428,
+          0.04169899146625291
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.04203964723815063,
+        "sample_sd_ddof1": 0.0008098059304859928,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.0,
+        "sample_sd_ddof1": 0.0,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.5,
+        "sample_sd_ddof1": 0.0,
+        "status": "REPORTED"
+      }
+    },
+    "M02": {
+      "average_precision": {
+        "fold_values": [
+          0.9585414717570595,
+          0.8337607723199434,
+          0.8907526431446908
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8943516290738979,
+        "sample_sd_ddof1": 0.06246815398899627,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.9342723004694836,
+          0.7201834862385321,
+          0.8604651162790697
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8383069676623617,
+        "sample_sd_ddof1": 0.10875082876600896,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9926751030719002,
+          0.975087095506552,
+          0.9841760683036576
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9839794222940367,
+        "sample_sd_ddof1": 0.00879565260623173,
+        "status": "REPORTED"
+      }
+    },
+    "M03": {
+      "average_precision": {
+        "fold_values": [
+          0.8957123288112482,
+          0.7271178633256736,
+          0.8125311857735862
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8117871259701693,
+        "sample_sd_ddof1": 0.08429969553227902,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.9154929577464789,
+          0.5412844036697247,
+          0.7674418604651163
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.7414064072937734,
+        "sample_sd_ddof1": 0.18845793722322138,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9838678773146492,
+          0.9577860737874644,
+          0.9517854873554454
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9644798128191864,
+        "sample_sd_ddof1": 0.017056510283237982,
+        "status": "REPORTED"
+      }
+    },
+    "M04": {
+      "average_precision": {
+        "fold_values": [
+          0.9220548513236272,
+          0.728500862880812,
+          0.8631002861679208
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8378853334574533,
+        "sample_sd_ddof1": 0.09921003976752402,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.9248826291079812,
+          0.6605504587155964,
+          0.8372093023255814
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8075474633830529,
+        "sample_sd_ddof1": 0.13463930552842499,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9917666404518481,
+          0.9771993032359476,
+          0.9740491285541483
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9810050240806479,
+        "sample_sd_ddof1": 0.009451993986568364,
+        "status": "REPORTED"
+      }
+    },
+    "M08": {
+      "average_precision": {
+        "fold_values": [
+          0.9363592068205062,
+          0.8009813052768264,
+          0.8768502874389942
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8713969331787755,
+        "sample_sd_ddof1": 0.06785350662352056,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.9154929577464789,
+          0.7018348623853211,
+          0.8511627906976744
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8228302036098247,
+        "sample_sd_ddof1": 0.10961066119067676,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9898848931150354,
+          0.965610499826187,
+          0.9786268667956303
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9780407532456175,
+        "sample_sd_ddof1": 0.012147805942043748,
+        "status": "REPORTED"
+      }
+    }
+  },
+  "approval": "A10",
+  "deferred": [
+    "Stage B-E",
+    "I04/I05",
+    "F06/subgroup predictive diagnostics",
+    "Final selection/refit/artifact",
+    "Phase 4"
+  ],
+  "experiment_config_sha256": "67fd7f8cee26a7add6f45b625a3765c95099440cc231cb2f87a240229996a886",
+  "features": "F01",
+  "frozen_document_sha256": "54cd9ae3f528fb256b9c829183739a9717d5f8e1df1cb960dc04f515e23c57ed",
+  "imbalance": "I00",
+  "intended_fits": 15,
+  "original_sources_and_folds_unchanged": true,
+  "partition_set_sha256": "30223ea2bfa56a651d8223b51b0508893897488ea34849a0108fbb1e96ac4490",
+  "phase_status": "Phase 3 IN PROGRESS; Stage A review only, not final selection",
+  "prepared_config_sha256": "9c0f5a5f8411467bdfe4e66978aeae689cc70a29dd3baad4cba4df62f3cff087",
+  "private_objects_and_predictions_retained": true,
+  "rows": [
+    {
+      "classes": [
+        0,
+        1
+      ],
+      "composition": {
+        "account_overlap": 0,
+        "candidate_assignment_sha256": "3bd61015f561c7db77c62c79b7353c2f3cfbd1b37f24b8890633a7e2530fc701",
+        "discarded_sessions": 0,
+        "fold": 1,
+        "group_and_time_class_feasible": false,
+        "limitations": "Disjoint accounts; heuristic stratification cannot guarantee equal positive-heavy account allocation. Development CV, not an untouched test.",
+        "row_overlap": 0,
+        "split": "S03",
+        "strict_temporal_separation": false,
+        "time_ranges_overlap": true,
+        "train": {
+          "accounts": 93,
+          "both_classes": true,
+          "negative": 9797,
+          "negative_containing_accounts": 93,
+          "outside_heavy_support": {
+            "accounts": 89,
+            "both_classes": true,
+            "negative": 9752,
+            "positive": 50,
+            "positive_containing_accounts": 39,
+            "sessions": 9802
+          },
+          "positive": 433,
+          "positive_containing_accounts": 43,
+          "positive_heavy_accounts_present": 4,
+          "positive_heavy_positives": 383,
+          "positives_outside_heavy": 50,
+          "prevalence": 0.04232649071358749,
+          "sessions": 10230,
+          "time_max_utc": "2026-10-31T00:24:50.642966+00:00",
+          "time_min_utc": "2026-09-01T00:36:56.763799+00:00"
+        },
+        "unseen_account_class_feasible": true,
+        "used_sessions": 15368,
+        "utilization_fraction": 1.0,
+        "validation": {
+          "accounts": 47,
+          "both_classes": true,
+          "negative": 4925,
+          "negative_containing_accounts": 47,
+          "outside_heavy_support": {
+            "accounts": 45,
+            "both_classes": true,
+            "negative": 4899,
+            "positive": 13,
+            "positive_containing_accounts": 9,
+            "sessions": 4912
+          },
+          "positive": 213,
+          "positive_containing_accounts": 11,
+          "positive_heavy_accounts_present": 2,
+          "positive_heavy_positives": 200,
+          "positives_outside_heavy": 13,
+          "prevalence": 0.041455819384974696,
+          "sessions": 5138,
+          "time_max_utc": "2026-10-31T00:38:47.023142+00:00",
+          "time_min_utc": "2026-09-01T00:39:52.139639+00:00"
+        }
+      },
+      "config_sha256": "67fd7f8cee26a7add6f45b625a3765c95099440cc231cb2f87a240229996a886",
+      "convergence": {
+        "convergence_warning": false,
+        "n_outputs_": 1
+      },
+      "effective_estimator_sha256": "e540ff52564b4b8dfacee792f12d6dcc1e5616c77643ba9a44581ed0c19c0623",
+      "experiment_id": "A-M01-I00-F01-S03-f1",
+      "fold": 1,
+      "integrity": {
+        "encoded_dimension": 1,
+        "original_indices_preserved": true,
+        "preprocessing_state_fingerprint": "a16f5f75627e3d5d89ae8899273b3a2a",
+        "preprocessing_state_unchanged_after_transform": true,
+        "train_only_preprocessing_fit": true,
+        "training_indices_sha256": "d5aeb291258a81134860955c91b43d327eaa98530d07bd5387b523b88b340f9d",
+        "training_rows": 10230,
+        "transformed_dtype": "float64",
+        "validation_indices_sha256": "cf66dcdfee46e632a4fd9c9142daea36adb0c063c16b684f26145f966e0ba05a",
+        "validation_rows": 5138
+      },
+      "metrics": {
+        "average_precision": 0.041455819384974696,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.0,
+          "false_positives": 0,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": true,
+          "recall": 0.0,
+          "status": "REPORTED",
+          "threshold": "+infinity",
+          "threshold_candidates": 2,
+          "true_positives": 0
+        },
+        "roc_auc": 0.5
+      },
+      "model_id": "M01",
+      "positive_class_index": 1,
+      "preprocessing_manifest_sha256": "da2714b694515d85e21f6cfed24527bc1cdcd2bedbb99a4fa3b7129ccf29901f",
+      "preprocessing_output_names_sha256": "c327645ea27f2dca1d2045ab588d2474f093001e4ff6746c1ce42c0894a9f643",
+      "reason": null,
+      "status": "PASS",
+      "timings": {
+        "estimator_fit": {
+          "process_cpu_seconds": 0.0027891190000008947,
+          "wall_seconds": 0.00273245900098118
+        },
+        "metric_evaluation": {
+          "process_cpu_seconds": 0.006538122000000257,
+          "wall_seconds": 0.006400710000889376
+        },
+        "preprocessor_fit": {
+          "process_cpu_seconds": 0.05234270599999924,
+          "wall_seconds": 0.06296240600204328
+        },
+        "private_serialization": {
+          "process_cpu_seconds": 0.008027366000000313,
+          "wall_seconds": 0.18212915499680093
+        },
+        "training_transform": {
+          "process_cpu_seconds": 0.04769486500000042,
+          "wall_seconds": 0.046679893999680644
+        },
+        "validation_scoring": {
+          "process_cpu_seconds": 0.0004923059999999424,
+          "wall_seconds": 0.00048023599811131135
+        },
+        "validation_transform": {
+          "process_cpu_seconds": 0.03759334399999936,
+          "wall_seconds": 0.0367894310002157
+        }
+      },
+      "total_fold_wall_seconds": 0.5932227539997257,
+      "warnings": []
+    },
+    {
+      "classes": [
+        0,
+        1
+      ],
+      "composition": {
+        "account_overlap": 0,
+        "candidate_assignment_sha256": "b91a8a417381979d438ee6cb4cc95578aae29993c669b3dc9c24302fe5b88a2d",
+        "discarded_sessions": 0,
+        "fold": 2,
+        "group_and_time_class_feasible": false,
+        "limitations": "Disjoint accounts; heuristic stratification cannot guarantee equal positive-heavy account allocation. Development CV, not an untouched test.",
+        "row_overlap": 0,
+        "split": "S03",
+        "strict_temporal_separation": false,
+        "time_ranges_overlap": true,
+        "train": {
+          "accounts": 94,
+          "both_classes": true,
+          "negative": 9866,
+          "negative_containing_accounts": 94,
+          "outside_heavy_support": {
+            "accounts": 90,
+            "both_classes": true,
+            "negative": 9820,
+            "positive": 43,
+            "positive_containing_accounts": 31,
+            "sessions": 9863
+          },
+          "positive": 428,
+          "positive_containing_accounts": 35,
+          "positive_heavy_accounts_present": 4,
+          "positive_heavy_positives": 385,
+          "positives_outside_heavy": 43,
+          "prevalence": 0.04157761802992034,
+          "sessions": 10294,
+          "time_max_utc": "2026-10-31T00:38:47.023142+00:00",
+          "time_min_utc": "2026-09-01T00:39:52.139639+00:00"
+        },
+        "unseen_account_class_feasible": true,
+        "used_sessions": 15368,
+        "utilization_fraction": 1.0,
+        "validation": {
+          "accounts": 46,
+          "both_classes": true,
+          "negative": 4856,
+          "negative_containing_accounts": 46,
+          "outside_heavy_support": {
+            "accounts": 44,
+            "both_classes": true,
+            "negative": 4831,
+            "positive": 20,
+            "positive_containing_accounts": 17,
+            "sessions": 4851
+          },
+          "positive": 218,
+          "positive_containing_accounts": 19,
+          "positive_heavy_accounts_present": 2,
+          "positive_heavy_positives": 198,
+          "positives_outside_heavy": 20,
+          "prevalence": 0.04296413086322428,
+          "sessions": 5074,
+          "time_max_utc": "2026-10-31T00:19:00.115040+00:00",
+          "time_min_utc": "2026-09-01T00:36:56.763799+00:00"
+        }
+      },
+      "config_sha256": "67fd7f8cee26a7add6f45b625a3765c95099440cc231cb2f87a240229996a886",
+      "convergence": {
+        "convergence_warning": false,
+        "n_outputs_": 1
+      },
+      "effective_estimator_sha256": "e540ff52564b4b8dfacee792f12d6dcc1e5616c77643ba9a44581ed0c19c0623",
+      "experiment_id": "A-M01-I00-F01-S03-f2",
+      "fold": 2,
+      "integrity": {
+        "encoded_dimension": 1,
+        "original_indices_preserved": true,
+        "preprocessing_state_fingerprint": "a16f5f75627e3d5d89ae8899273b3a2a",
+        "preprocessing_state_unchanged_after_transform": true,
+        "train_only_preprocessing_fit": true,
+        "training_indices_sha256": "667facb49b575a2adb876506d735770208e76c384ac1fa2018c113f4852958dc",
+        "training_rows": 10294,
+        "transformed_dtype": "float64",
+        "validation_indices_sha256": "258d85626b0ed43472dbf268e9570a2fcefbd9bc49a1035be76b2231313e5fe0",
+        "validation_rows": 5074
+      },
+      "metrics": {
+        "average_precision": 0.04296413086322428,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.0,
+          "false_positives": 0,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": true,
+          "recall": 0.0,
+          "status": "REPORTED",
+          "threshold": "+infinity",
+          "threshold_candidates": 2,
+          "true_positives": 0
+        },
+        "roc_auc": 0.5
+      },
+      "model_id": "M01",
+      "positive_class_index": 1,
+      "preprocessing_manifest_sha256": "da2714b694515d85e21f6cfed24527bc1cdcd2bedbb99a4fa3b7129ccf29901f",
+      "preprocessing_output_names_sha256": "c327645ea27f2dca1d2045ab588d2474f093001e4ff6746c1ce42c0894a9f643",
+      "reason": null,
+      "status": "PASS",
+      "timings": {
+        "estimator_fit": {
+          "process_cpu_seconds": 0.0021309639999991248,
+          "wall_seconds": 0.0020832490008615423
+        },
+        "metric_evaluation": {
+          "process_cpu_seconds": 0.004444398000000405,
+          "wall_seconds": 0.004346051999164047
+        },
+        "preprocessor_fit": {
+          "process_cpu_seconds": 0.04822640699999958,
+          "wall_seconds": 0.058762880998983746
+        },
+        "private_serialization": {
+          "process_cpu_seconds": 0.005780821000000103,
+          "wall_seconds": 0.011315485997329233
+        },
+        "training_transform": {
+          "process_cpu_seconds": 0.04143353699999963,
+          "wall_seconds": 0.040553317998274
+        },
+        "validation_scoring": {
+          "process_cpu_seconds": 0.000433005999999736,
+          "wall_seconds": 0.0004217120003886521
+        },
+        "validation_transform": {
+          "process_cpu_seconds": 0.03358877400000004,
+          "wall_seconds": 0.032865920999029186
+        }
+      },
+      "total_fold_wall_seconds": 0.3771287109993864,
+      "warnings": []
+    },
+    {
+      "classes": [
+        0,
+        1
+      ],
+      "composition": {
+        "account_overlap": 0,
+        "candidate_assignment_sha256": "3231ebd1ec546eebe2f872be68bd7dc6c9cd2c1d3406bddf89ca7f1794be11c8",
+        "discarded_sessions": 0,
+        "fold": 3,
+        "group_and_time_class_feasible": false,
+        "limitations": "Disjoint accounts; heuristic stratification cannot guarantee equal positive-heavy account allocation. Development CV, not an untouched test.",
+        "row_overlap": 0,
+        "split": "S03",
+        "strict_temporal_separation": false,
+        "time_ranges_overlap": true,
+        "train": {
+          "accounts": 93,
+          "both_classes": true,
+          "negative": 9781,
+          "negative_containing_accounts": 93,
+          "outside_heavy_support": {
+            "accounts": 89,
+            "both_classes": true,
+            "negative": 9730,
+            "positive": 33,
+            "positive_containing_accounts": 26,
+            "sessions": 9763
+          },
+          "positive": 431,
+          "positive_containing_accounts": 30,
+          "positive_heavy_accounts_present": 4,
+          "positive_heavy_positives": 398,
+          "positives_outside_heavy": 33,
+          "prevalence": 0.04220524872698786,
+          "sessions": 10212,
+          "time_max_utc": "2026-10-31T00:38:47.023142+00:00",
+          "time_min_utc": "2026-09-01T00:36:56.763799+00:00"
+        },
+        "unseen_account_class_feasible": true,
+        "used_sessions": 15368,
+        "utilization_fraction": 1.0,
+        "validation": {
+          "accounts": 47,
+          "both_classes": true,
+          "negative": 4941,
+          "negative_containing_accounts": 47,
+          "outside_heavy_support": {
+            "accounts": 45,
+            "both_classes": true,
+            "negative": 4921,
+            "positive": 30,
+            "positive_containing_accounts": 22,
+            "sessions": 4951
+          },
+          "positive": 215,
+          "positive_containing_accounts": 24,
+          "positive_heavy_accounts_present": 2,
+          "positive_heavy_positives": 185,
+          "positives_outside_heavy": 30,
+          "prevalence": 0.04169899146625291,
+          "sessions": 5156,
+          "time_max_utc": "2026-10-31T00:24:50.642966+00:00",
+          "time_min_utc": "2026-09-01T00:46:58.230553+00:00"
+        }
+      },
+      "config_sha256": "67fd7f8cee26a7add6f45b625a3765c95099440cc231cb2f87a240229996a886",
+      "convergence": {
+        "convergence_warning": false,
+        "n_outputs_": 1
+      },
+      "effective_estimator_sha256": "e540ff52564b4b8dfacee792f12d6dcc1e5616c77643ba9a44581ed0c19c0623",
+      "experiment_id": "A-M01-I00-F01-S03-f3",
+      "fold": 3,
+      "integrity": {
+        "encoded_dimension": 1,
+        "original_indices_preserved": true,
+        "preprocessing_state_fingerprint": "a16f5f75627e3d5d89ae8899273b3a2a",
+        "preprocessing_state_unchanged_after_transform": true,
+        "train_only_preprocessing_fit": true,
+        "training_indices_sha256": "d329ed33d6b79826f4b4bd8048a89d381707069c622dec05dcaaab1f602edc88",
+        "training_rows": 10212,
+        "transformed_dtype": "float64",
+        "validation_indices_sha256": "5e3db4e029afbb3c97b94683e25a9945fa4366243562153ea5115016bee36f39",
+        "validation_rows": 5156
+      },
+      "metrics": {
+        "average_precision": 0.04169899146625291,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.0,
+          "false_positives": 0,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": true,
+          "recall": 0.0,
+          "status": "REPORTED",
+          "threshold": "+infinity",
+          "threshold_candidates": 2,
+          "true_positives": 0
+        },
+        "roc_auc": 0.5
+      },
+      "model_id": "M01",
+      "positive_class_index": 1,
+      "preprocessing_manifest_sha256": "da2714b694515d85e21f6cfed24527bc1cdcd2bedbb99a4fa3b7129ccf29901f",
+      "preprocessing_output_names_sha256": "c327645ea27f2dca1d2045ab588d2474f093001e4ff6746c1ce42c0894a9f643",
+      "reason": null,
+      "status": "PASS",
+      "timings": {
+        "estimator_fit": {
+          "process_cpu_seconds": 0.003249524999999309,
+          "wall_seconds": 0.0031769329980306793
+        },
+        "metric_evaluation": {
+          "process_cpu_seconds": 0.00687480899999926,
+          "wall_seconds": 0.006721407000441104
+        },
+        "preprocessor_fit": {
+          "process_cpu_seconds": 0.052593124999999574,
+          "wall_seconds": 0.06216666700129281
+        },
+        "private_serialization": {
+          "process_cpu_seconds": 0.009066838000000743,
+          "wall_seconds": 0.01661959100238164
+        },
+        "training_transform": {
+          "process_cpu_seconds": 0.050502126999999675,
+          "wall_seconds": 0.049376367998775095
+        },
+        "validation_scoring": {
+          "process_cpu_seconds": 0.0006770490000000962,
+          "wall_seconds": 0.0006597760002478026
+        },
+        "validation_transform": {
+          "process_cpu_seconds": 0.04411028600000044,
+          "wall_seconds": 0.04311783400044078
+        }
+      },
+      "total_fold_wall_seconds": 0.6040443790006975,
+      "warnings": []
+    },
+    {
+      "classes": [
+        0,
+        1
+      ],
+      "composition": {
+        "account_overlap": 0,
+        "candidate_assignment_sha256": "3bd61015f561c7db77c62c79b7353c2f3cfbd1b37f24b8890633a7e2530fc701",
+        "discarded_sessions": 0,
+        "fold": 1,
+        "group_and_time_class_feasible": false,
+        "limitations": "Disjoint accounts; heuristic stratification cannot guarantee equal positive-heavy account allocation. Development CV, not an untouched test.",
+        "row_overlap": 0,
+        "split": "S03",
+        "strict_temporal_separation": false,
+        "time_ranges_overlap": true,
+        "train": {
+          "accounts": 93,
+          "both_classes": true,
+          "negative": 9797,
+          "negative_containing_accounts": 93,
+          "outside_heavy_support": {
+            "accounts": 89,
+            "both_classes": true,
+            "negative": 9752,
+            "positive": 50,
+            "positive_containing_accounts": 39,
+            "sessions": 9802
+          },
+          "positive": 433,
+          "positive_containing_accounts": 43,
+          "positive_heavy_accounts_present": 4,
+          "positive_heavy_positives": 383,
+          "positives_outside_heavy": 50,
+          "prevalence": 0.04232649071358749,
+          "sessions": 10230,
+          "time_max_utc": "2026-10-31T00:24:50.642966+00:00",
+          "time_min_utc": "2026-09-01T00:36:56.763799+00:00"
+        },
+        "unseen_account_class_feasible": true,
+        "used_sessions": 15368,
+        "utilization_fraction": 1.0,
+        "validation": {
+          "accounts": 47,
+          "both_classes": true,
+          "negative": 4925,
+          "negative_containing_accounts": 47,
+          "outside_heavy_support": {
+            "accounts": 45,
+            "both_classes": true,
+            "negative": 4899,
+            "positive": 13,
+            "positive_containing_accounts": 9,
+            "sessions": 4912
+          },
+          "positive": 213,
+          "positive_containing_accounts": 11,
+          "positive_heavy_accounts_present": 2,
+          "positive_heavy_positives": 200,
+          "positives_outside_heavy": 13,
+          "prevalence": 0.041455819384974696,
+          "sessions": 5138,
+          "time_max_utc": "2026-10-31T00:38:47.023142+00:00",
+          "time_min_utc": "2026-09-01T00:39:52.139639+00:00"
+        }
+      },
+      "config_sha256": "67fd7f8cee26a7add6f45b625a3765c95099440cc231cb2f87a240229996a886",
+      "convergence": {
+        "convergence_warning": false,
+        "n_iter_": [
+          43
+        ]
+      },
+      "effective_estimator_sha256": "b520e78b3ba0607ea6bbcfab17ae4a44cbed559ce24d7ca077222ca73801cd04",
+      "experiment_id": "A-M02-I00-F01-S03-f1",
+      "fold": 1,
+      "integrity": {
+        "encoded_dimension": 145,
+        "original_indices_preserved": true,
+        "preprocessing_state_fingerprint": "d0707ca00afde4047c2751bae6544315",
+        "preprocessing_state_unchanged_after_transform": true,
+        "train_only_preprocessing_fit": true,
+        "training_indices_sha256": "d5aeb291258a81134860955c91b43d327eaa98530d07bd5387b523b88b340f9d",
+        "training_rows": 10230,
+        "transformed_dtype": "float64",
+        "validation_indices_sha256": "cf66dcdfee46e632a4fd9c9142daea36adb0c063c16b684f26145f966e0ba05a",
+        "validation_rows": 5138
+      },
+      "metrics": {
+        "average_precision": 0.9585414717570595,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009949238578680204,
+          "false_positives": 49,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.9342723004694836,
+          "status": "REPORTED",
+          "threshold": 0.4183423662637273,
+          "threshold_candidates": 5139,
+          "true_positives": 199
+        },
+        "roc_auc": 0.9926751030719002
+      },
+      "model_id": "M02",
+      "positive_class_index": 1,
+      "preprocessing_manifest_sha256": "d01488d8f246451e51a70f0c486c92c1781346b41d57b2a423b401cf9ca873ae",
+      "preprocessing_output_names_sha256": "1c439520d9fad3e575527ada21fbb361538b2e4e80aed9c123e536ee81824fcc",
+      "reason": null,
+      "status": "PASS",
+      "timings": {
+        "estimator_fit": {
+          "process_cpu_seconds": 0.10383754600000117,
+          "wall_seconds": 0.10491858399836929
+        },
+        "metric_evaluation": {
+          "process_cpu_seconds": 0.010949228000001199,
+          "wall_seconds": 0.01070818500011228
+        },
+        "preprocessor_fit": {
+          "process_cpu_seconds": 0.12231710700000065,
+          "wall_seconds": 0.12992844700056594
+        },
+        "private_serialization": {
+          "process_cpu_seconds": 0.009904266999999578,
+          "wall_seconds": 0.015437071000633296
+        },
+        "training_transform": {
+          "process_cpu_seconds": 0.09926136299999833,
+          "wall_seconds": 0.09712878499703947
+        },
+        "validation_scoring": {
+          "process_cpu_seconds": 0.0009630610000002093,
+          "wall_seconds": 0.000937266002438264
+        },
+        "validation_transform": {
+          "process_cpu_seconds": 0.0621972030000002,
+          "wall_seconds": 0.06418576400028542
+        }
+      },
+      "total_fold_wall_seconds": 0.6852644369973859,
+      "warnings": []
+    },
+    {
+      "classes": [
+        0,
+        1
+      ],
+      "composition": {
+        "account_overlap": 0,
+        "candidate_assignment_sha256": "b91a8a417381979d438ee6cb4cc95578aae29993c669b3dc9c24302fe5b88a2d",
+        "discarded_sessions": 0,
+        "fold": 2,
+        "group_and_time_class_feasible": false,
+        "limitations": "Disjoint accounts; heuristic stratification cannot guarantee equal positive-heavy account allocation. Development CV, not an untouched test.",
+        "row_overlap": 0,
+        "split": "S03",
+        "strict_temporal_separation": false,
+        "time_ranges_overlap": true,
+        "train": {
+          "accounts": 94,
+          "both_classes": true,
+          "negative": 9866,
+          "negative_containing_accounts": 94,
+          "outside_heavy_support": {
+            "accounts": 90,
+            "both_classes": true,
+            "negative": 9820,
+            "positive": 43,
+            "positive_containing_accounts": 31,
+            "sessions": 9863
+          },
+          "positive": 428,
+          "positive_containing_accounts": 35,
+          "positive_heavy_accounts_present": 4,
+          "positive_heavy_positives": 385,
+          "positives_outside_heavy": 43,
+          "prevalence": 0.04157761802992034,
+          "sessions": 10294,
+          "time_max_utc": "2026-10-31T00:38:47.023142+00:00",
+          "time_min_utc": "2026-09-01T00:39:52.139639+00:00"
+        },
+        "unseen_account_class_feasible": true,
+        "used_sessions": 15368,
+        "utilization_fraction": 1.0,
+        "validation": {
+          "accounts": 46,
+          "both_classes": true,
+          "negative": 4856,
+          "negative_containing_accounts": 46,
+          "outside_heavy_support": {
+            "accounts": 44,
+            "both_classes": true,
+            "negative": 4831,
+            "positive": 20,
+            "positive_containing_accounts": 17,
+            "sessions": 4851
+          },
+          "positive": 218,
+          "positive_containing_accounts": 19,
+          "positive_heavy_accounts_present": 2,
+          "positive_heavy_positives": 198,
+          "positives_outside_heavy": 20,
+          "prevalence": 0.04296413086322428,
+          "sessions": 5074,
+          "time_max_utc": "2026-10-31T00:19:00.115040+00:00",
+          "time_min_utc": "2026-09-01T00:36:56.763799+00:00"
+        }
+      },
+      "config_sha256": "67fd7f8cee26a7add6f45b625a3765c95099440cc231cb2f87a240229996a886",
+      "convergence": {
+        "convergence_warning": false,
+        "n_iter_": [
+          38
+        ]
+      },
+      "effective_estimator_sha256": "b520e78b3ba0607ea6bbcfab17ae4a44cbed559ce24d7ca077222ca73801cd04",
+      "experiment_id": "A-M02-I00-F01-S03-f2",
+      "fold": 2,
+      "integrity": {
+        "encoded_dimension": 145,
+        "original_indices_preserved": true,
+        "preprocessing_state_fingerprint": "4c08ca6963e5a6c149caa8b9ea4dcda8",
+        "preprocessing_state_unchanged_after_transform": true,
+        "train_only_preprocessing_fit": true,
+        "training_indices_sha256": "667facb49b575a2adb876506d735770208e76c384ac1fa2018c113f4852958dc",
+        "training_rows": 10294,
+        "transformed_dtype": "float64",
+        "validation_indices_sha256": "258d85626b0ed43472dbf268e9570a2fcefbd9bc49a1035be76b2231313e5fe0",
+        "validation_rows": 5074
+      },
+      "metrics": {
+        "average_precision": 0.8337607723199434,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009266886326194398,
+          "false_positives": 45,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.7201834862385321,
+          "status": "REPORTED",
+          "threshold": 0.5350298531045843,
+          "threshold_candidates": 5075,
+          "true_positives": 157
+        },
+        "roc_auc": 0.975087095506552
+      },
+      "model_id": "M02",
+      "positive_class_index": 1,
+      "preprocessing_manifest_sha256": "a4b9421ddb5cfde32520d157bcf8387a774b6b8a2b1becf9389e475ce96f9cc1",
+      "preprocessing_output_names_sha256": "1c439520d9fad3e575527ada21fbb361538b2e4e80aed9c123e536ee81824fcc",
+      "reason": null,
+      "status": "PASS",
+      "timings": {
+        "estimator_fit": {
+          "process_cpu_seconds": 0.06813345599999998,
+          "wall_seconds": 0.06661566000184393
+        },
+        "metric_evaluation": {
+          "process_cpu_seconds": 0.009402961000001042,
+          "wall_seconds": 0.011838166999950772
+        },
+        "preprocessor_fit": {
+          "process_cpu_seconds": 0.08712654899999883,
+          "wall_seconds": 0.09575704500093707
+        },
+        "private_serialization": {
+          "process_cpu_seconds": 0.012288206000000912,
+          "wall_seconds": 0.01949642900217441
+        },
+        "training_transform": {
+          "process_cpu_seconds": 0.08644317700000137,
+          "wall_seconds": 0.08455636399958166
+        },
+        "validation_scoring": {
+          "process_cpu_seconds": 0.0012049010000012572,
+          "wall_seconds": 0.0011716369990608655
+        },
+        "validation_transform": {
+          "process_cpu_seconds": 0.05841913399999932,
+          "wall_seconds": 0.0571133320008812
+        }
+      },
+      "total_fold_wall_seconds": 0.9674113500004751,
+      "warnings": []
+    },
+    {
+      "classes": [
+        0,
+        1
+      ],
+      "composition": {
+        "account_overlap": 0,
+        "candidate_assignment_sha256": "3231ebd1ec546eebe2f872be68bd7dc6c9cd2c1d3406bddf89ca7f1794be11c8",
+        "discarded_sessions": 0,
+        "fold": 3,
+        "group_and_time_class_feasible": false,
+        "limitations": "Disjoint accounts; heuristic stratification cannot guarantee equal positive-heavy account allocation. Development CV, not an untouched test.",
+        "row_overlap": 0,
+        "split": "S03",
+        "strict_temporal_separation": false,
+        "time_ranges_overlap": true,
+        "train": {
+          "accounts": 93,
+          "both_classes": true,
+          "negative": 9781,
+          "negative_containing_accounts": 93,
+          "outside_heavy_support": {
+            "accounts": 89,
+            "both_classes": true,
+            "negative": 9730,
+            "positive": 33,
+            "positive_containing_accounts": 26,
+            "sessions": 9763
+          },
+          "positive": 431,
+          "positive_containing_accounts": 30,
+          "positive_heavy_accounts_present": 4,
+          "positive_heavy_positives": 398,
+          "positives_outside_heavy": 33,
+          "prevalence": 0.04220524872698786,
+          "sessions": 10212,
+          "time_max_utc": "2026-10-31T00:38:47.023142+00:00",
+          "time_min_utc": "2026-09-01T00:36:56.763799+00:00"
+        },
+        "unseen_account_class_feasible": true,
+        "used_sessions": 15368,
+        "utilization_fraction": 1.0,
+        "validation": {
+          "accounts": 47,
+          "both_classes": true,
+          "negative": 4941,
+          "negative_containing_accounts": 47,
+          "outside_heavy_support": {
+            "accounts": 45,
+            "both_classes": true,
+            "negative": 4921,
+            "positive": 30,
+            "positive_containing_accounts": 22,
+            "sessions": 4951
+          },
+          "positive": 215,
+          "positive_containing_accounts": 24,
+          "positive_heavy_accounts_present": 2,
+          "positive_heavy_positives": 185,
+          "positives_outside_heavy": 30,
+          "prevalence": 0.04169899146625291,
+          "sessions": 5156,
+          "time_max_utc": "2026-10-31T00:24:50.642966+00:00",
+          "time_min_utc": "2026-09-01T00:46:58.230553+00:00"
+        }
+      },
+      "config_sha256": "67fd7f8cee26a7add6f45b625a3765c95099440cc231cb2f87a240229996a886",
+      "convergence": {
+        "convergence_warning": false,
+        "n_iter_": [
+          46
+        ]
+      },
+      "effective_estimator_sha256": "b520e78b3ba0607ea6bbcfab17ae4a44cbed559ce24d7ca077222ca73801cd04",
+      "experiment_id": "A-M02-I00-F01-S03-f3",
+      "fold": 3,
+      "integrity": {
+        "encoded_dimension": 145,
+        "original_indices_preserved": true,
+        "preprocessing_state_fingerprint": "0cdfcf1aa6b2048874d1fd83b42a9a2b",
+        "preprocessing_state_unchanged_after_transform": true,
+        "train_only_preprocessing_fit": true,
+        "training_indices_sha256": "d329ed33d6b79826f4b4bd8048a89d381707069c622dec05dcaaab1f602edc88",
+        "training_rows": 10212,
+        "transformed_dtype": "float64",
+        "validation_indices_sha256": "5e3db4e029afbb3c97b94683e25a9945fa4366243562153ea5115016bee36f39",
+        "validation_rows": 5156
+      },
+      "metrics": {
+        "average_precision": 0.8907526431446908,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009107468123861567,
+          "false_positives": 45,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.8604651162790697,
+          "status": "REPORTED",
+          "threshold": 0.04786281735235956,
+          "threshold_candidates": 5157,
+          "true_positives": 185
+        },
+        "roc_auc": 0.9841760683036576
+      },
+      "model_id": "M02",
+      "positive_class_index": 1,
+      "preprocessing_manifest_sha256": "5bc7d5347055f068acec1ea551c0cf12f94c2a513f9cdc81c4701dbaf899f138",
+      "preprocessing_output_names_sha256": "1c439520d9fad3e575527ada21fbb361538b2e4e80aed9c123e536ee81824fcc",
+      "reason": null,
+      "status": "PASS",
+      "timings": {
+        "estimator_fit": {
+          "process_cpu_seconds": 0.06377437700000144,
+          "wall_seconds": 0.06235523800205556
+        },
+        "metric_evaluation": {
+          "process_cpu_seconds": 0.008790323000001266,
+          "wall_seconds": 0.008597568001277978
+        },
+        "preprocessor_fit": {
+          "process_cpu_seconds": 0.09613001399999987,
+          "wall_seconds": 0.10567891900063842
+        },
+        "private_serialization": {
+          "process_cpu_seconds": 0.010871713999998533,
+          "wall_seconds": 0.29503057400143007
+        },
+        "training_transform": {
+          "process_cpu_seconds": 0.08889186700000096,
+          "wall_seconds": 0.08690974199998891
+        },
+        "validation_scoring": {
+          "process_cpu_seconds": 0.001096719999999607,
+          "wall_seconds": 0.0010677640020730905
+        },
+        "validation_transform": {
+          "process_cpu_seconds": 0.05024796300000034,
+          "wall_seconds": 0.04916269900058978
+        }
+      },
+      "total_fold_wall_seconds": 0.8933040379997692,
+      "warnings": []
+    },
+    {
+      "classes": [
+        0,
+        1
+      ],
+      "composition": {
+        "account_overlap": 0,
+        "candidate_assignment_sha256": "3bd61015f561c7db77c62c79b7353c2f3cfbd1b37f24b8890633a7e2530fc701",
+        "discarded_sessions": 0,
+        "fold": 1,
+        "group_and_time_class_feasible": false,
+        "limitations": "Disjoint accounts; heuristic stratification cannot guarantee equal positive-heavy account allocation. Development CV, not an untouched test.",
+        "row_overlap": 0,
+        "split": "S03",
+        "strict_temporal_separation": false,
+        "time_ranges_overlap": true,
+        "train": {
+          "accounts": 93,
+          "both_classes": true,
+          "negative": 9797,
+          "negative_containing_accounts": 93,
+          "outside_heavy_support": {
+            "accounts": 89,
+            "both_classes": true,
+            "negative": 9752,
+            "positive": 50,
+            "positive_containing_accounts": 39,
+            "sessions": 9802
+          },
+          "positive": 433,
+          "positive_containing_accounts": 43,
+          "positive_heavy_accounts_present": 4,
+          "positive_heavy_positives": 383,
+          "positives_outside_heavy": 50,
+          "prevalence": 0.04232649071358749,
+          "sessions": 10230,
+          "time_max_utc": "2026-10-31T00:24:50.642966+00:00",
+          "time_min_utc": "2026-09-01T00:36:56.763799+00:00"
+        },
+        "unseen_account_class_feasible": true,
+        "used_sessions": 15368,
+        "utilization_fraction": 1.0,
+        "validation": {
+          "accounts": 47,
+          "both_classes": true,
+          "negative": 4925,
+          "negative_containing_accounts": 47,
+          "outside_heavy_support": {
+            "accounts": 45,
+            "both_classes": true,
+            "negative": 4899,
+            "positive": 13,
+            "positive_containing_accounts": 9,
+            "sessions": 4912
+          },
+          "positive": 213,
+          "positive_containing_accounts": 11,
+          "positive_heavy_accounts_present": 2,
+          "positive_heavy_positives": 200,
+          "positives_outside_heavy": 13,
+          "prevalence": 0.041455819384974696,
+          "sessions": 5138,
+          "time_max_utc": "2026-10-31T00:38:47.023142+00:00",
+          "time_min_utc": "2026-09-01T00:39:52.139639+00:00"
+        }
+      },
+      "config_sha256": "67fd7f8cee26a7add6f45b625a3765c95099440cc231cb2f87a240229996a886",
+      "convergence": {
+        "convergence_warning": false,
+        "n_outputs_": 1
+      },
+      "effective_estimator_sha256": "1b23d6c72b97e66f16737a6a8418d9bb2e0de81a9dd8acad8dec93f9cb39873b",
+      "experiment_id": "A-M03-I00-F01-S03-f1",
+      "fold": 1,
+      "integrity": {
+        "encoded_dimension": 145,
+        "original_indices_preserved": true,
+        "preprocessing_state_fingerprint": "c414cb6f1d211fe201fe44a6dcb9072c",
+        "preprocessing_state_unchanged_after_transform": true,
+        "train_only_preprocessing_fit": true,
+        "training_indices_sha256": "d5aeb291258a81134860955c91b43d327eaa98530d07bd5387b523b88b340f9d",
+        "training_rows": 10230,
+        "transformed_dtype": "float64",
+        "validation_indices_sha256": "cf66dcdfee46e632a4fd9c9142daea36adb0c063c16b684f26145f966e0ba05a",
+        "validation_rows": 5138
+      },
+      "metrics": {
+        "average_precision": 0.8957123288112482,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.008730964467005076,
+          "false_positives": 43,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.9154929577464789,
+          "status": "REPORTED",
+          "threshold": 0.28,
+          "threshold_candidates": 77,
+          "true_positives": 195
+        },
+        "roc_auc": 0.9838678773146492
+      },
+      "model_id": "M03",
+      "positive_class_index": 1,
+      "preprocessing_manifest_sha256": "cf5f56bf199f40370e91c08c566f6eaa6626a70268a85190f4322d51d1b9244b",
+      "preprocessing_output_names_sha256": "1c439520d9fad3e575527ada21fbb361538b2e4e80aed9c123e536ee81824fcc",
+      "reason": null,
+      "status": "PASS",
+      "timings": {
+        "estimator_fit": {
+          "process_cpu_seconds": 3.279082216000001,
+          "wall_seconds": 3.2774579969991464
+        },
+        "metric_evaluation": {
+          "process_cpu_seconds": 0.010485745999998741,
+          "wall_seconds": 0.010245911002130015
+        },
+        "preprocessor_fit": {
+          "process_cpu_seconds": 0.10317246600000018,
+          "wall_seconds": 0.1124733050019131
+        },
+        "private_serialization": {
+          "process_cpu_seconds": 0.1218674600000007,
+          "wall_seconds": 0.13830845600023167
+        },
+        "training_transform": {
+          "process_cpu_seconds": 0.09590974699999855,
+          "wall_seconds": 0.09379734100002679
+        },
+        "validation_scoring": {
+          "process_cpu_seconds": 0.04988998900000041,
+          "wall_seconds": 0.04878943400035496
+        },
+        "validation_transform": {
+          "process_cpu_seconds": 0.0589859189999995,
+          "wall_seconds": 0.05766664000111632
+        }
+      },
+      "total_fold_wall_seconds": 4.006553352999617,
+      "warnings": []
+    },
+    {
+      "classes": [
+        0,
+        1
+      ],
+      "composition": {
+        "account_overlap": 0,
+        "candidate_assignment_sha256": "b91a8a417381979d438ee6cb4cc95578aae29993c669b3dc9c24302fe5b88a2d",
+        "discarded_sessions": 0,
+        "fold": 2,
+        "group_and_time_class_feasible": false,
+        "limitations": "Disjoint accounts; heuristic stratification cannot guarantee equal positive-heavy account allocation. Development CV, not an untouched test.",
+        "row_overlap": 0,
+        "split": "S03",
+        "strict_temporal_separation": false,
+        "time_ranges_overlap": true,
+        "train": {
+          "accounts": 94,
+          "both_classes": true,
+          "negative": 9866,
+          "negative_containing_accounts": 94,
+          "outside_heavy_support": {
+            "accounts": 90,
+            "both_classes": true,
+            "negative": 9820,
+            "positive": 43,
+            "positive_containing_accounts": 31,
+            "sessions": 9863
+          },
+          "positive": 428,
+          "positive_containing_accounts": 35,
+          "positive_heavy_accounts_present": 4,
+          "positive_heavy_positives": 385,
+          "positives_outside_heavy": 43,
+          "prevalence": 0.04157761802992034,
+          "sessions": 10294,
+          "time_max_utc": "2026-10-31T00:38:47.023142+00:00",
+          "time_min_utc": "2026-09-01T00:39:52.139639+00:00"
+        },
+        "unseen_account_class_feasible": true,
+        "used_sessions": 15368,
+        "utilization_fraction": 1.0,
+        "validation": {
+          "accounts": 46,
+          "both_classes": true,
+          "negative": 4856,
+          "negative_containing_accounts": 46,
+          "outside_heavy_support": {
+            "accounts": 44,
+            "both_classes": true,
+            "negative": 4831,
+            "positive": 20,
+            "positive_containing_accounts": 17,
+            "sessions": 4851
+          },
+          "positive": 218,
+          "positive_containing_accounts": 19,
+          "positive_heavy_accounts_present": 2,
+          "positive_heavy_positives": 198,
+          "positives_outside_heavy": 20,
+          "prevalence": 0.04296413086322428,
+          "sessions": 5074,
+          "time_max_utc": "2026-10-31T00:19:00.115040+00:00",
+          "time_min_utc": "2026-09-01T00:36:56.763799+00:00"
+        }
+      },
+      "config_sha256": "67fd7f8cee26a7add6f45b625a3765c95099440cc231cb2f87a240229996a886",
+      "convergence": {
+        "convergence_warning": false,
+        "n_outputs_": 1
+      },
+      "effective_estimator_sha256": "1b23d6c72b97e66f16737a6a8418d9bb2e0de81a9dd8acad8dec93f9cb39873b",
+      "experiment_id": "A-M03-I00-F01-S03-f2",
+      "fold": 2,
+      "integrity": {
+        "encoded_dimension": 145,
+        "original_indices_preserved": true,
+        "preprocessing_state_fingerprint": "bebc2661f622d36f038255547fc51983",
+        "preprocessing_state_unchanged_after_transform": true,
+        "train_only_preprocessing_fit": true,
+        "training_indices_sha256": "667facb49b575a2adb876506d735770208e76c384ac1fa2018c113f4852958dc",
+        "training_rows": 10294,
+        "transformed_dtype": "float64",
+        "validation_indices_sha256": "258d85626b0ed43472dbf268e9570a2fcefbd9bc49a1035be76b2231313e5fe0",
+        "validation_rows": 5074
+      },
+      "metrics": {
+        "average_precision": 0.7271178633256736,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.008031301482701812,
+          "false_positives": 39,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.5412844036697247,
+          "status": "REPORTED",
+          "threshold": 0.35,
+          "threshold_candidates": 63,
+          "true_positives": 118
+        },
+        "roc_auc": 0.9577860737874644
+      },
+      "model_id": "M03",
+      "positive_class_index": 1,
+      "preprocessing_manifest_sha256": "48d068796f96f12e7efb19506b5b2609781d39388808d6278e9ac2b953c11ba2",
+      "preprocessing_output_names_sha256": "1c439520d9fad3e575527ada21fbb361538b2e4e80aed9c123e536ee81824fcc",
+      "reason": null,
+      "status": "PASS",
+      "timings": {
+        "estimator_fit": {
+          "process_cpu_seconds": 3.313685779,
+          "wall_seconds": 3.3133945380031946
+        },
+        "metric_evaluation": {
+          "process_cpu_seconds": 0.006128791000001854,
+          "wall_seconds": 0.00601837799695204
+        },
+        "preprocessor_fit": {
+          "process_cpu_seconds": 0.08452411000000026,
+          "wall_seconds": 0.0932970159992692
+        },
+        "private_serialization": {
+          "process_cpu_seconds": 0.10761426999999912,
+          "wall_seconds": 0.12024372099767788
+        },
+        "training_transform": {
+          "process_cpu_seconds": 0.08041518799999992,
+          "wall_seconds": 0.07862361599836731
+        },
+        "validation_scoring": {
+          "process_cpu_seconds": 0.06026360599999947,
+          "wall_seconds": 0.062303672999405535
+        },
+        "validation_transform": {
+          "process_cpu_seconds": 0.0490677539999993,
+          "wall_seconds": 0.051388886000495404
+        }
+      },
+      "total_fold_wall_seconds": 3.9749161879990424,
+      "warnings": []
+    },
+    {
+      "classes": [
+        0,
+        1
+      ],
+      "composition": {
+        "account_overlap": 0,
+        "candidate_assignment_sha256": "3231ebd1ec546eebe2f872be68bd7dc6c9cd2c1d3406bddf89ca7f1794be11c8",
+        "discarded_sessions": 0,
+        "fold": 3,
+        "group_and_time_class_feasible": false,
+        "limitations": "Disjoint accounts; heuristic stratification cannot guarantee equal positive-heavy account allocation. Development CV, not an untouched test.",
+        "row_overlap": 0,
+        "split": "S03",
+        "strict_temporal_separation": false,
+        "time_ranges_overlap": true,
+        "train": {
+          "accounts": 93,
+          "both_classes": true,
+          "negative": 9781,
+          "negative_containing_accounts": 93,
+          "outside_heavy_support": {
+            "accounts": 89,
+            "both_classes": true,
+            "negative": 9730,
+            "positive": 33,
+            "positive_containing_accounts": 26,
+            "sessions": 9763
+          },
+          "positive": 431,
+          "positive_containing_accounts": 30,
+          "positive_heavy_accounts_present": 4,
+          "positive_heavy_positives": 398,
+          "positives_outside_heavy": 33,
+          "prevalence": 0.04220524872698786,
+          "sessions": 10212,
+          "time_max_utc": "2026-10-31T00:38:47.023142+00:00",
+          "time_min_utc": "2026-09-01T00:36:56.763799+00:00"
+        },
+        "unseen_account_class_feasible": true,
+        "used_sessions": 15368,
+        "utilization_fraction": 1.0,
+        "validation": {
+          "accounts": 47,
+          "both_classes": true,
+          "negative": 4941,
+          "negative_containing_accounts": 47,
+          "outside_heavy_support": {
+            "accounts": 45,
+            "both_classes": true,
+            "negative": 4921,
+            "positive": 30,
+            "positive_containing_accounts": 22,
+            "sessions": 4951
+          },
+          "positive": 215,
+          "positive_containing_accounts": 24,
+          "positive_heavy_accounts_present": 2,
+          "positive_heavy_positives": 185,
+          "positives_outside_heavy": 30,
+          "prevalence": 0.04169899146625291,
+          "sessions": 5156,
+          "time_max_utc": "2026-10-31T00:24:50.642966+00:00",
+          "time_min_utc": "2026-09-01T00:46:58.230553+00:00"
+        }
+      },
+      "config_sha256": "67fd7f8cee26a7add6f45b625a3765c95099440cc231cb2f87a240229996a886",
+      "convergence": {
+        "convergence_warning": false,
+        "n_outputs_": 1
+      },
+      "effective_estimator_sha256": "1b23d6c72b97e66f16737a6a8418d9bb2e0de81a9dd8acad8dec93f9cb39873b",
+      "experiment_id": "A-M03-I00-F01-S03-f3",
+      "fold": 3,
+      "integrity": {
+        "encoded_dimension": 145,
+        "original_indices_preserved": true,
+        "preprocessing_state_fingerprint": "1805ed347326aab9a3fa5720f5a05032",
+        "preprocessing_state_unchanged_after_transform": true,
+        "train_only_preprocessing_fit": true,
+        "training_indices_sha256": "d329ed33d6b79826f4b4bd8048a89d381707069c622dec05dcaaab1f602edc88",
+        "training_rows": 10212,
+        "transformed_dtype": "float64",
+        "validation_indices_sha256": "5e3db4e029afbb3c97b94683e25a9945fa4366243562153ea5115016bee36f39",
+        "validation_rows": 5156
+      },
+      "metrics": {
+        "average_precision": 0.8125311857735862,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.008500303582270795,
+          "false_positives": 42,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.7674418604651163,
+          "status": "REPORTED",
+          "threshold": 0.16,
+          "threshold_candidates": 76,
+          "true_positives": 165
+        },
+        "roc_auc": 0.9517854873554454
+      },
+      "model_id": "M03",
+      "positive_class_index": 1,
+      "preprocessing_manifest_sha256": "2373f7d79760f4b45b97403f8f3628859990dc055f9232e0f7745c6903a93e98",
+      "preprocessing_output_names_sha256": "1c439520d9fad3e575527ada21fbb361538b2e4e80aed9c123e536ee81824fcc",
+      "reason": null,
+      "status": "PASS",
+      "timings": {
+        "estimator_fit": {
+          "process_cpu_seconds": 3.1327425820000023,
+          "wall_seconds": 3.132966508001118
+        },
+        "metric_evaluation": {
+          "process_cpu_seconds": 0.006543712999999229,
+          "wall_seconds": 0.006400655998731963
+        },
+        "preprocessor_fit": {
+          "process_cpu_seconds": 0.19094108799999887,
+          "wall_seconds": 0.20088821299941628
+        },
+        "private_serialization": {
+          "process_cpu_seconds": 0.11007838599999786,
+          "wall_seconds": 0.12753472500116914
+        },
+        "training_transform": {
+          "process_cpu_seconds": 0.07240027900000001,
+          "wall_seconds": 0.07083396699817968
+        },
+        "validation_scoring": {
+          "process_cpu_seconds": 0.07584959000000069,
+          "wall_seconds": 0.07421248899845523
+        },
+        "validation_transform": {
+          "process_cpu_seconds": 0.0562421999999998,
+          "wall_seconds": 0.0550041370006511
+        }
+      },
+      "total_fold_wall_seconds": 4.419829164002294,
+      "warnings": []
+    },
+    {
+      "classes": [
+        0,
+        1
+      ],
+      "composition": {
+        "account_overlap": 0,
+        "candidate_assignment_sha256": "3bd61015f561c7db77c62c79b7353c2f3cfbd1b37f24b8890633a7e2530fc701",
+        "discarded_sessions": 0,
+        "fold": 1,
+        "group_and_time_class_feasible": false,
+        "limitations": "Disjoint accounts; heuristic stratification cannot guarantee equal positive-heavy account allocation. Development CV, not an untouched test.",
+        "row_overlap": 0,
+        "split": "S03",
+        "strict_temporal_separation": false,
+        "time_ranges_overlap": true,
+        "train": {
+          "accounts": 93,
+          "both_classes": true,
+          "negative": 9797,
+          "negative_containing_accounts": 93,
+          "outside_heavy_support": {
+            "accounts": 89,
+            "both_classes": true,
+            "negative": 9752,
+            "positive": 50,
+            "positive_containing_accounts": 39,
+            "sessions": 9802
+          },
+          "positive": 433,
+          "positive_containing_accounts": 43,
+          "positive_heavy_accounts_present": 4,
+          "positive_heavy_positives": 383,
+          "positives_outside_heavy": 50,
+          "prevalence": 0.04232649071358749,
+          "sessions": 10230,
+          "time_max_utc": "2026-10-31T00:24:50.642966+00:00",
+          "time_min_utc": "2026-09-01T00:36:56.763799+00:00"
+        },
+        "unseen_account_class_feasible": true,
+        "used_sessions": 15368,
+        "utilization_fraction": 1.0,
+        "validation": {
+          "accounts": 47,
+          "both_classes": true,
+          "negative": 4925,
+          "negative_containing_accounts": 47,
+          "outside_heavy_support": {
+            "accounts": 45,
+            "both_classes": true,
+            "negative": 4899,
+            "positive": 13,
+            "positive_containing_accounts": 9,
+            "sessions": 4912
+          },
+          "positive": 213,
+          "positive_containing_accounts": 11,
+          "positive_heavy_accounts_present": 2,
+          "positive_heavy_positives": 200,
+          "positives_outside_heavy": 13,
+          "prevalence": 0.041455819384974696,
+          "sessions": 5138,
+          "time_max_utc": "2026-10-31T00:38:47.023142+00:00",
+          "time_min_utc": "2026-09-01T00:39:52.139639+00:00"
+        }
+      },
+      "config_sha256": "67fd7f8cee26a7add6f45b625a3765c95099440cc231cb2f87a240229996a886",
+      "convergence": {
+        "convergence_warning": false,
+        "early_stopping": false,
+        "n_iter_": 100
+      },
+      "effective_estimator_sha256": "6289c7d1ed8e73c20c0e9f893cb8ad7522153ff43e7b85c93a0c3b23fccf5b30",
+      "experiment_id": "A-M04-I00-F01-S03-f1",
+      "fold": 1,
+      "integrity": {
+        "encoded_dimension": 79,
+        "original_indices_preserved": true,
+        "preprocessing_state_fingerprint": "b1e26748546fbae289b3661f580cc012",
+        "preprocessing_state_unchanged_after_transform": true,
+        "train_only_preprocessing_fit": true,
+        "training_indices_sha256": "d5aeb291258a81134860955c91b43d327eaa98530d07bd5387b523b88b340f9d",
+        "training_rows": 10230,
+        "transformed_dtype": "float64",
+        "validation_indices_sha256": "cf66dcdfee46e632a4fd9c9142daea36adb0c063c16b684f26145f966e0ba05a",
+        "validation_rows": 5138
+      },
+      "metrics": {
+        "average_precision": 0.9220548513236272,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.008730964467005076,
+          "false_positives": 43,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.9248826291079812,
+          "status": "REPORTED",
+          "threshold": 0.31127407880934765,
+          "threshold_candidates": 5139,
+          "true_positives": 197
+        },
+        "roc_auc": 0.9917666404518481
+      },
+      "model_id": "M04",
+      "positive_class_index": 1,
+      "preprocessing_manifest_sha256": "88d47a25461359a4491eab1e4148276706287ddd5266efd8fac52eacb6220d64",
+      "preprocessing_output_names_sha256": "0e8218c6593914ce27e18b8035fa254abd188a82e18374286e71ae904071ed22",
+      "reason": null,
+      "status": "PASS",
+      "timings": {
+        "estimator_fit": {
+          "process_cpu_seconds": 1.699911140000001,
+          "wall_seconds": 1.702582596000866
+        },
+        "metric_evaluation": {
+          "process_cpu_seconds": 0.011767038999998647,
+          "wall_seconds": 0.011517860999447294
+        },
+        "preprocessor_fit": {
+          "process_cpu_seconds": 0.05648260299999919,
+          "wall_seconds": 0.06428060399775859
+        },
+        "private_serialization": {
+          "process_cpu_seconds": 0.049627825000001735,
+          "wall_seconds": 0.05573747000016738
+        },
+        "training_transform": {
+          "process_cpu_seconds": 0.12421143499999943,
+          "wall_seconds": 0.1215797470031248
+        },
+        "validation_scoring": {
+          "process_cpu_seconds": 0.05433624999999864,
+          "wall_seconds": 0.056626638001034735
+        },
+        "validation_transform": {
+          "process_cpu_seconds": 0.05338044199999814,
+          "wall_seconds": 0.05224648700095713
+        }
+      },
+      "total_fold_wall_seconds": 2.3425081749992387,
+      "warnings": []
+    },
+    {
+      "classes": [
+        0,
+        1
+      ],
+      "composition": {
+        "account_overlap": 0,
+        "candidate_assignment_sha256": "b91a8a417381979d438ee6cb4cc95578aae29993c669b3dc9c24302fe5b88a2d",
+        "discarded_sessions": 0,
+        "fold": 2,
+        "group_and_time_class_feasible": false,
+        "limitations": "Disjoint accounts; heuristic stratification cannot guarantee equal positive-heavy account allocation. Development CV, not an untouched test.",
+        "row_overlap": 0,
+        "split": "S03",
+        "strict_temporal_separation": false,
+        "time_ranges_overlap": true,
+        "train": {
+          "accounts": 94,
+          "both_classes": true,
+          "negative": 9866,
+          "negative_containing_accounts": 94,
+          "outside_heavy_support": {
+            "accounts": 90,
+            "both_classes": true,
+            "negative": 9820,
+            "positive": 43,
+            "positive_containing_accounts": 31,
+            "sessions": 9863
+          },
+          "positive": 428,
+          "positive_containing_accounts": 35,
+          "positive_heavy_accounts_present": 4,
+          "positive_heavy_positives": 385,
+          "positives_outside_heavy": 43,
+          "prevalence": 0.04157761802992034,
+          "sessions": 10294,
+          "time_max_utc": "2026-10-31T00:38:47.023142+00:00",
+          "time_min_utc": "2026-09-01T00:39:52.139639+00:00"
+        },
+        "unseen_account_class_feasible": true,
+        "used_sessions": 15368,
+        "utilization_fraction": 1.0,
+        "validation": {
+          "accounts": 46,
+          "both_classes": true,
+          "negative": 4856,
+          "negative_containing_accounts": 46,
+          "outside_heavy_support": {
+            "accounts": 44,
+            "both_classes": true,
+            "negative": 4831,
+            "positive": 20,
+            "positive_containing_accounts": 17,
+            "sessions": 4851
+          },
+          "positive": 218,
+          "positive_containing_accounts": 19,
+          "positive_heavy_accounts_present": 2,
+          "positive_heavy_positives": 198,
+          "positives_outside_heavy": 20,
+          "prevalence": 0.04296413086322428,
+          "sessions": 5074,
+          "time_max_utc": "2026-10-31T00:19:00.115040+00:00",
+          "time_min_utc": "2026-09-01T00:36:56.763799+00:00"
+        }
+      },
+      "config_sha256": "67fd7f8cee26a7add6f45b625a3765c95099440cc231cb2f87a240229996a886",
+      "convergence": {
+        "convergence_warning": false,
+        "early_stopping": false,
+        "n_iter_": 100
+      },
+      "effective_estimator_sha256": "6289c7d1ed8e73c20c0e9f893cb8ad7522153ff43e7b85c93a0c3b23fccf5b30",
+      "experiment_id": "A-M04-I00-F01-S03-f2",
+      "fold": 2,
+      "integrity": {
+        "encoded_dimension": 79,
+        "original_indices_preserved": true,
+        "preprocessing_state_fingerprint": "b1e26748546fbae289b3661f580cc012",
+        "preprocessing_state_unchanged_after_transform": true,
+        "train_only_preprocessing_fit": true,
+        "training_indices_sha256": "667facb49b575a2adb876506d735770208e76c384ac1fa2018c113f4852958dc",
+        "training_rows": 10294,
+        "transformed_dtype": "float64",
+        "validation_indices_sha256": "258d85626b0ed43472dbf268e9570a2fcefbd9bc49a1035be76b2231313e5fe0",
+        "validation_rows": 5074
+      },
+      "metrics": {
+        "average_precision": 0.728500862880812,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009060955518945634,
+          "false_positives": 44,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.6605504587155964,
+          "status": "REPORTED",
+          "threshold": 0.22367588577037684,
+          "threshold_candidates": 5075,
+          "true_positives": 144
+        },
+        "roc_auc": 0.9771993032359476
+      },
+      "model_id": "M04",
+      "positive_class_index": 1,
+      "preprocessing_manifest_sha256": "88d47a25461359a4491eab1e4148276706287ddd5266efd8fac52eacb6220d64",
+      "preprocessing_output_names_sha256": "0e8218c6593914ce27e18b8035fa254abd188a82e18374286e71ae904071ed22",
+      "reason": null,
+      "status": "PASS",
+      "timings": {
+        "estimator_fit": {
+          "process_cpu_seconds": 1.712025736000001,
+          "wall_seconds": 1.7104147110003396
+        },
+        "metric_evaluation": {
+          "process_cpu_seconds": 0.008974098999999569,
+          "wall_seconds": 0.008785155998339178
+        },
+        "preprocessor_fit": {
+          "process_cpu_seconds": 0.07158631000000071,
+          "wall_seconds": 0.08037510500071221
+        },
+        "private_serialization": {
+          "process_cpu_seconds": 0.0690618530000009,
+          "wall_seconds": 0.0794850350030174
+        },
+        "training_transform": {
+          "process_cpu_seconds": 0.15055806800000227,
+          "wall_seconds": 0.14743019900197396
+        },
+        "validation_scoring": {
+          "process_cpu_seconds": 0.047789279999999934,
+          "wall_seconds": 0.05017802499787649
+        },
+        "validation_transform": {
+          "process_cpu_seconds": 0.08684990800000136,
+          "wall_seconds": 0.08827042499979143
+        }
+      },
+      "total_fold_wall_seconds": 2.573248525000963,
+      "warnings": []
+    },
+    {
+      "classes": [
+        0,
+        1
+      ],
+      "composition": {
+        "account_overlap": 0,
+        "candidate_assignment_sha256": "3231ebd1ec546eebe2f872be68bd7dc6c9cd2c1d3406bddf89ca7f1794be11c8",
+        "discarded_sessions": 0,
+        "fold": 3,
+        "group_and_time_class_feasible": false,
+        "limitations": "Disjoint accounts; heuristic stratification cannot guarantee equal positive-heavy account allocation. Development CV, not an untouched test.",
+        "row_overlap": 0,
+        "split": "S03",
+        "strict_temporal_separation": false,
+        "time_ranges_overlap": true,
+        "train": {
+          "accounts": 93,
+          "both_classes": true,
+          "negative": 9781,
+          "negative_containing_accounts": 93,
+          "outside_heavy_support": {
+            "accounts": 89,
+            "both_classes": true,
+            "negative": 9730,
+            "positive": 33,
+            "positive_containing_accounts": 26,
+            "sessions": 9763
+          },
+          "positive": 431,
+          "positive_containing_accounts": 30,
+          "positive_heavy_accounts_present": 4,
+          "positive_heavy_positives": 398,
+          "positives_outside_heavy": 33,
+          "prevalence": 0.04220524872698786,
+          "sessions": 10212,
+          "time_max_utc": "2026-10-31T00:38:47.023142+00:00",
+          "time_min_utc": "2026-09-01T00:36:56.763799+00:00"
+        },
+        "unseen_account_class_feasible": true,
+        "used_sessions": 15368,
+        "utilization_fraction": 1.0,
+        "validation": {
+          "accounts": 47,
+          "both_classes": true,
+          "negative": 4941,
+          "negative_containing_accounts": 47,
+          "outside_heavy_support": {
+            "accounts": 45,
+            "both_classes": true,
+            "negative": 4921,
+            "positive": 30,
+            "positive_containing_accounts": 22,
+            "sessions": 4951
+          },
+          "positive": 215,
+          "positive_containing_accounts": 24,
+          "positive_heavy_accounts_present": 2,
+          "positive_heavy_positives": 185,
+          "positives_outside_heavy": 30,
+          "prevalence": 0.04169899146625291,
+          "sessions": 5156,
+          "time_max_utc": "2026-10-31T00:24:50.642966+00:00",
+          "time_min_utc": "2026-09-01T00:46:58.230553+00:00"
+        }
+      },
+      "config_sha256": "67fd7f8cee26a7add6f45b625a3765c95099440cc231cb2f87a240229996a886",
+      "convergence": {
+        "convergence_warning": false,
+        "early_stopping": false,
+        "n_iter_": 100
+      },
+      "effective_estimator_sha256": "6289c7d1ed8e73c20c0e9f893cb8ad7522153ff43e7b85c93a0c3b23fccf5b30",
+      "experiment_id": "A-M04-I00-F01-S03-f3",
+      "fold": 3,
+      "integrity": {
+        "encoded_dimension": 79,
+        "original_indices_preserved": true,
+        "preprocessing_state_fingerprint": "b1e26748546fbae289b3661f580cc012",
+        "preprocessing_state_unchanged_after_transform": true,
+        "train_only_preprocessing_fit": true,
+        "training_indices_sha256": "d329ed33d6b79826f4b4bd8048a89d381707069c622dec05dcaaab1f602edc88",
+        "training_rows": 10212,
+        "transformed_dtype": "float64",
+        "validation_indices_sha256": "5e3db4e029afbb3c97b94683e25a9945fa4366243562153ea5115016bee36f39",
+        "validation_rows": 5156
+      },
+      "metrics": {
+        "average_precision": 0.8631002861679208,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009917020845982595,
+          "false_positives": 49,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.8372093023255814,
+          "status": "REPORTED",
+          "threshold": 0.0028941877378856435,
+          "threshold_candidates": 5157,
+          "true_positives": 180
+        },
+        "roc_auc": 0.9740491285541483
+      },
+      "model_id": "M04",
+      "positive_class_index": 1,
+      "preprocessing_manifest_sha256": "88d47a25461359a4491eab1e4148276706287ddd5266efd8fac52eacb6220d64",
+      "preprocessing_output_names_sha256": "0e8218c6593914ce27e18b8035fa254abd188a82e18374286e71ae904071ed22",
+      "reason": null,
+      "status": "PASS",
+      "timings": {
+        "estimator_fit": {
+          "process_cpu_seconds": 1.5643743189999988,
+          "wall_seconds": 1.5664745870017214
+        },
+        "metric_evaluation": {
+          "process_cpu_seconds": 0.010133560999999958,
+          "wall_seconds": 0.009917950999806635
+        },
+        "preprocessor_fit": {
+          "process_cpu_seconds": 0.07162025999999955,
+          "wall_seconds": 0.08103484099774505
+        },
+        "private_serialization": {
+          "process_cpu_seconds": 0.04979891900000055,
+          "wall_seconds": 0.056326156001887284
+        },
+        "training_transform": {
+          "process_cpu_seconds": 0.08143036200000253,
+          "wall_seconds": 0.07971107199773542
+        },
+        "validation_scoring": {
+          "process_cpu_seconds": 0.043192029000000076,
+          "wall_seconds": 0.042274122999515384
+        },
+        "validation_transform": {
+          "process_cpu_seconds": 0.09116228099999901,
+          "wall_seconds": 0.08922693700151285
+        }
+      },
+      "total_fold_wall_seconds": 2.2971784789988305,
+      "warnings": []
+    },
+    {
+      "classes": [
+        0,
+        1
+      ],
+      "composition": {
+        "account_overlap": 0,
+        "candidate_assignment_sha256": "3bd61015f561c7db77c62c79b7353c2f3cfbd1b37f24b8890633a7e2530fc701",
+        "discarded_sessions": 0,
+        "fold": 1,
+        "group_and_time_class_feasible": false,
+        "limitations": "Disjoint accounts; heuristic stratification cannot guarantee equal positive-heavy account allocation. Development CV, not an untouched test.",
+        "row_overlap": 0,
+        "split": "S03",
+        "strict_temporal_separation": false,
+        "time_ranges_overlap": true,
+        "train": {
+          "accounts": 93,
+          "both_classes": true,
+          "negative": 9797,
+          "negative_containing_accounts": 93,
+          "outside_heavy_support": {
+            "accounts": 89,
+            "both_classes": true,
+            "negative": 9752,
+            "positive": 50,
+            "positive_containing_accounts": 39,
+            "sessions": 9802
+          },
+          "positive": 433,
+          "positive_containing_accounts": 43,
+          "positive_heavy_accounts_present": 4,
+          "positive_heavy_positives": 383,
+          "positives_outside_heavy": 50,
+          "prevalence": 0.04232649071358749,
+          "sessions": 10230,
+          "time_max_utc": "2026-10-31T00:24:50.642966+00:00",
+          "time_min_utc": "2026-09-01T00:36:56.763799+00:00"
+        },
+        "unseen_account_class_feasible": true,
+        "used_sessions": 15368,
+        "utilization_fraction": 1.0,
+        "validation": {
+          "accounts": 47,
+          "both_classes": true,
+          "negative": 4925,
+          "negative_containing_accounts": 47,
+          "outside_heavy_support": {
+            "accounts": 45,
+            "both_classes": true,
+            "negative": 4899,
+            "positive": 13,
+            "positive_containing_accounts": 9,
+            "sessions": 4912
+          },
+          "positive": 213,
+          "positive_containing_accounts": 11,
+          "positive_heavy_accounts_present": 2,
+          "positive_heavy_positives": 200,
+          "positives_outside_heavy": 13,
+          "prevalence": 0.041455819384974696,
+          "sessions": 5138,
+          "time_max_utc": "2026-10-31T00:38:47.023142+00:00",
+          "time_min_utc": "2026-09-01T00:39:52.139639+00:00"
+        }
+      },
+      "config_sha256": "67fd7f8cee26a7add6f45b625a3765c95099440cc231cb2f87a240229996a886",
+      "convergence": {
+        "convergence_warning": false,
+        "early_stopping": false,
+        "internal_validation_scores_present": false,
+        "loss_": 0.00023312392732605257,
+        "n_iter_": 38,
+        "n_layers_": 4,
+        "n_outputs_": 1
+      },
+      "effective_estimator_sha256": "2ae0c43b6f8307d448f5999f05cc0e3ac28894ec656f78f45713759159240812",
+      "experiment_id": "A-M08-I00-F01-S03-f1",
+      "fold": 1,
+      "integrity": {
+        "encoded_dimension": 145,
+        "original_indices_preserved": true,
+        "preprocessing_state_fingerprint": "611a498e91c9e5b7dd8fed5217f0ca38",
+        "preprocessing_state_unchanged_after_transform": true,
+        "train_only_preprocessing_fit": true,
+        "training_indices_sha256": "d5aeb291258a81134860955c91b43d327eaa98530d07bd5387b523b88b340f9d",
+        "training_rows": 10230,
+        "transformed_dtype": "float64",
+        "validation_indices_sha256": "cf66dcdfee46e632a4fd9c9142daea36adb0c063c16b684f26145f966e0ba05a",
+        "validation_rows": 5138
+      },
+      "metrics": {
+        "average_precision": 0.9363592068205062,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.008934010152284264,
+          "false_positives": 44,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.9154929577464789,
+          "status": "REPORTED",
+          "threshold": 0.5254997926895487,
+          "threshold_candidates": 5139,
+          "true_positives": 195
+        },
+        "roc_auc": 0.9898848931150354
+      },
+      "model_id": "M08",
+      "positive_class_index": 1,
+      "preprocessing_manifest_sha256": "34df4fca4690eb92a4203de19a1009971d2f0cde0bf5ab3dc9196e93258a624c",
+      "preprocessing_output_names_sha256": "1c439520d9fad3e575527ada21fbb361538b2e4e80aed9c123e536ee81824fcc",
+      "reason": null,
+      "status": "PASS",
+      "timings": {
+        "estimator_fit": {
+          "process_cpu_seconds": 2.2706635159999955,
+          "wall_seconds": 2.267070251997211
+        },
+        "metric_evaluation": {
+          "process_cpu_seconds": 0.00827952200000226,
+          "wall_seconds": 0.008074169996689307
+        },
+        "preprocessor_fit": {
+          "process_cpu_seconds": 0.100904400000001,
+          "wall_seconds": 0.11211410200121463
+        },
+        "private_serialization": {
+          "process_cpu_seconds": 0.034318641999995236,
+          "wall_seconds": 0.042737711999507155
+        },
+        "training_transform": {
+          "process_cpu_seconds": 0.08054969300000181,
+          "wall_seconds": 0.07883993799987365
+        },
+        "validation_scoring": {
+          "process_cpu_seconds": 0.00980107299999844,
+          "wall_seconds": 0.009571729999152012
+        },
+        "validation_transform": {
+          "process_cpu_seconds": 0.06518219600000208,
+          "wall_seconds": 0.0637928730029671
+        }
+      },
+      "total_fold_wall_seconds": 3.15640471700317,
+      "warnings": []
+    },
+    {
+      "classes": [
+        0,
+        1
+      ],
+      "composition": {
+        "account_overlap": 0,
+        "candidate_assignment_sha256": "b91a8a417381979d438ee6cb4cc95578aae29993c669b3dc9c24302fe5b88a2d",
+        "discarded_sessions": 0,
+        "fold": 2,
+        "group_and_time_class_feasible": false,
+        "limitations": "Disjoint accounts; heuristic stratification cannot guarantee equal positive-heavy account allocation. Development CV, not an untouched test.",
+        "row_overlap": 0,
+        "split": "S03",
+        "strict_temporal_separation": false,
+        "time_ranges_overlap": true,
+        "train": {
+          "accounts": 94,
+          "both_classes": true,
+          "negative": 9866,
+          "negative_containing_accounts": 94,
+          "outside_heavy_support": {
+            "accounts": 90,
+            "both_classes": true,
+            "negative": 9820,
+            "positive": 43,
+            "positive_containing_accounts": 31,
+            "sessions": 9863
+          },
+          "positive": 428,
+          "positive_containing_accounts": 35,
+          "positive_heavy_accounts_present": 4,
+          "positive_heavy_positives": 385,
+          "positives_outside_heavy": 43,
+          "prevalence": 0.04157761802992034,
+          "sessions": 10294,
+          "time_max_utc": "2026-10-31T00:38:47.023142+00:00",
+          "time_min_utc": "2026-09-01T00:39:52.139639+00:00"
+        },
+        "unseen_account_class_feasible": true,
+        "used_sessions": 15368,
+        "utilization_fraction": 1.0,
+        "validation": {
+          "accounts": 46,
+          "both_classes": true,
+          "negative": 4856,
+          "negative_containing_accounts": 46,
+          "outside_heavy_support": {
+            "accounts": 44,
+            "both_classes": true,
+            "negative": 4831,
+            "positive": 20,
+            "positive_containing_accounts": 17,
+            "sessions": 4851
+          },
+          "positive": 218,
+          "positive_containing_accounts": 19,
+          "positive_heavy_accounts_present": 2,
+          "positive_heavy_positives": 198,
+          "positives_outside_heavy": 20,
+          "prevalence": 0.04296413086322428,
+          "sessions": 5074,
+          "time_max_utc": "2026-10-31T00:19:00.115040+00:00",
+          "time_min_utc": "2026-09-01T00:36:56.763799+00:00"
+        }
+      },
+      "config_sha256": "67fd7f8cee26a7add6f45b625a3765c95099440cc231cb2f87a240229996a886",
+      "convergence": {
+        "convergence_warning": false,
+        "early_stopping": false,
+        "internal_validation_scores_present": false,
+        "loss_": 0.0001747409065563087,
+        "n_iter_": 37,
+        "n_layers_": 4,
+        "n_outputs_": 1
+      },
+      "effective_estimator_sha256": "2ae0c43b6f8307d448f5999f05cc0e3ac28894ec656f78f45713759159240812",
+      "experiment_id": "A-M08-I00-F01-S03-f2",
+      "fold": 2,
+      "integrity": {
+        "encoded_dimension": 145,
+        "original_indices_preserved": true,
+        "preprocessing_state_fingerprint": "3a51cc08079a68b3b0f6187f01da9fa2",
+        "preprocessing_state_unchanged_after_transform": true,
+        "train_only_preprocessing_fit": true,
+        "training_indices_sha256": "667facb49b575a2adb876506d735770208e76c384ac1fa2018c113f4852958dc",
+        "training_rows": 10294,
+        "transformed_dtype": "float64",
+        "validation_indices_sha256": "258d85626b0ed43472dbf268e9570a2fcefbd9bc49a1035be76b2231313e5fe0",
+        "validation_rows": 5074
+      },
+      "metrics": {
+        "average_precision": 0.8009813052768264,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009678747940691927,
+          "false_positives": 47,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.7018348623853211,
+          "status": "REPORTED",
+          "threshold": 0.4556304387160543,
+          "threshold_candidates": 5075,
+          "true_positives": 153
+        },
+        "roc_auc": 0.965610499826187
+      },
+      "model_id": "M08",
+      "positive_class_index": 1,
+      "preprocessing_manifest_sha256": "51532572f0ff033a35e18b0558ad185b09d9c23ab45c6d88f0c89753cbc4bd66",
+      "preprocessing_output_names_sha256": "1c439520d9fad3e575527ada21fbb361538b2e4e80aed9c123e536ee81824fcc",
+      "reason": null,
+      "status": "PASS",
+      "timings": {
+        "estimator_fit": {
+          "process_cpu_seconds": 2.258012298000004,
+          "wall_seconds": 2.2590425449998293
+        },
+        "metric_evaluation": {
+          "process_cpu_seconds": 0.008213109000003271,
+          "wall_seconds": 0.008007947999431053
+        },
+        "preprocessor_fit": {
+          "process_cpu_seconds": 0.12875983100000354,
+          "wall_seconds": 0.1379356529978395
+        },
+        "private_serialization": {
+          "process_cpu_seconds": 0.036038062000002924,
+          "wall_seconds": 0.0443758519977564
+        },
+        "training_transform": {
+          "process_cpu_seconds": 0.0969039419999973,
+          "wall_seconds": 0.0944564609999361
+        },
+        "validation_scoring": {
+          "process_cpu_seconds": 0.00716501400000169,
+          "wall_seconds": 0.006977319997531595
+        },
+        "validation_transform": {
+          "process_cpu_seconds": 0.0646459630000038,
+          "wall_seconds": 0.06642206100150361
+        }
+      },
+      "total_fold_wall_seconds": 3.037932617000479,
+      "warnings": []
+    },
+    {
+      "classes": [
+        0,
+        1
+      ],
+      "composition": {
+        "account_overlap": 0,
+        "candidate_assignment_sha256": "3231ebd1ec546eebe2f872be68bd7dc6c9cd2c1d3406bddf89ca7f1794be11c8",
+        "discarded_sessions": 0,
+        "fold": 3,
+        "group_and_time_class_feasible": false,
+        "limitations": "Disjoint accounts; heuristic stratification cannot guarantee equal positive-heavy account allocation. Development CV, not an untouched test.",
+        "row_overlap": 0,
+        "split": "S03",
+        "strict_temporal_separation": false,
+        "time_ranges_overlap": true,
+        "train": {
+          "accounts": 93,
+          "both_classes": true,
+          "negative": 9781,
+          "negative_containing_accounts": 93,
+          "outside_heavy_support": {
+            "accounts": 89,
+            "both_classes": true,
+            "negative": 9730,
+            "positive": 33,
+            "positive_containing_accounts": 26,
+            "sessions": 9763
+          },
+          "positive": 431,
+          "positive_containing_accounts": 30,
+          "positive_heavy_accounts_present": 4,
+          "positive_heavy_positives": 398,
+          "positives_outside_heavy": 33,
+          "prevalence": 0.04220524872698786,
+          "sessions": 10212,
+          "time_max_utc": "2026-10-31T00:38:47.023142+00:00",
+          "time_min_utc": "2026-09-01T00:36:56.763799+00:00"
+        },
+        "unseen_account_class_feasible": true,
+        "used_sessions": 15368,
+        "utilization_fraction": 1.0,
+        "validation": {
+          "accounts": 47,
+          "both_classes": true,
+          "negative": 4941,
+          "negative_containing_accounts": 47,
+          "outside_heavy_support": {
+            "accounts": 45,
+            "both_classes": true,
+            "negative": 4921,
+            "positive": 30,
+            "positive_containing_accounts": 22,
+            "sessions": 4951
+          },
+          "positive": 215,
+          "positive_containing_accounts": 24,
+          "positive_heavy_accounts_present": 2,
+          "positive_heavy_positives": 185,
+          "positives_outside_heavy": 30,
+          "prevalence": 0.04169899146625291,
+          "sessions": 5156,
+          "time_max_utc": "2026-10-31T00:24:50.642966+00:00",
+          "time_min_utc": "2026-09-01T00:46:58.230553+00:00"
+        }
+      },
+      "config_sha256": "67fd7f8cee26a7add6f45b625a3765c95099440cc231cb2f87a240229996a886",
+      "convergence": {
+        "convergence_warning": false,
+        "early_stopping": false,
+        "internal_validation_scores_present": false,
+        "loss_": 0.0002008584692371132,
+        "n_iter_": 37,
+        "n_layers_": 4,
+        "n_outputs_": 1
+      },
+      "effective_estimator_sha256": "2ae0c43b6f8307d448f5999f05cc0e3ac28894ec656f78f45713759159240812",
+      "experiment_id": "A-M08-I00-F01-S03-f3",
+      "fold": 3,
+      "integrity": {
+        "encoded_dimension": 145,
+        "original_indices_preserved": true,
+        "preprocessing_state_fingerprint": "33ebdadd9918a35fd9a05d251c74bd09",
+        "preprocessing_state_unchanged_after_transform": true,
+        "train_only_preprocessing_fit": true,
+        "training_indices_sha256": "d329ed33d6b79826f4b4bd8048a89d381707069c622dec05dcaaab1f602edc88",
+        "training_rows": 10212,
+        "transformed_dtype": "float64",
+        "validation_indices_sha256": "5e3db4e029afbb3c97b94683e25a9945fa4366243562153ea5115016bee36f39",
+        "validation_rows": 5156
+      },
+      "metrics": {
+        "average_precision": 0.8768502874389942,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.008905079943331309,
+          "false_positives": 44,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.8511627906976744,
+          "status": "REPORTED",
+          "threshold": 0.004081892029418227,
+          "threshold_candidates": 5157,
+          "true_positives": 183
+        },
+        "roc_auc": 0.9786268667956303
+      },
+      "model_id": "M08",
+      "positive_class_index": 1,
+      "preprocessing_manifest_sha256": "d28f74463a80c4d3c93c0366531d7e9c5e742cd9df122e5fe0c0493b0068da99",
+      "preprocessing_output_names_sha256": "1c439520d9fad3e575527ada21fbb361538b2e4e80aed9c123e536ee81824fcc",
+      "reason": null,
+      "status": "PASS",
+      "timings": {
+        "estimator_fit": {
+          "process_cpu_seconds": 2.232517191999996,
+          "wall_seconds": 2.2307177750008123
+        },
+        "metric_evaluation": {
+          "process_cpu_seconds": 0.008526931999995213,
+          "wall_seconds": 0.008255225999164395
+        },
+        "preprocessor_fit": {
+          "process_cpu_seconds": 0.08655211299999621,
+          "wall_seconds": 0.0957456110008934
+        },
+        "private_serialization": {
+          "process_cpu_seconds": 0.029285828999995545,
+          "wall_seconds": 0.03728176199729205
+        },
+        "training_transform": {
+          "process_cpu_seconds": 0.06866141399999748,
+          "wall_seconds": 0.06694359799803351
+        },
+        "validation_scoring": {
+          "process_cpu_seconds": 0.0064258590000036975,
+          "wall_seconds": 0.006210809999174671
+        },
+        "validation_transform": {
+          "process_cpu_seconds": 0.05584744099999739,
+          "wall_seconds": 0.054430495998531114
+        }
+      },
+      "total_fold_wall_seconds": 2.794185820999701,
+      "warnings": []
+    }
+  ],
+  "setup_timings": {
+    "frozen_binding_verification": {
+      "process_cpu_seconds": 0.7550120109999998,
+      "wall_seconds": 1.1353202650025196
+    },
+    "shared_training_extraction": {
+      "process_cpu_seconds": 4.919188263000001,
+      "wall_seconds": 5.21470706800028
+    }
+  },
+  "stage": "A",
+  "status_counts": {
+    "FAIL": 0,
+    "INCOMPATIBLE": 0,
+    "NOT_RUN": 0,
+    "PASS": 15
+  },
+  "total_run_wall_seconds": 40.27790265799922,
+  "version": "1.0.0"
+}
