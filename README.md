@@ -204,6 +204,32 @@ not permitted. These behaviors still require implementation and failure tests.
 
 ## Model and evaluation plan
 
+### Controlled Stage A experiments
+
+The A10 runner executes only Dummy, Logistic Regression, Random Forest,
+HistGradientBoosting and MLP with I00/F01 on the existing three frozen S03 folds.
+The fixed settings are in [experiments.stage_a.v1.json](configs/experiments.stage_a.v1.json).
+Complete effective estimator defaults are written before any classifier fit. Training
+orchestration is separate from the inference-only positive-class score adapter.
+
+```sh
+make experiment-test
+make stage-a INPUT_DIR=data PRIVATE_DIR=../internal-evidence/phase1 EXPERIMENT_PRIVATE_DIR=../internal-evidence/phase3
+```
+
+The first target uses independent synthetic fixtures only and does not rerun the retained
+feature tests. The second requires the original training CSV and existing private
+`PRIVATE_DIR/frozen/s03.v1.json`; it verifies their bindings without regenerating folds.
+It does not read the stream CSV. Numeric libraries and RF use one thread/job, the Docker
+container has CPU quota 1, and all fits run sequentially. No validation weights/resampling,
+outer-fold early stopping, tuning, calibration or serving threshold is used.
+
+Aggregate reports go to `reports/phase3/stage_a`; intermediate fitted fold interfaces,
+full private logs and held-out predictions stay in the external experiment directory.
+Existing reports are never overwritten. To explicitly reproduce a published run, choose
+a new report location, for example `STAGE_A_REPORT_DIR=../reproduced-stage-a-results`.
+Stage B-E, final refit/artifact and streaming are separate gates.
+
 The shared feature pipeline extracts UTC cycles, sensor coverage and measurements,
 permission sets/counts and UA version components, alongside all structured fields.
 Training and future serving use the same deterministic extraction and fitted preprocessing. Identifiers, target labels

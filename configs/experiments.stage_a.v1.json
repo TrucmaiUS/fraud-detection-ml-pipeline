@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "approval": "A10",
+  "stage": "A",
+  "imbalance": "I00",
+  "features": "F01",
+  "distribution": "Original unweighted training distribution; no resampling",
+  "seed": 42,
+  "expected_classifier_fits": 15,
+  "folds": [1, 2, 3],
+  "model_order": ["M01", "M02", "M03", "M04", "M08"],
+  "cpu": {"container_quota": 1, "numeric_threads": 1, "random_forest_jobs": 1, "execution": "sequential"},
+  "estimators": {
+    "M01": {"class": "DummyClassifier", "parameters": {"strategy": "prior", "random_state": 42}},
+    "M02": {"class": "LogisticRegression", "parameters": {"solver": "lbfgs", "C": 1.0, "l1_ratio": 0.0, "max_iter": 1000, "fit_intercept": true, "random_state": 42}},
+    "M03": {"class": "RandomForestClassifier", "parameters": {"n_estimators": 100, "max_features": "sqrt", "min_samples_leaf": 1, "max_depth": null, "bootstrap": true, "oob_score": false, "n_jobs": 1, "random_state": 42}},
+    "M04": {"class": "HistGradientBoostingClassifier", "parameters": {"loss": "log_loss", "learning_rate": 0.1, "max_iter": 100, "max_leaf_nodes": 31, "min_samples_leaf": 20, "early_stopping": false, "categorical_features": null, "random_state": 42}},
+    "M08": {"class": "MLPClassifier", "parameters": {"hidden_layer_sizes": [64, 32], "activation": "relu", "solver": "adam", "alpha": 0.0001, "learning_rate_init": 0.001, "max_iter": 200, "early_stopping": false, "random_state": 42}}
+  },
+  "logistic_l2": "scikit-learn 1.8 l1_ratio=0.0 with C=1.0; do not pass deprecated penalty argument. get_params includes the library's default penalty sentinel.",
+  "evaluation_config": "configs/evaluation.v1.json",
+  "preprocessing_config": "configs/preprocessing.v1.json",
+  "scope": "Stage A only. No tuning/calibration/serving threshold, Stage B-E, final refit, final artifact or streaming implementation."
+}
