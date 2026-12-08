@@ -25,8 +25,10 @@ ANALYSIS_RUN = docker run --rm --platform linux/amd64 \
 
 help:
 	@printf '%s\n' \
-	  'Phase 1 analysis and Phase 2 features available; no trained artifact or streaming implementation yet.' \
+	  'Phase 3 B-E experiments available; final artifact and streaming runtime remain pending.' \
 	  'make build      Build the Linux amd64 serving dependency environment.' \
+	  'make continuation-test  Synthetic A11 tests and Stage A regression tests.' \
+	  'make continuation-train / continuation-diagnostics / continuation-serving / continuation-isolated / continuation-report  Explicit A11 targets; private prerequisites required.' \
 	  'make dev-build  Build the Linux amd64 experiment dependency environment.' \
 	  'make audit      Raw-first integrity audit and structured/raw-feature EDA.' \
 	  'make splits     S01-S08 candidate split compositions; no freeze.' \
@@ -156,3 +158,26 @@ continuation-test:
 continuation-train:
 	@mkdir -p "$(CONTINUATION_PRIVATE_DIR)" "$(CONTINUATION_REPORT_DIR)"
 	$(CONTINUATION_RUN) python -m experiments.continuation $(CONTINUATION_ARGS)
+
+.PHONY: continuation-diagnostics continuation-serving continuation-report continuation-isolated
+continuation-diagnostics:
+	$(CONTINUATION_RUN) python -m experiments.diagnostics $(CONTINUATION_ARGS)
+
+continuation-serving:
+	$(CONTINUATION_RUN) python -m experiments.serving_evaluation $(CONTINUATION_ARGS)
+
+continuation-isolated:
+	docker run --rm --platform linux/amd64 --cpus=1 \
+	  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
+	  --mount "type=bind,source=$(abspath $(STAGE_A_EVIDENCE_DIR)),target=/stage-a,readonly" \
+	  --mount "type=bind,source=$(abspath $(CONTINUATION_PRIVATE_DIR)),target=/evidence,readonly" \
+	  --mount "type=bind,source=$(abspath $(CONTINUATION_REPORT_DIR)),target=/reports" \
+	  -e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
+	  -e MKL_NUM_THREADS=1 -e NUMEXPR_NUM_THREADS=1 "$(SERVING_IMAGE)" \
+	  python -m verification.intermediate_serving --workload /evidence/serving/isolated_workload.json --output /reports/isolated_serving.json
+
+continuation-report:
+	docker run --rm --platform linux/amd64 \
+	  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
+	  --mount "type=bind,source=$(abspath $(CONTINUATION_REPORT_DIR)),target=/app/reports/phase3/continuation" \
+	  -e PYTHONPATH=/app/src:/app -e MPLCONFIGDIR=/tmp/mpl "$(EXPERIMENT_IMAGE)" python -m analysis.continuation_report

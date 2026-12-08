@@ -11,6 +11,8 @@ from fraud_pipeline.schema import canonical_frame, feature_names_for, SENSOR_FEA
 from fraud_pipeline.preprocessing import ModelPreprocessor
 from fraud_pipeline.inference import FittedInference, ScoreInvariantError
 from test_features import valid, blank
+from experiments.diagnostics import choose_treatments, serving_raw
+from verification.intermediate_serving import single_score, time_summary
 
 
 def test_original_fold_balanced_formula_and_mean_one():
@@ -136,3 +138,63 @@ def test_same_fitted_inference_batch_single_serialization_parity(tmp_path):
     path=tmp_path/'synthetic.joblib';joblib.dump(bundle,path)
     np.testing.assert_equal(joblib.load(path).predict_canonical(frame),batch)
     assert joblib.hash(bundle)==state
+
+
+def test_fixed_competitiveness_rule_selects_at_most_one_per_family():
+    summary={}
+    for model in ['M02','M04']:
+        for strategy,delta,recall,ap in [('I01',-.02,[.1,.1,.1],.91),('I02',-.005,[0,.01,.02],.895),('I03',-.001,[.01,0,0],.899)]:
+            summary[f'{model}-{strategy}']={'aggregate':{'average_precision':{'mean':ap}},
+                'paired_vs_I00':{'aggregate':{'average_precision':{'mean':delta}},
+                    'per_fold':[{'metrics':{'average_precision':delta,'recall_at_fpr_le_0.01':{'recall':r}}} for r in recall]}}
+    selected,evidence=choose_treatments({'summary':{'B':summary}})
+    assert selected==[('M02','I02'),('M04','I02')]
+    assert not evidence['M02']['I01']['qualifies'] and not evidence['M02']['I03']['qualifies']
+
+
+def test_training_label_and_identity_metadata_never_enter_raw_predictors():
+    raw=valid();raw['label']='1'
+    converted=serving_raw(raw)
+    assert 'label' not in converted and len(converted)==24
+    assert extract_record(converted)==extract_record(valid())
+
+
+def test_actual_shared_single_record_path_matches_batch_without_fitting_classifier():
+    raw=valid();frame=canonical_frame([extract_record(raw)])
+    bundle=FittedInference(ModelPreprocessor('M02').fit(frame),NoFitScore())
+    score,timing=single_score(raw,bundle)
+    assert score==.375 and score==bundle.predict_canonical(frame)[0]
+    assert set(timing)=={'extraction_ms','canonical_frame_ms','preprocessing_ms','classifier_score_ms','end_to_end_ms'}
+    assert sum(v for k,v in timing.items() if k!='end_to_end_ms')==pytest.approx(timing['end_to_end_ms'])
+    assert all(v>=0 for v in timing.values())
+    summary=time_summary([1,2,3,4,5]);assert summary['median']==3 and summary['p95']==pytest.approx(4.8)
+
+
+def test_training_orchestration_passes_original_fold_weights_after_preprocessing(monkeypatch,tmp_path):
+    from experiments import continuation
+    from pathlib import Path
+    raw=[valid(handshake_ms=str(i),session_id=f'synthetic-{i}') for i in range(12)]
+    features=[extract_record(r) for r in raw];frame=canonical_frame(features)
+    y=np.array([0]*8+[1,1,0,0]);train_idx=[8,0,10,2,4,6,1,3,5,7];val_idx=[11,9]
+    observed={}
+    class SpyEstimator(NoFitScore):
+        def get_params(self):return {}
+        def fit(self,x,labels,**kwargs):
+            observed.update(x=x.copy(),labels=labels.copy(),weights=kwargs['sample_weight'].copy());return self
+    estimator=SpyEstimator()
+    monkeypatch.setattr(continuation,'estimator_for',lambda *a:estimator)
+    # Serialization of a local test double is outside this boundary test.
+    monkeypatch.setattr(continuation.joblib,'dump',lambda obj,path,**kwargs:Path(path).write_bytes(b'synthetic-trusted-fixture'))
+    ctx=SimpleNamespace(frame=frame,outcomes=[SimpleNamespace(eligible=True,features=f,session_id=f'synthetic-{i}',
+        account_id='synthetic-account',label=int(y[i]),record_index=i+1) for i,f in enumerate(features)],
+        fold=lambda number:{'train':train_idx,'validation':val_idx},y=y,accounts=np.array(['synthetic-account']*12),heavy=set(),
+        config={},prepared_a={'effective_estimators':{'M02':{'parameters':{}}}},
+        proof={'private_document_sha256':'synthetic-frozen'},root=Path.cwd())
+    row={'model_id':'M02','strategy':'I01','variant':'F01','fold':1,'experiment_id':'synthetic-fit-boundary'}
+    continuation.fit_new(ctx,row,tmp_path)
+    np.testing.assert_equal(observed['labels'],[1,0,0,0,0,0,0,0,0,0])
+    np.testing.assert_allclose(observed['weights'],[5]+[5/9]*9)
+    # The median of original training handshake values is 4.5; held-out 11/9 are excluded.
+    manifest=__import__('json').loads((tmp_path/row['experiment_id']/'preprocessing.json').read_text())
+    assert manifest['numeric_statistics'][manifest['numeric_order'].index('handshake_ms')]==4.5
+    assert row['original_validation_order_preserved'] and row['preprocessing_fit_before_resampling']
