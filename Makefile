@@ -25,7 +25,7 @@ ANALYSIS_RUN = docker run --rm --platform linux/amd64 \
 
 help:
 	@printf '%s\n' \
-	  'Phase 3 baseline artifact available; streaming runtime remains pending.' \
+	  'Phase 4 streaming application available; comprehensive reliability/packaging verification remains pending.' \
 	  'make build      Build the Linux amd64 serving dependency environment.' \
 	  'make artifact-check  Validate committed baseline using synthetic inputs; no data or fitting.' \
 	  'make continuation-test  Synthetic A11 tests and Stage A regression tests.' \
@@ -45,7 +45,8 @@ help:
 	  'make experiment-test  Independent Stage A score/metric/fitting-boundary tests; no private data.' \
 	  'make stage-a    Authorized A10 I00/F01 screening only; existing private S03 required.' \
 	  'make stage-a-report  Render existing Stage A aggregates without fitting.' \
-	  'make run        Unavailable until the serving application is implemented.' \
+	  'make run        Replay supplied input incrementally using the committed baseline artifact.' \
+	  'make stream-test  Independent streaming/lifecycle and shared feature/artifact regression checks.' \
 	  'Overrides: SERVING_IMAGE, EXPERIMENT_IMAGE, MODEL_DIR, INPUT_DIR, PRIVATE_DIR, FEATURE_PRIVATE_DIR, EXPERIMENT_PRIVATE_DIR, STAGE_A_REPORT_DIR.'
 
 build:
@@ -85,9 +86,33 @@ analysis-check: prepare-analysis
 	$(ANALYSIS_RUN) python -m pytest -q -p no:cacheprovider tests
 	$(ANALYSIS_RUN) python -m analysis.publication --source-dir /data --notebook 01_data_audit_and_eda.ipynb
 
+# Runtime paths are independently mounted; the application never trains.
+INPUT_FILE ?= $(INPUT_DIR)/stream_sessions.csv
+OUTPUT_ROOT ?= outputs
+RUN_DIR ?=
+QUEUE_CAPACITY ?= 64
+REPLAY_RATE ?=
+EXPECTED_RECORD_COUNT ?=
+METRIC_SAMPLE_CAPACITY ?= 1024
 run:
-	@test -f "$(MODEL_DIR)/model.joblib" || { printf 'Missing serving artifact: %s/model.joblib. Automatic training is disabled.\n' "$(MODEL_DIR)" >&2; exit 1; }
-	@printf '%s\n' 'Streaming inference is not implemented yet; no sessions have been processed.' >&2; exit 1
+	@set -eu; \
+	  input_file="$$(realpath -- "$(INPUT_FILE)")"; \
+	  model_path="$$(realpath -- "$(MODEL_DIR)")"; \
+	  output_path="$$(realpath -m -- "$(OUTPUT_ROOT)")"; \
+	  case "$$output_path/" in "$$model_path/"*) printf '%s\n' 'Output root must not be inside the model directory.' >&2; exit 2;; esac; \
+	  mkdir -p "$$output_path"; \
+	  exec docker run --rm --init --platform linux/amd64 --cpus=1 \
+	  --mount "type=bind,source=$$input_file,target=/input/stream.csv,readonly" \
+	  --mount "type=bind,source=$$model_path,target=/models,readonly" \
+	  --mount "type=bind,source=$$output_path,target=/outputs" \
+	  "$(SERVING_IMAGE)" python -m fraud_pipeline.streaming --input /input/stream.csv --model-dir /models --output-root /outputs \
+	  --queue-capacity "$(QUEUE_CAPACITY)" --metric-sample-capacity "$(METRIC_SAMPLE_CAPACITY)" \
+	  $(if $(REPLAY_RATE),--replay-rate "$(REPLAY_RATE)") \
+	  $(if $(EXPECTED_RECORD_COUNT),--expected-record-count "$(EXPECTED_RECORD_COUNT)") \
+	  $(if $(RUN_DIR),--run-dir "/outputs/$(RUN_DIR)")
+
+stream-test:
+	$(FEATURE_TEST_RUN) python -m pytest -q -p no:cacheprovider tests/test_streaming.py tests/test_features.py tests/test_preprocessing.py tests/test_artifacts.py
 
 feature-test:
 	$(FEATURE_TEST_RUN) python -m pytest -q -p no:cacheprovider tests/test_features.py tests/test_preprocessing.py
@@ -228,3 +253,5 @@ artifact-check:
 	  --mount "type=bind,source=$(abspath $(MODEL_DIR)),target=/app/artifacts,readonly" \
 	  -e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
 	  "$(SERVING_IMAGE)" python -m verification.baseline_artifact --synthetic-only
+
+.PHONY: stream-test

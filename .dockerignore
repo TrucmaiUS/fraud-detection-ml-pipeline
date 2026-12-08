@@ -3,4 +3,10 @@
 !Dockerfile
 !requirements/
 !requirements/*.txt
-# Source will be explicitly allowed when actual implementation exists.
+# Serving code/contracts only. Artifacts and private data remain runtime mounts.
+!src/
+!src/fraud_pipeline/
+!src/fraud_pipeline/*.py
+!configs/
+!configs/feature_schema.v1.json
+!configs/preprocessing.v1.json
