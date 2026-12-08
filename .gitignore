@@ -53,3 +53,6 @@ Thumbs.db
 *.key
 credentials*
 secrets*
+
+# User-authored internal report translation.
+/reports/phase3/stage_a/review_VI.md

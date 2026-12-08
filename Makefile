@@ -181,3 +181,49 @@ continuation-report:
 	  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
 	  --mount "type=bind,source=$(abspath $(CONTINUATION_REPORT_DIR)),target=/app/reports/phase3/continuation" \
 	  -e PYTHONPATH=/app/src:/app -e MPLCONFIGDIR=/tmp/mpl "$(EXPERIMENT_IMAGE)" python -m analysis.continuation_report
+
+# A12: the final refit is explicit and journaled; inference never calls this target.
+BASELINE_PRIVATE_DIR ?= ../internal-evidence/phase3/baseline
+BASELINE_REPORT_DIR ?= reports/phase3/baseline
+.PHONY: artifact-test final-train baseline-prepare baseline-verify artifact-check
+artifact-test:
+	$(FEATURE_TEST_RUN) python -m pytest -q -p no:cacheprovider tests/test_experiments.py tests/test_continuation.py tests/test_artifacts.py
+
+final-train:
+	@mkdir -p "$(BASELINE_PRIVATE_DIR)" "$(BASELINE_REPORT_DIR)" "$(MODEL_DIR)"
+	docker run --rm --platform linux/amd64 --cpus=1 \
+	  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
+	  --mount "type=bind,source=$(abspath $(INPUT_DIR))/sessions_train.csv,target=/data/sessions_train.csv,readonly" \
+	  --mount "type=bind,source=$(abspath $(PRIVATE_DIR)),target=/frozen-private,readonly" \
+	  --mount "type=bind,source=$(abspath $(BASELINE_PRIVATE_DIR)),target=/evidence" \
+	  --mount "type=bind,source=$(abspath $(BASELINE_REPORT_DIR)),target=/app/reports/phase3/baseline" \
+	  --mount "type=bind,source=$(abspath $(MODEL_DIR)),target=/app/artifacts" \
+	  -e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
+	  -e MKL_NUM_THREADS=1 -e NUMEXPR_NUM_THREADS=1 "$(EXPERIMENT_IMAGE)" \
+	  python -m experiments.final_baseline --train /data/sessions_train.csv --frozen-private-dir /frozen-private --evidence-dir /evidence
+
+baseline-prepare:
+	docker run --rm --platform linux/amd64 \
+	  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
+	  --mount "type=bind,source=$(abspath $(INPUT_DIR)),target=/data,readonly" \
+	  --mount "type=bind,source=$(abspath $(PRIVATE_DIR)),target=/frozen-private,readonly" \
+	  --mount "type=bind,source=$(abspath $(BASELINE_PRIVATE_DIR)),target=/evidence" \
+	  -e PYTHONPATH=/app/src:/app "$(EXPERIMENT_IMAGE)" \
+	  python -m verification.prepare_baseline --train /data/sessions_train.csv --stream /data/stream_sessions.csv --frozen-private-dir /frozen-private --evidence-dir /evidence
+
+baseline-verify:
+	docker run --rm --platform linux/amd64 --cpus=1 \
+	  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
+	  --mount "type=bind,source=$(abspath $(MODEL_DIR)),target=/app/artifacts,readonly" \
+	  --mount "type=bind,source=$(abspath $(BASELINE_PRIVATE_DIR)),target=/evidence,readonly" \
+	  --mount "type=bind,source=$(abspath $(BASELINE_REPORT_DIR)),target=/reports" \
+	  -e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
+	  -e MKL_NUM_THREADS=1 -e NUMEXPR_NUM_THREADS=1 "$(SERVING_IMAGE)" \
+	  python -m verification.baseline_artifact --workload /evidence/artifact_workload.json --report /reports/verification.json --isolated
+
+artifact-check:
+	docker run --rm --platform linux/amd64 --cpus=1 \
+	  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
+	  --mount "type=bind,source=$(abspath $(MODEL_DIR)),target=/app/artifacts,readonly" \
+	  -e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
+	  "$(SERVING_IMAGE)" python -m verification.baseline_artifact --synthetic-only

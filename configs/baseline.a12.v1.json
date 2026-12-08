@@ -1,0 +1,99 @@
+{
+  "version": "1.0.0",
+  "approval": "A12",
+  "release_id": "baseline-a12-v1",
+  "accepted_review_commit": "425b2fbf2fae50b3808619352ef73ed100d13427",
+  "model_id": "M02",
+  "imbalance": "I00",
+  "features": "F01",
+  "classifier_fits": 1,
+  "training_source_sha256": "2cb1b464d706010b75d61e134142b4140bd9797a2f221c13231a9257a070d853",
+  "expected_rows": 15368,
+  "expected_labels": {
+    "0": 14722,
+    "1": 646
+  },
+  "frozen_document_sha256": "54cd9ae3f528fb256b9c829183739a9717d5f8e1df1cb960dc04f515e23c57ed",
+  "partition_set_sha256": "30223ea2bfa56a651d8223b51b0508893897488ea34849a0108fbb1e96ac4490",
+  "effective_estimator": {
+    "class": "LogisticRegression",
+    "parameters": {
+      "C": 1.0,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 1000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "approved_runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "dependencies": {
+      "cloudpickle": "3.1.3",
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "pandas": "3.1.2",
+      "python-dateutil": "4.0.0",
+      "tzdata": "2026.6"
+    }
+  },
+  "accepted_bindings": {
+    "configs/evaluation.v1.json": "c10a7fcc10b36ed129e03c2778834ebb834083017fbdea5fad18fb74a9596c71",
+    "configs/experiments.stage_a.v1.json": "67fd7f8cee26a7add6f45b625a3765c95099440cc231cb2f87a240229996a886",
+    "configs/feature_schema.v1.json": "4ff7c7690249c08a52f94ca1a05095ddf21a5efe1bcd8ec15056b97061d08061",
+    "configs/preprocessing.v1.json": "279d88db96dc1fe467d8148ef4df52a9b09d75fbae06339042f077532c079856",
+    "experiments/__init__.py": "83fa14501f6a92281995f57eb94442ddf5492004006eb1bf1fb0e114a0359c2a",
+    "experiments/config.py": "387ce351daf4b2be2e4f93f3c4afffdc6e6c385c179207f0b51d1d47e890aafe",
+    "experiments/metrics.py": "fff8baf16973ec4cd5cc5f209b18db00c3b48048b07e02da3e54639956ae895a",
+    "experiments/stage_a.py": "9d02628184d060703c8247d04c1ef1230f3bbb0c0c99b35543b8ad6a8358ebe4",
+    "reports/phase3/continuation/bc_effective_config.json": "a06282684dfce0186222a2af04dc9f18cdf288e50c66da4fd0da432c1856165f",
+    "reports/phase3/continuation/bc_results.json": "eefd258f4bc09abd8797d1ab74e6837670bf429a5ab666b0b90dea3154d065ab",
+    "reports/phase3/continuation/diagnostic_selection.json": "b5557adee98101232663c2eb34c207abe3101cb90dd03cf2cdb632b5b44fd521",
+    "reports/phase3/continuation/isolated_serving.json": "f0994c564c43dd3b5fde925efef15f6d5594028065ad97db06fac2fcc2b15af5",
+    "reports/phase3/continuation/robustness.json": "143608cbde25a7342fd98274d1f72d1261a10db424b663683ca59c89d5bb9962",
+    "reports/phase3/continuation/serving.json": "838c5bca833ab22fbdeaf91fd9a40ac4da0ae8ff854ab86df46d84ef525e9dbb",
+    "reports/phase3/continuation/serving_effective_config.json": "f40847b9d8068b97a4eb3e9662bbc4a4340d634808d25d078cb9035963cbc766",
+    "reports/phase3/continuation/subgroups.json": "e44ccf967b3199c77de932b7832d9e47041579fdf5474fb6e4f639b33545514c",
+    "reports/phase3/continuation/verification.json": "5c9bc5e93a1eb88cdf7a18a82e468bf0b9b0efa6d1111c503d5d1342ebea4dd0",
+    "reports/phase3/stage_a/effective_parameters.json": "9c0f5a5f8411467bdfe4e66978aeae689cc70a29dd3baad4cba4df62f3cff087",
+    "reports/phase3/stage_a/results.json": "54074906f74c4a32b0679d92f5b6a30a260b78c6e03b00cdb3b7553c50785a36",
+    "src/fraud_pipeline/__init__.py": "18a36b675e40dafe02c5a138411360cc3e10722601de192e6c4f2bbc5b5598a9",
+    "src/fraud_pipeline/features.py": "0d3158fb0700efa8c5b0372ca5814d2ec0347d7c23e78caa2f08a380de7d8870",
+    "src/fraud_pipeline/inference.py": "17e041bdbeca8022de712520ecdfdb91853ec98b72bba36bdaed6352fd397646",
+    "src/fraud_pipeline/preprocessing.py": "1405cf16ef6420697e7e41e5d0c85f791d28b4192467ecba13809919381ad0fb",
+    "src/fraud_pipeline/schema.py": "3e9bcad33d8e1386efe2b5c22f68c7a9c0485c1abd70e7513cede7116975e0fd",
+    "src/fraud_pipeline/validation.py": "7fd214e512b846502999165660430151d1d60aba4d4e15b12a9082856a200808"
+  },
+  "parity": {
+    "rtol": 1e-12,
+    "atol": 1e-12
+  },
+  "cpu": {
+    "quota": 1,
+    "numeric_threads": 1,
+    "execution": "sequential"
+  },
+  "no_metrics": "Full-training scores validate invariants only; no in-sample generalization metrics",
+  "not_authorized": [
+    "additional predictive experiments",
+    "alternative refit",
+    "calibration",
+    "threshold selection",
+    "Phase4",
+    "improvement experiments"
+  ],
+  "verification_stream_source_sha256": "3174f7b50fad612fbb3a52da7bb48f5746154d9fd6e123631cda5b2e6f221483"
+}
