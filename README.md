@@ -1,10 +1,10 @@
 # Fraud Detection ML Streaming Pipeline
 
-**Status: Phase 1 analysis ready for protocol and feature-contract review.** Reproducible
+**Status: A8 Phase 1 decisions approved; S03 frozen and 69-slot design documented.** Reproducible
 raw-first audit, deep EDA, split feasibility scripts and an executed narrative notebook
-are available. Feature extraction for production, training and streaming inference are
+are available. Phase 2 execution is not yet authorized. Feature extraction for production, training and streaming inference are
 not implemented. No trained model, classification metrics or supplied-stream replay
-verification results are available yet. Evaluation assignments are not frozen.
+verification results are available yet. Evaluation assignments are frozen privately; public evidence contains aggregates and fingerprints only.
 This is not a runnable submission yet.
 
 ## How to run
@@ -71,7 +71,7 @@ make analysis-check
 
 `audit` reads original string representations before any NA/type coercion, then writes
 aggregate `reports/phase1/audit.json`. `splits` writes 23 candidate fold/holdout compositions
-to `reports/phase1/splits.json`; it does not approve or freeze an evaluation protocol.
+to `reports/phase1/splits.json`; this is the retained candidate-study snapshot. A8 separately approves S03 in `configs/evaluation.v1.json`.
 `charts` creates nine aggregate figures, including the feature association/account-dependence
 overview. `notebooks` generates and executes the
 [research notebook](notebooks/01_data_audit_and_eda.ipynb) in a fresh Jupyter kernel using
@@ -79,7 +79,7 @@ those aggregate results; edit its narrative source in `analysis/notebook.py`.
 `analysis-check` runs synthetic analytical tests and scans reports/notebook outputs and
 chart metadata for private identifiers and local paths. The analysis does not fit models
 or production preprocessing. The [review summary](reports/phase1/review.md) records
-findings, limitations and proposals awaiting approval.
+findings, A8 approvals, frozen-fold evidence, limitations and conditional research proposals.
 
 Raw anomaly details, account evidence and candidate row assignments are written to
 `../internal-evidence/phase1` by default, **outside this repository**. Override `INPUT_DIR`
@@ -96,6 +96,36 @@ mounts. No supplied CSV is copied into an image. Jupyter execution and Matplotli
 experiment-only, fully pinned in `requirements/analysis.txt` with the accepted core
 requirements constrained unchanged. A Jupyter server or browser is not required to
 execute the notebook. The serving target has no new analysis dependencies.
+
+### Approved S03 freeze and feature design
+
+```sh
+make freeze-splits
+make verify-splits
+make closure-check
+```
+
+Freeze uses only the approved S03 splitter, compares retained candidate assignments,
+and saves exact source-row indices/identity privately under `PRIVATE_DIR/frozen/s03.v1.json`.
+`verify-splits` validates the existing file and never regenerates or overwrites assignments.
+The source CSV SHA/order, runtime, configuration, row/group disjointness, both-class support,
+exactly-once validation coverage and aggregate fold compositions are bound by
+`reports/phase1/evaluation_freeze.json`. All later model/imbalance/approved ablation runs
+must load these saved indices; predictive metrics must never change the seed/partitions.
+A new reviewer can reconstruct the same assignment fingerprints with the supplied train
+CSV and pinned runtime; the historical S01-S08 study is not rerun by these freeze targets.
+
+[Feature schema v1](configs/feature_schema.v1.json) and the
+[parser/eligibility contract](docs/feature_contract.md) document 69 approved base slots,
+source states, normalization/recovery, pre-imputation eligibility and provenance. They
+are declarative design, not a production extractor or fitted preprocessor. Exact fitted
+preprocessing/indicators/settings remain deferred; F06 and subgroup diagnostics remain
+proposals, not authorized experiments. The full baseline retains all 69 slots.
+
+`analysis-check` publication scanning explicitly covers the public English notebook and
+aggregate reports/charts. Internal Vietnamese learning notes remain local. Review every
+new staged artifact separately; this scan is not comprehensive privacy certification.
+
 
 ## Design direction
 
@@ -129,8 +159,8 @@ lightweight MLP, with a Dummy reference. Controlled, fixed-configuration experim
 will examine original class distribution and targeted compatible imbalance strategies,
 feature-group ablations and masked-input robustness. No hyperparameter search is planned.
 
-The main evaluation target is unseen accounts. A reproducible split feasibility study
-will precede protocol approval and frozen folds. Average Precision is primary and
+The main evaluation target is unseen accounts. A8 approves S03 SGKF3/shuffle=True/seed42
+under scikit-learn 1.8.0; exact assignments are frozen and verified. Average Precision is primary and
 ROC-AUC secondary; validation samples stay unchanged and learned transforms/resampling
 are confined to training partitions. Model and imbalance selection remain pending.
 There are no measured predictive results or claims about hidden stream performance.

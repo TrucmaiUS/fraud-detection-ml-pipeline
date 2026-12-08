@@ -1,6 +1,6 @@
 # Data research and split feasibility review
 
-Status: analysis executed; **protocol/feature approval and assignment freeze pending**.
+Status: **A8 independent review accepted; D01/D02/D03 directions approved. S03 assignments frozen and verified.** Canonical design is documented; Phase 2 execution is not authorized.
 No predictive model, final-fit preprocessor, production extractor or streaming pipeline
 was built in this phase. The [executed notebook](../../notebooks/01_data_audit_and_eda.ipynb)
 contains the methodology, complete structured-field tables, raw-feature research,
@@ -75,34 +75,67 @@ Every feasible candidate has both classes in training and validation. Full train
 counts, negatives, prevalence, positive-containing/heavy group support, temporal ranges,
 overlap, utilization and candidate assignment hashes are in the JSON and notebook.
 
-**PROPOSED primary protocol: S03**, pinned scikit-learn 1.8.0, 3 folds, shuffle=True,
+**APPROVED A8 primary protocol, now frozen: S03**, pinned scikit-learn 1.8.0, 3 folds, shuffle=True,
 random_state=42, grouping by account. Validation prevalence 4.146/4.296/4.170%, with
 213/218/215 positives, balances heavy-group support better than the alternatives here and
 uses every row for validation once without increasing the experiment workload. It still
 has very limited independent positive-account diversity. Selected CV is development evidence,
 not an untouched independent test, a confidence interval or future-time validation.
 
-## Review decisions before freeze or dependent implementation
+## Approved design, research proposals and remaining deferrals
 
-The notebook's proposal matrix records evidence, rationale, alternatives and limitations:
+A8 approves the 69 canonical base slots, before model-specific encoding or separately
+reviewed predictive indicators. The [versioned feature schema](../../configs/feature_schema.v1.json)
+and [deterministic parser/eligibility design](../../docs/feature_contract.md) define the
+complete ordered names/provenance, state tables and edge-case acceptance criteria.
+Recognized-only sensor count differs intentionally from all-valid-token permission count;
+blank permission input is missing; unknown-only source states never alone confer eligibility.
+UA never overwrites/fills a structured source. No production extractor is implemented.
 
-1. Approve the primary split, then authorize exact private assignment freeze with data,
-   policy and runtime fingerprints. No selected evaluation configuration is published yet.
-2. Approve required named dataset columns and the detailed source/provenance/feature
-   contract: structured inputs, per-sensor count/presence/statistics, separate UTC cyclic
-   candidates, permission set/count/multi-hot and UA version components. Redundant parsed
-   OS/channel and raw format treatment require an explicit decision, not a signal claim.
-3. Approve missing/unknown/malformed/valid-empty semantics and substantive usable-information
-   eligibility before imputation. All eight supplied damaged records retain other usable
-   input groups, but recovery scoring remains unimplemented/unverified.
-4. Review fold-only imputation/encoding/scaling directions for the four approved models;
-   stable all-missing dimensions and unknown handling precede production feature code.
-5. Keep synthetic/account-aware strategies conditional. Mixed binary/count/category/sensor
-   constraints make unconstrained interpolation unsafe; no rounding, ratio, weight formula
-   or additional experiment is authorized by this report.
+Model-specific training-fold-only preprocessing directions are approved. Exact imputation,
+additional predictive indicators, encoding/scaling/estimator/inner-validation settings,
+ratios/weight formulas remain deferred to Phase 2 or before their corresponding Phase 3
+runs. I04/I05 remain conditional; no HPO, extra family or full Cartesian experiment matrix.
 
-Remaining semantic uncertainties include sensor units, structured-hour generation, empty
-permission meaning, version lifecycle and causes of input-composition differences. Labels
+The notebook's four-group taxonomy is illustrative, not a feature ranking/removal rule.
+Counterchecks show within-account Pearson r of retry/step about +0.0914/+0.0188;
+consistency/handshake -0.1515/+0.1317; noise_a/process +0.0022/+0.0049. UA major/minor/patch
+are constant within training accounts. Storage-free ratio has 82.7% between-account
+variance and within-account r +0.0105. Outside-heavy Spearman reflects a different
+prevalence/population and only 63 positives. Account dependence, potential memorization
+and data leakage are separate concepts; these observations prove none of causality,
+actual leakage or predictive contribution. The full 69-slot baseline is retained.
+
+H01 session-level telemetry information; H02 shortcuts/unseen-account effects; H03 overall
+AP hiding sparse-positive-account limitations; H04 nonlinear/interacting information in
+weak marginal features: **all remain predictively unverified**. The notebook links each
+hypothesis to approved future evaluation, without extra runs in Phase 1.
+
+**Subgroup diagnostic: PROPOSED, review before execution.** Reuse existing frozen-fold
+held-out predictions; exclude the same development-defined six positive-heavy accounts,
+with no extra fits or change to primary selection metrics. Report coverage, class/account
+support and prevalence; calculate AP/ROC only with both classes and Recall-at-FPR using
+the fixed diagnostic support/tie rules. Means/SD require all three folds. Membership is
+label-aware development context, not an untouched test; population/prevalence changes
+limit comparisons. Current potential held-out support (not predictive results):
+
+| Fold | Outside-heavy sessions | Negatives | Positives | Accounts | Positive-containing accounts |
+|---|---:|---:|---:|---:|---:|
+| 1 | 4,912 | 4,899 | 13 | 45 | 9 |
+| 2 | 4,851 | 4,831 | 20 | 44 | 17 |
+| 3 | 4,951 | 4,921 | 30 | 45 | 22 |
+
+**F06: PROPOSED/CONDITIONAL, NOT AUTHORIZED.** F01 without noise_a, process_count,
+storage_free_ratio and all three UA version slots = 63 base slots. Keep sensor consistency
+for further study, not proven importance. Only after workload assessment and separate
+approval: one representative, same frozen folds/configuration/imbalance/seed, retrain the
+reduced representation, remove all associated indicators/interactions/transforms, reuse
+F01 only on exact match, report paired per-fold AP/ROC-AUC differences with development
+selection limitations. It neither replaces F00-F05 nor changes final-submission features
+or Parts 2/3 priority. No F06 or subgroup metric computation was executed here.
+
+Remaining semantic uncertainties include sensor units, structured-hour generation, business meaning of blank
+permission inputs (represented as missing by A8), version lifecycle and causes of input-composition differences. Labels
 were inspected in EDA; later learned feature selection/transforms must protect fold isolation
 and disclose development/selection limitations. No predictive contribution or causality is
 established here.
@@ -117,13 +150,29 @@ approved core pins and do not enter serving. Nine PNG charts were visually inspe
 including the requested feature association/account-dependence summary in notebook section 11.
 
 - T01: PASS — independent source/hash/schema/count/raw-quality evidence and unchanged inputs.
-- T02: feasibility invariants executed; final protocol approval and assignment freeze pending.
-- E08: S01–S08 study executed; approved common frozen-partition gate pending.
-- Synthetic analytical tests: 14 passed, including pairwise-observed account centering.
+- T02: PASS — A8-approved S03 saved assignments verified for rows/groups/classes/order and exactly-once validation coverage.
+- E08: PASS — retained full study plus approved exact S03 freeze, fingerprints and common-partition requirement; no predictive experiment reuse is claimed yet.
+- Analytical/freeze tests: 18 passed, including saved-partition corruption/group-isolation/class/coverage cases.
   Reports/notebook metadata, outputs and charts
   passed the private-identifier/local-path publication scan.
 - Predictive models, fitted preprocessing, production feature tests, masked-input scoring,
   final artifact and supplied-stream replay: NOT RUN in Phase 1.
 
-Phase 1 remains **IN PROGRESS, review package ready — not VERIFIED**. Independent review,
-user protocol/contract decisions and the appropriate explicit transition remain required.
+The [approved evaluation configuration](../../configs/evaluation.v1.json) fixes metric
+definitions before predictive experiments: AP primary; ROC-AUC secondary; Recall at empirical
+FPR<=1% over distinct-score thresholds plus predict-none, whole score ties/no interpolation,
+integer 100*FP<=N_negative, maximize recall then lower FPR/higher threshold. Both classes and
+at least 100 negatives are required for that diagnostic; otherwise NOT_REPORTED with support.
+Fold mean is unweighted; descriptive SD uses ddof=1 and is not a CI. No silent missing-fold
+omission. These are calculation conventions, not a production threshold or new selection metric.
+
+The [aggregate freeze manifest](evaluation_freeze.json) binds original source/order/config/
+runtime to private indices and full fold compositions. Validation positive-containing accounts
+are **11/19/24**, despite 213/218/215 positives and two heavy groups per fold. Inverse-Simpson
+concentration is not a statistical effective sample size. Distribution differences do not
+establish concept drift, label shift or hidden-stream performance. Publication checks are
+scoped reviews, not comprehensive privacy certification.
+
+Phase 1 closure evidence and the next executable plan are recorded in the internal handoff.
+**Phase 2 execution remains unauthorized.** Production feature/model/stream verification
+must not be inferred from this data/design/freeze closure.

@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image
 
 
-def check(root, source_dir):
+def check(root, source_dir, notebook_names=None):
     root, source_dir=Path(root),Path(source_dir)
     private_ids=set()
     for name in ('sessions_train.csv','stream_sessions.csv'):
@@ -17,7 +17,13 @@ def check(root, source_dir):
             for row in csv.DictReader(handle):
                 private_ids.update((row['session_id'],row['account_id']))
     private_ids.discard('')
-    paths=sorted((root/'reports/phase1').rglob('*'))+sorted((root/'notebooks').glob('*.ipynb'))
+    if notebook_names is None:
+        notebooks_to_check=sorted((root/'notebooks').glob('*.ipynb'))
+    else:
+        assert all(Path(name).name==name and name.endswith('.ipynb') for name in notebook_names)
+        notebooks_to_check=[root/'notebooks'/name for name in notebook_names]
+        assert all(path.is_file() for path in notebooks_to_check)
+    paths=sorted((root/'reports/phase1').rglob('*'))+notebooks_to_check
     texts=images=notebooks=0
     for path in paths:
         if not path.is_file():
@@ -59,5 +65,6 @@ def check(root, source_dir):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source-dir',required=True)
+    parser.add_argument('--notebook',action='append',help='Explicit public notebook basename; default scans all notebooks')
     args=parser.parse_args()
-    check(Path(__file__).resolve().parents[1],args.source_dir)
+    check(Path(__file__).resolve().parents[1],args.source_dir,args.notebook)

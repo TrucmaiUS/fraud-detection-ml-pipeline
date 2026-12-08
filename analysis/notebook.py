@@ -20,7 +20,9 @@ def build():
     md("""
 # Session data: independent audit and feature research
 
-**Phase 1 review package — proposed decisions, not a frozen feature/evaluation contract.**
+**A8 Phase 1 closure: approved 69-slot feature design and frozen S03 evaluation protocol.**
+
+Production extraction/preprocessing/model/stream verification remains NOT RUN; Phase 2 execution is not authorized.
 
 The research questions are: what does each source actually contain; which raw distinctions
 must recovery preserve; which associations depend on a few accounts; and which validation
@@ -173,7 +175,7 @@ payload in these checks; stream has two invalid JSON payloads. Invalid JSON is e
 from sensor-absence denominators, not treated as a valid zero-sensor reading.
 
 Per-sensor means and variances have unspecified physical units and are kept separate.
-Presence/count and per-sensor `mean/var/n` are representation candidates. Absence, valid empty,
+Presence/count and separate per-sensor `mean/var/n` are the A8-approved base representation. Absence, valid empty,
 missing statistic and malformed payload must be distinguishable in the future contract.
 Partial valid-JSON recovery should retain unaffected statistics; truncated JSON must not
 be reconstructed. Fewer sensors is not intrinsically suspicious.
@@ -222,7 +224,7 @@ Ten permission tokens are observed in both files. The audit checks lexical struc
 duplicate tokens, empty tokens, normalization changes and ordering, and compares ordered
 strings with canonical sets. The supplied lists are lexicographically ordered without
 duplicates; that observation is not an order contract for future clients. A set representation
-with explicit count/multi-hot fields is a candidate. No external vocabulary or missing-vs-empty
+with explicit count/multi-hot fields is approved under A8. No external vocabulary or missing-vs-empty
 sentinel contract is supplied, so an empty future string remains semantically ambiguous.
 No permission is assigned a suspicious/sensitive meaning from its name.
 """)
@@ -239,7 +241,7 @@ Three anchored, case-insensitive formats parse all supplied client strings. Afte
 OS and channel agree with the structured fields in every row. Retaining both copies as
 predictors would duplicate observed information; parsed copies can support validation metadata.
 Major/minor/patch components preserve version structure without ordinal-encoding the raw string.
-Unknown formats need a stable future fallback.
+Unknown formats map to missing version components with metadata under the approved contract.
 
 UA major version is constant within all 140 training accounts; inspect the component-level
 account evidence below before interpreting its session association. A client version can
@@ -324,6 +326,7 @@ of incremental predictive contribution, or a causal interpretation.
     code("""
 from analysis.tables import feature_highlights
 display(feature_highlights(audit).round(4))
+display(class_table(audit, ['storage_free_ratio','ua_minor','ua_patch']).round(4))
 """)
     md("""
 Within this subset, `sensor_consistency` and `handshake_ms` have the largest absolute
@@ -401,6 +404,60 @@ provide complementary information alongside other features. Low correlation does
 imply uselessness: nonlinear relationships and feature interactions are possible.
 Their existence and contribution remain hypotheses for fold-safe evaluation, not
 findings established by this grouping. No feature is selected or removed here.
+
+### Independent-review counterchecks and research hypotheses (A8)
+
+The taxonomy is exploratory, not a ranking, model importance or a feature-selection
+rule. Account dependence is observed variance structure; account memorization is a
+possible model behaviour; data leakage is an information-flow/evaluation-integrity
+violation. One does not establish the others.
+
+- `retry_count` and `step_ratio` differ: within-account Pearson r is about +0.0914
+  versus +0.0188, despite both having notable marginal Spearman association.
+- `sensor_consistency` and `handshake_ms` retain within-account Pearson r around
+  -0.1515 and +0.1317; high between-account variance does not erase these descriptions.
+- `noise_a` and `process_count` have near-zero within-account r (+0.0022/+0.0049).
+  All three UA version components are constant within training accounts, so their
+  within-account correlations are undefined, not zero.
+- `storage_free_ratio`, not in the illustrative nine-field taxonomy, also has 82.7%
+  between-account variance; within-account r is +0.0105 and outside-heavy marginal
+  Spearman is approximately -0.0004. The extra table above includes it and UA minor/patch.
+
+These are different correlation measures and populations, not directly comparable
+predictive effects. Outside-heavy correlations also change prevalence/population
+composition and leave only 63 positives; they do not isolate a causal account effect.
+The approved baseline retains all 69 slots, including every structured noise field.
+
+| Hypothesis | Existing motivation | Future evidence within approved scope | Status |
+|---|---|---|---|
+| H01: Some telemetry may contain session-level discriminative information | Marginal and within-account associations | Frozen grouped Stage A evaluation and approved F00-F05 group ablations | Predictive verification NOT RUN |
+| H02: Account-dependent predictors may create shortcuts or affect unseen-account generalization | Version constancy and high between-account variance | Grouped-fold stability; any F06 requires separate approval | Predictive verification NOT RUN |
+| H03: Overall AP may hide limitations on sparse-positive accounts | Six groups dominate positives; remaining support is small | Proposed held-out prediction subgroup diagnostic below | PROPOSED, execution not yet reviewed |
+| H04: Weak marginal features may contribute via nonlinear relationships/interactions | Marginal association does not measure joint information | Approved family comparison/group ablations; no new feature search or automatic removal | Predictive verification NOT RUN |
+
+**Subgroup diagnostic proposal, not authorized execution:** reuse existing Stage 3 held-out
+predictions from the exact frozen folds, with no new model fits. Membership excludes the
+same six positive-heavy accounts identified by development EDA; keep IDs/mapping private.
+Report each fold's original/eligible/scored coverage, accounts, positive-containing accounts,
+positive/negative support and prevalence. Calculate AP/ROC-AUC only with both classes;
+use the approved Recall-at-FPR diagnostic support/tie rule if feasible. Report unweighted
+fold mean/sample SD only when all three values exist, otherwise NOT_REPORTED with reasons.
+Do not resample, reweight, choose features/thresholds or change selection metrics using this
+subset. It is a label-aware development diagnostic with different prevalence/composition,
+not an untouched test or a causal/full-versus-subgroup performance comparison. The frozen
+composition table below supplies current support: 13/20/30 positives from 9/17/22
+positive-containing accounts. Exact protocol still needs review before execution.
+
+**F06 proposal, CONDITIONAL, NOT AUTHORIZED:** F01 without `noise_a`, `process_count`,
+`storage_free_ratio`, `ua_major`, `ua_minor`, `ua_patch`: 63 base slots before encoding.
+Retain sensor consistency because its within-account association merits study, not because
+importance is proven. Only after workload assessment and separate approval: one representative,
+same frozen folds/estimator/imbalance/seed, retrain reduced representation, remove every
+associated indicator/interaction/transformation, reuse F01 only if its configuration matches
+exactly, and report paired per-fold AP/ROC-AUC differences with development-selection limits.
+It supplements rather than replaces F00-F05, does not remove final-submission features and
+must not compromise Parts 2/3. No F06 or subgroup predictive diagnostic runs in Phase 1.
+
 """)
     md("""
 ## 12. Which split is feasible for unseen accounts?
@@ -409,7 +466,7 @@ Policies were fixed before predictive metrics: seed 42, 20% holdout, shuffled SG
 3/4/5/6 folds. The temporal cutoff is the 80th-percentile timestamp order statistic;
 ties stay together. S08 reports both all-future-plus-purge and a group-first restricted
 variant, exposing their different estimands/utilization. There is no seed search.
-Detailed candidate assignments are private, labelled not frozen, and never used to fit a model.
+The S01-S08 JSON remains the historical candidate study (frozen=false). A8 separately approves S03; its exact assignments are now frozen privately and verified, with an aggregate public manifest. No model has been fitted.
 """)
     code("""
 display(pd.Series(splits['policy'],name='Predeclared study policy').to_frame())
@@ -420,11 +477,26 @@ display(table[['split','fold','train_sessions','train_accounts','train_positive'
 display(table[['split','fold','validation_prevalence','validation_positive_containing_accounts',
                'validation_positive_heavy_accounts_present','account_overlap',
                'strict_temporal_separation','utilization_fraction','unseen_account_class_feasible']])
+frozen = json.loads((root/'reports/phase1/evaluation_freeze.json').read_text())
+config = json.loads((root/'configs/evaluation.v1.json').read_text())
+display(pd.Series({'approval': frozen['approval'], 'protocol': frozen['protocol'],
+                   'frozen': frozen['frozen'], 'partition_fingerprint': frozen['partition_set_sha256'],
+                   'source_SHA256': frozen['binding']['source_sha256'],
+                   'index_convention': frozen['binding']['index_convention'],
+                   **frozen['verification']}, name='Approved freeze evidence').to_frame())
+display(pd.DataFrame([{'fold': f['fold'],
+                      'validation_sessions': f['validation']['sessions'],
+                      'positives': f['validation']['positive'],
+                      'positive_accounts': f['validation']['positive_containing_accounts'],
+                      'heavy_positive_accounts': f['validation']['positive_heavy_accounts_present'],
+                      **{'outside_'+key: value for key,value in f['validation']['outside_heavy_support'].items()}}
+                     for f in frozen['folds']]))
+
 """)
     md("""
 ![Split composition](../reports/phase1/figures/split_composition.png)
 
-**Recommendation — PROPOSED:** S03, three shuffled stratified group folds with seed 42 under
+**APPROVED A8 and frozen:** S03, three shuffled stratified group folds with seed 42 under
 the pinned scikit-learn 1.8.0 runtime. Each validation fold has 213/218/215 positives, 47/46/47
 accounts and two of the six heavy-positive accounts. Validation prevalence is approximately
 4.146/4.296/4.170%; all accounts are disjoint from that fold's training partition. Every row
@@ -436,45 +508,66 @@ heavy-positive account in a single holdout. S08 all-future purging leaves no tra
 group-first S08 is feasible but retains 68.09% of rows and has only 19 validation positives
 from 28 held-out accounts, with a different joint future/unseen-account target.
 
-The independently reproduced three-fold feasibility supports the external preliminary
-preference. A full external assignment/composition table is unavailable here, so exact
-external row-assignment parity cannot be certified. This is not final protocol approval:
-user review must select the protocol, then a later authorized step freezes assignments
-with the source/config/runtime fingerprint for every model, imbalance and ablation run.
+Independent reproduction supported the preliminary preference; A8 now approves S03 after
+independent review. The exact private saved assignments, original training SHA/order and
+runtime/configuration fingerprints are verified for row/account separation, both-class
+support and exactly-once validation coverage. Every subsequent model, imbalance and approved
+ablation experiment must load these same frozen indices, never recreate/cherry-pick them
+using model metrics. Positive-containing validation accounts differ **11/19/24** despite
+balanced positive counts and two heavy groups per fold. This is not equal positive-account
+diversity. Grouped CV remains label-aware development/selection evidence, not an untouched
+independent test, future-time validation or hidden-stream performance estimate.
+
+The approved evaluation configuration fixes AP/ROC-AUC, unweighted fold means and ddof=1
+descriptive SD (not CI). Recall at FPR <=1% uses distinct observed-score thresholds plus
+predict-none, whole score ties, no interpolation, and integer constraint 100*FP <= N_negative;
+maximize recall, then lower FPR/higher threshold. Both classes and at least 100 negatives
+are required for this diagnostic; otherwise report support/reason and NOT_REPORTED.
+This specifies calculation, not a serving threshold or new selection metric.
 """)
     md("""
-## 13. Decisions proposed for feature engineering and later evaluation
+## 13. Approved base-feature contract and deferred experiment details
 
-| Topic | Evidence and recommended direction (PROPOSED) | Alternative / limitation |
+| Topic | Approved A8 contract or explicitly deferred direction | Rationale / limitation |
 |---|---|---|
-| Input schema | Require the 24 named stream columns at dataset level; `label` only for labelled training; allow header reorder. Record-level field corruption can recover. | Optional column omission would need an explicit revised schema, not silent imputation of a wrong dataset. |
+| Input schema | Require exactly 24 stream/25 training named columns; `label` only in train; allow header reorder; reject missing/duplicate/unexpected names. Record-level field corruption can recover. | Optional column omission would need an explicit revised schema, not silent imputation of a wrong dataset. |
 | Provenance | Structured group plus four raw groups; per-feature type/order/nullability/meaning and dependency groups. IDs/target/operational metadata excluded. | Interactions need multi-source provenance so ablation removes every dependent feature. |
-| Sensor features | Sensor count/presence and separate per-sensor mean/var/n, with explicit absent/stat-missing/invalid handling. | Presence/count only is smaller but discards nested information; cross-sensor mean/variance sums have no unit justification. |
-| Temporal features | UTC hour/weekday cyclic candidates; retain structured hour provenance separately. | One-hot is an alternative; no overwrite, local-time assumption, mismatch/spoofing feature or absolute date trend is justified yet. |
-| Permissions | Normalized set, multi-hot/count, stable unseen token handling. | Count-only loses token identity; semantic groupings lack external evidence. Blank-vs-empty semantics remain unresolved. |
-| UA | Anchored normalization, version components, unknown fallback; OS/channel consistency side-channel. | Duplicating parsed OS/channel adds redundant predictors. Version may memorize account context; raw format has no established predictive role. |
+| Sensor features | 33 slots: recognized-key count, eight presence flags and 24 separate mean/var/n values; partial recovery in valid JSON; unknown keys excluded from count/schema. | Presence/count only is smaller but discards nested information; cross-sensor mean/variance sums have no unit justification. |
+| Temporal features | Four approved UTC sin/cos slots, periods 24/7, Monday=0; retain structured hour separately. | One-hot is an alternative; no overwrite, local-time assumption, mismatch/spoofing feature or absolute date trend is justified yet. |
+| Permissions | Ten known-token flags plus distinct count of all valid known/unknown tokens; blank is missing; unknown-only inputs not independently eligible. | Count-only loses token identity; semantic groupings lack external evidence. Blank-vs-empty semantics remain unresolved. |
+| UA | Three version slots; verified formats; unknown -> missing; OS/channel validation metadata only, no cross-source fill/overwrite. | Duplicating parsed OS/channel adds redundant predictors. Version may memorize account context; raw format has no established predictive role. |
 | Missing/malformed | Finite zero remains zero. Ordinary blanks, absence, unknown and malformed are separate parser states; indicators require explicit predictive schema. | Broad zero fill conflates valid zero; extra flags unobserved in training have no learned recovery benefit. |
-| Eligibility | Before imputation require nonempty usable identity and at least one valid substantive canonical predictor; indicators/metadata alone do not establish eligibility. All supplied anomalies retain other usable groups. | Rejecting every damaged record loses recoverable data; an arbitrary missing-percent threshold lacks evidence. Exact usable-feature rules still require approval. |
-| Preprocessing | Train-fold-only median+explicit missing/unknown handling and scaling for LR/MLP; one-hot categories; HGB native numeric missing handling can be reviewed; RF compatible imputation. Stable all-missing dimensions. | A universal encoded matrix is simpler but may hide model-specific strengths. No fitted transform or full-data supervised feature selection is performed here. |
+| Eligibility | Before imputation require nonempty usable identity and at least one valid substantive canonical predictor; indicators/metadata alone do not establish eligibility. All supplied anomalies retain other usable groups. | Rejecting every damaged record loses recoverable data; an arbitrary missing-percent threshold lacks evidence. Eligibility must inspect source states: unknown-only counts/zeros and connection unknown alone do not qualify. |
+| Preprocessing | Model-specific training-fold-only preprocessing directions approved; exact imputation, indicators, encoding/scaling and estimator settings DEFERRED. LR/MLP appropriate scaling, RF no unnecessary scaling, HGB preferably native numeric missing handling; stable all-missing dimensions. | A universal encoded matrix is simpler but may hide model-specific strengths. No fitted transform or full-data supervised feature selection is performed here. |
 | Synthetic sampling | I04 remains conditional: integer counts, binary presence/count links, per-sensor absence/stat constraints and categorical/version semantics make unconstrained interpolation unsafe. | ROS/RUS do not invent impossible numeric combinations; SMOTENC still interpolates continuous-coded counts. No arbitrary rounding/repair or formula/ratio selected. |
 | Account-aware weighting | Consider only after ordinary weighting and train-only weight-extreme/objective analysis. | May reduce domination while amplifying sparse/noisy accounts; it cannot create more independent positive accounts. |
-| Evaluation | S03 proposed for primary unseen-account CV, original validation distribution, per-fold metrics and concentration caveats. | Grouped holdout/4-6 folds are feasible alternatives; no untouched external test or future-time claim. |
+| Evaluation | S03 approved/frozen for primary unseen-account CV, original validation distribution, per-fold metrics and concentration caveats. | Grouped holdout/4-6 folds are feasible alternatives; no untouched external test or future-time claim. |
+
+The authoritative design is [feature contract v1](../docs/feature_contract.md) and
+[69-slot schema](../configs/feature_schema.v1.json). Additional predictive indicators, exact
+imputation/encoders/scalers/estimator settings, sampling ratios/formulas and inner-validation
+mechanics remain deferred until Phase 2 or before dependent Phase 3 runs. No production
+extractor or fitted preprocessing was implemented in Phase 1.
 
 ## 14. Limits and next gate
 
 Verified facts, descriptive associations and feature hypotheses are separate. Dataset semantics
-remain incomplete: sensor physical units, structured-hour generation, permission blank meaning,
+remain incomplete: sensor physical units, structured-hour generation, business meaning of permission blanks (represented as missing by the approved contract),
 version lifecycle and the cause of train-stream composition differences. No causal interpretation
 or feature contribution is established by this EDA. Label-driven development may influence
 design; learned selection/transforms must remain inside training folds and the later report
 must disclose development/selection limitations.
 
 Eight supplied error cases establish recovery test patterns, not successful production recovery.
-T01 audit evidence is complete; T02/E08 feasibility is executed but their protocol-approval/freeze
-gate remains pending. Feature tests, masked robustness, model evaluation, artifact creation and
-stream replay have not been run in Phase 1. The next action is independent review and user
-approval of the evaluation protocol and detailed feature/eligibility/preprocessing directions.
-Phase 1 is **IN PROGRESS — review package ready, not VERIFIED**; Phase 2 is not started.
+T01 evidence is retained; A8 approves D01/D02/D03 directions, and T02/E08 frozen-partition
+invariants have actual verification evidence. Production feature tests, masked robustness,
+model evaluation, artifact creation and stream replay remain NOT RUN. The inverse-Simpson
+positive-account concentration descriptor is not a statistical effective sample size.
+Descriptive input differences do not establish concept drift, label shift or hidden-stream
+classification performance. Publication checks are scoped reviews, not comprehensive privacy
+certification. Final phase-closure status and remaining deferrals are recorded in the review
+and handoff; **Phase 2 execution is not authorized**. H01-H04 remain unverified, subgroup
+diagnostics and F06 remain proposals requiring review/approval before execution.
 """)
     notebook=nbf.v4.new_notebook(cells=cells,metadata={"kernelspec":{"display_name":"Python 3", "language":"python", "name":"python3"}})
     return notebook

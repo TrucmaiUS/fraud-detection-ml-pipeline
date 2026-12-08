@@ -14,7 +14,7 @@ ANALYSIS_RUN = docker run --rm --platform linux/amd64 \
 	-e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MPLCONFIGDIR=/tmp/mpl \
 	"$(EXPERIMENT_IMAGE)"
 
-.PHONY: help build dev-build run prepare-analysis audit splits charts notebooks analysis-check
+.PHONY: help build dev-build run prepare-analysis audit splits charts notebooks analysis-check freeze-splits verify-splits closure-check
 
 help:
 	@printf '%s\n' \
@@ -23,6 +23,9 @@ help:
 	  'make dev-build  Build the Linux amd64 experiment dependency environment.' \
 	  'make audit      Raw-first integrity audit and structured/raw-feature EDA.' \
 	  'make splits     S01-S08 candidate split compositions; no freeze.' \
+	  'make freeze-splits  Freeze the approved S03 assignments privately.' \
+	  'make verify-splits  Verify existing frozen assignments without regeneration.' \
+	  'make closure-check  Check A8 source identity, declarative schema and saved partitions.' \
 	  'make charts     Aggregate visualizations after audit and splits.' \
 	  'make notebooks  Execute aggregate-only EDA notebook in a fresh kernel.' \
 	  'make analysis-check  Synthetic analytical tests and publication checks.' \
@@ -46,6 +49,16 @@ audit: prepare-analysis
 splits: prepare-analysis
 	$(ANALYSIS_RUN) python -m analysis.splits --train /data/sessions_train.csv --private-dir /private
 
+freeze-splits: prepare-analysis
+	$(ANALYSIS_RUN) python -m analysis.freeze --train /data/sessions_train.csv --private-dir /private
+
+verify-splits: prepare-analysis
+	$(ANALYSIS_RUN) python -m analysis.freeze --train /data/sessions_train.csv --private-dir /private --verify-only
+
+closure-check: prepare-analysis
+	$(ANALYSIS_RUN) python -m analysis.closure --data-dir /data --private-dir /private
+	$(ANALYSIS_RUN) python -m pytest -q -p no:cacheprovider tests
+
 charts: prepare-analysis
 	$(ANALYSIS_RUN) python -m analysis.charts
 
@@ -54,7 +67,7 @@ notebooks: prepare-analysis
 
 analysis-check: prepare-analysis
 	$(ANALYSIS_RUN) python -m pytest -q -p no:cacheprovider tests
-	$(ANALYSIS_RUN) python -m analysis.publication --source-dir /data
+	$(ANALYSIS_RUN) python -m analysis.publication --source-dir /data --notebook 01_data_audit_and_eda.ipynb
 
 run:
 	@test -f "$(MODEL_DIR)/model.joblib" || { printf 'Missing serving artifact: %s/model.joblib. Automatic training is disabled.\n' "$(MODEL_DIR)" >&2; exit 1; }

@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "status": "APPROVED_A8",
+  "protocol": "S03",
+  "splitter": "StratifiedGroupKFold",
+  "n_splits": 3,
+  "shuffle": true,
+  "random_state": 42,
+  "group_column": "account_id",
+  "target_column": "label",
+  "sklearn_version": "1.8.0",
+  "python_version": "3.12.16",
+  "source_sha256": "2cb1b464d706010b75d61e134142b4140bd9797a2f221c13231a9257a070d853",
+  "source_order": "Original CSV logical record order; header excluded; never sort source rows",
+  "assignment_index": "Zero-based source row position; operational record_index is position + 1",
+  "fold_numbering": "1-based",
+  "expected_validation_sessions": [5138, 5074, 5156],
+  "expected_validation_positives": [213, 218, 215],
+  "expected_validation_accounts": [47, 46, 47],
+  "expected_validation_positive_accounts": [11, 19, 24],
+  "primary_metric": "sklearn.metrics.average_precision_score",
+  "secondary_metric": "sklearn.metrics.roc_auc_score",
+  "diagnostic": {
+    "name": "empirical_recall_at_fpr_le_0.01",
+    "positive_label": 1,
+    "classification_rule": "score >= threshold",
+    "threshold_candidates": "All distinct observed held-out scores plus +infinity (predict none)",
+    "ties": "Equal scores move together; no interpolation, splitting ties or randomized decisions",
+    "feasibility": "Both classes and at least 100 negatives; otherwise NOT_REPORTED with support/reason",
+    "fpr_constraint": "100 * false_positives <= negative_count; use integer arithmetic",
+    "selection": "Maximum empirical recall among feasible candidates; then lowest FPR; then highest threshold",
+    "interpretation": "Descriptive diagnostic only; not a serving threshold, SLA or new primary selection metric"
+  },
+  "aggregation": {
+    "fold_mean": "Unweighted arithmetic mean over all 3 folds",
+    "descriptive_sd": "Sample standard deviation with ddof=1; not a confidence interval",
+    "failed_or_unavailable_fold": "No silent omission; aggregate is NOT_REPORTED unless all 3 values exist and are finite",
+    "support": "Report positives, negatives, accounts, positive-containing accounts and empirical FPR resolution 1/N_negative"
+  },
+  "integrity": [
+    "All subsequent model, imbalance and approved ablation comparisons must load the same private frozen assignments",
+    "Verify training source SHA, original row order, configuration and assignment fingerprints before use",
+    "Never regenerate or change partitions using predictive metrics",
+    "Learned transforms, weighting and resampling use training rows only; validation distribution remains unchanged",
+    "No outer-fold early stopping or hidden row-random inner validation violating group integrity",
+    "Label-aware EDA and model selection make this development CV, not an untouched independent test",
+    "Positive concentration and unequal positive-account diversity limit unseen-account claims; no future-time or hidden-stream claim"
+  ]
+}
