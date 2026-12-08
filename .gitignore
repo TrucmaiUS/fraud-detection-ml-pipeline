@@ -1,0 +1,52 @@
+# Supplied/private inputs and working documents must stay local.
+/data/
+sessions_train.csv
+stream_sessions.csv
+/original-assignment/
+/internal-docs/
+AGENTS.md
+*prompt*
+
+# Local environments, caches and build products.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+*.egg-info/
+build/
+dist/
+.local/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Outputs, raw predictions, experiment logs and intermediate models.
+/outputs/
+/runs/
+/logs/
+/predictions/
+/intermediate-artifacts/
+*.log
+*.csv
+*.tsv
+*.parquet
+*.jsonl
+*.joblib
+*.pkl
+*.pickle
+!/artifacts/model.joblib
+# Add reviewed exceptions explicitly for safe aggregate tabular reports.
+
+# Credentials and local configuration.
+.env
+.env.*
+*.pem
+*.key
+credentials*
+secrets*

@@ -1,0 +1,6 @@
+# Allow only reviewed build inputs; data/models are runtime mounts.
+**
+!Dockerfile
+!requirements/
+!requirements/*.txt
+# Source will be explicitly allowed when actual implementation exists.
