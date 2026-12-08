@@ -72,7 +72,8 @@ make analysis-check
 `audit` reads original string representations before any NA/type coercion, then writes
 aggregate `reports/phase1/audit.json`. `splits` writes 23 candidate fold/holdout compositions
 to `reports/phase1/splits.json`; it does not approve or freeze an evaluation protocol.
-`charts` creates eight aggregate figures. `notebooks` generates and executes the
+`charts` creates nine aggregate figures, including the feature association/account-dependence
+overview. `notebooks` generates and executes the
 [research notebook](notebooks/01_data_audit_and_eda.ipynb) in a fresh Jupyter kernel using
 those aggregate results; edit its narrative source in `analysis/notebook.py`.
 `analysis-check` runs synthetic analytical tests and scans reports/notebook outputs and

@@ -4,6 +4,26 @@ import pandas as pd
 
 from analysis.common import NUMERIC
 
+FEATURE_HIGHLIGHT_FIELDS = (
+    "sensor_consistency", "handshake_ms", "retry_count", "step_ratio", "ua_major",
+    "permission_count", "sensor_count", "noise_a", "process_count",
+)
+
+
+def feature_highlights(audit):
+    """An illustrative descriptive subset, not predictive feature selection."""
+    measures = {
+        "Spearman rho (all train)": "session_spearman_with_label",
+        "Spearman rho (outside top-six positive accounts)": "session_spearman_excluding_top6_positive_accounts",
+        "Between-account variance share": "between_account_variance_fraction",
+        "Within-account Pearson r": "within_account_pearson_with_label",
+    }
+    return pd.DataFrame([
+        {"Feature": name, **{title: audit["train"]["dependence"][name][key]
+                             for title, key in measures.items()}}
+        for name in FEATURE_HIGHLIGHT_FIELDS
+    ]).set_index("Feature")
+
 
 def integrity_table(audit):
     return pd.DataFrame({name: {key: audit["integrity"][name][key] for key in

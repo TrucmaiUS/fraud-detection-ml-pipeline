@@ -113,7 +113,8 @@ See the repository [README](../../README.md#reproduce-the-data-research) for exa
 input provisioning and private evidence paths. Main logic runs without notebook execution
 order. The notebook consumes only aggregates and was executed with a fresh kernel under
 Linux x86-64/Python 3.12.16. Experiment-only Jupyter/Matplotlib additions preserve the
-approved core pins and do not enter serving. Eight PNG charts were visually inspected.
+approved core pins and do not enter serving. Nine PNG charts were visually inspected,
+including the requested feature association/account-dependence summary in notebook section 11.
 
 - T01: PASS — independent source/hash/schema/count/raw-quality evidence and unchanged inputs.
 - T02: feasibility invariants executed; final protocol approval and assignment freeze pending.

@@ -307,7 +307,43 @@ display(pd.DataFrame({name:{k:audit['integrity'][name][k] for k in ('timestamp_s
 """)
     md("![Train-stream comparisons](../reports/phase1/figures/train_stream.png)")
     md("""
-## 11. Which split is feasible for unseen accounts?
+## 11. Notable features: label association and account dependence
+
+This summary separates two descriptive questions: how a feature is marginally associated
+with the label, and how much of its observed variation lies between accounts. The nine
+fields below mirror the requested overview; they are an illustrative subset, not an
+exhaustive ranking or a selected predictor list. Values come from the existing training
+EDA aggregates, without new model fitting or stream-based selection.
+
+![Label association and account dependence](../reports/phase1/figures/feature_highlights.png)
+
+Positive Spearman rho means higher values tend to accompany label 1; negative rho means
+higher values tend to accompany label 0. This is **not model feature importance**, evidence
+of incremental predictive contribution, or a causal interpretation.
+""")
+    code("""
+from analysis.tables import feature_highlights
+display(feature_highlights(audit).round(4))
+""")
+    md("""
+Within this subset, `sensor_consistency` and `handshake_ms` have the largest absolute
+marginal rank associations. Their values describe the supplied training population;
+they do not establish generalization to unseen accounts.
+
+`ua_major` is constant within each training account, so its between-account variance
+share is 100% and its within-account correlation is undefined. `noise_a` and
+`process_count` also have large between-account shares (about 93.8% and 89.2%). In
+contrast, sensor and permission counts have only about 2.0% and 2.3% between-account
+variance, although this does not establish independence or predictive usefulness.
+
+The table includes marginal rho after excluding the six positive-heavy accounts and a
+separately labelled within-account **Pearson** correlation. These are different diagnostic
+views, not directly interchangeable measures. Only 63 positives remain outside the six
+accounts, so the sensitivity comparison is neither a replacement evaluation nor a
+feature-removal rule. Keep fold-safe grouped validation and the approved review gates.
+""")
+    md("""
+## 12. Which split is feasible for unseen accounts?
 
 Policies were fixed before predictive metrics: seed 42, 20% holdout, shuffled SGKF with
 3/4/5/6 folds. The temporal cutoff is the 80th-percentile timestamp order statistic;
@@ -347,7 +383,7 @@ user review must select the protocol, then a later authorized step freezes assig
 with the source/config/runtime fingerprint for every model, imbalance and ablation run.
 """)
     md("""
-## 12. Decisions proposed for feature engineering and later evaluation
+## 13. Decisions proposed for feature engineering and later evaluation
 
 | Topic | Evidence and recommended direction (PROPOSED) | Alternative / limitation |
 |---|---|---|
@@ -364,7 +400,7 @@ with the source/config/runtime fingerprint for every model, imbalance and ablati
 | Account-aware weighting | Consider only after ordinary weighting and train-only weight-extreme/objective analysis. | May reduce domination while amplifying sparse/noisy accounts; it cannot create more independent positive accounts. |
 | Evaluation | S03 proposed for primary unseen-account CV, original validation distribution, per-fold metrics and concentration caveats. | Grouped holdout/4-6 folds are feasible alternatives; no untouched external test or future-time claim. |
 
-## 13. Limits and next gate
+## 14. Limits and next gate
 
 Verified facts, descriptive associations and feature hypotheses are separate. Dataset semantics
 remain incomplete: sensor physical units, structured-hour generation, permission blank meaning,

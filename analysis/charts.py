@@ -11,12 +11,53 @@ import numpy as np
 import pandas as pd
 
 from analysis.common import NUMERIC
+from analysis.tables import feature_highlights
 
 COLORS = ["#247a94", "#c55b35"]
 UNITS = {"handshake_ms":"Milliseconds", "scan_duration_ms":"Milliseconds", "session_duration_s":"Seconds",
          "retry_count":"Count", "visible_network_count":"Count", "process_count":"Count", "hour_of_day":"Hour",
          "sensor_consistency":"Consistency (unspecified scale)", "battery_level":"Battery level (source scale)",
          "storage_free_ratio":"Ratio", "ram_used_ratio":"Ratio", "step_ratio":"Ratio"}
+
+
+def feature_highlights_chart(audit, destination):
+    """Show label association separately from account dependence using aggregates."""
+    table = feature_highlights(audit)
+    y = np.arange(len(table))
+    rho = table["Spearman rho (all train)"].to_numpy()
+    between = table["Between-account variance share"].to_numpy()
+    with plt.rc_context({"font.size": 10, "axes.titlesize": 12, "axes.spines.top": False,
+                         "axes.spines.right": False, "figure.facecolor": "white"}):
+        fig, axes = plt.subplots(1, 2, figsize=(13, 6.5), sharey=True,
+                                 gridspec_kw={"width_ratios": [1.3, 1]})
+        axes[0].barh(y, rho, color=["#638ca3" if v < 0 else "#bf6b36" for v in rho], height=.58)
+        axes[0].set_yticks(y, table.index)
+        axes[0].invert_yaxis()
+        bound = max(.1, np.ceil(np.abs(rho).max()*10)/10)
+        axes[0].set(xlim=(-bound, bound), title="Marginal association with label",
+                    xlabel="Training Spearman correlation (rho)")
+        axes[0].axvline(0, color="#777777", linewidth=1)
+        axes[0].set_axisbelow(True)
+        axes[0].grid(axis="x", color="#e5e5e5")
+        for pos, value in zip(y, rho):
+            axes[0].text(value+(.012 if value>=0 else -.012), pos, f"{value:+.3f}",
+                         va="center", ha="left" if value>=0 else "right", fontsize=9)
+        axes[1].barh(y, between, color="#638ca3", height=.58)
+        axes[1].set(xlim=(0, 1.15), title="Account dependence",
+                    xlabel="Between-account share of observed variance")
+        axes[1].tick_params(axis="y", left=False)
+        axes[1].set_axisbelow(True)
+        axes[1].grid(axis="x", color="#e5e5e5")
+        for pos, value in zip(y, between):
+            axes[1].text(value+.015, pos, f"{value:.1%}", va="center", fontsize=9)
+        fig.suptitle("Notable features: two separate descriptive views", fontsize=14)
+        fig.text(.02, .025,
+                 "Positive rho: higher values tend to accompany label 1; negative rho: label 0.\n"
+                 "Illustrative subset, not model feature importance, a causal claim or a feature-selection rule.",
+                 fontsize=9, color="#555555")
+        fig.subplots_adjust(left=.19, right=.98, top=.87, bottom=.16, wspace=.22)
+        fig.savefig(destination, dpi=150, bbox_inches="tight", metadata={"Software": "Matplotlib"})
+        plt.close(fig)
 
 
 def charts(directory):
@@ -144,6 +185,7 @@ def charts(directory):
     axes[1].set_xticks(x,[f'{r["split"]}/{r["fold"]}' for r in selected],rotation=50,ha="right")
     axes[1].set(title="Heavy positive accounts in validation",ylabel="Account count",yticks=range(7))
     save(fig,"split_composition")
+    feature_highlights_chart(audit, output/"feature_highlights.png")
     print("Aggregate figures:", len(list(output.glob("*.png"))))
 
 
