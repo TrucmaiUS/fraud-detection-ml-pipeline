@@ -161,6 +161,27 @@ per-dataset identity checks. `canonical_frame` supplies stable order and dtypes.
 Eligibility and feature-stage quality are checked before preprocessing; scores and final
 `clean`/`recovered` terminal statuses require the later classifier and streaming runtime.
 
+### Read the executed feature walkthrough
+
+The [feature engineering and preprocessing notebook](notebooks/02_feature_engineering_and_preprocessing.ipynb)
+walks through all 69 base slots, concrete parsing/recovery examples, eligibility, fitted
+preprocessing, before/after matrices and fold isolation. It includes executed tables and
+nine explanatory figures. All row-level examples are synthetic; supplied-data findings
+come from accepted public aggregate evidence. No classifier is trained.
+
+To regenerate it from a fresh Jupyter kernel using the pinned experiment environment:
+
+```sh
+make dev-build       # Only if the approved experiment image is not already available.
+make feature-notebook
+```
+
+Run from the repository root with the Docker/GNU Make prerequisites above. No supplied CSVs,
+private frozen assignments, browser or Jupyter server are needed for this target. Generation
+and narrative source is `analysis/feature_notebook.py`; production modules and accepted
+reports are reused without rerunning full Phase 1/2 verification. Every output is saved in
+the notebook. Internal translated learning notebooks remain local and Git ignored.
+
 ## Design direction
 
 The intended architecture is a single process with one CSV replay producer, one

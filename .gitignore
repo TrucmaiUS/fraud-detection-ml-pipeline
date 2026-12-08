@@ -29,6 +29,7 @@ Thumbs.db
 
 # Outputs, raw predictions, experiment logs and intermediate models.
 /notebooks/01_data_audit_and_eda_VI.ipynb
+/notebooks/02_feature_engineering_and_preprocessing_VI.ipynb
 /outputs/
 /runs/
 /logs/

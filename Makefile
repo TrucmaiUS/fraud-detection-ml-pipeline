@@ -19,7 +19,7 @@ ANALYSIS_RUN = docker run --rm --platform linux/amd64 \
 	-e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MPLCONFIGDIR=/tmp/mpl \
 	"$(EXPERIMENT_IMAGE)"
 
-.PHONY: help build dev-build run prepare-analysis audit splits charts notebooks analysis-check freeze-splits verify-splits closure-check feature-test feature-verify
+.PHONY: help build dev-build run prepare-analysis audit splits charts notebooks analysis-check freeze-splits verify-splits closure-check feature-test feature-verify feature-notebook
 
 help:
 	@printf '%s\n' \
@@ -36,6 +36,7 @@ help:
 	  'make analysis-check  Synthetic analytical tests and publication checks.' \
 	  'make feature-test  Independent synthetic production feature/preprocessing tests; no private data.' \
 	  'make feature-verify  Read-only actual extraction and frozen-fold preprocessing checks; no classifier fit.' \
+	  'make feature-notebook  Fresh-kernel feature walkthrough using synthetic rows and accepted aggregates only.' \
 	  'make run        Unavailable until the serving application is implemented.' \
 	  'Overrides: SERVING_IMAGE, EXPERIMENT_IMAGE, MODEL_DIR, INPUT_DIR, PRIVATE_DIR, FEATURE_PRIVATE_DIR.'
 
@@ -82,6 +83,14 @@ run:
 
 feature-test:
 	$(FEATURE_TEST_RUN) python -m pytest -q -p no:cacheprovider tests/test_features.py tests/test_preprocessing.py
+
+feature-notebook:
+	@mkdir -p notebooks
+	docker run --rm --platform linux/amd64 \
+	  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
+	  --mount "type=bind,source=$(CURDIR)/notebooks,target=/app/notebooks" \
+	  -e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
+	  -e MPLCONFIGDIR=/tmp/mpl "$(EXPERIMENT_IMAGE)" python -m analysis.feature_notebook
 
 feature-verify: prepare-analysis
 	@mkdir -p reports/phase2 "$(FEATURE_PRIVATE_DIR)"
