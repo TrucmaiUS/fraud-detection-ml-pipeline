@@ -341,6 +341,66 @@ separately labelled within-account **Pearson** correlation. These are different 
 views, not directly interchangeable measures. Only 63 positives remain outside the six
 accounts, so the sensitivity comparison is neither a replacement evaluation nor a
 feature-removal rule. Keep fold-safe grouped validation and the approved review gates.
+
+### Four provisional groups for further research
+
+These nine features can provisionally be organized into four groups. The descriptions
+are relative to this illustrative subset, not formal correlation/dependence thresholds
+or an approved feature-selection rule. Account dependence here means the between-account
+share of observed variance, not the probability that a feature leaks account identity.
+
+#### Group 1 — Notable association, lower account dependence
+
+| Feature | Spearman rho | Between-account variance share |
+|---|---:|---:|
+| `retry_count` | +0.262 | 19.2% |
+| `step_ratio` | +0.228 | 23.4% |
+
+This group is of particular research interest. Both features have a notable marginal
+association with the label, while most observed variation remains within accounts at
+the session level. They are candidates for studying whether session-level behavior can
+help detect spoofing-related suspicious activity and generalize to new accounts.
+Neither capability is established before training and group-aware evaluation; the
+confirmed suspicious label does not by itself identify spoofing as its cause.
+
+#### Group 2 — Notable association, higher account dependence
+
+| Feature | Spearman rho | Between-account variance share |
+|---|---:|---:|
+| `sensor_consistency` | -0.324 | 83.3% |
+| `handshake_ms` | +0.304 | 58.5% |
+
+These features may be useful, but require caution. Low sensor consistency could reflect
+spoofing-related behavior; alternatively, some accounts may generally have low sensor
+consistency and also contain many positive sessions. Whole-dataset correlation does
+not distinguish these explanations, establish a spoofing mechanism or prove predictive
+contribution on unseen accounts.
+
+#### Group 3 — Weaker association, very high account dependence
+
+| Feature | Spearman rho | Between-account variance share |
+|---|---:|---:|
+| `ua_major` | +0.148 | 100.0% |
+| `noise_a` | +0.098 | 93.8% |
+| `process_count` | +0.077 | 89.2% |
+
+This group warrants checking the risk of account-specific shortcuts. In particular,
+`noise_a` has clear account-level structure despite its name. It should be assumed
+neither to be independent random noise nor to be predictively useful. High account
+dependence is a diagnostic concern, not proof that a fitted model takes a shortcut.
+
+#### Group 4 — Weaker association, lower account dependence
+
+| Feature | Spearman rho | Between-account variance share |
+|---|---:|---:|
+| `permission_count` | +0.109 | 2.3% |
+| `sensor_count` | -0.105 | 2.0% |
+
+These individual features do not show strong marginal rank correlation, but could
+provide complementary information alongside other features. Low correlation does not
+imply uselessness: nonlinear relationships and feature interactions are possible.
+Their existence and contribution remain hypotheses for fold-safe evaluation, not
+findings established by this grouping. No feature is selected or removed here.
 """)
     md("""
 ## 12. Which split is feasible for unseen accounts?
