@@ -1,0 +1,108 @@
+{
+  "status": "PASS",
+  "rows": [
+    {
+      "configuration": "M02-I00",
+      "fold": 1,
+      "records": 64,
+      "status": "PASS",
+      "maximum_absolute_batch_single_difference": 1.942890293094024e-16
+    },
+    {
+      "configuration": "M02-I00",
+      "fold": 2,
+      "records": 64,
+      "status": "PASS",
+      "maximum_absolute_batch_single_difference": 8.881784197001252e-16
+    },
+    {
+      "configuration": "M02-I00",
+      "fold": 3,
+      "records": 64,
+      "status": "PASS",
+      "maximum_absolute_batch_single_difference": 3.3306690738754696e-16
+    },
+    {
+      "configuration": "M04-I00",
+      "fold": 1,
+      "records": 64,
+      "status": "PASS",
+      "maximum_absolute_batch_single_difference": 0.0
+    },
+    {
+      "configuration": "M04-I00",
+      "fold": 2,
+      "records": 64,
+      "status": "PASS",
+      "maximum_absolute_batch_single_difference": 0.0
+    },
+    {
+      "configuration": "M04-I00",
+      "fold": 3,
+      "records": 64,
+      "status": "PASS",
+      "maximum_absolute_batch_single_difference": 0.0
+    },
+    {
+      "configuration": "M08-I00",
+      "fold": 1,
+      "records": 64,
+      "status": "PASS",
+      "maximum_absolute_batch_single_difference": 7.771561172376096e-16
+    },
+    {
+      "configuration": "M08-I00",
+      "fold": 2,
+      "records": 64,
+      "status": "PASS",
+      "maximum_absolute_batch_single_difference": 1.6653345369377348e-15
+    },
+    {
+      "configuration": "M08-I00",
+      "fold": 3,
+      "records": 64,
+      "status": "PASS",
+      "maximum_absolute_batch_single_difference": 8.881784197001252e-16
+    },
+    {
+      "configuration": "M02-I02",
+      "fold": 1,
+      "records": 64,
+      "status": "PASS",
+      "maximum_absolute_batch_single_difference": 3.885780586188048e-16
+    },
+    {
+      "configuration": "M02-I02",
+      "fold": 2,
+      "records": 64,
+      "status": "PASS",
+      "maximum_absolute_batch_single_difference": 2.220446049250313e-16
+    },
+    {
+      "configuration": "M02-I02",
+      "fold": 3,
+      "records": 64,
+      "status": "PASS",
+      "maximum_absolute_batch_single_difference": 3.3306690738754696e-16
+    }
+  ],
+  "total_records": 768,
+  "runtime": {
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.6.0",
+    "python-dateutil": "4.0.0",
+    "tzdata": "2026.6",
+    "threadpoolctl": "3.8.0",
+    "cloudpickle": "3.1.3"
+  },
+  "python": "3.12.16",
+  "system": "Linux",
+  "machine": "x86_64",
+  "serving_requirements_sha256": "f91918b1ff1adf3232b78856e1ce2920cade922ed5570217f0b639454a5d7cee",
+  "experiment_test_plot_dependencies_absent": true,
+  "training_orchestration_not_imported": true,
+  "limits": "Intermediate fold bundles only; no final-artifact T08 or streaming/SLA claim"
+}

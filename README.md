@@ -1,12 +1,14 @@
 # Fraud Detection ML Streaming Pipeline
 
-**Status: Phase 3 Stage A screening completed; remaining Phase 3 work awaits review.**
-All 15 fixed I00/F01 fits on frozen S03 folds passed, with no warnings. The shared
-production path retains the approved 69-slot contract and A9 preprocessing. Per-fold
-predictive results and limits are in the [Stage A review](reports/phase3/stage_a/review.md).
-There is no selected final model, committed final artifact or streaming runtime yet.
-Evaluation assignments are frozen privately; public evidence contains aggregates and fingerprints only.
-This is not a runnable submission yet.
+**Status: Phase 3 B–E review package completed; final model approval/refit remains pending.**
+All 48 new bounded imbalance/ablation fits passed, with no convergence warnings.
+Frozen-fold subgroup diagnostics, raw-input recovery stress and intermediate serving
+checks are in the [B–E review](reports/phase3/continuation/review.md). The
+[Stage A comparison](reports/phase3/stage_a/review.md) is retained unchanged.
+The shared production path retains the approved 69-slot contract and A9 preprocessing.
+LR I00/F01 is recommended for review; there is no approved final model, committed
+final artifact or streaming runtime yet. Public evidence contains aggregates and
+fingerprints only. This is not a runnable streaming submission yet.
 
 ## How to run
 
@@ -25,8 +27,9 @@ make help
 
 `make help` lists the available targets and the incomplete application status.
 `make build` and `make dev-build` define the serving and experiment image builds;
-the experiment image has been built and used for the analysis below; the actual serving
-application and dependency closure remain unverified. Both images currently
+the experiment image has been used for the analysis below; the serving image has verified
+intermediate fold-bundle inference compatibility. Final-artifact closure and the streaming
+application remain pending. Both images currently
 default to printing the Python version, not running inference.
 
 `make run` deliberately fails while the artifact/application is absent. It never
@@ -233,9 +236,11 @@ Stage B-E, final refit/artifact and streaming are separate gates.
 
 The accepted run produced 15/15 PASS fits and 41/41 new synthetic experiment tests.
 LR had the highest AP on all three folds (mean 0.894352, descriptive sample SD 0.062468).
-LR + HGB are proposed representatives for later imbalance experiments; that recommendation
-does not select a final model or authorize the next stage. The aggregate report gives
-all candidates/folds, convergence, exact metrics, CPU/timing conditions and limitations.
+LR + HGB completed the bounded imbalance and ablation studies. The [B–E review](reports/phase3/continuation/review.md)
+adds paired per-fold comparisons, fixed account-concentration diagnostics, same-fitted
+raw-corruption stress, and actual intermediate serving/serialization evidence.
+[Reproduction instructions](docs/phase3_continuation.md) distinguish private actual-data
+prerequisites from `make continuation-test`, which needs synthetic inputs only.
 
 The shared feature pipeline extracts UTC cycles, sensor coverage and measurements,
 permission sets/counts and UA version components, alongside all structured fields.
@@ -244,15 +249,16 @@ and future information are excluded from predictive features.
 
 The candidate pool is Logistic Regression, Random Forest, HistGradientBoosting and a
 lightweight MLP, with a Dummy reference. Controlled, fixed-configuration experiments
-will examine original class distribution and targeted compatible imbalance strategies,
-feature-group ablations and masked-input robustness. No hyperparameter search is planned.
+have examined original class distribution and targeted compatible imbalance strategies,
+feature-group ablations and raw-input recovery robustness. No hyperparameter search is planned.
 
 The main evaluation target is unseen accounts. A8 approves S03 SGKF3/shuffle=True/seed42
 under scikit-learn 1.8.0; exact assignments are frozen and verified. Average Precision is primary and
 ROC-AUC secondary; validation samples stay unchanged and learned transforms/resampling
 are confined to training partitions. Model and imbalance selection remain pending.
-Stage A provides development grouped-CV results, with label-aware EDA and model-family
-screening limitations. There is no measured hidden-stream performance or future-time guarantee.
+Stages A–E provide development grouped-CV evidence, with label-aware EDA, repeated model
+comparisons and sparse positive-account support. Outside the dominant six accounts,
+LR I00 mean fold AP is 0.168850; successful recovery does not establish prediction reliability. There is no measured hidden-stream performance or future-time guarantee.
 
 ## Artifact and reproducibility
 
@@ -264,10 +270,10 @@ Only trusted joblib artifacts may be loaded: deserialization can execute arbitra
 and a checksum does not establish authenticity.
 
 The Dockerfile pins the accepted Python base digest. Experiment dependencies are frozen
-separately from the bootstrap serving closure. The latter is provisional: actual custom
-features and the final fitted artifact may require additional already-tested dependencies,
-including pandas. Final dependency closure, artifact round-trip and a fresh checkout run
-remain to be verified. A successful image build alone will not establish reproducibility.
+separately from the serving closure. Actual intermediate bundles require the already-approved
+pandas/dateutil/tzdata/cloudpickle pins, now explicit in serving requirements. Their
+serialization and inference-only compatibility passed. Final dependency closure,
+final-artifact round-trip and a fresh checkout streaming run remain to be verified. A successful image build alone will not establish reproducibility.
 
 ## Repository layout and remaining work
 
@@ -275,22 +281,23 @@ remain to be verified. A successful image build alone will not establish reprodu
 Dockerfile                  Separate serving / experiment environment targets
 Makefile                    Analysis, feature checks, environment builds and explicit run guard
 analysis/                   Shared descriptive audit, EDA, split and notebook tools
-experiments/                Fixed Stage A training, metrics and private evidence orchestration
+experiments/                Bounded A–E training, metrics and private evidence orchestration
 src/fraud_pipeline/          Production schema, validation, extraction and preprocessing
-verification/               Actual-data feature and preprocessing verification command
+verification/               Actual-data feature and intermediate serving verification
 configs/                    Versioned evaluation, feature and preprocessing contracts
 tests/                      Independent synthetic analytical and production feature checks
 notebooks/                  Executed aggregate-only research narrative
 reports/phase1/             Aggregate JSON, figures and review proposals
 reports/phase2/             Safe aggregate feature/preprocessing verification evidence
 reports/phase3/stage_a/     Aggregate Stage A results, effective defaults and review report
-requirements/serving.txt     Provisional serving dependency closure
+reports/phase3/continuation/ Aggregate B–E comparisons and serving evidence
+requirements/serving.txt     Verified intermediate inference dependency closure
 requirements/experiment.txt Tested exact experiment dependency freeze
 requirements/analysis.txt   Experiment-only notebook and plotting pins
 ```
 
-Further predictive experiments, streaming runtime and the approved final artifact remain future
-work behind the review gates. Raw records, private identifiers, raw predictions, internal
+Explicit final model/imbalance approval, final refit/artifact and streaming runtime remain
+future work behind the review gates. Raw records, private identifiers, raw predictions, internal
 logs and intermediate models remain outside the public repository.
 
 Before completion, this README will include verified run commands, measured evaluation

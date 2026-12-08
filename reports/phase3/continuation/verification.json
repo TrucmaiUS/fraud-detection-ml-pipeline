@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "new_fit_predictions_checked": 245888,
+  "fits": 48,
+  "subgroup_evaluations_checked": 99,
+  "corrupted_predictions_checked": 184416,
+  "stress_evaluations": 36,
+  "independent_AP_ROC_ties_integer_FPR_and_score_delta_match": true,
+  "frozen_order_identity_label_account_separation_checksums_match": true,
+  "classifier_execution_calls": 0,
+  "model_refit_calls": 0,
+  "synthetic_tests": {
+    "status": "PASS",
+    "total": 86,
+    "stage_a_regression": 41,
+    "a11": 45,
+    "seconds": 6.74
+  },
+  "serving_image_id": "sha256:4fed1b880cfd743409e338c18aef4af4212e0cf34a1706fcdc0c23df159c81d0",
+  "serving_pip_check": "No broken requirements found",
+  "production_semantics_schema_preprocessing_frozen_partitions_unchanged": true,
+  "final_artifact_and_streaming_tests": "NOT RUN; awaiting explicit final model approval/refit and Phase4 authorization"
+}

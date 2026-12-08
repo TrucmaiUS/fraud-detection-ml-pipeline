@@ -1,0 +1,803 @@
+{
+  "classifier_fits": 0,
+  "distinct_fold_sample_records": 768,
+  "limits": "Intermediate folds on finite selected held-out workload; warm-cache loads. No production SLA, throughput, final artifact or full final T08 claim.",
+  "measured_calls": 2304,
+  "parity_atol": 1e-12,
+  "parity_rtol": 1e-12,
+  "rows": [
+    {
+      "artifact_bytes": 10544,
+      "batch_single_max_absolute_score_difference": 1.942890293094024e-16,
+      "expected_retained_scores_match": true,
+      "fitted_state_unchanged": true,
+      "fold": 1,
+      "load_ms": {
+        "count": 3,
+        "max": 18.796369,
+        "mean": 17.286342,
+        "median": 18.778557,
+        "min": 14.2841,
+        "p95": 18.7945878
+      },
+      "measured_calls": 192,
+      "model_id": "M02",
+      "representative_records": 64,
+      "roundtrip_bytes": 10566,
+      "serialization_ms": 23.923249,
+      "serialization_roundtrip_parity": true,
+      "status": "PASS",
+      "strategy": "I00",
+      "timing_ms": {
+        "canonical_frame_ms": {
+          "count": 192,
+          "max": 80.222003,
+          "mean": 50.181978390625005,
+          "median": 48.570304,
+          "min": 37.447536,
+          "p95": 64.32040274999999
+        },
+        "classifier_score_ms": {
+          "count": 192,
+          "max": 1.845539,
+          "mean": 0.3776830364583334,
+          "median": 0.3345555,
+          "min": 0.205956,
+          "p95": 0.6521736999999996
+        },
+        "end_to_end_ms": {
+          "count": 192,
+          "max": 130.365211,
+          "mean": 85.67830135416666,
+          "median": 84.40160850000001,
+          "min": 65.432677,
+          "p95": 107.78513469999997
+        },
+        "extraction_ms": {
+          "count": 192,
+          "max": 3.492175,
+          "mean": 0.4547290052083333,
+          "median": 0.423095,
+          "min": 0.276019,
+          "p95": 0.6210340999999998
+        },
+        "preprocessing_ms": {
+          "count": 192,
+          "max": 57.116109,
+          "mean": 34.663910921875,
+          "median": 34.1717425,
+          "min": 24.089664,
+          "p95": 43.66861445
+        }
+      },
+      "warmup_calls": 8
+    },
+    {
+      "artifact_bytes": 10564,
+      "batch_single_max_absolute_score_difference": 8.881784197001252e-16,
+      "expected_retained_scores_match": true,
+      "fitted_state_unchanged": true,
+      "fold": 2,
+      "load_ms": {
+        "count": 3,
+        "max": 16.883365,
+        "mean": 16.28965033333333,
+        "median": 16.33646,
+        "min": 15.649126,
+        "p95": 16.8286745
+      },
+      "measured_calls": 192,
+      "model_id": "M02",
+      "representative_records": 64,
+      "roundtrip_bytes": 10585,
+      "serialization_ms": 29.683478,
+      "serialization_roundtrip_parity": true,
+      "status": "PASS",
+      "strategy": "I00",
+      "timing_ms": {
+        "canonical_frame_ms": {
+          "count": 192,
+          "max": 83.286883,
+          "mean": 47.94332058333333,
+          "median": 46.592859000000004,
+          "min": 34.001331,
+          "p95": 61.36457554999996
+        },
+        "classifier_score_ms": {
+          "count": 192,
+          "max": 1.075009,
+          "mean": 0.35017203645833334,
+          "median": 0.326614,
+          "min": 0.189218,
+          "p95": 0.5730637999999995
+        },
+        "end_to_end_ms": {
+          "count": 192,
+          "max": 129.264372,
+          "mean": 82.29173666666667,
+          "median": 80.62501,
+          "min": 60.405309,
+          "p95": 103.2827412
+        },
+        "extraction_ms": {
+          "count": 192,
+          "max": 1.895006,
+          "mean": 0.45098902083333336,
+          "median": 0.4288375,
+          "min": 0.271647,
+          "p95": 0.6375548999999999
+        },
+        "preprocessing_ms": {
+          "count": 192,
+          "max": 67.696397,
+          "mean": 33.54725502604166,
+          "median": 32.9129655,
+          "min": 22.385947,
+          "p95": 43.99229735
+        }
+      },
+      "warmup_calls": 8
+    },
+    {
+      "artifact_bytes": 10574,
+      "batch_single_max_absolute_score_difference": 3.3306690738754696e-16,
+      "expected_retained_scores_match": true,
+      "fitted_state_unchanged": true,
+      "fold": 3,
+      "load_ms": {
+        "count": 3,
+        "max": 18.622758,
+        "mean": 15.933168666666667,
+        "median": 15.198401,
+        "min": 13.978347,
+        "p95": 18.2803223
+      },
+      "measured_calls": 192,
+      "model_id": "M02",
+      "representative_records": 64,
+      "roundtrip_bytes": 10597,
+      "serialization_ms": 32.41057,
+      "serialization_roundtrip_parity": true,
+      "status": "PASS",
+      "strategy": "I00",
+      "timing_ms": {
+        "canonical_frame_ms": {
+          "count": 192,
+          "max": 161.311365,
+          "mean": 49.794053671875,
+          "median": 48.224748000000005,
+          "min": 34.143144,
+          "p95": 61.17731884999999
+        },
+        "classifier_score_ms": {
+          "count": 192,
+          "max": 1.146092,
+          "mean": 0.3568303489583333,
+          "median": 0.325596,
+          "min": 0.194511,
+          "p95": 0.5595303999999999
+        },
+        "end_to_end_ms": {
+          "count": 192,
+          "max": 197.621111,
+          "mean": 85.39704888541667,
+          "median": 85.348096,
+          "min": 61.41946,
+          "p95": 104.51707924999998
+        },
+        "extraction_ms": {
+          "count": 192,
+          "max": 7.778738,
+          "mean": 0.48032640625000006,
+          "median": 0.4177845,
+          "min": 0.27853,
+          "p95": 0.6824716999999999
+        },
+        "preprocessing_ms": {
+          "count": 192,
+          "max": 61.666131,
+          "mean": 34.76583845833333,
+          "median": 34.0586895,
+          "min": 23.687075,
+          "p95": 44.8604399
+        }
+      },
+      "warmup_calls": 8
+    },
+    {
+      "artifact_bytes": 181452,
+      "batch_single_max_absolute_score_difference": 0.0,
+      "expected_retained_scores_match": true,
+      "fitted_state_unchanged": true,
+      "fold": 1,
+      "load_ms": {
+        "count": 3,
+        "max": 45.183205,
+        "mean": 40.74057266666666,
+        "median": 40.665012,
+        "min": 36.373501,
+        "p95": 44.7313857
+      },
+      "measured_calls": 192,
+      "model_id": "M04",
+      "representative_records": 64,
+      "roundtrip_bytes": 181462,
+      "serialization_ms": 63.519333,
+      "serialization_roundtrip_parity": true,
+      "status": "PASS",
+      "strategy": "I00",
+      "timing_ms": {
+        "canonical_frame_ms": {
+          "count": 192,
+          "max": 112.144269,
+          "mean": 46.66623900520833,
+          "median": 45.8251985,
+          "min": 33.248158,
+          "p95": 58.428304199999985
+        },
+        "classifier_score_ms": {
+          "count": 192,
+          "max": 9.891139,
+          "mean": 2.0347144635416665,
+          "median": 1.7899975000000001,
+          "min": 1.266846,
+          "p95": 2.8953632
+        },
+        "end_to_end_ms": {
+          "count": 192,
+          "max": 242.528561,
+          "mean": 81.863732453125,
+          "median": 80.3457145,
+          "min": 57.818427,
+          "p95": 101.58158119999997
+        },
+        "extraction_ms": {
+          "count": 192,
+          "max": 3.901567,
+          "mean": 0.48946491666666664,
+          "median": 0.4365675,
+          "min": 0.276644,
+          "p95": 0.7237184999999998
+        },
+        "preprocessing_ms": {
+          "count": 192,
+          "max": 194.492501,
+          "mean": 32.67331406770833,
+          "median": 31.1308525,
+          "min": 22.018823,
+          "p95": 43.0444044
+        }
+      },
+      "warmup_calls": 8
+    },
+    {
+      "artifact_bytes": 179868,
+      "batch_single_max_absolute_score_difference": 0.0,
+      "expected_retained_scores_match": true,
+      "fitted_state_unchanged": true,
+      "fold": 2,
+      "load_ms": {
+        "count": 3,
+        "max": 45.85145,
+        "mean": 43.993890666666665,
+        "median": 43.841008,
+        "min": 42.289214,
+        "p95": 45.6504058
+      },
+      "measured_calls": 192,
+      "model_id": "M04",
+      "representative_records": 64,
+      "roundtrip_bytes": 179883,
+      "serialization_ms": 52.436269,
+      "serialization_roundtrip_parity": true,
+      "status": "PASS",
+      "strategy": "I00",
+      "timing_ms": {
+        "canonical_frame_ms": {
+          "count": 192,
+          "max": 80.075658,
+          "mean": 44.713608328125,
+          "median": 43.9127555,
+          "min": 32.546507,
+          "p95": 56.236194299999994
+        },
+        "classifier_score_ms": {
+          "count": 192,
+          "max": 5.490786,
+          "mean": 1.9705576875000002,
+          "median": 1.8090185,
+          "min": 1.18686,
+          "p95": 3.0724700499999997
+        },
+        "end_to_end_ms": {
+          "count": 192,
+          "max": 233.839075,
+          "mean": 79.55418143229167,
+          "median": 77.30582,
+          "min": 58.483251,
+          "p95": 97.03663944999998
+        },
+        "extraction_ms": {
+          "count": 192,
+          "max": 3.653923,
+          "mean": 0.46040684375,
+          "median": 0.4259905,
+          "min": 0.260965,
+          "p95": 0.6430264
+        },
+        "preprocessing_ms": {
+          "count": 192,
+          "max": 189.551359,
+          "mean": 32.40960857291667,
+          "median": 30.578660499999998,
+          "min": 22.934717,
+          "p95": 42.60607785
+        }
+      },
+      "warmup_calls": 8
+    },
+    {
+      "artifact_bytes": 178100,
+      "batch_single_max_absolute_score_difference": 0.0,
+      "expected_retained_scores_match": true,
+      "fitted_state_unchanged": true,
+      "fold": 3,
+      "load_ms": {
+        "count": 3,
+        "max": 44.142037,
+        "mean": 40.93915233333333,
+        "median": 39.916362,
+        "min": 38.759058,
+        "p95": 43.7194695
+      },
+      "measured_calls": 192,
+      "model_id": "M04",
+      "representative_records": 64,
+      "roundtrip_bytes": 178106,
+      "serialization_ms": 51.705761,
+      "serialization_roundtrip_parity": true,
+      "status": "PASS",
+      "strategy": "I00",
+      "timing_ms": {
+        "canonical_frame_ms": {
+          "count": 192,
+          "max": 87.818405,
+          "mean": 44.419571765624994,
+          "median": 43.457530000000006,
+          "min": 32.932344,
+          "p95": 57.30126069999999
+        },
+        "classifier_score_ms": {
+          "count": 192,
+          "max": 9.696336,
+          "mean": 2.0181290052083334,
+          "median": 1.8316189999999999,
+          "min": 1.199322,
+          "p95": 3.0890465999999988
+        },
+        "end_to_end_ms": {
+          "count": 192,
+          "max": 214.342418,
+          "mean": 78.40173099479166,
+          "median": 75.81385449999999,
+          "min": 56.564642,
+          "p95": 97.33576774999999
+        },
+        "extraction_ms": {
+          "count": 192,
+          "max": 3.86794,
+          "mean": 0.47761101562499997,
+          "median": 0.42078400000000005,
+          "min": 0.268336,
+          "p95": 0.7448632499999998
+        },
+        "preprocessing_ms": {
+          "count": 192,
+          "max": 173.793564,
+          "mean": 31.48641920833333,
+          "median": 29.4230065,
+          "min": 21.876009,
+          "p95": 41.06479484999999
+        }
+      },
+      "warmup_calls": 8
+    },
+    {
+      "artifact_bytes": 368093,
+      "batch_single_max_absolute_score_difference": 7.771561172376096e-16,
+      "expected_retained_scores_match": true,
+      "fitted_state_unchanged": true,
+      "fold": 1,
+      "load_ms": {
+        "count": 3,
+        "max": 39.260516,
+        "mean": 36.12681066666667,
+        "median": 35.128135,
+        "min": 33.991781,
+        "p95": 38.8472779
+      },
+      "measured_calls": 192,
+      "model_id": "M08",
+      "representative_records": 64,
+      "roundtrip_bytes": 368127,
+      "serialization_ms": 42.300687,
+      "serialization_roundtrip_parity": true,
+      "status": "PASS",
+      "strategy": "I00",
+      "timing_ms": {
+        "canonical_frame_ms": {
+          "count": 192,
+          "max": 106.876833,
+          "mean": 48.602188432291676,
+          "median": 47.1829385,
+          "min": 34.617687,
+          "p95": 60.68122194999999
+        },
+        "classifier_score_ms": {
+          "count": 192,
+          "max": 7.797089,
+          "mean": 0.423070265625,
+          "median": 0.36066699999999996,
+          "min": 0.22519,
+          "p95": 0.5969896
+        },
+        "end_to_end_ms": {
+          "count": 192,
+          "max": 138.927038,
+          "mean": 83.88188018749999,
+          "median": 82.4402665,
+          "min": 61.633273,
+          "p95": 103.8137198
+        },
+        "extraction_ms": {
+          "count": 192,
+          "max": 4.243586,
+          "mean": 0.4725448385416667,
+          "median": 0.4235005,
+          "min": 0.266126,
+          "p95": 0.6963077999999998
+        },
+        "preprocessing_ms": {
+          "count": 192,
+          "max": 63.584424,
+          "mean": 34.38407665104167,
+          "median": 33.437639000000004,
+          "min": 23.633519,
+          "p95": 44.730227449999994
+        }
+      },
+      "warmup_calls": 8
+    },
+    {
+      "artifact_bytes": 367726,
+      "batch_single_max_absolute_score_difference": 1.6653345369377348e-15,
+      "expected_retained_scores_match": true,
+      "fitted_state_unchanged": true,
+      "fold": 2,
+      "load_ms": {
+        "count": 3,
+        "max": 37.309415,
+        "mean": 36.014059,
+        "median": 36.600564,
+        "min": 34.132198,
+        "p95": 37.2385299
+      },
+      "measured_calls": 192,
+      "model_id": "M08",
+      "representative_records": 64,
+      "roundtrip_bytes": 367773,
+      "serialization_ms": 48.463452,
+      "serialization_roundtrip_parity": true,
+      "status": "PASS",
+      "strategy": "I00",
+      "timing_ms": {
+        "canonical_frame_ms": {
+          "count": 192,
+          "max": 86.810096,
+          "mean": 47.572367354166666,
+          "median": 45.9077295,
+          "min": 33.533015,
+          "p95": 61.050514549999995
+        },
+        "classifier_score_ms": {
+          "count": 192,
+          "max": 1.19524,
+          "mean": 0.411975859375,
+          "median": 0.3788255,
+          "min": 0.221533,
+          "p95": 0.6915862499999998
+        },
+        "end_to_end_ms": {
+          "count": 192,
+          "max": 147.446461,
+          "mean": 81.6615796875,
+          "median": 79.916046,
+          "min": 60.304551,
+          "p95": 103.5057099
+        },
+        "extraction_ms": {
+          "count": 192,
+          "max": 0.969712,
+          "mean": 0.44346565104166663,
+          "median": 0.437585,
+          "min": 0.268485,
+          "p95": 0.6327088
+        },
+        "preprocessing_ms": {
+          "count": 192,
+          "max": 85.971995,
+          "mean": 33.233770822916675,
+          "median": 32.152370000000005,
+          "min": 23.264267,
+          "p95": 44.15665119999999
+        }
+      },
+      "warmup_calls": 8
+    },
+    {
+      "artifact_bytes": 368336,
+      "batch_single_max_absolute_score_difference": 8.881784197001252e-16,
+      "expected_retained_scores_match": true,
+      "fitted_state_unchanged": true,
+      "fold": 3,
+      "load_ms": {
+        "count": 3,
+        "max": 47.20109,
+        "mean": 40.156353,
+        "median": 39.471868,
+        "min": 33.796101,
+        "p95": 46.4281678
+      },
+      "measured_calls": 192,
+      "model_id": "M08",
+      "representative_records": 64,
+      "roundtrip_bytes": 368376,
+      "serialization_ms": 41.069603,
+      "serialization_roundtrip_parity": true,
+      "status": "PASS",
+      "strategy": "I00",
+      "timing_ms": {
+        "canonical_frame_ms": {
+          "count": 192,
+          "max": 95.719556,
+          "mean": 45.74574341666666,
+          "median": 44.588046,
+          "min": 31.620582,
+          "p95": 58.900321
+        },
+        "classifier_score_ms": {
+          "count": 192,
+          "max": 8.831093,
+          "mean": 0.44338719791666664,
+          "median": 0.354476,
+          "min": 0.217887,
+          "p95": 0.56449135
+        },
+        "end_to_end_ms": {
+          "count": 192,
+          "max": 289.220879,
+          "mean": 80.3789689375,
+          "median": 76.03873999999999,
+          "min": 59.287821,
+          "p95": 103.87858839999997
+        },
+        "extraction_ms": {
+          "count": 192,
+          "max": 3.812259,
+          "mean": 0.4514901666666667,
+          "median": 0.4079705,
+          "min": 0.272394,
+          "p95": 0.6674526499999992
+        },
+        "preprocessing_ms": {
+          "count": 192,
+          "max": 242.598274,
+          "mean": 33.73834815625,
+          "median": 31.1141285,
+          "min": 22.025226,
+          "p95": 47.25263089999999
+        }
+      },
+      "warmup_calls": 8
+    },
+    {
+      "artifact_bytes": 10548,
+      "batch_single_max_absolute_score_difference": 3.885780586188048e-16,
+      "expected_retained_scores_match": true,
+      "fitted_state_unchanged": true,
+      "fold": 1,
+      "load_ms": {
+        "count": 3,
+        "max": 21.710466,
+        "mean": 16.808181666666666,
+        "median": 14.371414,
+        "min": 14.342665,
+        "p95": 20.976560799999998
+      },
+      "measured_calls": 192,
+      "model_id": "M02",
+      "representative_records": 64,
+      "roundtrip_bytes": 10570,
+      "serialization_ms": 21.117105,
+      "serialization_roundtrip_parity": true,
+      "status": "PASS",
+      "strategy": "I02",
+      "timing_ms": {
+        "canonical_frame_ms": {
+          "count": 192,
+          "max": 100.486178,
+          "mean": 46.84799080208334,
+          "median": 45.419422499999996,
+          "min": 34.539399,
+          "p95": 59.499201249999984
+        },
+        "classifier_score_ms": {
+          "count": 192,
+          "max": 1.2007,
+          "mean": 0.342584546875,
+          "median": 0.3149305,
+          "min": 0.192044,
+          "p95": 0.5978627
+        },
+        "end_to_end_ms": {
+          "count": 192,
+          "max": 230.799286,
+          "mean": 81.66940283333334,
+          "median": 78.5340485,
+          "min": 58.278932,
+          "p95": 105.91074139999994
+        },
+        "extraction_ms": {
+          "count": 192,
+          "max": 1.780606,
+          "mean": 0.46406858854166666,
+          "median": 0.42737899999999995,
+          "min": 0.250281,
+          "p95": 0.8145097499999995
+        },
+        "preprocessing_ms": {
+          "count": 192,
+          "max": 189.145036,
+          "mean": 34.01475889583333,
+          "median": 31.346177,
+          "min": 21.749864,
+          "p95": 47.05915804999999
+        }
+      },
+      "warmup_calls": 8
+    },
+    {
+      "artifact_bytes": 10560,
+      "batch_single_max_absolute_score_difference": 2.220446049250313e-16,
+      "expected_retained_scores_match": true,
+      "fitted_state_unchanged": true,
+      "fold": 2,
+      "load_ms": {
+        "count": 3,
+        "max": 31.961258,
+        "mean": 22.00655,
+        "median": 19.626748,
+        "min": 14.431644,
+        "p95": 30.727807
+      },
+      "measured_calls": 192,
+      "model_id": "M02",
+      "representative_records": 64,
+      "roundtrip_bytes": 10581,
+      "serialization_ms": 22.925787,
+      "serialization_roundtrip_parity": true,
+      "status": "PASS",
+      "strategy": "I02",
+      "timing_ms": {
+        "canonical_frame_ms": {
+          "count": 192,
+          "max": 182.747881,
+          "mean": 49.51241133333334,
+          "median": 48.007399,
+          "min": 34.190902,
+          "p95": 61.23812485
+        },
+        "classifier_score_ms": {
+          "count": 192,
+          "max": 1.025366,
+          "mean": 0.3432998072916667,
+          "median": 0.3196475,
+          "min": 0.195004,
+          "p95": 0.5481311999999999
+        },
+        "end_to_end_ms": {
+          "count": 192,
+          "max": 226.424127,
+          "mean": 84.68783264583334,
+          "median": 83.50108700000001,
+          "min": 62.256768,
+          "p95": 103.89687144999999
+        },
+        "extraction_ms": {
+          "count": 192,
+          "max": 1.296147,
+          "mean": 0.4464367447916667,
+          "median": 0.41751,
+          "min": 0.274306,
+          "p95": 0.7353528999999999
+        },
+        "preprocessing_ms": {
+          "count": 192,
+          "max": 84.219125,
+          "mean": 34.385684760416666,
+          "median": 33.599031,
+          "min": 22.479855,
+          "p95": 42.8556154
+        }
+      },
+      "warmup_calls": 8
+    },
+    {
+      "artifact_bytes": 10573,
+      "batch_single_max_absolute_score_difference": 3.3306690738754696e-16,
+      "expected_retained_scores_match": true,
+      "fitted_state_unchanged": true,
+      "fold": 3,
+      "load_ms": {
+        "count": 3,
+        "max": 18.821605,
+        "mean": 15.362063333333333,
+        "median": 14.462151,
+        "min": 12.802434,
+        "p95": 18.3856596
+      },
+      "measured_calls": 192,
+      "model_id": "M02",
+      "representative_records": 64,
+      "roundtrip_bytes": 10595,
+      "serialization_ms": 30.194802,
+      "serialization_roundtrip_parity": true,
+      "status": "PASS",
+      "strategy": "I02",
+      "timing_ms": {
+        "canonical_frame_ms": {
+          "count": 192,
+          "max": 168.569965,
+          "mean": 46.22756438020834,
+          "median": 44.1555125,
+          "min": 33.07278,
+          "p95": 58.84811455
+        },
+        "classifier_score_ms": {
+          "count": 192,
+          "max": 3.696245,
+          "mean": 0.36064018229166667,
+          "median": 0.304862,
+          "min": 0.190348,
+          "p95": 0.5886787499999998
+        },
+        "end_to_end_ms": {
+          "count": 192,
+          "max": 202.144519,
+          "mean": 78.93287270833333,
+          "median": 75.8346585,
+          "min": 57.69984,
+          "p95": 100.6061292
+        },
+        "extraction_ms": {
+          "count": 192,
+          "max": 3.654894,
+          "mean": 0.4720045625,
+          "median": 0.4108675,
+          "min": 0.260404,
+          "p95": 0.7185239499999997
+        },
+        "preprocessing_ms": {
+          "count": 192,
+          "max": 58.805221,
+          "mean": 31.872663583333335,
+          "median": 30.958174,
+          "min": 22.758659,
+          "p95": 42.9829307
+        }
+      },
+      "warmup_calls": 8
+    }
+  ],
+  "wall_seconds": 202.16058846800297
+}

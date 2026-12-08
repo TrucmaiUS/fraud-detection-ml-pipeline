@@ -1,0 +1,5494 @@
+{
+  "classifier_fits": 0,
+  "limits": "Artificial single corruptions on original held-out sessions; no production-corruption distribution or hidden-stream claim",
+  "original_canonical_missing": {
+    "app_build_channel": 0,
+    "battery_level": 1005,
+    "connection_type": 0,
+    "event_utc_hour_cos": 0,
+    "event_utc_hour_sin": 0,
+    "event_utc_weekday_cos": 0,
+    "event_utc_weekday_sin": 0,
+    "handshake_ms": 0,
+    "hour_of_day": 0,
+    "noise_a": 0,
+    "noise_b": 0,
+    "noise_c": 0,
+    "os_family": 0,
+    "permission_accounts": 0,
+    "permission_camera": 0,
+    "permission_contacts": 0,
+    "permission_count": 0,
+    "permission_loc_coarse": 0,
+    "permission_loc_fine": 0,
+    "permission_net_state": 0,
+    "permission_phone_state": 0,
+    "permission_sms": 0,
+    "permission_storage_read": 0,
+    "permission_wifi_state": 0,
+    "process_count": 0,
+    "ram_used_ratio": 0,
+    "retry_count": 0,
+    "scan_duration_ms": 0,
+    "sensor_accel_mean": 5811,
+    "sensor_accel_n": 5811,
+    "sensor_accel_var": 5811,
+    "sensor_baro_mean": 5833,
+    "sensor_baro_n": 5833,
+    "sensor_baro_var": 5833,
+    "sensor_consistency": 634,
+    "sensor_count": 0,
+    "sensor_grav_mean": 5879,
+    "sensor_grav_n": 5879,
+    "sensor_grav_var": 5879,
+    "sensor_gyro_mean": 5784,
+    "sensor_gyro_n": 5784,
+    "sensor_gyro_var": 5784,
+    "sensor_light_mean": 5787,
+    "sensor_light_n": 5787,
+    "sensor_light_var": 5787,
+    "sensor_mag_mean": 5806,
+    "sensor_mag_n": 5806,
+    "sensor_mag_var": 5806,
+    "sensor_present_accel": 0,
+    "sensor_present_baro": 0,
+    "sensor_present_grav": 0,
+    "sensor_present_gyro": 0,
+    "sensor_present_light": 0,
+    "sensor_present_mag": 0,
+    "sensor_present_prox": 0,
+    "sensor_present_rot": 0,
+    "sensor_prox_mean": 5792,
+    "sensor_prox_n": 5792,
+    "sensor_prox_var": 5792,
+    "sensor_rot_mean": 5820,
+    "sensor_rot_n": 5820,
+    "sensor_rot_var": 5820,
+    "session_duration_s": 0,
+    "step_ratio": 0,
+    "storage_free_ratio": 0,
+    "ua_major": 0,
+    "ua_minor": 0,
+    "ua_patch": 0,
+    "visible_network_count": 0
+  },
+  "rows": [
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.9576203518081069,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.007512690355329949,
+            "false_positives": 37,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9295774647887324,
+            "status": "REPORTED",
+            "threshold": 0.47391123771207005,
+            "threshold_candidates": 5139,
+            "true_positives": 198
+          },
+          "roc_auc": 0.9932051190391078,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5138,
+        "full_coverage": true,
+        "genuine_score_rows": 5138,
+        "matched_original": {
+          "average_precision": 0.9585414717570595,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009949238578680204,
+            "false_positives": 49,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9342723004694836,
+            "status": "REPORTED",
+            "threshold": 0.4183423662637273,
+            "threshold_candidates": 5139,
+            "true_positives": 199
+          },
+          "roc_auc": 0.9926751030719002,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5138,
+        "metric_changes": {
+          "average_precision": -0.000921119948952609,
+          "recall_at_fpr_le_0.01": -0.0046948356807512415,
+          "roc_auc": 0.0005300159672075866
+        },
+        "original_all": {
+          "average_precision": 0.9585414717570595,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009949238578680204,
+            "false_positives": 49,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9342723004694836,
+            "status": "REPORTED",
+            "threshold": 0.4183423662637273,
+            "threshold_candidates": 5139,
+            "true_positives": 199
+          },
+          "roc_auc": 0.9926751030719002,
+          "status": "REPORTED"
+        },
+        "original_rows": 5138,
+        "score_changes": {
+          "max_absolute": 0.11670820908738183,
+          "mean_absolute": 0.0027632943877179367,
+          "mean_signed": -0.0002968067330607422,
+          "median_absolute": 6.688376635044602e-05,
+          "p95_absolute": 0.014649738582928815
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 1,
+      "metrics": {
+        "average_precision": 0.9576203518081069,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.007512690355329949,
+          "false_positives": 37,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.9295774647887324,
+          "status": "REPORTED",
+          "threshold": 0.47391123771207005,
+          "threshold_candidates": 5139,
+          "true_positives": 198
+        },
+        "roc_auc": 0.9932051190391078,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "blank_timestamp",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.8400318225106775,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009678747940691927,
+            "false_positives": 47,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.7339449541284404,
+            "status": "REPORTED",
+            "threshold": 0.477671079755476,
+            "threshold_candidates": 5075,
+            "true_positives": 160
+          },
+          "roc_auc": 0.9744759155419193,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5074,
+        "full_coverage": true,
+        "genuine_score_rows": 5074,
+        "matched_original": {
+          "average_precision": 0.8337607723199434,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009266886326194398,
+            "false_positives": 45,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.7201834862385321,
+            "status": "REPORTED",
+            "threshold": 0.5350298531045843,
+            "threshold_candidates": 5075,
+            "true_positives": 157
+          },
+          "roc_auc": 0.975087095506552,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5074,
+        "metric_changes": {
+          "average_precision": 0.006271050190734151,
+          "recall_at_fpr_le_0.01": 0.013761467889908285,
+          "roc_auc": -0.0006111799646327798
+        },
+        "original_all": {
+          "average_precision": 0.8337607723199434,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009266886326194398,
+            "false_positives": 45,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.7201834862385321,
+            "status": "REPORTED",
+            "threshold": 0.5350298531045843,
+            "threshold_candidates": 5075,
+            "true_positives": 157
+          },
+          "roc_auc": 0.975087095506552,
+          "status": "REPORTED"
+        },
+        "original_rows": 5074,
+        "score_changes": {
+          "max_absolute": 0.13918621694242367,
+          "mean_absolute": 0.0032143579971769935,
+          "mean_signed": -0.0014050472204160955,
+          "median_absolute": 3.7741264068710376e-05,
+          "p95_absolute": 0.016578686306665914
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 2,
+      "metrics": {
+        "average_precision": 0.8400318225106775,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009678747940691927,
+          "false_positives": 47,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.7339449541284404,
+          "status": "REPORTED",
+          "threshold": 0.477671079755476,
+          "threshold_candidates": 5075,
+          "true_positives": 160
+        },
+        "roc_auc": 0.9744759155419193,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "blank_timestamp",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.8910779052172424,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009309856304391824,
+            "false_positives": 46,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8697674418604651,
+            "status": "REPORTED",
+            "threshold": 0.05386701296912055,
+            "threshold_candidates": 5157,
+            "true_positives": 187
+          },
+          "roc_auc": 0.9844537637141526,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5156,
+        "full_coverage": true,
+        "genuine_score_rows": 5156,
+        "matched_original": {
+          "average_precision": 0.8907526431446908,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009107468123861567,
+            "false_positives": 45,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8604651162790697,
+            "status": "REPORTED",
+            "threshold": 0.04786281735235956,
+            "threshold_candidates": 5157,
+            "true_positives": 185
+          },
+          "roc_auc": 0.9841760683036576,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5156,
+        "metric_changes": {
+          "average_precision": 0.0003252620725515687,
+          "recall_at_fpr_le_0.01": 0.009302325581395321,
+          "roc_auc": 0.0002776954104950491
+        },
+        "original_all": {
+          "average_precision": 0.8907526431446908,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009107468123861567,
+            "false_positives": 45,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8604651162790697,
+            "status": "REPORTED",
+            "threshold": 0.04786281735235956,
+            "threshold_candidates": 5157,
+            "true_positives": 185
+          },
+          "roc_auc": 0.9841760683036576,
+          "status": "REPORTED"
+        },
+        "original_rows": 5156,
+        "score_changes": {
+          "max_absolute": 0.1626696790823895,
+          "mean_absolute": 0.0019092622988109201,
+          "mean_signed": 0.000462679623923412,
+          "median_absolute": 2.398800300630242e-05,
+          "p95_absolute": 0.004981066011472076
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 3,
+      "metrics": {
+        "average_precision": 0.8910779052172424,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009309856304391824,
+          "false_positives": 46,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.8697674418604651,
+          "status": "REPORTED",
+          "threshold": 0.05386701296912055,
+          "threshold_candidates": 5157,
+          "true_positives": 187
+        },
+        "roc_auc": 0.9844537637141526,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "blank_timestamp",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.9203550047012674,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009746192893401015,
+            "false_positives": 48,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9107981220657277,
+            "status": "REPORTED",
+            "threshold": 0.22351295836208238,
+            "threshold_candidates": 5139,
+            "true_positives": 194
+          },
+          "roc_auc": 0.9915216510569338,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5138,
+        "full_coverage": true,
+        "genuine_score_rows": 5138,
+        "matched_original": {
+          "average_precision": 0.9220548513236272,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.008730964467005076,
+            "false_positives": 43,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9248826291079812,
+            "status": "REPORTED",
+            "threshold": 0.31127407880934765,
+            "threshold_candidates": 5139,
+            "true_positives": 197
+          },
+          "roc_auc": 0.9917666404518481,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5138,
+        "metric_changes": {
+          "average_precision": -0.0016998466223597797,
+          "recall_at_fpr_le_0.01": -0.014084507042253502,
+          "roc_auc": -0.00024498939491435223
+        },
+        "original_all": {
+          "average_precision": 0.9220548513236272,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.008730964467005076,
+            "false_positives": 43,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9248826291079812,
+            "status": "REPORTED",
+            "threshold": 0.31127407880934765,
+            "threshold_candidates": 5139,
+            "true_positives": 197
+          },
+          "roc_auc": 0.9917666404518481,
+          "status": "REPORTED"
+        },
+        "original_rows": 5138,
+        "score_changes": {
+          "max_absolute": 0.3150423292813588,
+          "mean_absolute": 0.0015631341260670055,
+          "mean_signed": -0.0011596394095868578,
+          "median_absolute": 1.7188472429713888e-06,
+          "p95_absolute": 0.0013942174685935623
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 1,
+      "metrics": {
+        "average_precision": 0.9203550047012674,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009746192893401015,
+          "false_positives": 48,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.9107981220657277,
+          "status": "REPORTED",
+          "threshold": 0.22351295836208238,
+          "threshold_candidates": 5139,
+          "true_positives": 194
+        },
+        "roc_auc": 0.9915216510569338,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "scenario": "blank_timestamp",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.7343194824833081,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009884678747940691,
+            "false_positives": 48,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.6926605504587156,
+            "status": "REPORTED",
+            "threshold": 0.14758538903946383,
+            "threshold_candidates": 5075,
+            "true_positives": 151
+          },
+          "roc_auc": 0.9775204797243172,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5074,
+        "full_coverage": true,
+        "genuine_score_rows": 5074,
+        "matched_original": {
+          "average_precision": 0.728500862880812,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009060955518945634,
+            "false_positives": 44,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.6605504587155964,
+            "status": "REPORTED",
+            "threshold": 0.22367588577037684,
+            "threshold_candidates": 5075,
+            "true_positives": 144
+          },
+          "roc_auc": 0.9771993032359476,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5074,
+        "metric_changes": {
+          "average_precision": 0.005818619602496189,
+          "recall_at_fpr_le_0.01": 0.032110091743119185,
+          "roc_auc": 0.0003211764883696011
+        },
+        "original_all": {
+          "average_precision": 0.728500862880812,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009060955518945634,
+            "false_positives": 44,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.6605504587155964,
+            "status": "REPORTED",
+            "threshold": 0.22367588577037684,
+            "threshold_candidates": 5075,
+            "true_positives": 144
+          },
+          "roc_auc": 0.9771993032359476,
+          "status": "REPORTED"
+        },
+        "original_rows": 5074,
+        "score_changes": {
+          "max_absolute": 0.200970959282881,
+          "mean_absolute": 0.0014421634689527254,
+          "mean_signed": -0.00021735157491562003,
+          "median_absolute": 7.941146232335693e-07,
+          "p95_absolute": 0.0028130352794843447
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 2,
+      "metrics": {
+        "average_precision": 0.7343194824833081,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009884678747940691,
+          "false_positives": 48,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.6926605504587156,
+          "status": "REPORTED",
+          "threshold": 0.14758538903946383,
+          "threshold_candidates": 5075,
+          "true_positives": 151
+        },
+        "roc_auc": 0.9775204797243172,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "scenario": "blank_timestamp",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.8583198837675359,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009917020845982595,
+            "false_positives": 49,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8418604651162791,
+            "status": "REPORTED",
+            "threshold": 0.002660938192767266,
+            "threshold_candidates": 5157,
+            "true_positives": 181
+          },
+          "roc_auc": 0.973569044963123,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5156,
+        "full_coverage": true,
+        "genuine_score_rows": 5156,
+        "matched_original": {
+          "average_precision": 0.8631002861679208,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009917020845982595,
+            "false_positives": 49,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8372093023255814,
+            "status": "REPORTED",
+            "threshold": 0.0028941877378856435,
+            "threshold_candidates": 5157,
+            "true_positives": 180
+          },
+          "roc_auc": 0.9740491285541483,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5156,
+        "metric_changes": {
+          "average_precision": -0.004780402400384909,
+          "recall_at_fpr_le_0.01": 0.0046511627906976605,
+          "roc_auc": -0.0004800835910252488
+        },
+        "original_all": {
+          "average_precision": 0.8631002861679208,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009917020845982595,
+            "false_positives": 49,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8372093023255814,
+            "status": "REPORTED",
+            "threshold": 0.0028941877378856435,
+            "threshold_candidates": 5157,
+            "true_positives": 180
+          },
+          "roc_auc": 0.9740491285541483,
+          "status": "REPORTED"
+        },
+        "original_rows": 5156,
+        "score_changes": {
+          "max_absolute": 0.24411332106968675,
+          "mean_absolute": 0.0008967201240077289,
+          "mean_signed": 0.0002014512920355307,
+          "median_absolute": 3.6209677064557487e-09,
+          "p95_absolute": 0.00011399468188071455
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 3,
+      "metrics": {
+        "average_precision": 0.8583198837675359,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009917020845982595,
+          "false_positives": 49,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.8418604651162791,
+          "status": "REPORTED",
+          "threshold": 0.002660938192767266,
+          "threshold_candidates": 5157,
+          "true_positives": 181
+        },
+        "roc_auc": 0.973569044963123,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "scenario": "blank_timestamp",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.9489546327318846,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009543147208121827,
+            "false_positives": 47,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9154929577464789,
+            "status": "REPORTED",
+            "threshold": 0.8461357244919936,
+            "threshold_candidates": 5139,
+            "true_positives": 195
+          },
+          "roc_auc": 0.9936140702080503,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5138,
+        "full_coverage": true,
+        "genuine_score_rows": 5138,
+        "matched_original": {
+          "average_precision": 0.9501521182700892,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009746192893401015,
+            "false_positives": 48,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9295774647887324,
+            "status": "REPORTED",
+            "threshold": 0.8372940215880645,
+            "threshold_candidates": 5139,
+            "true_positives": 198
+          },
+          "roc_auc": 0.9933099783131956,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5138,
+        "metric_changes": {
+          "average_precision": -0.0011974855382045346,
+          "recall_at_fpr_le_0.01": -0.014084507042253502,
+          "roc_auc": 0.0003040918948546967
+        },
+        "original_all": {
+          "average_precision": 0.9501521182700892,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009746192893401015,
+            "false_positives": 48,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9295774647887324,
+            "status": "REPORTED",
+            "threshold": 0.8372940215880645,
+            "threshold_candidates": 5139,
+            "true_positives": 198
+          },
+          "roc_auc": 0.9933099783131956,
+          "status": "REPORTED"
+        },
+        "original_rows": 5138,
+        "score_changes": {
+          "max_absolute": 0.11784256702801066,
+          "mean_absolute": 0.00475321413469973,
+          "mean_signed": 0.0008323236226352154,
+          "median_absolute": 0.000308554971154888,
+          "p95_absolute": 0.029003588268592524
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 1,
+      "metrics": {
+        "average_precision": 0.9489546327318846,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009543147208121827,
+          "false_positives": 47,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.9154929577464789,
+          "status": "REPORTED",
+          "threshold": 0.8461357244919936,
+          "threshold_candidates": 5139,
+          "true_positives": 195
+        },
+        "roc_auc": 0.9936140702080503,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "blank_timestamp",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.8583092312592762,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009678747940691927,
+            "false_positives": 47,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.7660550458715596,
+            "status": "REPORTED",
+            "threshold": 0.8098871786215657,
+            "threshold_candidates": 5075,
+            "true_positives": 167
+          },
+          "roc_auc": 0.9744031785136709,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5074,
+        "full_coverage": true,
+        "genuine_score_rows": 5074,
+        "matched_original": {
+          "average_precision": 0.855472932087754,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009678747940691927,
+            "false_positives": 47,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.7614678899082569,
+            "status": "REPORTED",
+            "threshold": 0.8252434789330932,
+            "threshold_candidates": 5075,
+            "true_positives": 166
+          },
+          "roc_auc": 0.9749482339071687,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5074,
+        "metric_changes": {
+          "average_precision": 0.002836299171522172,
+          "recall_at_fpr_le_0.01": 0.004587155963302725,
+          "roc_auc": -0.0005450553934978064
+        },
+        "original_all": {
+          "average_precision": 0.855472932087754,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009678747940691927,
+            "false_positives": 47,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.7614678899082569,
+            "status": "REPORTED",
+            "threshold": 0.8252434789330932,
+            "threshold_candidates": 5075,
+            "true_positives": 166
+          },
+          "roc_auc": 0.9749482339071687,
+          "status": "REPORTED"
+        },
+        "original_rows": 5074,
+        "score_changes": {
+          "max_absolute": 0.10630843284263031,
+          "mean_absolute": 0.003186944830952904,
+          "mean_signed": 0.00014308542070285189,
+          "median_absolute": 6.479525930759474e-05,
+          "p95_absolute": 0.018371623630893112
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 2,
+      "metrics": {
+        "average_precision": 0.8583092312592762,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009678747940691927,
+          "false_positives": 47,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.7660550458715596,
+          "status": "REPORTED",
+          "threshold": 0.8098871786215657,
+          "threshold_candidates": 5075,
+          "true_positives": 167
+        },
+        "roc_auc": 0.9744031785136709,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "blank_timestamp",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.8834740067846936,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.008500303582270795,
+            "false_positives": 42,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8604651162790697,
+            "status": "REPORTED",
+            "threshold": 0.24166831457398164,
+            "threshold_candidates": 5157,
+            "true_positives": 185
+          },
+          "roc_auc": 0.9833279206261796,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5156,
+        "full_coverage": true,
+        "genuine_score_rows": 5156,
+        "matched_original": {
+          "average_precision": 0.8833417306148559,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009917020845982595,
+            "false_positives": 49,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8651162790697674,
+            "status": "REPORTED",
+            "threshold": 0.22295895638308053,
+            "threshold_candidates": 5157,
+            "true_positives": 186
+          },
+          "roc_auc": 0.9832912083515719,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5156,
+        "metric_changes": {
+          "average_precision": 0.0001322761698376862,
+          "recall_at_fpr_le_0.01": -0.0046511627906976605,
+          "roc_auc": 3.671227460766424e-05
+        },
+        "original_all": {
+          "average_precision": 0.8833417306148559,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009917020845982595,
+            "false_positives": 49,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8651162790697674,
+            "status": "REPORTED",
+            "threshold": 0.22295895638308053,
+            "threshold_candidates": 5157,
+            "true_positives": 186
+          },
+          "roc_auc": 0.9832912083515719,
+          "status": "REPORTED"
+        },
+        "original_rows": 5156,
+        "score_changes": {
+          "max_absolute": 0.1640110049787653,
+          "mean_absolute": 0.002931705438249195,
+          "mean_signed": 0.00029413172282805733,
+          "median_absolute": 0.00010128039175041477,
+          "p95_absolute": 0.013387537591240959
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 3,
+      "metrics": {
+        "average_precision": 0.8834740067846936,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.008500303582270795,
+          "false_positives": 42,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.8604651162790697,
+          "status": "REPORTED",
+          "threshold": 0.24166831457398164,
+          "threshold_candidates": 5157,
+          "true_positives": 185
+        },
+        "roc_auc": 0.9833279206261796,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "blank_timestamp",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.9446623849093159,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009746192893401015,
+            "false_positives": 48,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9295774647887324,
+            "status": "REPORTED",
+            "threshold": 0.22593535609858306,
+            "threshold_candidates": 5139,
+            "true_positives": 198
+          },
+          "roc_auc": 0.9919935177903292,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5138,
+        "full_coverage": true,
+        "genuine_score_rows": 5138,
+        "matched_original": {
+          "average_precision": 0.9585414717570595,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009949238578680204,
+            "false_positives": 49,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9342723004694836,
+            "status": "REPORTED",
+            "threshold": 0.4183423662637273,
+            "threshold_candidates": 5139,
+            "true_positives": 199
+          },
+          "roc_auc": 0.9926751030719002,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5138,
+        "metric_changes": {
+          "average_precision": -0.013879086847743638,
+          "recall_at_fpr_le_0.01": -0.0046948356807512415,
+          "roc_auc": -0.0006815852815710288
+        },
+        "original_all": {
+          "average_precision": 0.9585414717570595,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009949238578680204,
+            "false_positives": 49,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9342723004694836,
+            "status": "REPORTED",
+            "threshold": 0.4183423662637273,
+            "threshold_candidates": 5139,
+            "true_positives": 199
+          },
+          "roc_auc": 0.9926751030719002,
+          "status": "REPORTED"
+        },
+        "original_rows": 5138,
+        "score_changes": {
+          "max_absolute": 0.7967181588891611,
+          "mean_absolute": 0.015362662261340027,
+          "mean_signed": -0.009995115572317512,
+          "median_absolute": 0.00031952822457292863,
+          "p95_absolute": 0.06569928617069479
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 1,
+      "metrics": {
+        "average_precision": 0.9446623849093159,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009746192893401015,
+          "false_positives": 48,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.9295774647887324,
+          "status": "REPORTED",
+          "threshold": 0.22593535609858306,
+          "threshold_candidates": 5139,
+          "true_positives": 198
+        },
+        "roc_auc": 0.9919935177903292,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "truncated_sensor",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.7655367124346941,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009678747940691927,
+            "false_positives": 47,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.6100917431192661,
+            "status": "REPORTED",
+            "threshold": 0.23211077687061704,
+            "threshold_candidates": 5075,
+            "true_positives": 133
+          },
+          "roc_auc": 0.9638648111482249,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5074,
+        "full_coverage": true,
+        "genuine_score_rows": 5074,
+        "matched_original": {
+          "average_precision": 0.8337607723199434,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009266886326194398,
+            "false_positives": 45,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.7201834862385321,
+            "status": "REPORTED",
+            "threshold": 0.5350298531045843,
+            "threshold_candidates": 5075,
+            "true_positives": 157
+          },
+          "roc_auc": 0.975087095506552,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5074,
+        "metric_changes": {
+          "average_precision": -0.06822405988524927,
+          "recall_at_fpr_le_0.01": -0.11009174311926606,
+          "roc_auc": -0.011222284358327173
+        },
+        "original_all": {
+          "average_precision": 0.8337607723199434,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009266886326194398,
+            "false_positives": 45,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.7201834862385321,
+            "status": "REPORTED",
+            "threshold": 0.5350298531045843,
+            "threshold_candidates": 5075,
+            "true_positives": 157
+          },
+          "roc_auc": 0.975087095506552,
+          "status": "REPORTED"
+        },
+        "original_rows": 5074,
+        "score_changes": {
+          "max_absolute": 0.9179969977470339,
+          "mean_absolute": 0.023149060320373144,
+          "mean_signed": -0.01937794989224591,
+          "median_absolute": 0.0001858823576297863,
+          "p95_absolute": 0.1260611251945082
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 2,
+      "metrics": {
+        "average_precision": 0.7655367124346941,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009678747940691927,
+          "false_positives": 47,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.6100917431192661,
+          "status": "REPORTED",
+          "threshold": 0.23211077687061704,
+          "threshold_candidates": 5075,
+          "true_positives": 133
+        },
+        "roc_auc": 0.9638648111482249,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "truncated_sensor",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.8511018941734037,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009512244484922081,
+            "false_positives": 47,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.827906976744186,
+            "status": "REPORTED",
+            "threshold": 0.008439687709486407,
+            "threshold_candidates": 5157,
+            "true_positives": 178
+          },
+          "roc_auc": 0.9699025242042144,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5156,
+        "full_coverage": true,
+        "genuine_score_rows": 5156,
+        "matched_original": {
+          "average_precision": 0.8907526431446908,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009107468123861567,
+            "false_positives": 45,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8604651162790697,
+            "status": "REPORTED",
+            "threshold": 0.04786281735235956,
+            "threshold_candidates": 5157,
+            "true_positives": 185
+          },
+          "roc_auc": 0.9841760683036576,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5156,
+        "metric_changes": {
+          "average_precision": -0.039650748971287175,
+          "recall_at_fpr_le_0.01": -0.032558139534883734,
+          "roc_auc": -0.014273544099443147
+        },
+        "original_all": {
+          "average_precision": 0.8907526431446908,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009107468123861567,
+            "false_positives": 45,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8604651162790697,
+            "status": "REPORTED",
+            "threshold": 0.04786281735235956,
+            "threshold_candidates": 5157,
+            "true_positives": 185
+          },
+          "roc_auc": 0.9841760683036576,
+          "status": "REPORTED"
+        },
+        "original_rows": 5156,
+        "score_changes": {
+          "max_absolute": 0.8973302334978293,
+          "mean_absolute": 0.01475666842808829,
+          "mean_signed": -0.014288316339642972,
+          "median_absolute": 6.788823978701404e-05,
+          "p95_absolute": 0.023750357732049365
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 3,
+      "metrics": {
+        "average_precision": 0.8511018941734037,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009512244484922081,
+          "false_positives": 47,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.827906976744186,
+          "status": "REPORTED",
+          "threshold": 0.008439687709486407,
+          "threshold_candidates": 5157,
+          "true_positives": 178
+        },
+        "roc_auc": 0.9699025242042144,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "truncated_sensor",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.8615080914241946,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009543147208121827,
+            "false_positives": 47,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.892018779342723,
+            "status": "REPORTED",
+            "threshold": 0.7731444848565402,
+            "threshold_candidates": 5139,
+            "true_positives": 190
+          },
+          "roc_auc": 0.986068968804366,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5138,
+        "full_coverage": true,
+        "genuine_score_rows": 5138,
+        "matched_original": {
+          "average_precision": 0.9220548513236272,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.008730964467005076,
+            "false_positives": 43,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9248826291079812,
+            "status": "REPORTED",
+            "threshold": 0.31127407880934765,
+            "threshold_candidates": 5139,
+            "true_positives": 197
+          },
+          "roc_auc": 0.9917666404518481,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5138,
+        "metric_changes": {
+          "average_precision": -0.06054675989943259,
+          "recall_at_fpr_le_0.01": -0.032863849765258246,
+          "roc_auc": -0.005697671647482139
+        },
+        "original_all": {
+          "average_precision": 0.9220548513236272,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.008730964467005076,
+            "false_positives": 43,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9248826291079812,
+            "status": "REPORTED",
+            "threshold": 0.31127407880934765,
+            "threshold_candidates": 5139,
+            "true_positives": 197
+          },
+          "roc_auc": 0.9917666404518481,
+          "status": "REPORTED"
+        },
+        "original_rows": 5138,
+        "score_changes": {
+          "max_absolute": 0.8133071212028381,
+          "mean_absolute": 0.01577667782955888,
+          "mean_signed": 0.015196687695498083,
+          "median_absolute": 0.001039029094140863,
+          "p95_absolute": 0.05359943296866023
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 1,
+      "metrics": {
+        "average_precision": 0.8615080914241946,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009543147208121827,
+          "false_positives": 47,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.892018779342723,
+          "status": "REPORTED",
+          "threshold": 0.7731444848565402,
+          "threshold_candidates": 5139,
+          "true_positives": 190
+        },
+        "roc_auc": 0.986068968804366,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "scenario": "truncated_sensor",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.5825513475461398,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009884678747940691,
+            "false_positives": 48,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.43577981651376146,
+            "status": "REPORTED",
+            "threshold": 0.904301999786652,
+            "threshold_candidates": 5074,
+            "true_positives": 95
+          },
+          "roc_auc": 0.9587543264362256,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5074,
+        "full_coverage": true,
+        "genuine_score_rows": 5074,
+        "matched_original": {
+          "average_precision": 0.728500862880812,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009060955518945634,
+            "false_positives": 44,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.6605504587155964,
+            "status": "REPORTED",
+            "threshold": 0.22367588577037684,
+            "threshold_candidates": 5075,
+            "true_positives": 144
+          },
+          "roc_auc": 0.9771993032359476,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5074,
+        "metric_changes": {
+          "average_precision": -0.14594951533467215,
+          "recall_at_fpr_le_0.01": -0.2247706422018349,
+          "roc_auc": -0.018444976799722013
+        },
+        "original_all": {
+          "average_precision": 0.728500862880812,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009060955518945634,
+            "false_positives": 44,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.6605504587155964,
+            "status": "REPORTED",
+            "threshold": 0.22367588577037684,
+            "threshold_candidates": 5075,
+            "true_positives": 144
+          },
+          "roc_auc": 0.9771993032359476,
+          "status": "REPORTED"
+        },
+        "original_rows": 5074,
+        "score_changes": {
+          "max_absolute": 0.983374921580107,
+          "mean_absolute": 0.021292584086327667,
+          "mean_signed": 0.020813821740078918,
+          "median_absolute": 7.998932555689943e-05,
+          "p95_absolute": 0.1096327908164261
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 2,
+      "metrics": {
+        "average_precision": 0.5825513475461398,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009884678747940691,
+          "false_positives": 48,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.43577981651376146,
+          "status": "REPORTED",
+          "threshold": 0.904301999786652,
+          "threshold_candidates": 5074,
+          "true_positives": 95
+        },
+        "roc_auc": 0.9587543264362256,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "scenario": "truncated_sensor",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.8294759621465845,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009917020845982595,
+            "false_positives": 49,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8372093023255814,
+            "status": "REPORTED",
+            "threshold": 0.06398824944979718,
+            "threshold_candidates": 5157,
+            "true_positives": 180
+          },
+          "roc_auc": 0.9606773885335329,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5156,
+        "full_coverage": true,
+        "genuine_score_rows": 5156,
+        "matched_original": {
+          "average_precision": 0.8631002861679208,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009917020845982595,
+            "false_positives": 49,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8372093023255814,
+            "status": "REPORTED",
+            "threshold": 0.0028941877378856435,
+            "threshold_candidates": 5157,
+            "true_positives": 180
+          },
+          "roc_auc": 0.9740491285541483,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5156,
+        "metric_changes": {
+          "average_precision": -0.033624324021336305,
+          "recall_at_fpr_le_0.01": 0.0,
+          "roc_auc": -0.013371740020615364
+        },
+        "original_all": {
+          "average_precision": 0.8631002861679208,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009917020845982595,
+            "false_positives": 49,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8372093023255814,
+            "status": "REPORTED",
+            "threshold": 0.0028941877378856435,
+            "threshold_candidates": 5157,
+            "true_positives": 180
+          },
+          "roc_auc": 0.9740491285541483,
+          "status": "REPORTED"
+        },
+        "original_rows": 5156,
+        "score_changes": {
+          "max_absolute": 0.9303509316103388,
+          "mean_absolute": 0.010846372023538962,
+          "mean_signed": 0.010728865084251613,
+          "median_absolute": 8.995163707691231e-05,
+          "p95_absolute": 0.011253394498399742
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 3,
+      "metrics": {
+        "average_precision": 0.8294759621465845,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009917020845982595,
+          "false_positives": 49,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.8372093023255814,
+          "status": "REPORTED",
+          "threshold": 0.06398824944979718,
+          "threshold_candidates": 5157,
+          "true_positives": 180
+        },
+        "roc_auc": 0.9606773885335329,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "scenario": "truncated_sensor",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.9400836110528118,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.008934010152284264,
+            "false_positives": 44,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.92018779342723,
+            "status": "REPORTED",
+            "threshold": 0.0008000463840315354,
+            "threshold_candidates": 5139,
+            "true_positives": 196
+          },
+          "roc_auc": 0.9922289745239627,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5138,
+        "full_coverage": true,
+        "genuine_score_rows": 5138,
+        "matched_original": {
+          "average_precision": 0.9501521182700892,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009746192893401015,
+            "false_positives": 48,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9295774647887324,
+            "status": "REPORTED",
+            "threshold": 0.8372940215880645,
+            "threshold_candidates": 5139,
+            "true_positives": 198
+          },
+          "roc_auc": 0.9933099783131956,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5138,
+        "metric_changes": {
+          "average_precision": -0.010068507217277367,
+          "recall_at_fpr_le_0.01": -0.009389671361502372,
+          "roc_auc": -0.001081003789232815
+        },
+        "original_all": {
+          "average_precision": 0.9501521182700892,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009746192893401015,
+            "false_positives": 48,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9295774647887324,
+            "status": "REPORTED",
+            "threshold": 0.8372940215880645,
+            "threshold_candidates": 5139,
+            "true_positives": 198
+          },
+          "roc_auc": 0.9933099783131956,
+          "status": "REPORTED"
+        },
+        "original_rows": 5138,
+        "score_changes": {
+          "max_absolute": 0.9954220547072042,
+          "mean_absolute": 0.07300855694838884,
+          "mean_signed": -0.07300855694045835,
+          "median_absolute": 0.0020934053809523083,
+          "p95_absolute": 0.6482423253753196
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 1,
+      "metrics": {
+        "average_precision": 0.9400836110528118,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.008934010152284264,
+          "false_positives": 44,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.92018779342723,
+          "status": "REPORTED",
+          "threshold": 0.0008000463840315354,
+          "threshold_candidates": 5139,
+          "true_positives": 196
+        },
+        "roc_auc": 0.9922289745239627,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "truncated_sensor",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.8130558886866196,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009472817133443162,
+            "false_positives": 46,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.7018348623853211,
+            "status": "REPORTED",
+            "threshold": 0.5000711334523598,
+            "threshold_candidates": 5075,
+            "true_positives": 153
+          },
+          "roc_auc": 0.9656520638423288,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5074,
+        "full_coverage": true,
+        "genuine_score_rows": 5074,
+        "matched_original": {
+          "average_precision": 0.855472932087754,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009678747940691927,
+            "false_positives": 47,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.7614678899082569,
+            "status": "REPORTED",
+            "threshold": 0.8252434789330932,
+            "threshold_candidates": 5075,
+            "true_positives": 166
+          },
+          "roc_auc": 0.9749482339071687,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5074,
+        "metric_changes": {
+          "average_precision": -0.04241704340113439,
+          "recall_at_fpr_le_0.01": -0.059633027522935755,
+          "roc_auc": -0.009296170064839848
+        },
+        "original_all": {
+          "average_precision": 0.855472932087754,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009678747940691927,
+            "false_positives": 47,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.7614678899082569,
+            "status": "REPORTED",
+            "threshold": 0.8252434789330932,
+            "threshold_candidates": 5075,
+            "true_positives": 166
+          },
+          "roc_auc": 0.9749482339071687,
+          "status": "REPORTED"
+        },
+        "original_rows": 5074,
+        "score_changes": {
+          "max_absolute": 0.8851399780225541,
+          "mean_absolute": 0.03082795227145345,
+          "mean_signed": -0.01960183739995937,
+          "median_absolute": 0.0006577496748702891,
+          "p95_absolute": 0.20404693341535057
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 2,
+      "metrics": {
+        "average_precision": 0.8130558886866196,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009472817133443162,
+          "false_positives": 46,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.7018348623853211,
+          "status": "REPORTED",
+          "threshold": 0.5000711334523598,
+          "threshold_candidates": 5075,
+          "true_positives": 153
+        },
+        "roc_auc": 0.9656520638423288,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "truncated_sensor",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.8486851619784639,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009107468123861567,
+            "false_positives": 45,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.813953488372093,
+            "status": "REPORTED",
+            "threshold": 3.0113685594861832e-05,
+            "threshold_candidates": 5157,
+            "true_positives": 175
+          },
+          "roc_auc": 0.9704936859594376,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5156,
+        "full_coverage": true,
+        "genuine_score_rows": 5156,
+        "matched_original": {
+          "average_precision": 0.8833417306148559,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009917020845982595,
+            "false_positives": 49,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8651162790697674,
+            "status": "REPORTED",
+            "threshold": 0.22295895638308053,
+            "threshold_candidates": 5157,
+            "true_positives": 186
+          },
+          "roc_auc": 0.9832912083515719,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5156,
+        "metric_changes": {
+          "average_precision": -0.03465656863639199,
+          "recall_at_fpr_le_0.01": -0.051162790697674376,
+          "roc_auc": -0.012797522392134275
+        },
+        "original_all": {
+          "average_precision": 0.8833417306148559,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009917020845982595,
+            "false_positives": 49,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8651162790697674,
+            "status": "REPORTED",
+            "threshold": 0.22295895638308053,
+            "threshold_candidates": 5157,
+            "true_positives": 186
+          },
+          "roc_auc": 0.9832912083515719,
+          "status": "REPORTED"
+        },
+        "original_rows": 5156,
+        "score_changes": {
+          "max_absolute": 0.994771979980194,
+          "mean_absolute": 0.04090855664038589,
+          "mean_signed": -0.04090855664038589,
+          "median_absolute": 0.000504425867208952,
+          "p95_absolute": 0.15969597599543364
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 3,
+      "metrics": {
+        "average_precision": 0.8486851619784639,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009107468123861567,
+          "false_positives": 45,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.813953488372093,
+          "status": "REPORTED",
+          "threshold": 3.0113685594861832e-05,
+          "threshold_candidates": 5157,
+          "true_positives": 175
+        },
+        "roc_auc": 0.9704936859594376,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "truncated_sensor",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.8891778915676689,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009543147208121827,
+            "false_positives": 47,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.863849765258216,
+            "status": "REPORTED",
+            "threshold": 0.15951421593787493,
+            "threshold_candidates": 5139,
+            "true_positives": 184
+          },
+          "roc_auc": 0.9861871738042468,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5138,
+        "full_coverage": true,
+        "genuine_score_rows": 5138,
+        "matched_original": {
+          "average_precision": 0.9585414717570595,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009949238578680204,
+            "false_positives": 49,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9342723004694836,
+            "status": "REPORTED",
+            "threshold": 0.4183423662637273,
+            "threshold_candidates": 5139,
+            "true_positives": 199
+          },
+          "roc_auc": 0.9926751030719002,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5138,
+        "metric_changes": {
+          "average_precision": -0.0693635801893906,
+          "recall_at_fpr_le_0.01": -0.07042253521126762,
+          "roc_auc": -0.006487929267653403
+        },
+        "original_all": {
+          "average_precision": 0.9585414717570595,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009949238578680204,
+            "false_positives": 49,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9342723004694836,
+            "status": "REPORTED",
+            "threshold": 0.4183423662637273,
+            "threshold_candidates": 5139,
+            "true_positives": 199
+          },
+          "roc_auc": 0.9926751030719002,
+          "status": "REPORTED"
+        },
+        "original_rows": 5138,
+        "score_changes": {
+          "max_absolute": 0.9484853485505342,
+          "mean_absolute": 0.019931401452870964,
+          "mean_signed": -0.0182942116991023,
+          "median_absolute": 0.0001292393190766212,
+          "p95_absolute": 0.0879265050123408
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 1,
+      "metrics": {
+        "average_precision": 0.8891778915676689,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009543147208121827,
+          "false_positives": 47,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.863849765258216,
+          "status": "REPORTED",
+          "threshold": 0.15951421593787493,
+          "threshold_candidates": 5139,
+          "true_positives": 184
+        },
+        "roc_auc": 0.9861871738042468,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "invalid_handshake",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.6253023750117476,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009678747940691927,
+            "false_positives": 47,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.4541284403669725,
+            "status": "REPORTED",
+            "threshold": 0.3537134043618286,
+            "threshold_candidates": 5075,
+            "true_positives": 99
+          },
+          "roc_auc": 0.9557711636413101,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5074,
+        "full_coverage": true,
+        "genuine_score_rows": 5074,
+        "matched_original": {
+          "average_precision": 0.8337607723199434,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009266886326194398,
+            "false_positives": 45,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.7201834862385321,
+            "status": "REPORTED",
+            "threshold": 0.5350298531045843,
+            "threshold_candidates": 5075,
+            "true_positives": 157
+          },
+          "roc_auc": 0.975087095506552,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5074,
+        "metric_changes": {
+          "average_precision": -0.20845839730819582,
+          "recall_at_fpr_le_0.01": -0.26605504587155965,
+          "roc_auc": -0.019315931865241942
+        },
+        "original_all": {
+          "average_precision": 0.8337607723199434,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009266886326194398,
+            "false_positives": 45,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.7201834862385321,
+            "status": "REPORTED",
+            "threshold": 0.5350298531045843,
+            "threshold_candidates": 5075,
+            "true_positives": 157
+          },
+          "roc_auc": 0.975087095506552,
+          "status": "REPORTED"
+        },
+        "original_rows": 5074,
+        "score_changes": {
+          "max_absolute": 0.9953922981290383,
+          "mean_absolute": 0.018509081059429944,
+          "mean_signed": -0.017244747211289338,
+          "median_absolute": 6.011240510404464e-05,
+          "p95_absolute": 0.07165822711175461
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 2,
+      "metrics": {
+        "average_precision": 0.6253023750117476,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009678747940691927,
+          "false_positives": 47,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.4541284403669725,
+          "status": "REPORTED",
+          "threshold": 0.3537134043618286,
+          "threshold_candidates": 5075,
+          "true_positives": 99
+        },
+        "roc_auc": 0.9557711636413101,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "invalid_handshake",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.8331369781300807,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.008905079943331309,
+            "false_positives": 44,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.7813953488372093,
+            "status": "REPORTED",
+            "threshold": 0.029167873096525947,
+            "threshold_candidates": 5157,
+            "true_positives": 168
+          },
+          "roc_auc": 0.9773852388415865,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5156,
+        "full_coverage": true,
+        "genuine_score_rows": 5156,
+        "matched_original": {
+          "average_precision": 0.8907526431446908,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009107468123861567,
+            "false_positives": 45,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8604651162790697,
+            "status": "REPORTED",
+            "threshold": 0.04786281735235956,
+            "threshold_candidates": 5157,
+            "true_positives": 185
+          },
+          "roc_auc": 0.9841760683036576,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5156,
+        "metric_changes": {
+          "average_precision": -0.05761566501461013,
+          "recall_at_fpr_le_0.01": -0.07906976744186045,
+          "roc_auc": -0.006790829462071102
+        },
+        "original_all": {
+          "average_precision": 0.8907526431446908,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009107468123861567,
+            "false_positives": 45,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8604651162790697,
+            "status": "REPORTED",
+            "threshold": 0.04786281735235956,
+            "threshold_candidates": 5157,
+            "true_positives": 185
+          },
+          "roc_auc": 0.9841760683036576,
+          "status": "REPORTED"
+        },
+        "original_rows": 5156,
+        "score_changes": {
+          "max_absolute": 0.9633006286009568,
+          "mean_absolute": 0.015192879000482808,
+          "mean_signed": -0.014667595665720803,
+          "median_absolute": 3.4204849762299826e-05,
+          "p95_absolute": 0.017017816653500273
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 3,
+      "metrics": {
+        "average_precision": 0.8331369781300807,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.008905079943331309,
+          "false_positives": 44,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.7813953488372093,
+          "status": "REPORTED",
+          "threshold": 0.029167873096525947,
+          "threshold_candidates": 5157,
+          "true_positives": 168
+        },
+        "roc_auc": 0.9773852388415865,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "invalid_handshake",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.8270017602043899,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009949238578680204,
+            "false_positives": 49,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.7887323943661971,
+            "status": "REPORTED",
+            "threshold": 0.07022647537567418,
+            "threshold_candidates": 5139,
+            "true_positives": 168
+          },
+          "roc_auc": 0.9825905007030338,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5138,
+        "full_coverage": true,
+        "genuine_score_rows": 5138,
+        "matched_original": {
+          "average_precision": 0.9220548513236272,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.008730964467005076,
+            "false_positives": 43,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9248826291079812,
+            "status": "REPORTED",
+            "threshold": 0.31127407880934765,
+            "threshold_candidates": 5139,
+            "true_positives": 197
+          },
+          "roc_auc": 0.9917666404518481,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5138,
+        "metric_changes": {
+          "average_precision": -0.09505309111923732,
+          "recall_at_fpr_le_0.01": -0.13615023474178412,
+          "roc_auc": -0.009176139748814371
+        },
+        "original_all": {
+          "average_precision": 0.9220548513236272,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.008730964467005076,
+            "false_positives": 43,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9248826291079812,
+            "status": "REPORTED",
+            "threshold": 0.31127407880934765,
+            "threshold_candidates": 5139,
+            "true_positives": 197
+          },
+          "roc_auc": 0.9917666404518481,
+          "status": "REPORTED"
+        },
+        "original_rows": 5138,
+        "score_changes": {
+          "max_absolute": 0.948737483785043,
+          "mean_absolute": 0.024069371807272043,
+          "mean_signed": -0.020700260712509754,
+          "median_absolute": 6.070132504116221e-06,
+          "p95_absolute": 0.07969018629297159
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 1,
+      "metrics": {
+        "average_precision": 0.8270017602043899,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009949238578680204,
+          "false_positives": 49,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.7887323943661971,
+          "status": "REPORTED",
+          "threshold": 0.07022647537567418,
+          "threshold_candidates": 5139,
+          "true_positives": 168
+        },
+        "roc_auc": 0.9825905007030338,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "scenario": "invalid_handshake",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.40100427274320416,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009884678747940691,
+            "false_positives": 48,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.0779816513761468,
+            "status": "REPORTED",
+            "threshold": 0.7412706743551973,
+            "threshold_candidates": 5075,
+            "true_positives": 17
+          },
+          "roc_auc": 0.9546451566585554,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5074,
+        "full_coverage": true,
+        "genuine_score_rows": 5074,
+        "matched_original": {
+          "average_precision": 0.728500862880812,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009060955518945634,
+            "false_positives": 44,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.6605504587155964,
+            "status": "REPORTED",
+            "threshold": 0.22367588577037684,
+            "threshold_candidates": 5075,
+            "true_positives": 144
+          },
+          "roc_auc": 0.9771993032359476,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5074,
+        "metric_changes": {
+          "average_precision": -0.3274965901376078,
+          "recall_at_fpr_le_0.01": -0.5825688073394496,
+          "roc_auc": -0.022554146577392187
+        },
+        "original_all": {
+          "average_precision": 0.728500862880812,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009060955518945634,
+            "false_positives": 44,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.6605504587155964,
+            "status": "REPORTED",
+            "threshold": 0.22367588577037684,
+            "threshold_candidates": 5075,
+            "true_positives": 144
+          },
+          "roc_auc": 0.9771993032359476,
+          "status": "REPORTED"
+        },
+        "original_rows": 5074,
+        "score_changes": {
+          "max_absolute": 0.917709332663535,
+          "mean_absolute": 0.02168743039139867,
+          "mean_signed": -0.004957550327317846,
+          "median_absolute": 3.0958850497677843e-06,
+          "p95_absolute": 0.08541251720577345
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 2,
+      "metrics": {
+        "average_precision": 0.40100427274320416,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009884678747940691,
+          "false_positives": 48,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.0779816513761468,
+          "status": "REPORTED",
+          "threshold": 0.7412706743551973,
+          "threshold_candidates": 5075,
+          "true_positives": 17
+        },
+        "roc_auc": 0.9546451566585554,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "scenario": "invalid_handshake",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.7638265692870525,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009917020845982595,
+            "false_positives": 49,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.7348837209302326,
+            "status": "REPORTED",
+            "threshold": 0.0016413118903291723,
+            "threshold_candidates": 5157,
+            "true_positives": 158
+          },
+          "roc_auc": 0.9663781458418642,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5156,
+        "full_coverage": true,
+        "genuine_score_rows": 5156,
+        "matched_original": {
+          "average_precision": 0.8631002861679208,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009917020845982595,
+            "false_positives": 49,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8372093023255814,
+            "status": "REPORTED",
+            "threshold": 0.0028941877378856435,
+            "threshold_candidates": 5157,
+            "true_positives": 180
+          },
+          "roc_auc": 0.9740491285541483,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5156,
+        "metric_changes": {
+          "average_precision": -0.09927371688086828,
+          "recall_at_fpr_le_0.01": -0.10232558139534886,
+          "roc_auc": -0.007670982712284058
+        },
+        "original_all": {
+          "average_precision": 0.8631002861679208,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009917020845982595,
+            "false_positives": 49,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8372093023255814,
+            "status": "REPORTED",
+            "threshold": 0.0028941877378856435,
+            "threshold_candidates": 5157,
+            "true_positives": 180
+          },
+          "roc_auc": 0.9740491285541483,
+          "status": "REPORTED"
+        },
+        "original_rows": 5156,
+        "score_changes": {
+          "max_absolute": 0.9667046508337052,
+          "mean_absolute": 0.014149655743358528,
+          "mean_signed": -0.010819842476734023,
+          "median_absolute": 2.0524697960809166e-06,
+          "p95_absolute": 0.0014969097459115828
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 3,
+      "metrics": {
+        "average_precision": 0.7638265692870525,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009917020845982595,
+          "false_positives": 49,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.7348837209302326,
+          "status": "REPORTED",
+          "threshold": 0.0016413118903291723,
+          "threshold_candidates": 5157,
+          "true_positives": 158
+        },
+        "roc_auc": 0.9663781458418642,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "scenario": "invalid_handshake",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.8513850645258609,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009340101522842639,
+            "false_positives": 46,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.812206572769953,
+            "status": "REPORTED",
+            "threshold": 0.5317224687470617,
+            "threshold_candidates": 5139,
+            "true_positives": 173
+          },
+          "roc_auc": 0.9824436977193108,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5138,
+        "full_coverage": true,
+        "genuine_score_rows": 5138,
+        "matched_original": {
+          "average_precision": 0.9501521182700892,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009746192893401015,
+            "false_positives": 48,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9295774647887324,
+            "status": "REPORTED",
+            "threshold": 0.8372940215880645,
+            "threshold_candidates": 5139,
+            "true_positives": 198
+          },
+          "roc_auc": 0.9933099783131956,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5138,
+        "metric_changes": {
+          "average_precision": -0.09876705374422823,
+          "recall_at_fpr_le_0.01": -0.11737089201877937,
+          "roc_auc": -0.010866280593884725
+        },
+        "original_all": {
+          "average_precision": 0.9501521182700892,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009746192893401015,
+            "false_positives": 48,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9295774647887324,
+            "status": "REPORTED",
+            "threshold": 0.8372940215880645,
+            "threshold_candidates": 5139,
+            "true_positives": 198
+          },
+          "roc_auc": 0.9933099783131956,
+          "status": "REPORTED"
+        },
+        "original_rows": 5138,
+        "score_changes": {
+          "max_absolute": 0.9697090426754646,
+          "mean_absolute": 0.03003730610860481,
+          "mean_signed": -0.0239115668610475,
+          "median_absolute": 0.0009658490546180509,
+          "p95_absolute": 0.17011389956359896
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 1,
+      "metrics": {
+        "average_precision": 0.8513850645258609,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009340101522842639,
+          "false_positives": 46,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.812206572769953,
+          "status": "REPORTED",
+          "threshold": 0.5317224687470617,
+          "threshold_candidates": 5139,
+          "true_positives": 173
+        },
+        "roc_auc": 0.9824436977193108,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "invalid_handshake",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.6643152131096205,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009472817133443162,
+            "false_positives": 46,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.5137614678899083,
+            "status": "REPORTED",
+            "threshold": 0.6689637982709536,
+            "threshold_candidates": 5075,
+            "true_positives": 112
+          },
+          "roc_auc": 0.9555094992669619,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5074,
+        "full_coverage": true,
+        "genuine_score_rows": 5074,
+        "matched_original": {
+          "average_precision": 0.855472932087754,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009678747940691927,
+            "false_positives": 47,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.7614678899082569,
+            "status": "REPORTED",
+            "threshold": 0.8252434789330932,
+            "threshold_candidates": 5075,
+            "true_positives": 166
+          },
+          "roc_auc": 0.9749482339071687,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5074,
+        "metric_changes": {
+          "average_precision": -0.1911577189781335,
+          "recall_at_fpr_le_0.01": -0.24770642201834858,
+          "roc_auc": -0.019438734640206734
+        },
+        "original_all": {
+          "average_precision": 0.855472932087754,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009678747940691927,
+            "false_positives": 47,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.7614678899082569,
+            "status": "REPORTED",
+            "threshold": 0.8252434789330932,
+            "threshold_candidates": 5075,
+            "true_positives": 166
+          },
+          "roc_auc": 0.9749482339071687,
+          "status": "REPORTED"
+        },
+        "original_rows": 5074,
+        "score_changes": {
+          "max_absolute": 0.9716938624223913,
+          "mean_absolute": 0.02060444011879298,
+          "mean_signed": -0.017292377085123014,
+          "median_absolute": 0.0001827161304445231,
+          "p95_absolute": 0.09560724572738982
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 2,
+      "metrics": {
+        "average_precision": 0.6643152131096205,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009472817133443162,
+          "false_positives": 46,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.5137614678899083,
+          "status": "REPORTED",
+          "threshold": 0.6689637982709536,
+          "threshold_candidates": 5075,
+          "true_positives": 112
+        },
+        "roc_auc": 0.9555094992669619,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "invalid_handshake",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.8116348061294493,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009714632665452338,
+            "false_positives": 48,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.7534883720930232,
+            "status": "REPORTED",
+            "threshold": 0.1309803444072169,
+            "threshold_candidates": 5157,
+            "true_positives": 162
+          },
+          "roc_auc": 0.9740161816410388,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5156,
+        "full_coverage": true,
+        "genuine_score_rows": 5156,
+        "matched_original": {
+          "average_precision": 0.8833417306148559,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009917020845982595,
+            "false_positives": 49,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8651162790697674,
+            "status": "REPORTED",
+            "threshold": 0.22295895638308053,
+            "threshold_candidates": 5157,
+            "true_positives": 186
+          },
+          "roc_auc": 0.9832912083515719,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5156,
+        "metric_changes": {
+          "average_precision": -0.07170692448540661,
+          "recall_at_fpr_le_0.01": -0.11162790697674418,
+          "roc_auc": -0.009275026710533152
+        },
+        "original_all": {
+          "average_precision": 0.8833417306148559,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009917020845982595,
+            "false_positives": 49,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8651162790697674,
+            "status": "REPORTED",
+            "threshold": 0.22295895638308053,
+            "threshold_candidates": 5157,
+            "true_positives": 186
+          },
+          "roc_auc": 0.9832912083515719,
+          "status": "REPORTED"
+        },
+        "original_rows": 5156,
+        "score_changes": {
+          "max_absolute": 0.9950332644093612,
+          "mean_absolute": 0.016462435128133786,
+          "mean_signed": -0.014089199589554671,
+          "median_absolute": 0.00020900675470736526,
+          "p95_absolute": 0.05742027710441449
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 3,
+      "metrics": {
+        "average_precision": 0.8116348061294493,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009714632665452338,
+          "false_positives": 48,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.7534883720930232,
+          "status": "REPORTED",
+          "threshold": 0.1309803444072169,
+          "threshold_candidates": 5157,
+          "true_positives": 162
+        },
+        "roc_auc": 0.9740161816410388,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "invalid_handshake",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.9427117374004979,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.007918781725888325,
+            "false_positives": 39,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9014084507042254,
+            "status": "REPORTED",
+            "threshold": 0.24830943763893676,
+            "threshold_candidates": 5139,
+            "true_positives": 192
+          },
+          "roc_auc": 0.9919277424274923,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5138,
+        "full_coverage": true,
+        "genuine_score_rows": 5138,
+        "matched_original": {
+          "average_precision": 0.9585414717570595,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009949238578680204,
+            "false_positives": 49,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9342723004694836,
+            "status": "REPORTED",
+            "threshold": 0.4183423662637273,
+            "threshold_candidates": 5139,
+            "true_positives": 199
+          },
+          "roc_auc": 0.9926751030719002,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5138,
+        "metric_changes": {
+          "average_precision": -0.015829734356561653,
+          "recall_at_fpr_le_0.01": -0.032863849765258246,
+          "roc_auc": -0.0007473606444079461
+        },
+        "original_all": {
+          "average_precision": 0.9585414717570595,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009949238578680204,
+            "false_positives": 49,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9342723004694836,
+            "status": "REPORTED",
+            "threshold": 0.4183423662637273,
+            "threshold_candidates": 5139,
+            "true_positives": 199
+          },
+          "roc_auc": 0.9926751030719002,
+          "status": "REPORTED"
+        },
+        "original_rows": 5138,
+        "score_changes": {
+          "max_absolute": 0.7624512242676377,
+          "mean_absolute": 0.012569233487483454,
+          "mean_signed": -0.010087746202868739,
+          "median_absolute": 7.455977340736447e-05,
+          "p95_absolute": 0.0581013825517962
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 1,
+      "metrics": {
+        "average_precision": 0.9427117374004979,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.007918781725888325,
+          "false_positives": 39,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.9014084507042254,
+          "status": "REPORTED",
+          "threshold": 0.24830943763893676,
+          "threshold_candidates": 5139,
+          "true_positives": 192
+        },
+        "roc_auc": 0.9919277424274923,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "invalid_retry",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.7423374820558751,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009884678747940691,
+            "false_positives": 48,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.6009174311926605,
+            "status": "REPORTED",
+            "threshold": 0.29091226319977653,
+            "threshold_candidates": 5075,
+            "true_positives": 131
+          },
+          "roc_auc": 0.9648028354216104,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5074,
+        "full_coverage": true,
+        "genuine_score_rows": 5074,
+        "matched_original": {
+          "average_precision": 0.8337607723199434,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009266886326194398,
+            "false_positives": 45,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.7201834862385321,
+            "status": "REPORTED",
+            "threshold": 0.5350298531045843,
+            "threshold_candidates": 5075,
+            "true_positives": 157
+          },
+          "roc_auc": 0.975087095506552,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5074,
+        "metric_changes": {
+          "average_precision": -0.09142329026406826,
+          "recall_at_fpr_le_0.01": -0.11926605504587162,
+          "roc_auc": -0.010284260084941654
+        },
+        "original_all": {
+          "average_precision": 0.8337607723199434,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009266886326194398,
+            "false_positives": 45,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.7201834862385321,
+            "status": "REPORTED",
+            "threshold": 0.5350298531045843,
+            "threshold_candidates": 5075,
+            "true_positives": 157
+          },
+          "roc_auc": 0.975087095506552,
+          "status": "REPORTED"
+        },
+        "original_rows": 5074,
+        "score_changes": {
+          "max_absolute": 0.8291574711395191,
+          "mean_absolute": 0.016828119448687045,
+          "mean_signed": -0.014468736749348095,
+          "median_absolute": 3.0078231358802907e-05,
+          "p95_absolute": 0.08388518480656725
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 2,
+      "metrics": {
+        "average_precision": 0.7423374820558751,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009884678747940691,
+          "false_positives": 48,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.6009174311926605,
+          "status": "REPORTED",
+          "threshold": 0.29091226319977653,
+          "threshold_candidates": 5075,
+          "true_positives": 131
+        },
+        "roc_auc": 0.9648028354216104,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "invalid_retry",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.8435616536067876,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009714632665452338,
+            "false_positives": 48,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.7906976744186046,
+            "status": "REPORTED",
+            "threshold": 0.026911838599656356,
+            "threshold_candidates": 5157,
+            "true_positives": 170
+          },
+          "roc_auc": 0.9782700987936723,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5156,
+        "full_coverage": true,
+        "genuine_score_rows": 5156,
+        "matched_original": {
+          "average_precision": 0.8907526431446908,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009107468123861567,
+            "false_positives": 45,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8604651162790697,
+            "status": "REPORTED",
+            "threshold": 0.04786281735235956,
+            "threshold_candidates": 5157,
+            "true_positives": 185
+          },
+          "roc_auc": 0.9841760683036576,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5156,
+        "metric_changes": {
+          "average_precision": -0.04719098953790324,
+          "recall_at_fpr_le_0.01": -0.06976744186046513,
+          "roc_auc": -0.005905969509985232
+        },
+        "original_all": {
+          "average_precision": 0.8907526431446908,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009107468123861567,
+            "false_positives": 45,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8604651162790697,
+            "status": "REPORTED",
+            "threshold": 0.04786281735235956,
+            "threshold_candidates": 5157,
+            "true_positives": 185
+          },
+          "roc_auc": 0.9841760683036576,
+          "status": "REPORTED"
+        },
+        "original_rows": 5156,
+        "score_changes": {
+          "max_absolute": 0.7456470428565012,
+          "mean_absolute": 0.010242589444545595,
+          "mean_signed": -0.009424780565287139,
+          "median_absolute": 1.8746981564424165e-05,
+          "p95_absolute": 0.01669056197703262
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 3,
+      "metrics": {
+        "average_precision": 0.8435616536067876,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009714632665452338,
+          "false_positives": 48,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.7906976744186046,
+          "status": "REPORTED",
+          "threshold": 0.026911838599656356,
+          "threshold_candidates": 5157,
+          "true_positives": 170
+        },
+        "roc_auc": 0.9782700987936723,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "invalid_retry",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.9002090487046885,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009746192893401015,
+            "false_positives": 48,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.8826291079812206,
+            "status": "REPORTED",
+            "threshold": 0.27247773872651465,
+            "threshold_candidates": 5139,
+            "true_positives": 188
+          },
+          "roc_auc": 0.9908638974285646,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5138,
+        "full_coverage": true,
+        "genuine_score_rows": 5138,
+        "matched_original": {
+          "average_precision": 0.9220548513236272,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.008730964467005076,
+            "false_positives": 43,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9248826291079812,
+            "status": "REPORTED",
+            "threshold": 0.31127407880934765,
+            "threshold_candidates": 5139,
+            "true_positives": 197
+          },
+          "roc_auc": 0.9917666404518481,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5138,
+        "metric_changes": {
+          "average_precision": -0.021845802618938648,
+          "recall_at_fpr_le_0.01": -0.04225352112676062,
+          "roc_auc": -0.0009027430232835254
+        },
+        "original_all": {
+          "average_precision": 0.9220548513236272,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.008730964467005076,
+            "false_positives": 43,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9248826291079812,
+            "status": "REPORTED",
+            "threshold": 0.31127407880934765,
+            "threshold_candidates": 5139,
+            "true_positives": 197
+          },
+          "roc_auc": 0.9917666404518481,
+          "status": "REPORTED"
+        },
+        "original_rows": 5138,
+        "score_changes": {
+          "max_absolute": 0.8445484522744369,
+          "mean_absolute": 0.00616949863084741,
+          "mean_signed": -0.0028520043223845574,
+          "median_absolute": 2.3530198898023746e-06,
+          "p95_absolute": 0.008483747084414045
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 1,
+      "metrics": {
+        "average_precision": 0.9002090487046885,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009746192893401015,
+          "false_positives": 48,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.8826291079812206,
+          "status": "REPORTED",
+          "threshold": 0.27247773872651465,
+          "threshold_candidates": 5139,
+          "true_positives": 188
+        },
+        "roc_auc": 0.9908638974285646,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "scenario": "invalid_retry",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.6890435631354025,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009678747940691927,
+            "false_positives": 47,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.591743119266055,
+            "status": "REPORTED",
+            "threshold": 0.16367747279187914,
+            "threshold_candidates": 5075,
+            "true_positives": 129
+          },
+          "roc_auc": 0.9706331333222495,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5074,
+        "full_coverage": true,
+        "genuine_score_rows": 5074,
+        "matched_original": {
+          "average_precision": 0.728500862880812,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009060955518945634,
+            "false_positives": 44,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.6605504587155964,
+            "status": "REPORTED",
+            "threshold": 0.22367588577037684,
+            "threshold_candidates": 5075,
+            "true_positives": 144
+          },
+          "roc_auc": 0.9771993032359476,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5074,
+        "metric_changes": {
+          "average_precision": -0.03945729974540946,
+          "recall_at_fpr_le_0.01": -0.06880733944954132,
+          "roc_auc": -0.006566169913698072
+        },
+        "original_all": {
+          "average_precision": 0.728500862880812,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009060955518945634,
+            "false_positives": 44,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.6605504587155964,
+            "status": "REPORTED",
+            "threshold": 0.22367588577037684,
+            "threshold_candidates": 5075,
+            "true_positives": 144
+          },
+          "roc_auc": 0.9771993032359476,
+          "status": "REPORTED"
+        },
+        "original_rows": 5074,
+        "score_changes": {
+          "max_absolute": 0.7883901048200925,
+          "mean_absolute": 0.008373031036394803,
+          "mean_signed": -0.0051213137000299825,
+          "median_absolute": 2.1604910374215872e-06,
+          "p95_absolute": 0.014094179618703991
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 2,
+      "metrics": {
+        "average_precision": 0.6890435631354025,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009678747940691927,
+          "false_positives": 47,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.591743119266055,
+          "status": "REPORTED",
+          "threshold": 0.16367747279187914,
+          "threshold_candidates": 5075,
+          "true_positives": 129
+        },
+        "roc_auc": 0.9706331333222495,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "scenario": "invalid_retry",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.8279762012117262,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009309856304391824,
+            "false_positives": 46,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.7953488372093023,
+            "status": "REPORTED",
+            "threshold": 0.002756374766637804,
+            "threshold_candidates": 5157,
+            "true_positives": 171
+          },
+          "roc_auc": 0.9710198952288163,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5156,
+        "full_coverage": true,
+        "genuine_score_rows": 5156,
+        "matched_original": {
+          "average_precision": 0.8631002861679208,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009917020845982595,
+            "false_positives": 49,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8372093023255814,
+            "status": "REPORTED",
+            "threshold": 0.0028941877378856435,
+            "threshold_candidates": 5157,
+            "true_positives": 180
+          },
+          "roc_auc": 0.9740491285541483,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5156,
+        "metric_changes": {
+          "average_precision": -0.03512408495619457,
+          "recall_at_fpr_le_0.01": -0.041860465116279166,
+          "roc_auc": -0.0030292333253320036
+        },
+        "original_all": {
+          "average_precision": 0.8631002861679208,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009917020845982595,
+            "false_positives": 49,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8372093023255814,
+            "status": "REPORTED",
+            "threshold": 0.0028941877378856435,
+            "threshold_candidates": 5157,
+            "true_positives": 180
+          },
+          "roc_auc": 0.9740491285541483,
+          "status": "REPORTED"
+        },
+        "original_rows": 5156,
+        "score_changes": {
+          "max_absolute": 0.9034769948732502,
+          "mean_absolute": 0.0066473410944030325,
+          "mean_signed": -0.004977842777102349,
+          "median_absolute": 4.557600345820421e-07,
+          "p95_absolute": 0.0007839811572052575
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 3,
+      "metrics": {
+        "average_precision": 0.8279762012117262,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009309856304391824,
+          "false_positives": 46,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.7953488372093023,
+          "status": "REPORTED",
+          "threshold": 0.002756374766637804,
+          "threshold_candidates": 5157,
+          "true_positives": 171
+        },
+        "roc_auc": 0.9710198952288163,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "scenario": "invalid_retry",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.9287248777922694,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009543147208121827,
+            "false_positives": 47,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9061032863849765,
+            "status": "REPORTED",
+            "threshold": 0.6873225058157719,
+            "threshold_candidates": 5139,
+            "true_positives": 193
+          },
+          "roc_auc": 0.9921784514191749,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5138,
+        "full_coverage": true,
+        "genuine_score_rows": 5138,
+        "matched_original": {
+          "average_precision": 0.9501521182700892,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009746192893401015,
+            "false_positives": 48,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9295774647887324,
+            "status": "REPORTED",
+            "threshold": 0.8372940215880645,
+            "threshold_candidates": 5139,
+            "true_positives": 198
+          },
+          "roc_auc": 0.9933099783131956,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5138,
+        "metric_changes": {
+          "average_precision": -0.021427240477819742,
+          "recall_at_fpr_le_0.01": -0.023474178403755874,
+          "roc_auc": -0.0011315268940206291
+        },
+        "original_all": {
+          "average_precision": 0.9501521182700892,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009746192893401015,
+            "false_positives": 48,
+            "fpr_resolution": 0.0002030456852791878,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4925,
+            "positive": 213,
+            "predict_none": false,
+            "recall": 0.9295774647887324,
+            "status": "REPORTED",
+            "threshold": 0.8372940215880645,
+            "threshold_candidates": 5139,
+            "true_positives": 198
+          },
+          "roc_auc": 0.9933099783131956,
+          "status": "REPORTED"
+        },
+        "original_rows": 5138,
+        "score_changes": {
+          "max_absolute": 0.6221603408147258,
+          "mean_absolute": 0.020095121483820706,
+          "mean_signed": -0.011561109743960544,
+          "median_absolute": 0.0003980164398840801,
+          "p95_absolute": 0.13234797750296212
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 1,
+      "metrics": {
+        "average_precision": 0.9287248777922694,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009543147208121827,
+          "false_positives": 47,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.9061032863849765,
+          "status": "REPORTED",
+          "threshold": 0.6873225058157719,
+          "threshold_candidates": 5139,
+          "true_positives": 193
+        },
+        "roc_auc": 0.9921784514191749,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "invalid_retry",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.7778372430455874,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009678747940691927,
+            "false_positives": 47,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.6513761467889908,
+            "status": "REPORTED",
+            "threshold": 0.600150872944944,
+            "threshold_candidates": 5075,
+            "true_positives": 142
+          },
+          "roc_auc": 0.9640915239635446,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5074,
+        "full_coverage": true,
+        "genuine_score_rows": 5074,
+        "matched_original": {
+          "average_precision": 0.855472932087754,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009678747940691927,
+            "false_positives": 47,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.7614678899082569,
+            "status": "REPORTED",
+            "threshold": 0.8252434789330932,
+            "threshold_candidates": 5075,
+            "true_positives": 166
+          },
+          "roc_auc": 0.9749482339071687,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5074,
+        "metric_changes": {
+          "average_precision": -0.07763568904216656,
+          "recall_at_fpr_le_0.01": -0.11009174311926606,
+          "roc_auc": -0.010856709943624088
+        },
+        "original_all": {
+          "average_precision": 0.855472932087754,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009678747940691927,
+            "false_positives": 47,
+            "fpr_resolution": 0.00020593080724876442,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4856,
+            "positive": 218,
+            "predict_none": false,
+            "recall": 0.7614678899082569,
+            "status": "REPORTED",
+            "threshold": 0.8252434789330932,
+            "threshold_candidates": 5075,
+            "true_positives": 166
+          },
+          "roc_auc": 0.9749482339071687,
+          "status": "REPORTED"
+        },
+        "original_rows": 5074,
+        "score_changes": {
+          "max_absolute": 0.8758744756514469,
+          "mean_absolute": 0.021053795434104888,
+          "mean_signed": -0.015292241972772836,
+          "median_absolute": 6.9426388618451e-05,
+          "p95_absolute": 0.13719922533397597
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 2,
+      "metrics": {
+        "average_precision": 0.7778372430455874,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009678747940691927,
+          "false_positives": 47,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.6513761467889908,
+          "status": "REPORTED",
+          "threshold": 0.600150872944944,
+          "threshold_candidates": 5075,
+          "true_positives": 142
+        },
+        "roc_auc": 0.9640915239635446,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "invalid_retry",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "comparison": {
+        "corrupted": {
+          "average_precision": 0.8316651617948558,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.007690750860149767,
+            "false_positives": 38,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.7906976744186046,
+            "status": "REPORTED",
+            "threshold": 0.15665339864986283,
+            "threshold_candidates": 5157,
+            "true_positives": 170
+          },
+          "roc_auc": 0.9770199987762576,
+          "status": "REPORTED"
+        },
+        "eligible_rows": 5156,
+        "full_coverage": true,
+        "genuine_score_rows": 5156,
+        "matched_original": {
+          "average_precision": 0.8833417306148559,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009917020845982595,
+            "false_positives": 49,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8651162790697674,
+            "status": "REPORTED",
+            "threshold": 0.22295895638308053,
+            "threshold_candidates": 5157,
+            "true_positives": 186
+          },
+          "roc_auc": 0.9832912083515719,
+          "status": "REPORTED"
+        },
+        "matched_rows": 5156,
+        "metric_changes": {
+          "average_precision": -0.051676568820000046,
+          "recall_at_fpr_le_0.01": -0.07441860465116279,
+          "roc_auc": -0.0062712095753143515
+        },
+        "original_all": {
+          "average_precision": 0.8833417306148559,
+          "recall_at_fpr_le_0.01": {
+            "false_positive_rate": 0.009917020845982595,
+            "false_positives": 49,
+            "fpr_resolution": 0.00020238818053025704,
+            "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+            "negative": 4941,
+            "positive": 215,
+            "predict_none": false,
+            "recall": 0.8651162790697674,
+            "status": "REPORTED",
+            "threshold": 0.22295895638308053,
+            "threshold_candidates": 5157,
+            "true_positives": 186
+          },
+          "roc_auc": 0.9832912083515719,
+          "status": "REPORTED"
+        },
+        "original_rows": 5156,
+        "score_changes": {
+          "max_absolute": 0.7428885604533542,
+          "mean_absolute": 0.012690426070761355,
+          "mean_signed": -0.010024171784269181,
+          "median_absolute": 0.00010886050150735661,
+          "p95_absolute": 0.05335130500138421
+        }
+      },
+      "fitted_state_unchanged": true,
+      "fold": 3,
+      "metrics": {
+        "average_precision": 0.8316651617948558,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.007690750860149767,
+          "false_positives": 38,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.7906976744186046,
+          "status": "REPORTED",
+          "threshold": 0.15665339864986283,
+          "threshold_candidates": 5157,
+          "true_positives": 170
+        },
+        "roc_auc": 0.9770199987762576,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "scenario": "invalid_retry",
+      "status": "PASS",
+      "strategy": "I02"
+    }
+  ],
+  "scenarios": {
+    "blank_timestamp": {
+      "canonical_missing": {
+        "app_build_channel": 0,
+        "battery_level": 1005,
+        "connection_type": 0,
+        "event_utc_hour_cos": 15368,
+        "event_utc_hour_sin": 15368,
+        "event_utc_weekday_cos": 15368,
+        "event_utc_weekday_sin": 15368,
+        "handshake_ms": 0,
+        "hour_of_day": 0,
+        "noise_a": 0,
+        "noise_b": 0,
+        "noise_c": 0,
+        "os_family": 0,
+        "permission_accounts": 0,
+        "permission_camera": 0,
+        "permission_contacts": 0,
+        "permission_count": 0,
+        "permission_loc_coarse": 0,
+        "permission_loc_fine": 0,
+        "permission_net_state": 0,
+        "permission_phone_state": 0,
+        "permission_sms": 0,
+        "permission_storage_read": 0,
+        "permission_wifi_state": 0,
+        "process_count": 0,
+        "ram_used_ratio": 0,
+        "retry_count": 0,
+        "scan_duration_ms": 0,
+        "sensor_accel_mean": 5811,
+        "sensor_accel_n": 5811,
+        "sensor_accel_var": 5811,
+        "sensor_baro_mean": 5833,
+        "sensor_baro_n": 5833,
+        "sensor_baro_var": 5833,
+        "sensor_consistency": 634,
+        "sensor_count": 0,
+        "sensor_grav_mean": 5879,
+        "sensor_grav_n": 5879,
+        "sensor_grav_var": 5879,
+        "sensor_gyro_mean": 5784,
+        "sensor_gyro_n": 5784,
+        "sensor_gyro_var": 5784,
+        "sensor_light_mean": 5787,
+        "sensor_light_n": 5787,
+        "sensor_light_var": 5787,
+        "sensor_mag_mean": 5806,
+        "sensor_mag_n": 5806,
+        "sensor_mag_var": 5806,
+        "sensor_present_accel": 0,
+        "sensor_present_baro": 0,
+        "sensor_present_grav": 0,
+        "sensor_present_gyro": 0,
+        "sensor_present_light": 0,
+        "sensor_present_mag": 0,
+        "sensor_present_prox": 0,
+        "sensor_present_rot": 0,
+        "sensor_prox_mean": 5792,
+        "sensor_prox_n": 5792,
+        "sensor_prox_var": 5792,
+        "sensor_rot_mean": 5820,
+        "sensor_rot_n": 5820,
+        "sensor_rot_var": 5820,
+        "session_duration_s": 0,
+        "step_ratio": 0,
+        "storage_free_ratio": 0,
+        "ua_major": 0,
+        "ua_minor": 0,
+        "ua_patch": 0,
+        "visible_network_count": 0
+      },
+      "eligible": 15368,
+      "ineligible": 0,
+      "issue_counts": {
+        "unexpected_missing:event_ts": 15368
+      },
+      "quality": {
+        "recovered": 15368
+      },
+      "rows": 15368,
+      "source_state_counts": {
+        "event_ts": {
+          "MISSING": 15368
+        }
+      }
+    },
+    "invalid_handshake": {
+      "canonical_missing": {
+        "app_build_channel": 0,
+        "battery_level": 1005,
+        "connection_type": 0,
+        "event_utc_hour_cos": 0,
+        "event_utc_hour_sin": 0,
+        "event_utc_weekday_cos": 0,
+        "event_utc_weekday_sin": 0,
+        "handshake_ms": 15368,
+        "hour_of_day": 0,
+        "noise_a": 0,
+        "noise_b": 0,
+        "noise_c": 0,
+        "os_family": 0,
+        "permission_accounts": 0,
+        "permission_camera": 0,
+        "permission_contacts": 0,
+        "permission_count": 0,
+        "permission_loc_coarse": 0,
+        "permission_loc_fine": 0,
+        "permission_net_state": 0,
+        "permission_phone_state": 0,
+        "permission_sms": 0,
+        "permission_storage_read": 0,
+        "permission_wifi_state": 0,
+        "process_count": 0,
+        "ram_used_ratio": 0,
+        "retry_count": 0,
+        "scan_duration_ms": 0,
+        "sensor_accel_mean": 5811,
+        "sensor_accel_n": 5811,
+        "sensor_accel_var": 5811,
+        "sensor_baro_mean": 5833,
+        "sensor_baro_n": 5833,
+        "sensor_baro_var": 5833,
+        "sensor_consistency": 634,
+        "sensor_count": 0,
+        "sensor_grav_mean": 5879,
+        "sensor_grav_n": 5879,
+        "sensor_grav_var": 5879,
+        "sensor_gyro_mean": 5784,
+        "sensor_gyro_n": 5784,
+        "sensor_gyro_var": 5784,
+        "sensor_light_mean": 5787,
+        "sensor_light_n": 5787,
+        "sensor_light_var": 5787,
+        "sensor_mag_mean": 5806,
+        "sensor_mag_n": 5806,
+        "sensor_mag_var": 5806,
+        "sensor_present_accel": 0,
+        "sensor_present_baro": 0,
+        "sensor_present_grav": 0,
+        "sensor_present_gyro": 0,
+        "sensor_present_light": 0,
+        "sensor_present_mag": 0,
+        "sensor_present_prox": 0,
+        "sensor_present_rot": 0,
+        "sensor_prox_mean": 5792,
+        "sensor_prox_n": 5792,
+        "sensor_prox_var": 5792,
+        "sensor_rot_mean": 5820,
+        "sensor_rot_n": 5820,
+        "sensor_rot_var": 5820,
+        "session_duration_s": 0,
+        "step_ratio": 0,
+        "storage_free_ratio": 0,
+        "ua_major": 0,
+        "ua_minor": 0,
+        "ua_patch": 0,
+        "visible_network_count": 0
+      },
+      "eligible": 15368,
+      "ineligible": 0,
+      "issue_counts": {
+        "malformed:handshake_ms": 15368
+      },
+      "quality": {
+        "recovered": 15368
+      },
+      "rows": 15368,
+      "source_state_counts": {
+        "handshake_ms": {
+          "MALFORMED": 15368
+        }
+      }
+    },
+    "invalid_retry": {
+      "canonical_missing": {
+        "app_build_channel": 0,
+        "battery_level": 1005,
+        "connection_type": 0,
+        "event_utc_hour_cos": 0,
+        "event_utc_hour_sin": 0,
+        "event_utc_weekday_cos": 0,
+        "event_utc_weekday_sin": 0,
+        "handshake_ms": 0,
+        "hour_of_day": 0,
+        "noise_a": 0,
+        "noise_b": 0,
+        "noise_c": 0,
+        "os_family": 0,
+        "permission_accounts": 0,
+        "permission_camera": 0,
+        "permission_contacts": 0,
+        "permission_count": 0,
+        "permission_loc_coarse": 0,
+        "permission_loc_fine": 0,
+        "permission_net_state": 0,
+        "permission_phone_state": 0,
+        "permission_sms": 0,
+        "permission_storage_read": 0,
+        "permission_wifi_state": 0,
+        "process_count": 0,
+        "ram_used_ratio": 0,
+        "retry_count": 15368,
+        "scan_duration_ms": 0,
+        "sensor_accel_mean": 5811,
+        "sensor_accel_n": 5811,
+        "sensor_accel_var": 5811,
+        "sensor_baro_mean": 5833,
+        "sensor_baro_n": 5833,
+        "sensor_baro_var": 5833,
+        "sensor_consistency": 634,
+        "sensor_count": 0,
+        "sensor_grav_mean": 5879,
+        "sensor_grav_n": 5879,
+        "sensor_grav_var": 5879,
+        "sensor_gyro_mean": 5784,
+        "sensor_gyro_n": 5784,
+        "sensor_gyro_var": 5784,
+        "sensor_light_mean": 5787,
+        "sensor_light_n": 5787,
+        "sensor_light_var": 5787,
+        "sensor_mag_mean": 5806,
+        "sensor_mag_n": 5806,
+        "sensor_mag_var": 5806,
+        "sensor_present_accel": 0,
+        "sensor_present_baro": 0,
+        "sensor_present_grav": 0,
+        "sensor_present_gyro": 0,
+        "sensor_present_light": 0,
+        "sensor_present_mag": 0,
+        "sensor_present_prox": 0,
+        "sensor_present_rot": 0,
+        "sensor_prox_mean": 5792,
+        "sensor_prox_n": 5792,
+        "sensor_prox_var": 5792,
+        "sensor_rot_mean": 5820,
+        "sensor_rot_n": 5820,
+        "sensor_rot_var": 5820,
+        "session_duration_s": 0,
+        "step_ratio": 0,
+        "storage_free_ratio": 0,
+        "ua_major": 0,
+        "ua_minor": 0,
+        "ua_patch": 0,
+        "visible_network_count": 0
+      },
+      "eligible": 15368,
+      "ineligible": 0,
+      "issue_counts": {
+        "malformed:retry_count": 15368
+      },
+      "quality": {
+        "recovered": 15368
+      },
+      "rows": 15368,
+      "source_state_counts": {
+        "retry_count": {
+          "MALFORMED": 15368
+        }
+      }
+    },
+    "truncated_sensor": {
+      "canonical_missing": {
+        "app_build_channel": 0,
+        "battery_level": 1005,
+        "connection_type": 0,
+        "event_utc_hour_cos": 0,
+        "event_utc_hour_sin": 0,
+        "event_utc_weekday_cos": 0,
+        "event_utc_weekday_sin": 0,
+        "handshake_ms": 0,
+        "hour_of_day": 0,
+        "noise_a": 0,
+        "noise_b": 0,
+        "noise_c": 0,
+        "os_family": 0,
+        "permission_accounts": 0,
+        "permission_camera": 0,
+        "permission_contacts": 0,
+        "permission_count": 0,
+        "permission_loc_coarse": 0,
+        "permission_loc_fine": 0,
+        "permission_net_state": 0,
+        "permission_phone_state": 0,
+        "permission_sms": 0,
+        "permission_storage_read": 0,
+        "permission_wifi_state": 0,
+        "process_count": 0,
+        "ram_used_ratio": 0,
+        "retry_count": 0,
+        "scan_duration_ms": 0,
+        "sensor_accel_mean": 15368,
+        "sensor_accel_n": 15368,
+        "sensor_accel_var": 15368,
+        "sensor_baro_mean": 15368,
+        "sensor_baro_n": 15368,
+        "sensor_baro_var": 15368,
+        "sensor_consistency": 634,
+        "sensor_count": 15368,
+        "sensor_grav_mean": 15368,
+        "sensor_grav_n": 15368,
+        "sensor_grav_var": 15368,
+        "sensor_gyro_mean": 15368,
+        "sensor_gyro_n": 15368,
+        "sensor_gyro_var": 15368,
+        "sensor_light_mean": 15368,
+        "sensor_light_n": 15368,
+        "sensor_light_var": 15368,
+        "sensor_mag_mean": 15368,
+        "sensor_mag_n": 15368,
+        "sensor_mag_var": 15368,
+        "sensor_present_accel": 15368,
+        "sensor_present_baro": 15368,
+        "sensor_present_grav": 15368,
+        "sensor_present_gyro": 15368,
+        "sensor_present_light": 15368,
+        "sensor_present_mag": 15368,
+        "sensor_present_prox": 15368,
+        "sensor_present_rot": 15368,
+        "sensor_prox_mean": 15368,
+        "sensor_prox_n": 15368,
+        "sensor_prox_var": 15368,
+        "sensor_rot_mean": 15368,
+        "sensor_rot_n": 15368,
+        "sensor_rot_var": 15368,
+        "session_duration_s": 0,
+        "step_ratio": 0,
+        "storage_free_ratio": 0,
+        "ua_major": 0,
+        "ua_minor": 0,
+        "ua_patch": 0,
+        "visible_network_count": 0
+      },
+      "eligible": 15368,
+      "ineligible": 0,
+      "issue_counts": {
+        "malformed:sensor_payload": 15368
+      },
+      "quality": {
+        "recovered": 15368
+      },
+      "rows": 15368,
+      "source_state_counts": {
+        "sensor_payload": {
+          "INVALID": 15368
+        }
+      }
+    }
+  },
+  "summary": {
+    "M02-I00-blank_timestamp": {
+      "aggregate": {
+        "average_precision": {
+          "fold_values": [
+            0.9576203518081069,
+            0.8400318225106775,
+            0.8910779052172424
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.8962433598453424,
+          "sample_sd_ddof1": 0.05896420097584058,
+          "status": "REPORTED"
+        },
+        "recall_at_fpr_le_0.01": {
+          "fold_values": [
+            0.9295774647887324,
+            0.7339449541284404,
+            0.8697674418604651
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.844429953592546,
+          "sample_sd_ddof1": 0.10024724954135907,
+          "status": "REPORTED"
+        },
+        "roc_auc": {
+          "fold_values": [
+            0.9932051190391078,
+            0.9744759155419193,
+            0.9844537637141526
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.9840449327650599,
+          "sample_sd_ddof1": 0.009371292491885893,
+          "status": "REPORTED"
+        }
+      },
+      "full_coverage_all_folds": true,
+      "paired_vs_matched_original": {
+        "aggregate": {
+          "average_precision": {
+            "fold_values": [
+              -0.000921119948952609,
+              0.006271050190734151,
+              0.0003252620725515687
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": 0.0018917307714443703,
+            "sample_sd_ddof1": 0.003843461456553018,
+            "status": "REPORTED"
+          },
+          "recall_at_fpr_le_0.01": {
+            "fold_values": [
+              -0.0046948356807512415,
+              0.013761467889908285,
+              0.009302325581395321
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": 0.006122985930184122,
+            "sample_sd_ddof1": 0.009630157622614892,
+            "status": "REPORTED"
+          },
+          "roc_auc": {
+            "fold_values": [
+              0.0005300159672075866,
+              -0.0006111799646327798,
+              0.0002776954104950491
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": 6.551047102328529e-05,
+            "sample_sd_ddof1": 0.0005994571503587455,
+            "status": "REPORTED"
+          }
+        },
+        "per_fold": [
+          {
+            "fold": 1,
+            "metrics": {
+              "average_precision": -0.000921119948952609,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.0046948356807512415,
+                "status": "REPORTED"
+              },
+              "roc_auc": 0.0005300159672075866
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 2,
+            "metrics": {
+              "average_precision": 0.006271050190734151,
+              "recall_at_fpr_le_0.01": {
+                "recall": 0.013761467889908285,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.0006111799646327798
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 3,
+            "metrics": {
+              "average_precision": 0.0003252620725515687,
+              "recall_at_fpr_le_0.01": {
+                "recall": 0.009302325581395321,
+                "status": "REPORTED"
+              },
+              "roc_auc": 0.0002776954104950491
+            },
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    "M02-I00-invalid_handshake": {
+      "aggregate": {
+        "average_precision": {
+          "fold_values": [
+            0.8891778915676689,
+            0.6253023750117476,
+            0.8331369781300807
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.7825390815698324,
+          "sample_sd_ddof1": 0.1390240353739409,
+          "status": "REPORTED"
+        },
+        "recall_at_fpr_le_0.01": {
+          "fold_values": [
+            0.863849765258216,
+            0.4541284403669725,
+            0.7813953488372093
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.6997911848207993,
+          "sample_sd_ddof1": 0.21670791565208652,
+          "status": "REPORTED"
+        },
+        "roc_auc": {
+          "fold_values": [
+            0.9861871738042468,
+            0.9557711636413101,
+            0.9773852388415865
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.9731145254290477,
+          "sample_sd_ddof1": 0.01565128312142476,
+          "status": "REPORTED"
+        }
+      },
+      "full_coverage_all_folds": true,
+      "paired_vs_matched_original": {
+        "aggregate": {
+          "average_precision": {
+            "fold_values": [
+              -0.0693635801893906,
+              -0.20845839730819582,
+              -0.05761566501461013
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.11181254750406551,
+            "sample_sd_ddof1": 0.0839036268048667,
+            "status": "REPORTED"
+          },
+          "recall_at_fpr_le_0.01": {
+            "fold_values": [
+              -0.07042253521126762,
+              -0.26605504587155965,
+              -0.07906976744186045
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.13851578284156257,
+            "sample_sd_ddof1": 0.11053683262600089,
+            "status": "REPORTED"
+          },
+          "roc_auc": {
+            "fold_values": [
+              -0.006487929267653403,
+              -0.019315931865241942,
+              -0.006790829462071102
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.010864896864988816,
+            "sample_sd_ddof1": 0.0073203778292907865,
+            "status": "REPORTED"
+          }
+        },
+        "per_fold": [
+          {
+            "fold": 1,
+            "metrics": {
+              "average_precision": -0.0693635801893906,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.07042253521126762,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.006487929267653403
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 2,
+            "metrics": {
+              "average_precision": -0.20845839730819582,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.26605504587155965,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.019315931865241942
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 3,
+            "metrics": {
+              "average_precision": -0.05761566501461013,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.07906976744186045,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.006790829462071102
+            },
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    "M02-I00-invalid_retry": {
+      "aggregate": {
+        "average_precision": {
+          "fold_values": [
+            0.9427117374004979,
+            0.7423374820558751,
+            0.8435616536067876
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.8428702910210535,
+          "sample_sd_ddof1": 0.10018891674180698,
+          "status": "REPORTED"
+        },
+        "recall_at_fpr_le_0.01": {
+          "fold_values": [
+            0.9014084507042254,
+            0.6009174311926605,
+            0.7906976744186046
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.7643411854384968,
+          "sample_sd_ddof1": 0.15196944293276138,
+          "status": "REPORTED"
+        },
+        "roc_auc": {
+          "fold_values": [
+            0.9919277424274923,
+            0.9648028354216104,
+            0.9782700987936723
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.9783335588809251,
+          "sample_sd_ddof1": 0.013562564853538604,
+          "status": "REPORTED"
+        }
+      },
+      "full_coverage_all_folds": true,
+      "paired_vs_matched_original": {
+        "aggregate": {
+          "average_precision": {
+            "fold_values": [
+              -0.015829734356561653,
+              -0.09142329026406826,
+              -0.04719098953790324
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.05148133805284438,
+            "sample_sd_ddof1": 0.03797896446021238,
+            "status": "REPORTED"
+          },
+          "recall_at_fpr_le_0.01": {
+            "fold_values": [
+              -0.032863849765258246,
+              -0.11926605504587162,
+              -0.06976744186046513
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.073965782223865,
+            "sample_sd_ddof1": 0.04335383276820549,
+            "status": "REPORTED"
+          },
+          "roc_auc": {
+            "fold_values": [
+              -0.0007473606444079461,
+              -0.010284260084941654,
+              -0.005905969509985232
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.005645863413111611,
+            "sample_sd_ddof1": 0.004773767288100265,
+            "status": "REPORTED"
+          }
+        },
+        "per_fold": [
+          {
+            "fold": 1,
+            "metrics": {
+              "average_precision": -0.015829734356561653,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.032863849765258246,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.0007473606444079461
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 2,
+            "metrics": {
+              "average_precision": -0.09142329026406826,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.11926605504587162,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.010284260084941654
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 3,
+            "metrics": {
+              "average_precision": -0.04719098953790324,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.06976744186046513,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.005905969509985232
+            },
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    "M02-I00-truncated_sensor": {
+      "aggregate": {
+        "average_precision": {
+          "fold_values": [
+            0.9446623849093159,
+            0.7655367124346941,
+            0.8511018941734037
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.8537669971724712,
+          "sample_sd_ddof1": 0.08959257064828587,
+          "status": "REPORTED"
+        },
+        "recall_at_fpr_le_0.01": {
+          "fold_values": [
+            0.9295774647887324,
+            0.6100917431192661,
+            0.827906976744186
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.7891920615507281,
+          "sample_sd_ddof1": 0.1632235126490433,
+          "status": "REPORTED"
+        },
+        "roc_auc": {
+          "fold_values": [
+            0.9919935177903292,
+            0.9638648111482249,
+            0.9699025242042144
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.9752536177142561,
+          "sample_sd_ddof1": 0.014808162804828254,
+          "status": "REPORTED"
+        }
+      },
+      "full_coverage_all_folds": true,
+      "paired_vs_matched_original": {
+        "aggregate": {
+          "average_precision": {
+            "fold_values": [
+              -0.013879086847743638,
+              -0.06822405988524927,
+              -0.039650748971287175
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.04058463190142669,
+            "sample_sd_ddof1": 0.02718451998118061,
+            "status": "REPORTED"
+          },
+          "recall_at_fpr_le_0.01": {
+            "fold_values": [
+              -0.0046948356807512415,
+              -0.11009174311926606,
+              -0.032558139534883734
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.04911490611163368,
+            "sample_sd_ddof1": 0.05461430136885808,
+            "status": "REPORTED"
+          },
+          "roc_auc": {
+            "fold_values": [
+              -0.0006815852815710288,
+              -0.011222284358327173,
+              -0.014273544099443147
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.00872580457978045,
+            "sample_sd_ddof1": 0.007131594813939056,
+            "status": "REPORTED"
+          }
+        },
+        "per_fold": [
+          {
+            "fold": 1,
+            "metrics": {
+              "average_precision": -0.013879086847743638,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.0046948356807512415,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.0006815852815710288
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 2,
+            "metrics": {
+              "average_precision": -0.06822405988524927,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.11009174311926606,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.011222284358327173
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 3,
+            "metrics": {
+              "average_precision": -0.039650748971287175,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.032558139534883734,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.014273544099443147
+            },
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    "M02-I02-blank_timestamp": {
+      "aggregate": {
+        "average_precision": {
+          "fold_values": [
+            0.9489546327318846,
+            0.8583092312592762,
+            0.8834740067846936
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.8969126235919515,
+          "sample_sd_ddof1": 0.04679310331984648,
+          "status": "REPORTED"
+        },
+        "recall_at_fpr_le_0.01": {
+          "fold_values": [
+            0.9154929577464789,
+            0.7660550458715596,
+            0.8604651162790697
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.8473377066323694,
+          "sample_sd_ddof1": 0.07557889281676629,
+          "status": "REPORTED"
+        },
+        "roc_auc": {
+          "fold_values": [
+            0.9936140702080503,
+            0.9744031785136709,
+            0.9833279206261796
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.983781723115967,
+          "sample_sd_ddof1": 0.009613482326820843,
+          "status": "REPORTED"
+        }
+      },
+      "full_coverage_all_folds": true,
+      "paired_vs_matched_original": {
+        "aggregate": {
+          "average_precision": {
+            "fold_values": [
+              -0.0011974855382045346,
+              0.002836299171522172,
+              0.0001322761698376862
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": 0.0005903632677184412,
+            "sample_sd_ddof1": 0.002055538278174321,
+            "status": "REPORTED"
+          },
+          "recall_at_fpr_le_0.01": {
+            "fold_values": [
+              -0.014084507042253502,
+              0.004587155963302725,
+              -0.0046511627906976605
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.004716171289882813,
+            "sample_sd_ddof1": 0.009336001254658707,
+            "status": "REPORTED"
+          },
+          "roc_auc": {
+            "fold_values": [
+              0.0003040918948546967,
+              -0.0005450553934978064,
+              3.671227460766424e-05
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -6.80837413451485e-05,
+            "sample_sd_ddof1": 0.0004341652140012934,
+            "status": "REPORTED"
+          }
+        },
+        "per_fold": [
+          {
+            "fold": 1,
+            "metrics": {
+              "average_precision": -0.0011974855382045346,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.014084507042253502,
+                "status": "REPORTED"
+              },
+              "roc_auc": 0.0003040918948546967
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 2,
+            "metrics": {
+              "average_precision": 0.002836299171522172,
+              "recall_at_fpr_le_0.01": {
+                "recall": 0.004587155963302725,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.0005450553934978064
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 3,
+            "metrics": {
+              "average_precision": 0.0001322761698376862,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.0046511627906976605,
+                "status": "REPORTED"
+              },
+              "roc_auc": 3.671227460766424e-05
+            },
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    "M02-I02-invalid_handshake": {
+      "aggregate": {
+        "average_precision": {
+          "fold_values": [
+            0.8513850645258609,
+            0.6643152131096205,
+            0.8116348061294493
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.7757783612549769,
+          "sample_sd_ddof1": 0.09855478581226092,
+          "status": "REPORTED"
+        },
+        "recall_at_fpr_le_0.01": {
+          "fold_values": [
+            0.812206572769953,
+            0.5137614678899083,
+            0.7534883720930232
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.693152137584295,
+          "sample_sd_ddof1": 0.15810666036803897,
+          "status": "REPORTED"
+        },
+        "roc_auc": {
+          "fold_values": [
+            0.9824436977193108,
+            0.9555094992669619,
+            0.9740161816410388
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.9706564595424373,
+          "sample_sd_ddof1": 0.013777828602595634,
+          "status": "REPORTED"
+        }
+      },
+      "full_coverage_all_folds": true,
+      "paired_vs_matched_original": {
+        "aggregate": {
+          "average_precision": {
+            "fold_values": [
+              -0.09876705374422823,
+              -0.1911577189781335,
+              -0.07170692448540661
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.12054389906925611,
+            "sample_sd_ddof1": 0.0626322306841179,
+            "status": "REPORTED"
+          },
+          "recall_at_fpr_le_0.01": {
+            "fold_values": [
+              -0.11737089201877937,
+              -0.24770642201834858,
+              -0.11162790697674418
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.15890174033795737,
+            "sample_sd_ddof1": 0.07696069831781002,
+            "status": "REPORTED"
+          },
+          "roc_auc": {
+            "fold_values": [
+              -0.010866280593884725,
+              -0.019438734640206734,
+              -0.009275026710533152
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.01319334731487487,
+            "sample_sd_ddof1": 0.0054668701615167604,
+            "status": "REPORTED"
+          }
+        },
+        "per_fold": [
+          {
+            "fold": 1,
+            "metrics": {
+              "average_precision": -0.09876705374422823,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.11737089201877937,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.010866280593884725
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 2,
+            "metrics": {
+              "average_precision": -0.1911577189781335,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.24770642201834858,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.019438734640206734
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 3,
+            "metrics": {
+              "average_precision": -0.07170692448540661,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.11162790697674418,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.009275026710533152
+            },
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    "M02-I02-invalid_retry": {
+      "aggregate": {
+        "average_precision": {
+          "fold_values": [
+            0.9287248777922694,
+            0.7778372430455874,
+            0.8316651617948558
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.846075760877571,
+          "sample_sd_ddof1": 0.07646906959224814,
+          "status": "REPORTED"
+        },
+        "recall_at_fpr_le_0.01": {
+          "fold_values": [
+            0.9061032863849765,
+            0.6513761467889908,
+            0.7906976744186046
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.7827257025308573,
+          "sample_sd_ddof1": 0.12755055140422744,
+          "status": "REPORTED"
+        },
+        "roc_auc": {
+          "fold_values": [
+            0.9921784514191749,
+            0.9640915239635446,
+            0.9770199987762576
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.977763324719659,
+          "sample_sd_ddof1": 0.014058210183663522,
+          "status": "REPORTED"
+        }
+      },
+      "full_coverage_all_folds": true,
+      "paired_vs_matched_original": {
+        "aggregate": {
+          "average_precision": {
+            "fold_values": [
+              -0.021427240477819742,
+              -0.07763568904216656,
+              -0.051676568820000046
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.05024649944666212,
+            "sample_sd_ddof1": 0.02813149918351535,
+            "status": "REPORTED"
+          },
+          "recall_at_fpr_le_0.01": {
+            "fold_values": [
+              -0.023474178403755874,
+              -0.11009174311926606,
+              -0.07441860465116279
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.06932817539139491,
+            "sample_sd_ddof1": 0.04353257380224519,
+            "status": "REPORTED"
+          },
+          "roc_auc": {
+            "fold_values": [
+              -0.0011315268940206291,
+              -0.010856709943624088,
+              -0.0062712095753143515
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.0060864821376530225,
+            "sample_sd_ddof1": 0.0048652224519277944,
+            "status": "REPORTED"
+          }
+        },
+        "per_fold": [
+          {
+            "fold": 1,
+            "metrics": {
+              "average_precision": -0.021427240477819742,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.023474178403755874,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.0011315268940206291
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 2,
+            "metrics": {
+              "average_precision": -0.07763568904216656,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.11009174311926606,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.010856709943624088
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 3,
+            "metrics": {
+              "average_precision": -0.051676568820000046,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.07441860465116279,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.0062712095753143515
+            },
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    "M02-I02-truncated_sensor": {
+      "aggregate": {
+        "average_precision": {
+          "fold_values": [
+            0.9400836110528118,
+            0.8130558886866196,
+            0.8486851619784639
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.8672748872392985,
+          "sample_sd_ddof1": 0.06552246924788918,
+          "status": "REPORTED"
+        },
+        "recall_at_fpr_le_0.01": {
+          "fold_values": [
+            0.92018779342723,
+            0.7018348623853211,
+            0.813953488372093
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.8119920480615481,
+          "sample_sd_ddof1": 0.10918967927289204,
+          "status": "REPORTED"
+        },
+        "roc_auc": {
+          "fold_values": [
+            0.9922289745239627,
+            0.9656520638423288,
+            0.9704936859594376
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.9761249081085763,
+          "sample_sd_ddof1": 0.014155071264907152,
+          "status": "REPORTED"
+        }
+      },
+      "full_coverage_all_folds": true,
+      "paired_vs_matched_original": {
+        "aggregate": {
+          "average_precision": {
+            "fold_values": [
+              -0.010068507217277367,
+              -0.04241704340113439,
+              -0.03465656863639199
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.029047373084934585,
+            "sample_sd_ddof1": 0.016887991424691214,
+            "status": "REPORTED"
+          },
+          "recall_at_fpr_le_0.01": {
+            "fold_values": [
+              -0.009389671361502372,
+              -0.059633027522935755,
+              -0.051162790697674376
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.04006182986070417,
+            "sample_sd_ddof1": 0.026898368133013596,
+            "status": "REPORTED"
+          },
+          "roc_auc": {
+            "fold_values": [
+              -0.001081003789232815,
+              -0.009296170064839848,
+              -0.012797522392134275
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.007724898748735646,
+            "sample_sd_ddof1": 0.006014222493776138,
+            "status": "REPORTED"
+          }
+        },
+        "per_fold": [
+          {
+            "fold": 1,
+            "metrics": {
+              "average_precision": -0.010068507217277367,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.009389671361502372,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.001081003789232815
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 2,
+            "metrics": {
+              "average_precision": -0.04241704340113439,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.059633027522935755,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.009296170064839848
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 3,
+            "metrics": {
+              "average_precision": -0.03465656863639199,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.051162790697674376,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.012797522392134275
+            },
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    "M04-I00-blank_timestamp": {
+      "aggregate": {
+        "average_precision": {
+          "fold_values": [
+            0.9203550047012674,
+            0.7343194824833081,
+            0.8583198837675359
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.8376647903173705,
+          "sample_sd_ddof1": 0.09472211223259068,
+          "status": "REPORTED"
+        },
+        "recall_at_fpr_le_0.01": {
+          "fold_values": [
+            0.9107981220657277,
+            0.6926605504587156,
+            0.8418604651162791
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.8151063792135741,
+          "sample_sd_ddof1": 0.111502627193345,
+          "status": "REPORTED"
+        },
+        "roc_auc": {
+          "fold_values": [
+            0.9915216510569338,
+            0.9775204797243172,
+            0.973569044963123
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.9808703919147913,
+          "sample_sd_ddof1": 0.009433474977589028,
+          "status": "REPORTED"
+        }
+      },
+      "full_coverage_all_folds": true,
+      "paired_vs_matched_original": {
+        "aggregate": {
+          "average_precision": {
+            "fold_values": [
+              -0.0016998466223597797,
+              0.005818619602496189,
+              -0.004780402400384909
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.00022054314008283318,
+            "sample_sd_ddof1": 0.005452162043528873,
+            "status": "REPORTED"
+          },
+          "recall_at_fpr_le_0.01": {
+            "fold_values": [
+              -0.014084507042253502,
+              0.032110091743119185,
+              0.0046511627906976605
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": 0.007558915830521114,
+            "sample_sd_ddof1": 0.02323416686780141,
+            "status": "REPORTED"
+          },
+          "roc_auc": {
+            "fold_values": [
+              -0.00024498939491435223,
+              0.0003211764883696011,
+              -0.0004800835910252488
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.00013463216585666662,
+            "sample_sd_ddof1": 0.00041187190631545645,
+            "status": "REPORTED"
+          }
+        },
+        "per_fold": [
+          {
+            "fold": 1,
+            "metrics": {
+              "average_precision": -0.0016998466223597797,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.014084507042253502,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.00024498939491435223
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 2,
+            "metrics": {
+              "average_precision": 0.005818619602496189,
+              "recall_at_fpr_le_0.01": {
+                "recall": 0.032110091743119185,
+                "status": "REPORTED"
+              },
+              "roc_auc": 0.0003211764883696011
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 3,
+            "metrics": {
+              "average_precision": -0.004780402400384909,
+              "recall_at_fpr_le_0.01": {
+                "recall": 0.0046511627906976605,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.0004800835910252488
+            },
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    "M04-I00-invalid_handshake": {
+      "aggregate": {
+        "average_precision": {
+          "fold_values": [
+            0.8270017602043899,
+            0.40100427274320416,
+            0.7638265692870525
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.6639442007448823,
+          "sample_sd_ddof1": 0.22989308491123917,
+          "status": "REPORTED"
+        },
+        "recall_at_fpr_le_0.01": {
+          "fold_values": [
+            0.7887323943661971,
+            0.0779816513761468,
+            0.7348837209302326
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.5338659222241922,
+          "sample_sd_ddof1": 0.3957243626726737,
+          "status": "REPORTED"
+        },
+        "roc_auc": {
+          "fold_values": [
+            0.9825905007030338,
+            0.9546451566585554,
+            0.9663781458418642
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.9678712677344845,
+          "sample_sd_ddof1": 0.014032377673820349,
+          "status": "REPORTED"
+        }
+      },
+      "full_coverage_all_folds": true,
+      "paired_vs_matched_original": {
+        "aggregate": {
+          "average_precision": {
+            "fold_values": [
+              -0.09505309111923732,
+              -0.3274965901376078,
+              -0.09927371688086828
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.17394113271257114,
+            "sample_sd_ddof1": 0.1329996702973888,
+            "status": "REPORTED"
+          },
+          "recall_at_fpr_le_0.01": {
+            "fold_values": [
+              -0.13615023474178412,
+              -0.5825688073394496,
+              -0.10232558139534886
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.27368154115886084,
+            "sample_sd_ddof1": 0.268038307336638,
+            "status": "REPORTED"
+          },
+          "roc_auc": {
+            "fold_values": [
+              -0.009176139748814371,
+              -0.022554146577392187,
+              -0.007670982712284058
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.013133756346163539,
+            "sample_sd_ddof1": 0.008192935280326904,
+            "status": "REPORTED"
+          }
+        },
+        "per_fold": [
+          {
+            "fold": 1,
+            "metrics": {
+              "average_precision": -0.09505309111923732,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.13615023474178412,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.009176139748814371
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 2,
+            "metrics": {
+              "average_precision": -0.3274965901376078,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.5825688073394496,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.022554146577392187
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 3,
+            "metrics": {
+              "average_precision": -0.09927371688086828,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.10232558139534886,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.007670982712284058
+            },
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    "M04-I00-invalid_retry": {
+      "aggregate": {
+        "average_precision": {
+          "fold_values": [
+            0.9002090487046885,
+            0.6890435631354025,
+            0.8279762012117262
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.8057429376839392,
+          "sample_sd_ddof1": 0.10732406104527592,
+          "status": "REPORTED"
+        },
+        "recall_at_fpr_le_0.01": {
+          "fold_values": [
+            0.8826291079812206,
+            0.591743119266055,
+            0.7953488372093023
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.7565736881521926,
+          "sample_sd_ddof1": 0.1492692156675336,
+          "status": "REPORTED"
+        },
+        "roc_auc": {
+          "fold_values": [
+            0.9908638974285646,
+            0.9706331333222495,
+            0.9710198952288163
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.9775056419932101,
+          "sample_sd_ddof1": 0.01157020472594266,
+          "status": "REPORTED"
+        }
+      },
+      "full_coverage_all_folds": true,
+      "paired_vs_matched_original": {
+        "aggregate": {
+          "average_precision": {
+            "fold_values": [
+              -0.021845802618938648,
+              -0.03945729974540946,
+              -0.03512408495619457
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.03214239577351422,
+            "sample_sd_ddof1": 0.009176549490168247,
+            "status": "REPORTED"
+          },
+          "recall_at_fpr_le_0.01": {
+            "fold_values": [
+              -0.04225352112676062,
+              -0.06880733944954132,
+              -0.041860465116279166
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.050973775230860364,
+            "sample_sd_ddof1": 0.015445570006095826,
+            "status": "REPORTED"
+          },
+          "roc_auc": {
+            "fold_values": [
+              -0.0009027430232835254,
+              -0.006566169913698072,
+              -0.0030292333253320036
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.003499382087437867,
+            "sample_sd_ddof1": 0.0028608357047635404,
+            "status": "REPORTED"
+          }
+        },
+        "per_fold": [
+          {
+            "fold": 1,
+            "metrics": {
+              "average_precision": -0.021845802618938648,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.04225352112676062,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.0009027430232835254
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 2,
+            "metrics": {
+              "average_precision": -0.03945729974540946,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.06880733944954132,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.006566169913698072
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 3,
+            "metrics": {
+              "average_precision": -0.03512408495619457,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.041860465116279166,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.0030292333253320036
+            },
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    "M04-I00-truncated_sensor": {
+      "aggregate": {
+        "average_precision": {
+          "fold_values": [
+            0.8615080914241946,
+            0.5825513475461398,
+            0.8294759621465845
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.7578451337056397,
+          "sample_sd_ddof1": 0.15265139346273168,
+          "status": "REPORTED"
+        },
+        "recall_at_fpr_le_0.01": {
+          "fold_values": [
+            0.892018779342723,
+            0.43577981651376146,
+            0.8372093023255814
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.7216692993940219,
+          "sample_sd_ddof1": 0.24909961262290276,
+          "status": "REPORTED"
+        },
+        "roc_auc": {
+          "fold_values": [
+            0.986068968804366,
+            0.9587543264362256,
+            0.9606773885335329
+          ],
+          "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+          "mean": 0.9685002279247081,
+          "sample_sd_ddof1": 0.015245328269012292,
+          "status": "REPORTED"
+        }
+      },
+      "full_coverage_all_folds": true,
+      "paired_vs_matched_original": {
+        "aggregate": {
+          "average_precision": {
+            "fold_values": [
+              -0.06054675989943259,
+              -0.14594951533467215,
+              -0.033624324021336305
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.08004019975181369,
+            "sample_sd_ddof1": 0.058644972494265646,
+            "status": "REPORTED"
+          },
+          "recall_at_fpr_le_0.01": {
+            "fold_values": [
+              -0.032863849765258246,
+              -0.2247706422018349,
+              0.0
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.08587816398903104,
+            "sample_sd_ddof1": 0.121401600209466,
+            "status": "REPORTED"
+          },
+          "roc_auc": {
+            "fold_values": [
+              -0.005697671647482139,
+              -0.018444976799722013,
+              -0.013371740020615364
+            ],
+            "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+            "mean": -0.012504796155939838,
+            "sample_sd_ddof1": 0.006417720850072416,
+            "status": "REPORTED"
+          }
+        },
+        "per_fold": [
+          {
+            "fold": 1,
+            "metrics": {
+              "average_precision": -0.06054675989943259,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.032863849765258246,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.005697671647482139
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 2,
+            "metrics": {
+              "average_precision": -0.14594951533467215,
+              "recall_at_fpr_le_0.01": {
+                "recall": -0.2247706422018349,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.018444976799722013
+            },
+            "status": "PASS"
+          },
+          {
+            "fold": 3,
+            "metrics": {
+              "average_precision": -0.033624324021336305,
+              "recall_at_fpr_le_0.01": {
+                "recall": 0.0,
+                "status": "REPORTED"
+              },
+              "roc_auc": -0.013371740020615364
+            },
+            "status": "PASS"
+          }
+        ]
+      }
+    }
+  },
+  "wall_seconds": 24.24285483800122
+}

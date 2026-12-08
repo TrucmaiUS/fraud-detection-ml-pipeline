@@ -1,0 +1,4332 @@
+{
+  "classifier_fits": 0,
+  "fixed_membership_source_sha256": "f4295fee337d160740e3337b62f1a1bd0d50c26d1aeba8b428d4bdf3f2cdb096",
+  "rows": [
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4925,
+        "positive": 213,
+        "positive_containing_accounts": 11,
+        "prevalence": 0.041455819384974696,
+        "rows": 5138
+      },
+      "fold": 1,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.041455819384974696,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.0,
+          "false_positives": 0,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": true,
+          "recall": 0.0,
+          "status": "REPORTED",
+          "threshold": "+infinity",
+          "threshold_candidates": 2,
+          "true_positives": 0
+        },
+        "roc_auc": 0.5,
+        "status": "REPORTED"
+      },
+      "model_id": "M01",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 26,
+        "positive": 200,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8849557522123894,
+        "rows": 226
+      },
+      "fold": 1,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.8849557522123894,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.038461538461538464,
+          "negative": 26,
+          "positive": 200,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.5,
+        "status": "REPORTED"
+      },
+      "model_id": "M01",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4899,
+        "positive": 13,
+        "positive_containing_accounts": 9,
+        "prevalence": 0.0026465798045602605,
+        "rows": 4912
+      },
+      "fold": 1,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.0026465798045602605,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.0,
+          "false_positives": 0,
+          "fpr_resolution": 0.00020412329046744235,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4899,
+          "positive": 13,
+          "predict_none": true,
+          "recall": 0.0,
+          "status": "REPORTED",
+          "threshold": "+infinity",
+          "threshold_candidates": 2,
+          "true_positives": 0
+        },
+        "roc_auc": 0.5,
+        "status": "REPORTED"
+      },
+      "model_id": "M01",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 46,
+        "negative": 4856,
+        "positive": 218,
+        "positive_containing_accounts": 19,
+        "prevalence": 0.04296413086322428,
+        "rows": 5074
+      },
+      "fold": 2,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.04296413086322428,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.0,
+          "false_positives": 0,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": true,
+          "recall": 0.0,
+          "status": "REPORTED",
+          "threshold": "+infinity",
+          "threshold_candidates": 2,
+          "true_positives": 0
+        },
+        "roc_auc": 0.5,
+        "status": "REPORTED"
+      },
+      "model_id": "M01",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 25,
+        "positive": 198,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8878923766816144,
+        "rows": 223
+      },
+      "fold": 2,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.8878923766816144,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.04,
+          "negative": 25,
+          "positive": 198,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.5,
+        "status": "REPORTED"
+      },
+      "model_id": "M01",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 44,
+        "negative": 4831,
+        "positive": 20,
+        "positive_containing_accounts": 17,
+        "prevalence": 0.0041228612657184084,
+        "rows": 4851
+      },
+      "fold": 2,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.0041228612657184084,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.0,
+          "false_positives": 0,
+          "fpr_resolution": 0.00020699648105982198,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4831,
+          "positive": 20,
+          "predict_none": true,
+          "recall": 0.0,
+          "status": "REPORTED",
+          "threshold": "+infinity",
+          "threshold_candidates": 2,
+          "true_positives": 0
+        },
+        "roc_auc": 0.5,
+        "status": "REPORTED"
+      },
+      "model_id": "M01",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4941,
+        "positive": 215,
+        "positive_containing_accounts": 24,
+        "prevalence": 0.04169899146625291,
+        "rows": 5156
+      },
+      "fold": 3,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.04169899146625291,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.0,
+          "false_positives": 0,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": true,
+          "recall": 0.0,
+          "status": "REPORTED",
+          "threshold": "+infinity",
+          "threshold_candidates": 2,
+          "true_positives": 0
+        },
+        "roc_auc": 0.5,
+        "status": "REPORTED"
+      },
+      "model_id": "M01",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 20,
+        "positive": 185,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.9024390243902439,
+        "rows": 205
+      },
+      "fold": 3,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9024390243902439,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.05,
+          "negative": 20,
+          "positive": 185,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.5,
+        "status": "REPORTED"
+      },
+      "model_id": "M01",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4921,
+        "positive": 30,
+        "positive_containing_accounts": 22,
+        "prevalence": 0.0060593819430418095,
+        "rows": 4951
+      },
+      "fold": 3,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.0060593819430418095,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.0,
+          "false_positives": 0,
+          "fpr_resolution": 0.000203210729526519,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4921,
+          "positive": 30,
+          "predict_none": true,
+          "recall": 0.0,
+          "status": "REPORTED",
+          "threshold": "+infinity",
+          "threshold_candidates": 2,
+          "true_positives": 0
+        },
+        "roc_auc": 0.5,
+        "status": "REPORTED"
+      },
+      "model_id": "M01",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4925,
+        "positive": 213,
+        "positive_containing_accounts": 11,
+        "prevalence": 0.041455819384974696,
+        "rows": 5138
+      },
+      "fold": 1,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.9585414717570595,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009949238578680204,
+          "false_positives": 49,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.9342723004694836,
+          "status": "REPORTED",
+          "threshold": 0.4183423662637273,
+          "threshold_candidates": 5139,
+          "true_positives": 199
+        },
+        "roc_auc": 0.9926751030719002,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 26,
+        "positive": 200,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8849557522123894,
+        "rows": 226
+      },
+      "fold": 1,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9959828602040892,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.038461538461538464,
+          "negative": 26,
+          "positive": 200,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.9698076923076924,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4899,
+        "positive": 13,
+        "positive_containing_accounts": 9,
+        "prevalence": 0.0026465798045602605,
+        "rows": 4912
+      },
+      "fold": 1,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.35076174988123765,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.0008164931618697694,
+          "false_positives": 4,
+          "fpr_resolution": 0.00020412329046744235,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4899,
+          "positive": 13,
+          "predict_none": false,
+          "recall": 0.38461538461538464,
+          "status": "REPORTED",
+          "threshold": 0.8771351956342581,
+          "threshold_candidates": 4913,
+          "true_positives": 5
+        },
+        "roc_auc": 0.8981424780567463,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 46,
+        "negative": 4856,
+        "positive": 218,
+        "positive_containing_accounts": 19,
+        "prevalence": 0.04296413086322428,
+        "rows": 5074
+      },
+      "fold": 2,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.8337607723199434,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009266886326194398,
+          "false_positives": 45,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.7201834862385321,
+          "status": "REPORTED",
+          "threshold": 0.5350298531045843,
+          "threshold_candidates": 5075,
+          "true_positives": 157
+        },
+        "roc_auc": 0.975087095506552,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 25,
+        "positive": 198,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8878923766816144,
+        "rows": 223
+      },
+      "fold": 2,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9921138679717014,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.04,
+          "negative": 25,
+          "positive": 198,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.9424242424242424,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 44,
+        "negative": 4831,
+        "positive": 20,
+        "positive_containing_accounts": 17,
+        "prevalence": 0.0041228612657184084,
+        "rows": 4851
+      },
+      "fold": 2,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.05069331350958999,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.0010349824052991099,
+          "false_positives": 5,
+          "fpr_resolution": 0.00020699648105982198,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4831,
+          "positive": 20,
+          "predict_none": false,
+          "recall": 0.1,
+          "status": "REPORTED",
+          "threshold": 0.9095434776653591,
+          "threshold_candidates": 4852,
+          "true_positives": 2
+        },
+        "roc_auc": 0.8118815980128338,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4941,
+        "positive": 215,
+        "positive_containing_accounts": 24,
+        "prevalence": 0.04169899146625291,
+        "rows": 5156
+      },
+      "fold": 3,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.8907526431446908,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009107468123861567,
+          "false_positives": 45,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.8604651162790697,
+          "status": "REPORTED",
+          "threshold": 0.04786281735235956,
+          "threshold_candidates": 5157,
+          "true_positives": 185
+        },
+        "roc_auc": 0.9841760683036576,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 20,
+        "positive": 185,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.9024390243902439,
+        "rows": 205
+      },
+      "fold": 3,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9791982738250287,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.05,
+          "negative": 20,
+          "positive": 185,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.8756756756756757,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4921,
+        "positive": 30,
+        "positive_containing_accounts": 22,
+        "prevalence": 0.0060593819430418095,
+        "rows": 4951
+      },
+      "fold": 3,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.10509458917467482,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009144482828693354,
+          "false_positives": 45,
+          "fpr_resolution": 0.000203210729526519,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4921,
+          "positive": 30,
+          "predict_none": false,
+          "recall": 0.36666666666666664,
+          "status": "REPORTED",
+          "threshold": 0.04199105279874471,
+          "threshold_candidates": 4952,
+          "true_positives": 11
+        },
+        "roc_auc": 0.8996680891417733,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4925,
+        "positive": 213,
+        "positive_containing_accounts": 11,
+        "prevalence": 0.041455819384974696,
+        "rows": 5138
+      },
+      "fold": 1,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.8957123288112482,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.008730964467005076,
+          "false_positives": 43,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.9154929577464789,
+          "status": "REPORTED",
+          "threshold": 0.28,
+          "threshold_candidates": 77,
+          "true_positives": 195
+        },
+        "roc_auc": 0.9838678773146492,
+        "status": "REPORTED"
+      },
+      "model_id": "M03",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 26,
+        "positive": 200,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8849557522123894,
+        "rows": 226
+      },
+      "fold": 1,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9748220584245688,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.038461538461538464,
+          "negative": 26,
+          "positive": 200,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.8472115384615384,
+        "status": "REPORTED"
+      },
+      "model_id": "M03",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4899,
+        "positive": 13,
+        "positive_containing_accounts": 9,
+        "prevalence": 0.0026465798045602605,
+        "rows": 4912
+      },
+      "fold": 1,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.08585306366607237,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.007348438456827924,
+          "false_positives": 36,
+          "fpr_resolution": 0.00020412329046744235,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4899,
+          "positive": 13,
+          "predict_none": false,
+          "recall": 0.3076923076923077,
+          "status": "REPORTED",
+          "threshold": 0.26,
+          "threshold_candidates": 48,
+          "true_positives": 4
+        },
+        "roc_auc": 0.7800807072086926,
+        "status": "REPORTED"
+      },
+      "model_id": "M03",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 46,
+        "negative": 4856,
+        "positive": 218,
+        "positive_containing_accounts": 19,
+        "prevalence": 0.04296413086322428,
+        "rows": 5074
+      },
+      "fold": 2,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.7271178633256736,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.008031301482701812,
+          "false_positives": 39,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.5412844036697247,
+          "status": "REPORTED",
+          "threshold": 0.35,
+          "threshold_candidates": 63,
+          "true_positives": 118
+        },
+        "roc_auc": 0.9577860737874644,
+        "status": "REPORTED"
+      },
+      "model_id": "M03",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 25,
+        "positive": 198,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8878923766816144,
+        "rows": 223
+      },
+      "fold": 2,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9849170963677135,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.04,
+          "negative": 25,
+          "positive": 198,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.9034343434343434,
+        "status": "REPORTED"
+      },
+      "model_id": "M03",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 44,
+        "negative": 4831,
+        "positive": 20,
+        "positive_containing_accounts": 17,
+        "prevalence": 0.0041228612657184084,
+        "rows": 4851
+      },
+      "fold": 2,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.02230775991771786,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.00310494721589733,
+          "false_positives": 15,
+          "fpr_resolution": 0.00020699648105982198,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4831,
+          "positive": 20,
+          "predict_none": false,
+          "recall": 0.1,
+          "status": "REPORTED",
+          "threshold": 0.4,
+          "threshold_candidates": 48,
+          "true_positives": 2
+        },
+        "roc_auc": 0.698307803767336,
+        "status": "REPORTED"
+      },
+      "model_id": "M03",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4941,
+        "positive": 215,
+        "positive_containing_accounts": 24,
+        "prevalence": 0.04169899146625291,
+        "rows": 5156
+      },
+      "fold": 3,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.8125311857735862,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.008500303582270795,
+          "false_positives": 42,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.7674418604651163,
+          "status": "REPORTED",
+          "threshold": 0.16,
+          "threshold_candidates": 76,
+          "true_positives": 165
+        },
+        "roc_auc": 0.9517854873554454,
+        "status": "REPORTED"
+      },
+      "model_id": "M03",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 20,
+        "positive": 185,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.9024390243902439,
+        "rows": 205
+      },
+      "fold": 3,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9809269931626198,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.05,
+          "negative": 20,
+          "positive": 185,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.8675675675675676,
+        "status": "REPORTED"
+      },
+      "model_id": "M03",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4921,
+        "positive": 30,
+        "positive_containing_accounts": 22,
+        "prevalence": 0.0060593819430418095,
+        "rows": 4951
+      },
+      "fold": 3,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.03615682347397112,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.002844950213371266,
+          "false_positives": 14,
+          "fpr_resolution": 0.000203210729526519,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4921,
+          "positive": 30,
+          "predict_none": false,
+          "recall": 0.06666666666666667,
+          "status": "REPORTED",
+          "threshold": 0.22,
+          "threshold_candidates": 36,
+          "true_positives": 2
+        },
+        "roc_auc": 0.7119962067330489,
+        "status": "REPORTED"
+      },
+      "model_id": "M03",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4925,
+        "positive": 213,
+        "positive_containing_accounts": 11,
+        "prevalence": 0.041455819384974696,
+        "rows": 5138
+      },
+      "fold": 1,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.9220548513236272,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.008730964467005076,
+          "false_positives": 43,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.9248826291079812,
+          "status": "REPORTED",
+          "threshold": 0.31127407880934765,
+          "threshold_candidates": 5139,
+          "true_positives": 197
+        },
+        "roc_auc": 0.9917666404518481,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 26,
+        "positive": 200,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8849557522123894,
+        "rows": 226
+      },
+      "fold": 1,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9786348524416628,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.038461538461538464,
+          "negative": 26,
+          "positive": 200,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.8624999999999999,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4899,
+        "positive": 13,
+        "positive_containing_accounts": 9,
+        "prevalence": 0.0026465798045602605,
+        "rows": 4912
+      },
+      "fold": 1,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.1372219279665309,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.001837109614206981,
+          "false_positives": 9,
+          "fpr_resolution": 0.00020412329046744235,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4899,
+          "positive": 13,
+          "predict_none": false,
+          "recall": 0.23076923076923078,
+          "status": "REPORTED",
+          "threshold": 0.800800005854378,
+          "threshold_candidates": 4913,
+          "true_positives": 3
+        },
+        "roc_auc": 0.8983466013472137,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 46,
+        "negative": 4856,
+        "positive": 218,
+        "positive_containing_accounts": 19,
+        "prevalence": 0.04296413086322428,
+        "rows": 5074
+      },
+      "fold": 2,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.728500862880812,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009060955518945634,
+          "false_positives": 44,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.6605504587155964,
+          "status": "REPORTED",
+          "threshold": 0.22367588577037684,
+          "threshold_candidates": 5075,
+          "true_positives": 144
+        },
+        "roc_auc": 0.9771993032359476,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 25,
+        "positive": 198,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8878923766816144,
+        "rows": 223
+      },
+      "fold": 2,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9884974998741141,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.04,
+          "negative": 25,
+          "positive": 198,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.923030303030303,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 44,
+        "negative": 4831,
+        "positive": 20,
+        "positive_containing_accounts": 17,
+        "prevalence": 0.0041228612657184084,
+        "rows": 4851
+      },
+      "fold": 2,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.026088316377788166,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.008693852204512523,
+          "false_positives": 42,
+          "fpr_resolution": 0.00020699648105982198,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4831,
+          "positive": 20,
+          "predict_none": false,
+          "recall": 0.1,
+          "status": "REPORTED",
+          "threshold": 0.2516444789719888,
+          "threshold_candidates": 4852,
+          "true_positives": 2
+        },
+        "roc_auc": 0.8432622645415028,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4941,
+        "positive": 215,
+        "positive_containing_accounts": 24,
+        "prevalence": 0.04169899146625291,
+        "rows": 5156
+      },
+      "fold": 3,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.8631002861679208,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009917020845982595,
+          "false_positives": 49,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.8372093023255814,
+          "status": "REPORTED",
+          "threshold": 0.0028941877378856435,
+          "threshold_candidates": 5157,
+          "true_positives": 180
+        },
+        "roc_auc": 0.9740491285541483,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 20,
+        "positive": 185,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.9024390243902439,
+        "rows": 205
+      },
+      "fold": 3,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9770518870323497,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.05,
+          "negative": 20,
+          "positive": 185,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.872972972972973,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4921,
+        "positive": 30,
+        "positive_containing_accounts": 22,
+        "prevalence": 0.0060593819430418095,
+        "rows": 4951
+      },
+      "fold": 3,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.05531600727023099,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.005689900426742532,
+          "false_positives": 28,
+          "fpr_resolution": 0.000203210729526519,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4921,
+          "positive": 30,
+          "predict_none": false,
+          "recall": 0.1,
+          "status": "REPORTED",
+          "threshold": 0.004531678353835866,
+          "threshold_candidates": 4952,
+          "true_positives": 3
+        },
+        "roc_auc": 0.8284901442796179,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4925,
+        "positive": 213,
+        "positive_containing_accounts": 11,
+        "prevalence": 0.041455819384974696,
+        "rows": 5138
+      },
+      "fold": 1,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.9363592068205062,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.008934010152284264,
+          "false_positives": 44,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.9154929577464789,
+          "status": "REPORTED",
+          "threshold": 0.5254997926895487,
+          "threshold_candidates": 5139,
+          "true_positives": 195
+        },
+        "roc_auc": 0.9898848931150354,
+        "status": "REPORTED"
+      },
+      "model_id": "M08",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 26,
+        "positive": 200,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8849557522123894,
+        "rows": 226
+      },
+      "fold": 1,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9940543064196973,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.038461538461538464,
+          "negative": 26,
+          "positive": 200,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.9538461538461538,
+        "status": "REPORTED"
+      },
+      "model_id": "M08",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4899,
+        "positive": 13,
+        "positive_containing_accounts": 9,
+        "prevalence": 0.0026465798045602605,
+        "rows": 4912
+      },
+      "fold": 1,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.2615025109462357,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.0010206164523372118,
+          "false_positives": 5,
+          "fpr_resolution": 0.00020412329046744235,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4899,
+          "positive": 13,
+          "predict_none": false,
+          "recall": 0.38461538461538464,
+          "status": "REPORTED",
+          "threshold": 0.9977725160327198,
+          "threshold_candidates": 4913,
+          "true_positives": 5
+        },
+        "roc_auc": 0.8944525570367579,
+        "status": "REPORTED"
+      },
+      "model_id": "M08",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 46,
+        "negative": 4856,
+        "positive": 218,
+        "positive_containing_accounts": 19,
+        "prevalence": 0.04296413086322428,
+        "rows": 5074
+      },
+      "fold": 2,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.8009813052768264,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009678747940691927,
+          "false_positives": 47,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.7018348623853211,
+          "status": "REPORTED",
+          "threshold": 0.4556304387160543,
+          "threshold_candidates": 5075,
+          "true_positives": 153
+        },
+        "roc_auc": 0.965610499826187,
+        "status": "REPORTED"
+      },
+      "model_id": "M08",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 25,
+        "positive": 198,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8878923766816144,
+        "rows": 223
+      },
+      "fold": 2,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9911490080815946,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.04,
+          "negative": 25,
+          "positive": 198,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.9351515151515152,
+        "status": "REPORTED"
+      },
+      "model_id": "M08",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 44,
+        "negative": 4831,
+        "positive": 20,
+        "positive_containing_accounts": 17,
+        "prevalence": 0.0041228612657184084,
+        "rows": 4851
+      },
+      "fold": 2,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.0461778840131587,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.005588904988615194,
+          "false_positives": 27,
+          "fpr_resolution": 0.00020699648105982198,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4831,
+          "positive": 20,
+          "predict_none": false,
+          "recall": 0.1,
+          "status": "REPORTED",
+          "threshold": 0.8302481388821177,
+          "threshold_candidates": 4852,
+          "true_positives": 2
+        },
+        "roc_auc": 0.7778203270544402,
+        "status": "REPORTED"
+      },
+      "model_id": "M08",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4941,
+        "positive": 215,
+        "positive_containing_accounts": 24,
+        "prevalence": 0.04169899146625291,
+        "rows": 5156
+      },
+      "fold": 3,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.8768502874389942,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.008905079943331309,
+          "false_positives": 44,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.8511627906976744,
+          "status": "REPORTED",
+          "threshold": 0.004081892029418227,
+          "threshold_candidates": 5157,
+          "true_positives": 183
+        },
+        "roc_auc": 0.9786268667956303,
+        "status": "REPORTED"
+      },
+      "model_id": "M08",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 20,
+        "positive": 185,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.9024390243902439,
+        "rows": 205
+      },
+      "fold": 3,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9817781731353681,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.05,
+          "negative": 20,
+          "positive": 185,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.8659459459459461,
+        "status": "REPORTED"
+      },
+      "model_id": "M08",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4921,
+        "positive": 30,
+        "positive_containing_accounts": 22,
+        "prevalence": 0.0060593819430418095,
+        "rows": 4951
+      },
+      "fold": 3,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.12070824320831361,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.008534850640113799,
+          "false_positives": 42,
+          "fpr_resolution": 0.000203210729526519,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4921,
+          "positive": 30,
+          "predict_none": false,
+          "recall": 0.3333333333333333,
+          "status": "REPORTED",
+          "threshold": 0.00318214251296158,
+          "threshold_candidates": 4952,
+          "true_positives": 10
+        },
+        "roc_auc": 0.8715911400121926,
+        "status": "REPORTED"
+      },
+      "model_id": "M08",
+      "status": "PASS",
+      "strategy": "I00"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4925,
+        "positive": 213,
+        "positive_containing_accounts": 11,
+        "prevalence": 0.041455819384974696,
+        "rows": 5138
+      },
+      "fold": 1,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.9421477711737415,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.006700507614213198,
+          "false_positives": 33,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.92018779342723,
+          "status": "REPORTED",
+          "threshold": 0.9759553577136,
+          "threshold_candidates": 5139,
+          "true_positives": 196
+        },
+        "roc_auc": 0.9921736850885345,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I01"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 26,
+        "positive": 200,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8849557522123894,
+        "rows": 226
+      },
+      "fold": 1,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9952669386631972,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.038461538461538464,
+          "negative": 26,
+          "positive": 200,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.9642307692307693,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I01"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4899,
+        "positive": 13,
+        "positive_containing_accounts": 9,
+        "prevalence": 0.0026465798045602605,
+        "rows": 4912
+      },
+      "fold": 1,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.31193636071490816,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.002449479485609308,
+          "false_positives": 12,
+          "fpr_resolution": 0.00020412329046744235,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4899,
+          "positive": 13,
+          "predict_none": false,
+          "recall": 0.38461538461538464,
+          "status": "REPORTED",
+          "threshold": 0.9926315934934741,
+          "threshold_candidates": 4913,
+          "true_positives": 5
+        },
+        "roc_auc": 0.9048157394758742,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I01"
+    },
+    {
+      "composition": {
+        "accounts": 46,
+        "negative": 4856,
+        "positive": 218,
+        "positive_containing_accounts": 19,
+        "prevalence": 0.04296413086322428,
+        "rows": 5074
+      },
+      "fold": 2,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.8044902069709272,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009266886326194398,
+          "false_positives": 45,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.6926605504587156,
+          "status": "REPORTED",
+          "threshold": 0.9416213735714503,
+          "threshold_candidates": 5075,
+          "true_positives": 151
+        },
+        "roc_auc": 0.9690281955171319,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I01"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 25,
+        "positive": 198,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8878923766816144,
+        "rows": 223
+      },
+      "fold": 2,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9883751390685119,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.04,
+          "negative": 25,
+          "positive": 198,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.921010101010101,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I01"
+    },
+    {
+      "composition": {
+        "accounts": 44,
+        "negative": 4831,
+        "positive": 20,
+        "positive_containing_accounts": 17,
+        "prevalence": 0.0041228612657184084,
+        "rows": 4851
+      },
+      "fold": 2,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.09295955719567969,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.00041399296211964395,
+          "false_positives": 2,
+          "fpr_resolution": 0.00020699648105982198,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4831,
+          "positive": 20,
+          "predict_none": false,
+          "recall": 0.1,
+          "status": "REPORTED",
+          "threshold": 0.9980667528095658,
+          "threshold_candidates": 4852,
+          "true_positives": 2
+        },
+        "roc_auc": 0.7872593665907679,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I01"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4941,
+        "positive": 215,
+        "positive_containing_accounts": 24,
+        "prevalence": 0.04169899146625291,
+        "rows": 5156
+      },
+      "fold": 3,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.8658353646973055,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009512244484922081,
+          "false_positives": 47,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.827906976744186,
+          "status": "REPORTED",
+          "threshold": 0.633022087421614,
+          "threshold_candidates": 5157,
+          "true_positives": 178
+        },
+        "roc_auc": 0.9800238159114764,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I01"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 20,
+        "positive": 185,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.9024390243902439,
+        "rows": 205
+      },
+      "fold": 3,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9750478716294904,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.05,
+          "negative": 20,
+          "positive": 185,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.8616216216216216,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I01"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4921,
+        "positive": 30,
+        "positive_containing_accounts": 22,
+        "prevalence": 0.0060593819430418095,
+        "rows": 4951
+      },
+      "fold": 3,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.09923321708771418,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009754115017272911,
+          "false_positives": 48,
+          "fpr_resolution": 0.000203210729526519,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4921,
+          "positive": 30,
+          "predict_none": false,
+          "recall": 0.26666666666666666,
+          "status": "REPORTED",
+          "threshold": 0.5865027551064759,
+          "threshold_candidates": 4952,
+          "true_positives": 8
+        },
+        "roc_auc": 0.8757230915125652,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I01"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4925,
+        "positive": 213,
+        "positive_containing_accounts": 11,
+        "prevalence": 0.041455819384974696,
+        "rows": 5138
+      },
+      "fold": 1,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.9501521182700892,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009746192893401015,
+          "false_positives": 48,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.9295774647887324,
+          "status": "REPORTED",
+          "threshold": 0.8372940215880645,
+          "threshold_candidates": 5139,
+          "true_positives": 198
+        },
+        "roc_auc": 0.9933099783131956,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 26,
+        "positive": 200,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8849557522123894,
+        "rows": 226
+      },
+      "fold": 1,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9958527729821235,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.038461538461538464,
+          "negative": 26,
+          "positive": 200,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.9678846153846153,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4899,
+        "positive": 13,
+        "positive_containing_accounts": 9,
+        "prevalence": 0.0026465798045602605,
+        "rows": 4912
+      },
+      "fold": 1,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.33282080596379293,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.0016329863237395388,
+          "false_positives": 8,
+          "fpr_resolution": 0.00020412329046744235,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4899,
+          "positive": 13,
+          "predict_none": false,
+          "recall": 0.38461538461538464,
+          "status": "REPORTED",
+          "threshold": 0.9641925743397585,
+          "threshold_candidates": 4913,
+          "true_positives": 5
+        },
+        "roc_auc": 0.917220154819665,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "composition": {
+        "accounts": 46,
+        "negative": 4856,
+        "positive": 218,
+        "positive_containing_accounts": 19,
+        "prevalence": 0.04296413086322428,
+        "rows": 5074
+      },
+      "fold": 2,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.855472932087754,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009678747940691927,
+          "false_positives": 47,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.7614678899082569,
+          "status": "REPORTED",
+          "threshold": 0.8252434789330932,
+          "threshold_candidates": 5075,
+          "true_positives": 166
+        },
+        "roc_auc": 0.9749482339071687,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 25,
+        "positive": 198,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8878923766816144,
+        "rows": 223
+      },
+      "fold": 2,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.99247640748193,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.04,
+          "negative": 25,
+          "positive": 198,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.9444444444444444,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "composition": {
+        "accounts": 44,
+        "negative": 4831,
+        "positive": 20,
+        "positive_containing_accounts": 17,
+        "prevalence": 0.0041228612657184084,
+        "rows": 4851
+      },
+      "fold": 2,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.09317365736857441,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.00041399296211964395,
+          "false_positives": 2,
+          "fpr_resolution": 0.00020699648105982198,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4831,
+          "positive": 20,
+          "predict_none": false,
+          "recall": 0.1,
+          "status": "REPORTED",
+          "threshold": 0.9854942955869752,
+          "threshold_candidates": 4852,
+          "true_positives": 2
+        },
+        "roc_auc": 0.7959842682674394,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4941,
+        "positive": 215,
+        "positive_containing_accounts": 24,
+        "prevalence": 0.04169899146625291,
+        "rows": 5156
+      },
+      "fold": 3,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.8833417306148559,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009917020845982595,
+          "false_positives": 49,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.8651162790697674,
+          "status": "REPORTED",
+          "threshold": 0.22295895638308053,
+          "threshold_candidates": 5157,
+          "true_positives": 186
+        },
+        "roc_auc": 0.9832912083515719,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 20,
+        "positive": 185,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.9024390243902439,
+        "rows": 205
+      },
+      "fold": 3,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9767353965419545,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.05,
+          "negative": 20,
+          "positive": 185,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.8654054054054054,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4921,
+        "positive": 30,
+        "positive_containing_accounts": 22,
+        "prevalence": 0.0060593819430418095,
+        "rows": 4951
+      },
+      "fold": 3,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.11187096013866445,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009347693558219874,
+          "false_positives": 46,
+          "fpr_resolution": 0.000203210729526519,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4921,
+          "positive": 30,
+          "predict_none": false,
+          "recall": 0.36666666666666664,
+          "status": "REPORTED",
+          "threshold": 0.20485282621505907,
+          "threshold_candidates": 4952,
+          "true_positives": 11
+        },
+        "roc_auc": 0.894858768542979,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4925,
+        "positive": 213,
+        "positive_containing_accounts": 11,
+        "prevalence": 0.041455819384974696,
+        "rows": 5138
+      },
+      "fold": 1,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.9458953715524521,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009746192893401015,
+          "false_positives": 48,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.9295774647887324,
+          "status": "REPORTED",
+          "threshold": 0.8747285872060901,
+          "threshold_candidates": 5139,
+          "true_positives": 198
+        },
+        "roc_auc": 0.9923347870641787,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I03"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 26,
+        "positive": 200,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8849557522123894,
+        "rows": 226
+      },
+      "fold": 1,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.996143370161241,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.038461538461538464,
+          "negative": 26,
+          "positive": 200,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.9701923076923077,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I03"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4899,
+        "positive": 13,
+        "positive_containing_accounts": 9,
+        "prevalence": 0.0026465798045602605,
+        "rows": 4912
+      },
+      "fold": 1,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.3311675705896395,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.003061849357011635,
+          "false_positives": 15,
+          "fpr_resolution": 0.00020412329046744235,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4899,
+          "positive": 13,
+          "predict_none": false,
+          "recall": 0.38461538461538464,
+          "status": "REPORTED",
+          "threshold": 0.9640034613101405,
+          "threshold_candidates": 4913,
+          "true_positives": 5
+        },
+        "roc_auc": 0.9031827531521347,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I03"
+    },
+    {
+      "composition": {
+        "accounts": 46,
+        "negative": 4856,
+        "positive": 218,
+        "positive_containing_accounts": 19,
+        "prevalence": 0.04296413086322428,
+        "rows": 5074
+      },
+      "fold": 2,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.8287979077652657,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009266886326194398,
+          "false_positives": 45,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.7522935779816514,
+          "status": "REPORTED",
+          "threshold": 0.820137221353561,
+          "threshold_candidates": 5075,
+          "true_positives": 164
+        },
+        "roc_auc": 0.9715673790487132,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I03"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 25,
+        "positive": 198,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8878923766816144,
+        "rows": 223
+      },
+      "fold": 2,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9889717851649255,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.04,
+          "negative": 25,
+          "positive": 198,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.9236363636363636,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I03"
+    },
+    {
+      "composition": {
+        "accounts": 44,
+        "negative": 4831,
+        "positive": 20,
+        "positive_containing_accounts": 17,
+        "prevalence": 0.0041228612657184084,
+        "rows": 4851
+      },
+      "fold": 2,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.06779689022774851,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.00041399296211964395,
+          "false_positives": 2,
+          "fpr_resolution": 0.00020699648105982198,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4831,
+          "positive": 20,
+          "predict_none": false,
+          "recall": 0.1,
+          "status": "REPORTED",
+          "threshold": 0.9889491174639902,
+          "threshold_candidates": 4852,
+          "true_positives": 2
+        },
+        "roc_auc": 0.7935624094390394,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I03"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4941,
+        "positive": 215,
+        "positive_containing_accounts": 24,
+        "prevalence": 0.04169899146625291,
+        "rows": 5156
+      },
+      "fold": 3,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.8552196195604678,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009714632665452338,
+          "false_positives": 48,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.8,
+          "status": "REPORTED",
+          "threshold": 0.33672187914944857,
+          "threshold_candidates": 5157,
+          "true_positives": 172
+        },
+        "roc_auc": 0.9778088420101383,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I03"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 20,
+        "positive": 185,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.9024390243902439,
+        "rows": 205
+      },
+      "fold": 3,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9761936272827111,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.05,
+          "negative": 20,
+          "positive": 185,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.8489189189189189,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I03"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4921,
+        "positive": 30,
+        "positive_containing_accounts": 22,
+        "prevalence": 0.0060593819430418095,
+        "rows": 4951
+      },
+      "fold": 3,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.09717556705746094,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009754115017272911,
+          "false_positives": 48,
+          "fpr_resolution": 0.000203210729526519,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4921,
+          "positive": 30,
+          "predict_none": false,
+          "recall": 0.3,
+          "status": "REPORTED",
+          "threshold": 0.3025168317112585,
+          "threshold_candidates": 4952,
+          "true_positives": 9
+        },
+        "roc_auc": 0.8699112646481069,
+        "status": "REPORTED"
+      },
+      "model_id": "M02",
+      "status": "PASS",
+      "strategy": "I03"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4925,
+        "positive": 213,
+        "positive_containing_accounts": 11,
+        "prevalence": 0.041455819384974696,
+        "rows": 5138
+      },
+      "fold": 1,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.9037054728846353,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009746192893401015,
+          "false_positives": 48,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.8826291079812206,
+          "status": "REPORTED",
+          "threshold": 0.7257510576942777,
+          "threshold_candidates": 5139,
+          "true_positives": 188
+        },
+        "roc_auc": 0.9900088177116847,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I01"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 26,
+        "positive": 200,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8849557522123894,
+        "rows": 226
+      },
+      "fold": 1,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.97000209760916,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.038461538461538464,
+          "negative": 26,
+          "positive": 200,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.8309615384615384,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I01"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4899,
+        "positive": 13,
+        "positive_containing_accounts": 9,
+        "prevalence": 0.0026465798045602605,
+        "rows": 4912
+      },
+      "fold": 1,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.09270042723820075,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009389671361502348,
+          "false_positives": 46,
+          "fpr_resolution": 0.00020412329046744235,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4899,
+          "positive": 13,
+          "predict_none": false,
+          "recall": 0.3076923076923077,
+          "status": "REPORTED",
+          "threshold": 0.5140751401912832,
+          "threshold_candidates": 4913,
+          "true_positives": 4
+        },
+        "roc_auc": 0.8814043682384161,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I01"
+    },
+    {
+      "composition": {
+        "accounts": 46,
+        "negative": 4856,
+        "positive": 218,
+        "positive_containing_accounts": 19,
+        "prevalence": 0.04296413086322428,
+        "rows": 5074
+      },
+      "fold": 2,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.6122700687269756,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009884678747940691,
+          "false_positives": 48,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.5458715596330275,
+          "status": "REPORTED",
+          "threshold": 0.7308729655465208,
+          "threshold_candidates": 5075,
+          "true_positives": 119
+        },
+        "roc_auc": 0.9683811193567402,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I01"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 25,
+        "positive": 198,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8878923766816144,
+        "rows": 223
+      },
+      "fold": 2,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.989736567294945,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.04,
+          "negative": 25,
+          "positive": 198,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.9296969696969697,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I01"
+    },
+    {
+      "composition": {
+        "accounts": 44,
+        "negative": 4831,
+        "positive": 20,
+        "positive_containing_accounts": 17,
+        "prevalence": 0.0041228612657184084,
+        "rows": 4851
+      },
+      "fold": 2,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.0200222476609794,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.007865866280273236,
+          "false_positives": 38,
+          "fpr_resolution": 0.00020699648105982198,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4831,
+          "positive": 20,
+          "predict_none": false,
+          "recall": 0.05,
+          "status": "REPORTED",
+          "threshold": 0.8653495540613901,
+          "threshold_candidates": 4852,
+          "true_positives": 1
+        },
+        "roc_auc": 0.7835230801076382,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I01"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4941,
+        "positive": 215,
+        "positive_containing_accounts": 24,
+        "prevalence": 0.04169899146625291,
+        "rows": 5156
+      },
+      "fold": 3,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.8523604472447457,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009714632665452338,
+          "false_positives": 48,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.8418604651162791,
+          "status": "REPORTED",
+          "threshold": 0.012465919315262738,
+          "threshold_candidates": 5157,
+          "true_positives": 181
+        },
+        "roc_auc": 0.9705219261706743,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I01"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 20,
+        "positive": 185,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.9024390243902439,
+        "rows": 205
+      },
+      "fold": 3,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9828431890813604,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.05,
+          "negative": 20,
+          "positive": 185,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.894054054054054,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I01"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4921,
+        "positive": 30,
+        "positive_containing_accounts": 22,
+        "prevalence": 0.0060593819430418095,
+        "rows": 4951
+      },
+      "fold": 3,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.035236108943376594,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009144482828693354,
+          "false_positives": 45,
+          "fpr_resolution": 0.000203210729526519,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4921,
+          "positive": 30,
+          "predict_none": false,
+          "recall": 0.1,
+          "status": "REPORTED",
+          "threshold": 0.012082735753380962,
+          "threshold_candidates": 4952,
+          "true_positives": 3
+        },
+        "roc_auc": 0.8053647632595,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I01"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4925,
+        "positive": 213,
+        "positive_containing_accounts": 11,
+        "prevalence": 0.041455819384974696,
+        "rows": 5138
+      },
+      "fold": 1,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.90681832440599,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009949238578680204,
+          "false_positives": 49,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.9248826291079812,
+          "status": "REPORTED",
+          "threshold": 0.4811642864676045,
+          "threshold_candidates": 5139,
+          "true_positives": 197
+        },
+        "roc_auc": 0.9893653630752366,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 26,
+        "positive": 200,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8849557522123894,
+        "rows": 226
+      },
+      "fold": 1,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9645330675710937,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.038461538461538464,
+          "negative": 26,
+          "positive": 200,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.7984615384615383,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4899,
+        "positive": 13,
+        "positive_containing_accounts": 9,
+        "prevalence": 0.0026465798045602605,
+        "rows": 4912
+      },
+      "fold": 1,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.12960721291135002,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.005511328842620943,
+          "false_positives": 27,
+          "fpr_resolution": 0.00020412329046744235,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4899,
+          "positive": 13,
+          "predict_none": false,
+          "recall": 0.3076923076923077,
+          "status": "REPORTED",
+          "threshold": 0.6064095115685738,
+          "threshold_candidates": 4913,
+          "true_positives": 4
+        },
+        "roc_auc": 0.8663306483269742,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "composition": {
+        "accounts": 46,
+        "negative": 4856,
+        "positive": 218,
+        "positive_containing_accounts": 19,
+        "prevalence": 0.04296413086322428,
+        "rows": 5074
+      },
+      "fold": 2,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.5597535160979056,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009884678747940691,
+          "false_positives": 48,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.44495412844036697,
+          "status": "REPORTED",
+          "threshold": 0.5952085903774411,
+          "threshold_candidates": 5075,
+          "true_positives": 97
+        },
+        "roc_auc": 0.971578714689479,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 25,
+        "positive": 198,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8878923766816144,
+        "rows": 223
+      },
+      "fold": 2,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9895384117647766,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.04,
+          "negative": 25,
+          "positive": 198,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.9307070707070707,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "composition": {
+        "accounts": 44,
+        "negative": 4831,
+        "positive": 20,
+        "positive_containing_accounts": 17,
+        "prevalence": 0.0041228612657184084,
+        "rows": 4851
+      },
+      "fold": 2,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.022405902738933798,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.007244876837093769,
+          "false_positives": 35,
+          "fpr_resolution": 0.00020699648105982198,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4831,
+          "positive": 20,
+          "predict_none": false,
+          "recall": 0.05,
+          "status": "REPORTED",
+          "threshold": 0.8180921108436201,
+          "threshold_candidates": 4852,
+          "true_positives": 1
+        },
+        "roc_auc": 0.838346098116332,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4941,
+        "positive": 215,
+        "positive_containing_accounts": 24,
+        "prevalence": 0.04169899146625291,
+        "rows": 5156
+      },
+      "fold": 3,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.8629740199138733,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009512244484922081,
+          "false_positives": 47,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.8511627906976744,
+          "status": "REPORTED",
+          "threshold": 0.007281345019192077,
+          "threshold_candidates": 5157,
+          "true_positives": 183
+        },
+        "roc_auc": 0.9745226227625516,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 20,
+        "positive": 185,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.9024390243902439,
+        "rows": 205
+      },
+      "fold": 3,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9844907620935955,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.05,
+          "negative": 20,
+          "positive": 185,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.9045945945945946,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4921,
+        "positive": 30,
+        "positive_containing_accounts": 22,
+        "prevalence": 0.0060593819430418095,
+        "rows": 4951
+      },
+      "fold": 3,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.040230531271230115,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009754115017272911,
+          "false_positives": 48,
+          "fpr_resolution": 0.000203210729526519,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4921,
+          "positive": 30,
+          "predict_none": false,
+          "recall": 0.13333333333333333,
+          "status": "REPORTED",
+          "threshold": 0.00426643751085184,
+          "threshold_candidates": 4952,
+          "true_positives": 4
+        },
+        "roc_auc": 0.831734742261058,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I02"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4925,
+        "positive": 213,
+        "positive_containing_accounts": 11,
+        "prevalence": 0.041455819384974696,
+        "rows": 5138
+      },
+      "fold": 1,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.9045619711577738,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009949238578680204,
+          "false_positives": 49,
+          "fpr_resolution": 0.0002030456852791878,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4925,
+          "positive": 213,
+          "predict_none": false,
+          "recall": 0.892018779342723,
+          "status": "REPORTED",
+          "threshold": 0.9557762205656847,
+          "threshold_candidates": 5139,
+          "true_positives": 190
+        },
+        "roc_auc": 0.9897171182764949,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I03"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 26,
+        "positive": 200,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8849557522123894,
+        "rows": 226
+      },
+      "fold": 1,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9878620493142068,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.038461538461538464,
+          "negative": 26,
+          "positive": 200,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.9115384615384615,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I03"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4899,
+        "positive": 13,
+        "positive_containing_accounts": 9,
+        "prevalence": 0.0026465798045602605,
+        "rows": 4912
+      },
+      "fold": 1,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.20620936636814324,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.0010206164523372118,
+          "false_positives": 5,
+          "fpr_resolution": 0.00020412329046744235,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4899,
+          "positive": 13,
+          "predict_none": false,
+          "recall": 0.23076923076923078,
+          "status": "REPORTED",
+          "threshold": 0.9988424878618146,
+          "threshold_candidates": 4913,
+          "true_positives": 3
+        },
+        "roc_auc": 0.8756732143137531,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I03"
+    },
+    {
+      "composition": {
+        "accounts": 46,
+        "negative": 4856,
+        "positive": 218,
+        "positive_containing_accounts": 19,
+        "prevalence": 0.04296413086322428,
+        "rows": 5074
+      },
+      "fold": 2,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.575282435685764,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009884678747940691,
+          "false_positives": 48,
+          "fpr_resolution": 0.00020593080724876442,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4856,
+          "positive": 218,
+          "predict_none": false,
+          "recall": 0.4954128440366973,
+          "status": "REPORTED",
+          "threshold": 0.9470440334251191,
+          "threshold_candidates": 5075,
+          "true_positives": 108
+        },
+        "roc_auc": 0.9711130087813432,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I03"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 25,
+        "positive": 198,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.8878923766816144,
+        "rows": 223
+      },
+      "fold": 2,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9837575343182045,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.04,
+          "negative": 25,
+          "positive": 198,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.9034343434343435,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I03"
+    },
+    {
+      "composition": {
+        "accounts": 44,
+        "negative": 4831,
+        "positive": 20,
+        "positive_containing_accounts": 17,
+        "prevalence": 0.0041228612657184084,
+        "rows": 4851
+      },
+      "fold": 2,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.019492990356533377,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.00931484164769199,
+          "false_positives": 45,
+          "fpr_resolution": 0.00020699648105982198,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4831,
+          "positive": 20,
+          "predict_none": false,
+          "recall": 0.1,
+          "status": "REPORTED",
+          "threshold": 0.9520738491820974,
+          "threshold_candidates": 4852,
+          "true_positives": 2
+        },
+        "roc_auc": 0.822158973297454,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I03"
+    },
+    {
+      "composition": {
+        "accounts": 47,
+        "negative": 4941,
+        "positive": 215,
+        "positive_containing_accounts": 24,
+        "prevalence": 0.04169899146625291,
+        "rows": 5156
+      },
+      "fold": 3,
+      "group": "all",
+      "metrics": {
+        "average_precision": 0.866038007657484,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.009714632665452338,
+          "false_positives": 48,
+          "fpr_resolution": 0.00020238818053025704,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4941,
+          "positive": 215,
+          "predict_none": false,
+          "recall": 0.8511627906976744,
+          "status": "REPORTED",
+          "threshold": 0.04178346244229891,
+          "threshold_candidates": 5157,
+          "true_positives": 183
+        },
+        "roc_auc": 0.9761680857372813,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I03"
+    },
+    {
+      "composition": {
+        "accounts": 2,
+        "negative": 20,
+        "positive": 185,
+        "positive_containing_accounts": 2,
+        "prevalence": 0.9024390243902439,
+        "rows": 205
+      },
+      "fold": 3,
+      "group": "dominant_six",
+      "metrics": {
+        "average_precision": 0.9872683728586297,
+        "recall_at_fpr_le_0.01": {
+          "fpr_resolution": 0.05,
+          "negative": 20,
+          "positive": 185,
+          "reason": "Requires both classes and at least 100 negatives",
+          "recall": null,
+          "status": "NOT_REPORTED"
+        },
+        "roc_auc": 0.9059459459459459,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I03"
+    },
+    {
+      "composition": {
+        "accounts": 45,
+        "negative": 4921,
+        "positive": 30,
+        "positive_containing_accounts": 22,
+        "prevalence": 0.0060593819430418095,
+        "rows": 4951
+      },
+      "fold": 3,
+      "group": "outside_dominant_six",
+      "metrics": {
+        "average_precision": 0.04786298782372529,
+        "recall_at_fpr_le_0.01": {
+          "false_positive_rate": 0.00833163991058728,
+          "false_positives": 41,
+          "fpr_resolution": 0.000203210729526519,
+          "interpretation": "Descriptive held-out diagnostic only; no serving threshold selected",
+          "negative": 4921,
+          "positive": 30,
+          "predict_none": false,
+          "recall": 0.13333333333333333,
+          "status": "REPORTED",
+          "threshold": 0.04178346244229891,
+          "threshold_candidates": 4952,
+          "true_positives": 4
+        },
+        "roc_auc": 0.8440425387793808,
+        "status": "REPORTED"
+      },
+      "model_id": "M04",
+      "status": "PASS",
+      "strategy": "I03"
+    }
+  ],
+  "scope": "Exploratory label-aware retrospective diagnostic; fixed Phase 1 group; not independent test or causal evidence",
+  "summary": {
+    "M01-I00-all": {
+      "average_precision": {
+        "fold_values": [
+          0.041455819384974696,
+          0.04296413086322428,
+          0.04169899146625291
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.04203964723815063,
+        "sample_sd_ddof1": 0.0008098059304859928,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.0,
+        "sample_sd_ddof1": 0.0,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.5,
+        "sample_sd_ddof1": 0.0,
+        "status": "REPORTED"
+      }
+    },
+    "M01-I00-dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.8849557522123894,
+          0.8878923766816144,
+          0.9024390243902439
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8917623844280825,
+        "sample_sd_ddof1": 0.009362100270747388,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          null,
+          null,
+          null
+        ],
+        "mean": null,
+        "reason": "All three PASS folds with finite metric values are required",
+        "sample_sd_ddof1": null,
+        "status": "NOT_REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.5,
+        "sample_sd_ddof1": 0.0,
+        "status": "REPORTED"
+      }
+    },
+    "M01-I00-outside_dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.0026465798045602605,
+          0.0041228612657184084,
+          0.0060593819430418095
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.004276274337773493,
+        "sample_sd_ddof1": 0.0017115654492639457,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.0,
+        "sample_sd_ddof1": 0.0,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.5,
+        "sample_sd_ddof1": 0.0,
+        "status": "REPORTED"
+      }
+    },
+    "M02-I00-all": {
+      "average_precision": {
+        "fold_values": [
+          0.9585414717570595,
+          0.8337607723199434,
+          0.8907526431446908
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8943516290738979,
+        "sample_sd_ddof1": 0.06246815398899627,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.9342723004694836,
+          0.7201834862385321,
+          0.8604651162790697
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8383069676623617,
+        "sample_sd_ddof1": 0.10875082876600896,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9926751030719002,
+          0.975087095506552,
+          0.9841760683036576
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9839794222940367,
+        "sample_sd_ddof1": 0.00879565260623173,
+        "status": "REPORTED"
+      }
+    },
+    "M02-I00-dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.9959828602040892,
+          0.9921138679717014,
+          0.9791982738250287
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.989098334000273,
+        "sample_sd_ddof1": 0.008789235963874502,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          null,
+          null,
+          null
+        ],
+        "mean": null,
+        "reason": "All three PASS folds with finite metric values are required",
+        "sample_sd_ddof1": null,
+        "status": "NOT_REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9698076923076924,
+          0.9424242424242424,
+          0.8756756756756757
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9293025368025368,
+        "sample_sd_ddof1": 0.04841842115992207,
+        "status": "REPORTED"
+      }
+    },
+    "M02-I00-outside_dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.35076174988123765,
+          0.05069331350958999,
+          0.10509458917467482
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.1688498841885008,
+        "sample_sd_ddof1": 0.15987126026386475,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.38461538461538464,
+          0.1,
+          0.36666666666666664
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.2837606837606838,
+        "sample_sd_ddof1": 0.15939426210232968,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.8981424780567463,
+          0.8118815980128338,
+          0.8996680891417733
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8698973884037845,
+        "sample_sd_ddof1": 0.05024893852919417,
+        "status": "REPORTED"
+      }
+    },
+    "M02-I01-all": {
+      "average_precision": {
+        "fold_values": [
+          0.9421477711737415,
+          0.8044902069709272,
+          0.8658353646973055
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8708244476139914,
+        "sample_sd_ddof1": 0.06896426217125186,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.92018779342723,
+          0.6926605504587156,
+          0.827906976744186
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8135851068767105,
+        "sample_sd_ddof1": 0.11443774963091956,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9921736850885345,
+          0.9690281955171319,
+          0.9800238159114764
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9804085655057143,
+        "sample_sd_ddof1": 0.01157754058782246,
+        "status": "REPORTED"
+      }
+    },
+    "M02-I01-dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.9952669386631972,
+          0.9883751390685119,
+          0.9750478716294904
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9862299831203999,
+        "sample_sd_ddof1": 0.010278810167508338,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          null,
+          null,
+          null
+        ],
+        "mean": null,
+        "reason": "All three PASS folds with finite metric values are required",
+        "sample_sd_ddof1": null,
+        "status": "NOT_REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9642307692307693,
+          0.921010101010101,
+          0.8616216216216216
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9156208306208306,
+        "sample_sd_ddof1": 0.05151642912475075,
+        "status": "REPORTED"
+      }
+    },
+    "M02-I01-outside_dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.31193636071490816,
+          0.09295955719567969,
+          0.09923321708771418
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.168043044999434,
+        "sample_sd_ddof1": 0.12465474091587961,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.38461538461538464,
+          0.1,
+          0.26666666666666666
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.2504273504273504,
+        "sample_sd_ddof1": 0.1430009294860744,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9048157394758742,
+          0.7872593665907679,
+          0.8757230915125652
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8559327325264025,
+        "sample_sd_ddof1": 0.06122596616694943,
+        "status": "REPORTED"
+      }
+    },
+    "M02-I02-all": {
+      "average_precision": {
+        "fold_values": [
+          0.9501521182700892,
+          0.855472932087754,
+          0.8833417306148559
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.896322260324233,
+        "sample_sd_ddof1": 0.04865601389026169,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.9295774647887324,
+          0.7614678899082569,
+          0.8651162790697674
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8520538779222523,
+        "sample_sd_ddof1": 0.08481259950283039,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9933099783131956,
+          0.9749482339071687,
+          0.9832912083515719
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9838498068573122,
+        "sample_sd_ddof1": 0.009193608574766836,
+        "status": "REPORTED"
+      }
+    },
+    "M02-I02-dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.9958527729821235,
+          0.99247640748193,
+          0.9767353965419545
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9883548590020027,
+        "sample_sd_ddof1": 0.01020337649472347,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          null,
+          null,
+          null
+        ],
+        "mean": null,
+        "reason": "All three PASS folds with finite metric values are required",
+        "sample_sd_ddof1": null,
+        "status": "NOT_REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9678846153846153,
+          0.9444444444444444,
+          0.8654054054054054
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9259114884114883,
+        "sample_sd_ddof1": 0.0536945059012592,
+        "status": "REPORTED"
+      }
+    },
+    "M02-I02-outside_dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.33282080596379293,
+          0.09317365736857441,
+          0.11187096013866445
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.17928847449034394,
+        "sample_sd_ddof1": 0.1332911470746421,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.38461538461538464,
+          0.1,
+          0.36666666666666664
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.2837606837606838,
+        "sample_sd_ddof1": 0.15939426210232968,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.917220154819665,
+          0.7959842682674394,
+          0.894858768542979
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8693543972100278,
+        "sample_sd_ddof1": 0.0645165851920483,
+        "status": "REPORTED"
+      }
+    },
+    "M02-I03-all": {
+      "average_precision": {
+        "fold_values": [
+          0.9458953715524521,
+          0.8287979077652657,
+          0.8552196195604678
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8766376329593952,
+        "sample_sd_ddof1": 0.061416630319607486,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.9295774647887324,
+          0.7522935779816514,
+          0.8
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8272903475901279,
+        "sample_sd_ddof1": 0.09173857658612855,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9923347870641787,
+          0.9715673790487132,
+          0.9778088420101383
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.98057033604101,
+        "sample_sd_ddof1": 0.0106555476575402,
+        "status": "REPORTED"
+      }
+    },
+    "M02-I03-dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.996143370161241,
+          0.9889717851649255,
+          0.9761936272827111
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9871029275362925,
+        "sample_sd_ddof1": 0.010105321957114397,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          null,
+          null,
+          null
+        ],
+        "mean": null,
+        "reason": "All three PASS folds with finite metric values are required",
+        "sample_sd_ddof1": null,
+        "status": "NOT_REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9701923076923077,
+          0.9236363636363636,
+          0.8489189189189189
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9142491967491968,
+        "sample_sd_ddof1": 0.06117922754310499,
+        "status": "REPORTED"
+      }
+    },
+    "M02-I03-outside_dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.3311675705896395,
+          0.06779689022774851,
+          0.09717556705746094
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.1653800092916163,
+        "sample_sd_ddof1": 0.14432571937782093,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.38461538461538464,
+          0.1,
+          0.3
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.26153846153846155,
+        "sample_sd_ddof1": 0.14615384615384616,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9031827531521347,
+          0.7935624094390394,
+          0.8699112646481069
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8555521424130937,
+        "sample_sd_ddof1": 0.05620314254972158,
+        "status": "REPORTED"
+      }
+    },
+    "M03-I00-all": {
+      "average_precision": {
+        "fold_values": [
+          0.8957123288112482,
+          0.7271178633256736,
+          0.8125311857735862
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8117871259701693,
+        "sample_sd_ddof1": 0.08429969553227902,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.9154929577464789,
+          0.5412844036697247,
+          0.7674418604651163
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.7414064072937734,
+        "sample_sd_ddof1": 0.18845793722322138,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9838678773146492,
+          0.9577860737874644,
+          0.9517854873554454
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9644798128191864,
+        "sample_sd_ddof1": 0.017056510283237982,
+        "status": "REPORTED"
+      }
+    },
+    "M03-I00-dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.9748220584245688,
+          0.9849170963677135,
+          0.9809269931626198
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9802220493183008,
+        "sample_sd_ddof1": 0.005084304980635536,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          null,
+          null,
+          null
+        ],
+        "mean": null,
+        "reason": "All three PASS folds with finite metric values are required",
+        "sample_sd_ddof1": null,
+        "status": "NOT_REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.8472115384615384,
+          0.9034343434343434,
+          0.8675675675675676
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8727378164878165,
+        "sample_sd_ddof1": 0.02846576110304301,
+        "status": "REPORTED"
+      }
+    },
+    "M03-I00-outside_dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.08585306366607237,
+          0.02230775991771786,
+          0.03615682347397112
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.048105882352587115,
+        "sample_sd_ddof1": 0.033415361934013725,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.3076923076923077,
+          0.1,
+          0.06666666666666667
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.1581196581196581,
+        "sample_sd_ddof1": 0.13060153484134385,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.7800807072086926,
+          0.698307803767336,
+          0.7119962067330489
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.7301282392363592,
+        "sample_sd_ddof1": 0.04379817218027691,
+        "status": "REPORTED"
+      }
+    },
+    "M04-I00-all": {
+      "average_precision": {
+        "fold_values": [
+          0.9220548513236272,
+          0.728500862880812,
+          0.8631002861679208
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8378853334574533,
+        "sample_sd_ddof1": 0.09921003976752402,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.9248826291079812,
+          0.6605504587155964,
+          0.8372093023255814
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8075474633830529,
+        "sample_sd_ddof1": 0.13463930552842499,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9917666404518481,
+          0.9771993032359476,
+          0.9740491285541483
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9810050240806479,
+        "sample_sd_ddof1": 0.009451993986568364,
+        "status": "REPORTED"
+      }
+    },
+    "M04-I00-dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.9786348524416628,
+          0.9884974998741141,
+          0.9770518870323497
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9813947464493755,
+        "sample_sd_ddof1": 0.006201876694295587,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          null,
+          null,
+          null
+        ],
+        "mean": null,
+        "reason": "All three PASS folds with finite metric values are required",
+        "sample_sd_ddof1": null,
+        "status": "NOT_REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.8624999999999999,
+          0.923030303030303,
+          0.872972972972973
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8861677586677587,
+        "sample_sd_ddof1": 0.03235052044996444,
+        "status": "REPORTED"
+      }
+    },
+    "M04-I00-outside_dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.1372219279665309,
+          0.026088316377788166,
+          0.05531600727023099
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.07287541720485002,
+        "sample_sd_ddof1": 0.057610064781497876,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.23076923076923078,
+          0.1,
+          0.1
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.1435897435897436,
+        "sample_sd_ddof1": 0.07549965058633568,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.8983466013472137,
+          0.8432622645415028,
+          0.8284901442796179
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8566996700561115,
+        "sample_sd_ddof1": 0.03681581248230494,
+        "status": "REPORTED"
+      }
+    },
+    "M04-I01-all": {
+      "average_precision": {
+        "fold_values": [
+          0.9037054728846353,
+          0.6122700687269756,
+          0.8523604472447457
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.7894453296187857,
+        "sample_sd_ddof1": 0.1555711500200179,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.8826291079812206,
+          0.5458715596330275,
+          0.8418604651162791
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.7567870442435091,
+        "sample_sd_ddof1": 0.18379207490155286,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9900088177116847,
+          0.9683811193567402,
+          0.9705219261706743
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9763039544130331,
+        "sample_sd_ddof1": 0.011916930056843194,
+        "status": "REPORTED"
+      }
+    },
+    "M04-I01-dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.97000209760916,
+          0.989736567294945,
+          0.9828431890813604
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.980860617995155,
+        "sample_sd_ddof1": 0.010015501212055451,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          null,
+          null,
+          null
+        ],
+        "mean": null,
+        "reason": "All three PASS folds with finite metric values are required",
+        "sample_sd_ddof1": null,
+        "status": "NOT_REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.8309615384615384,
+          0.9296969696969697,
+          0.894054054054054
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8849041874041873,
+        "sample_sd_ddof1": 0.04999961389945327,
+        "status": "REPORTED"
+      }
+    },
+    "M04-I01-outside_dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.09270042723820075,
+          0.0200222476609794,
+          0.035236108943376594
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.049319594614185586,
+        "sample_sd_ddof1": 0.038331291044584194,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.3076923076923077,
+          0.05,
+          0.1
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.15256410256410258,
+        "sample_sd_ddof1": 0.13665127156277715,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.8814043682384161,
+          0.7835230801076382,
+          0.8053647632595
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8234307372018513,
+        "sample_sd_ddof1": 0.05138065007762534,
+        "status": "REPORTED"
+      }
+    },
+    "M04-I02-all": {
+      "average_precision": {
+        "fold_values": [
+          0.90681832440599,
+          0.5597535160979056,
+          0.8629740199138733
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.7765152868059229,
+        "sample_sd_ddof1": 0.18899690391499985,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.9248826291079812,
+          0.44495412844036697,
+          0.8511627906976744
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.7403331827486742,
+        "sample_sd_ddof1": 0.2584477566876193,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9893653630752366,
+          0.971578714689479,
+          0.9745226227625516
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9784889001757557,
+        "sample_sd_ddof1": 0.009533610679512416,
+        "status": "REPORTED"
+      }
+    },
+    "M04-I02-dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.9645330675710937,
+          0.9895384117647766,
+          0.9844907620935955
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9795207471431553,
+        "sample_sd_ddof1": 0.013222805905587437,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          null,
+          null,
+          null
+        ],
+        "mean": null,
+        "reason": "All three PASS folds with finite metric values are required",
+        "sample_sd_ddof1": null,
+        "status": "NOT_REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.7984615384615383,
+          0.9307070707070707,
+          0.9045945945945946
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8779210679210679,
+        "sample_sd_ddof1": 0.07004161597670731,
+        "status": "REPORTED"
+      }
+    },
+    "M04-I02-outside_dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.12960721291135002,
+          0.022405902738933798,
+          0.040230531271230115
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.06408121564050465,
+        "sample_sd_ddof1": 0.05744276790278055,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.3076923076923077,
+          0.05,
+          0.13333333333333333
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.16367521367521368,
+        "sample_sd_ddof1": 0.13149830279496952,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.8663306483269742,
+          0.838346098116332,
+          0.831734742261058
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8454704962347881,
+        "sample_sd_ddof1": 0.018365374092109265,
+        "status": "REPORTED"
+      }
+    },
+    "M04-I03-all": {
+      "average_precision": {
+        "fold_values": [
+          0.9045619711577738,
+          0.575282435685764,
+          0.866038007657484
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.781960804833674,
+        "sample_sd_ddof1": 0.18002217959510633,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.892018779342723,
+          0.4954128440366973,
+          0.8511627906976744
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.7461981380256982,
+        "sample_sd_ddof1": 0.2181450222051911,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9897171182764949,
+          0.9711130087813432,
+          0.9761680857372813
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9789994042650397,
+        "sample_sd_ddof1": 0.00961979708627576,
+        "status": "REPORTED"
+      }
+    },
+    "M04-I03-dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.9878620493142068,
+          0.9837575343182045,
+          0.9872683728586297
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9862959854970136,
+        "sample_sd_ddof1": 0.0022183132609879634,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          null,
+          null,
+          null
+        ],
+        "mean": null,
+        "reason": "All three PASS folds with finite metric values are required",
+        "sample_sd_ddof1": null,
+        "status": "NOT_REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9115384615384615,
+          0.9034343434343435,
+          0.9059459459459459
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9069729169729169,
+        "sample_sd_ddof1": 0.004148515961045823,
+        "status": "REPORTED"
+      }
+    },
+    "M04-I03-outside_dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.20620936636814324,
+          0.019492990356533377,
+          0.04786298782372529
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.09118844818280064,
+        "sample_sd_ddof1": 0.10061596744166194,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.23076923076923078,
+          0.1,
+          0.13333333333333333
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.1547008547008547,
+        "sample_sd_ddof1": 0.06795274943692635,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.8756732143137531,
+          0.822158973297454,
+          0.8440425387793808
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8472915754635292,
+        "sample_sd_ddof1": 0.026904659028109686,
+        "status": "REPORTED"
+      }
+    },
+    "M08-I00-all": {
+      "average_precision": {
+        "fold_values": [
+          0.9363592068205062,
+          0.8009813052768264,
+          0.8768502874389942
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8713969331787755,
+        "sample_sd_ddof1": 0.06785350662352056,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.9154929577464789,
+          0.7018348623853211,
+          0.8511627906976744
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8228302036098247,
+        "sample_sd_ddof1": 0.10961066119067676,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9898848931150354,
+          0.965610499826187,
+          0.9786268667956303
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9780407532456175,
+        "sample_sd_ddof1": 0.012147805942043748,
+        "status": "REPORTED"
+      }
+    },
+    "M08-I00-dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.9940543064196973,
+          0.9911490080815946,
+          0.9817781731353681
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.98899382921222,
+        "sample_sd_ddof1": 0.006415563815667554,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          null,
+          null,
+          null
+        ],
+        "mean": null,
+        "reason": "All three PASS folds with finite metric values are required",
+        "sample_sd_ddof1": null,
+        "status": "NOT_REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.9538461538461538,
+          0.9351515151515152,
+          0.8659459459459461
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.9183145383145384,
+        "sample_sd_ddof1": 0.04630577155152049,
+        "status": "REPORTED"
+      }
+    },
+    "M08-I00-outside_dominant_six": {
+      "average_precision": {
+        "fold_values": [
+          0.2615025109462357,
+          0.0461778840131587,
+          0.12070824320831361
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.14279621272256934,
+        "sample_sd_ddof1": 0.10934844552582454,
+        "status": "REPORTED"
+      },
+      "recall_at_fpr_le_0.01": {
+        "fold_values": [
+          0.38461538461538464,
+          0.1,
+          0.3333333333333333
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.2726495726495726,
+        "sample_sd_ddof1": 0.1517015767814685,
+        "status": "REPORTED"
+      },
+      "roc_auc": {
+        "fold_values": [
+          0.8944525570367579,
+          0.7778203270544402,
+          0.8715911400121926
+        ],
+        "interpretation": "Unweighted fold mean; descriptive sample SD, not a confidence interval",
+        "mean": 0.8479546747011302,
+        "sample_sd_ddof1": 0.061804377975697274,
+        "status": "REPORTED"
+      }
+    }
+  }
+}

@@ -46,7 +46,7 @@ def generate(directory='reports/phase3/continuation'):
             delta=next(r['metrics'] for r in item['paired_vs_I00']['per_fold'] if r['fold']==row['fold'])
             lines.append(f"| {key} / {row['fold']} | {row['status']} | "+' | '.join(f'{value(row["metrics"],m):.6f}' for m in METRICS)+' | '+' / '.join(f'{value(delta,m):+.6f}' for m in METRICS)+' |')
     lines+=['','![Paired imbalance effects](imbalance.png)','',
-        'LR ROS has a small mean AP increase (+0.001970) concentrated in fold 2; AP falls in folds 1 and 3. Its low-FPR recall improves '
+        'LR ROS has a small mean AP increase (+0.001971) concentrated in fold 2; AP falls in folds 1 and 3. Its low-FPR recall improves '
         'in folds 2 and 3, with a small decline in fold 1. LR balanced weighting and undersampling lower AP on all folds. '
         'Every HGB treatment lowers mean AP; its largest degradation remains fold 2. There is no consistent ranking improvement across all folds. '
         'These changes are more than a claim about score location: AP/ROC measure ranking, whereas the held-out low-FPR optimum is a separate diagnostic. '
@@ -79,8 +79,9 @@ def generate(directory='reports/phase3/continuation'):
         lines.append(f"| {row['model_id']}-{row['variant']} / {row['fold']} | PASS | "+' | '.join(f'{value(row["metrics"],m):.6f}' for m in METRICS)+' | '+' / '.join(f'{value(delta,m):+.6f}' for m in METRICS)+f" | {row['encoded_dimension']} |")
     lines+=['','![Controlled ablation effects](ablation.png)','',
         'Sensor removal reduces AP for both models on every fold. Full versus structured-only is model-dependent: full LR improves mean AP, '
-        'while HGB structured-only exceeds full HGB on average because of fold 2. Removing UA version increases AP for both families on all folds, '
-        'with a particularly large HGB fold-2 increase. Timestamp and permission effects are smaller and mixed. '
+        'while HGB structured-only exceeds full HGB on average because of fold 2. Removing UA version increases HGB AP on all folds '
+        'and LR AP on folds 2/3; LR fold 1 changes by −0.000009. The HGB fold-2 increase is particularly large. '
+        'Timestamp and permission effects are smaller and mixed. '
         'This is incremental contribution under fixed estimators/preprocessing and these development folds, not causality or universal feature importance. '
         'Ablation changes representation dimensions and optimization behavior. No feature schema or final submission scope was changed: all four raw feature groups remain deliberately represented. '
         'F06 was not executed.','',
@@ -97,6 +98,9 @@ def generate(directory='reports/phase3/continuation'):
     lines+=['','![Subgroup AP and prevalence context](subgroups.png)','',
         'Outside the dominant six, LR I00 AP is 0.350762 / 0.050693 / 0.105095 across folds (mean 0.168850), '
         'HGB I00 mean AP is 0.072875 and MLP I00 is 0.142796. Only 13/20/30 outside positives support these fold estimates. '
+        'LR outside ROC-AUC also falls to 0.869897 and low-FPR recall to 0.283761, versus 0.983979 and 0.838307 overall; '
+        'the concern therefore extends beyond the subgroup prevalence effect on AP. LR ROS outside AP is 0.179288, '
+        'with the same mean low-FPR recall as I00 and no clear resolution of sparse support. '
         'This exposes a material generalization limitation obscured by aggregate AP, and does not establish performance on a new independent account population. '
         'The dominant-six subgroup has fewer than 100 negatives per fold, so its low-FPR diagnostic is explicitly NOT_REPORTED rather than optimized at inadequate resolution. '
         'Per-fold support and metrics for every configuration are retained in [subgroups.json](subgroups.json).','',
@@ -126,6 +130,8 @@ def generate(directory='reports/phase3/continuation'):
         '## Stage E: intermediate serving evidence','',
         'The same actual LR/HGB/MLP I00 bundles plus LR ROS were evaluated on 64 deterministically evenly spaced original validation records per fold. '
         'Eight warmup calls precede three repetitions: 192 timed calls per bundle, 12 bundles, 2,304 measured calls. '
+        'The same 192 unique original validation sessions are reused across four configurations: 768 configuration/fold sample uses '
+        '(the serving JSON field distinct_fold_sample_records counts these uses, not globally distinct sessions). '
         'The raw-record → extraction/eligibility → typed canonical frame → fitted preprocessing → classifier score boundary includes all component timers '
         'and excludes CSV parsing, dataset-level identity reservation, queue/sink/logging, imports and model load. This is a bounded sequential benchmark, '
         'not streaming throughput or a production SLA. Three repeated loads measure warm OS-cache joblib.load, excluding startup/imports.','',
@@ -155,7 +161,9 @@ def generate(directory='reports/phase3/continuation'):
         'MLP I00 remains a viable ranking alternative with stronger AP than HGB and verified intermediate serving feasibility, at the cost of less direct '
         'interpretability and a more complex optimizer; no new MLP training or unauthorized imbalance study was run.','',
         'Selection uses no arbitrary composite or highest-AP-only rule. The most consequential limitation is sparse, weaker performance outside the '
-        'dominant-positive accounts, followed by meaningful predictive degradation despite successful parser recovery. The UA ablation result is a '
+        'dominant-positive accounts, followed by meaningful predictive degradation despite successful parser recovery. '
+        'F05 mean AP (LR 0.912506; HGB 0.901072) exceeds the corresponding full-feature baselines; those ablations were not shortlisted '
+        'for stress/serving and remove the UA-derived group required by the retained full-feature direction. The UA ablation result is a '
         'feature hypothesis/review consideration, not permission to alter final F01. Grouped development CV is selection-biased after repeated comparisons; '
         'there is no untouched test, future-time/hidden-stream evidence, calibrated probability claim or approved operational threshold.','',
         '## Execution, verification and next gate','',
@@ -187,11 +195,11 @@ def generate(directory='reports/phase3/continuation'):
             axis.axhline(0,color='grey',linewidth=.8);axis.set_xticks(range(len(variants)),variants);axis.set_title(LABELS[model]);axis.set_xlabel('Controlled variant')
         axes[0].set_ylabel('AP difference (variant − baseline)');fig.suptitle(title+'\nBlue/orange/green: folds 1/2/3; black: unweighted mean',fontsize=11)
         fig.tight_layout();fig.savefig(directory/file);plt.close(fig)
-    fig,axis=plt.subplots(figsize=(9,4))
+    fig,axis=plt.subplots(figsize=(11,4))
     names=['M02-I00','M02-I02','M04-I00','M08-I00']
     for i,group in enumerate(['all','dominant_six','outside_dominant_six']):
         axis.bar([j+(i-1)*.25 for j in range(len(names))],[groups['summary'][f'{n}-{group}']['average_precision']['mean'] for n in names],width=.25,label=group)
-    axis.set_xticks(range(len(names)),names);axis.set_ylabel('Mean fold AP');axis.set_ylim(0,1.04);axis.legend();axis.set_title('Fixed retrospective groups: AP differs with account mix and prevalence')
+    axis.set_xticks(range(len(names)),names);axis.set_ylabel('Mean fold AP');axis.set_ylim(0,1.04);axis.legend(loc='upper left',bbox_to_anchor=(1.01,1));axis.set_title('Fixed retrospective groups: AP differs with account mix and prevalence')
     fig.tight_layout();fig.savefig(directory/'subgroups.png');plt.close(fig)
     configs=['M02-I00','M04-I00','M02-I02'];scenarios=['blank_timestamp','truncated_sensor','invalid_handshake','invalid_retry']
     grid=[[stress['summary'][f'{c}-{s}']['paired_vs_matched_original']['aggregate']['average_precision']['mean'] for s in scenarios] for c in configs]
@@ -200,10 +208,10 @@ def generate(directory='reports/phase3/continuation'):
     for i,row in enumerate(grid):
         for j,v in enumerate(row):axis.text(j,i,f'{v:+.3f}',ha='center',va='center',color='white' if v<-.1 else 'black')
     axis.set_title('Same fitted models: mean paired AP change after raw corruption');fig.colorbar(im,ax=axis,label='AP change');fig.tight_layout();fig.savefig(directory/'robustness.png');plt.close(fig)
-    components=['extraction_ms','canonical_frame_ms','preprocessing_ms','classifier_score_ms'];fig,axis=plt.subplots(figsize=(10,6));left=[0.]*len(serving['rows'])
+    components=['extraction_ms','canonical_frame_ms','preprocessing_ms','classifier_score_ms'];fig,axis=plt.subplots(figsize=(12,6));left=[0.]*len(serving['rows'])
     for component in components:
         values=[r['timing_ms'][component]['mean'] for r in serving['rows']];axis.barh(range(len(left)),values,left=left,label=component.replace('_ms',''));left=[a+b for a,b in zip(left,values)]
-    axis.set_yticks(range(len(left)),[f"{r['model_id']}-{r['strategy']} / fold {r['fold']}" for r in serving['rows']]);axis.set_xlabel('Mean milliseconds per single raw record');axis.set_title('Measured inference components; one CPU, same-call boundaries');axis.legend(loc='lower right');fig.tight_layout();fig.savefig(directory/'serving.png');plt.close(fig)
+    axis.set_yticks(range(len(left)),[f"{r['model_id']}-{r['strategy']} / fold {r['fold']}" for r in serving['rows']]);axis.set_xlabel('Mean milliseconds per single raw record');axis.set_title('Measured inference components; one CPU, same-call boundaries');axis.legend(loc='lower left',bbox_to_anchor=(1.01,0));fig.tight_layout();fig.savefig(directory/'serving.png');plt.close(fig)
     print('Aggregate review and five figures generated; no models executed')
 
 

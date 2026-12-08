@@ -1,0 +1,347 @@
+{
+  "additional": [
+    [
+      "M02",
+      "I02"
+    ]
+  ],
+  "bc_results_sha256": "eefd258f4bc09abd8797d1ab74e6837670bf429a5ab666b0b90dea3154d065ab",
+  "config": {
+    "approval": "A11",
+    "code_sha256": {
+      "experiments/__init__.py": "83fa14501f6a92281995f57eb94442ddf5492004006eb1bf1fb0e114a0359c2a",
+      "experiments/config.py": "387ce351daf4b2be2e4f93f3c4afffdc6e6c385c179207f0b51d1d47e890aafe",
+      "experiments/continuation.py": "56ad834774aa0264f0656aecfe6e0336ac57d9badc01519fa3c15e1361eae617",
+      "experiments/diagnostics.py": "7b6861ea0cbbd094ea067d49f37a94b9e93419707a3a6b61a9434862a566d9f7",
+      "experiments/metrics.py": "fff8baf16973ec4cd5cc5f209b18db00c3b48048b07e02da3e54639956ae895a",
+      "experiments/protocols.py": "027bfa9da92328aaf635a0329991ead043653000f476a78f370898e1db9605c7",
+      "experiments/stage_a.py": "9d02628184d060703c8247d04c1ef1230f3bbb0c0c99b35543b8ad6a8358ebe4",
+      "src/fraud_pipeline/__init__.py": "18a36b675e40dafe02c5a138411360cc3e10722601de192e6c4f2bbc5b5598a9",
+      "src/fraud_pipeline/features.py": "0d3158fb0700efa8c5b0372ca5814d2ec0347d7c23e78caa2f08a380de7d8870",
+      "src/fraud_pipeline/inference.py": "17e041bdbeca8022de712520ecdfdb91853ec98b72bba36bdaed6352fd397646",
+      "src/fraud_pipeline/preprocessing.py": "1405cf16ef6420697e7e41e5d0c85f791d28b4192467ecba13809919381ad0fb",
+      "src/fraud_pipeline/schema.py": "3e9bcad33d8e1386efe2b5c22f68c7a9c0485c1abd70e7513cede7116975e0fd",
+      "src/fraud_pipeline/validation.py": "7fd214e512b846502999165660430151d1d60aba4d4e15b12a9082856a200808"
+    },
+    "created_utc_before_run": "2026-12-08T14:54:10.444554+00:00",
+    "effective_estimators": {
+      "M01": {
+        "class": "DummyClassifier",
+        "parameters": {
+          "constant": null,
+          "random_state": 42,
+          "strategy": "prior"
+        }
+      },
+      "M02": {
+        "class": "LogisticRegression",
+        "parameters": {
+          "C": 1.0,
+          "class_weight": null,
+          "dual": false,
+          "fit_intercept": true,
+          "intercept_scaling": 1,
+          "l1_ratio": 0.0,
+          "max_iter": 1000,
+          "n_jobs": null,
+          "penalty": "deprecated",
+          "random_state": 42,
+          "solver": "lbfgs",
+          "tol": 0.0001,
+          "verbose": 0,
+          "warm_start": false
+        }
+      },
+      "M03": {
+        "class": "RandomForestClassifier",
+        "parameters": {
+          "bootstrap": true,
+          "ccp_alpha": 0.0,
+          "class_weight": null,
+          "criterion": "gini",
+          "max_depth": null,
+          "max_features": "sqrt",
+          "max_leaf_nodes": null,
+          "max_samples": null,
+          "min_impurity_decrease": 0.0,
+          "min_samples_leaf": 1,
+          "min_samples_split": 2,
+          "min_weight_fraction_leaf": 0.0,
+          "monotonic_cst": null,
+          "n_estimators": 100,
+          "n_jobs": 1,
+          "oob_score": false,
+          "random_state": 42,
+          "verbose": 0,
+          "warm_start": false
+        }
+      },
+      "M04": {
+        "class": "HistGradientBoostingClassifier",
+        "parameters": {
+          "categorical_features": null,
+          "class_weight": null,
+          "early_stopping": false,
+          "interaction_cst": null,
+          "l2_regularization": 0.0,
+          "learning_rate": 0.1,
+          "loss": "log_loss",
+          "max_bins": 255,
+          "max_depth": null,
+          "max_features": 1.0,
+          "max_iter": 100,
+          "max_leaf_nodes": 31,
+          "min_samples_leaf": 20,
+          "monotonic_cst": null,
+          "n_iter_no_change": 10,
+          "random_state": 42,
+          "scoring": "loss",
+          "tol": 1e-07,
+          "validation_fraction": 0.1,
+          "verbose": 0,
+          "warm_start": false
+        }
+      },
+      "M08": {
+        "class": "MLPClassifier",
+        "parameters": {
+          "activation": "relu",
+          "alpha": 0.0001,
+          "batch_size": "auto",
+          "beta_1": 0.9,
+          "beta_2": 0.999,
+          "early_stopping": false,
+          "epsilon": 1e-08,
+          "hidden_layer_sizes": [
+            64,
+            32
+          ],
+          "learning_rate": "constant",
+          "learning_rate_init": 0.001,
+          "max_fun": 15000,
+          "max_iter": 200,
+          "momentum": 0.9,
+          "n_iter_no_change": 10,
+          "nesterovs_momentum": true,
+          "power_t": 0.5,
+          "random_state": 42,
+          "shuffle": true,
+          "solver": "adam",
+          "tol": 0.0001,
+          "validation_fraction": 0.1,
+          "verbose": false,
+          "warm_start": false
+        }
+      }
+    },
+    "fixed_phase1_account_table_sha256": "f4295fee337d160740e3337b62f1a1bd0d50c26d1aeba8b428d4bdf3f2cdb096",
+    "frozen_document_sha256": "54cd9ae3f528fb256b9c829183739a9717d5f8e1df1cb960dc04f515e23c57ed",
+    "hardware": {
+      "cgroup_cpu_max": "100000 100000",
+      "cpu_model": "AMD Ryzen 7 8845H w/ Radeon 780M Graphics",
+      "machine": "x86_64",
+      "system": "Linux",
+      "thread_environment": {
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "threadpools": [
+        {
+          "architecture": "SkylakeX",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "user_api": "blas",
+          "version": "0.3.31.dev"
+        },
+        {
+          "architecture": "SkylakeX",
+          "internal_api": "openblas",
+          "num_threads": 1,
+          "user_api": "blas",
+          "version": "0.3.34.237.2"
+        },
+        {
+          "architecture": null,
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "user_api": "openmp",
+          "version": null
+        }
+      ],
+      "visible_logical_cpus": 16
+    },
+    "partition_set_sha256": "30223ea2bfa56a651d8223b51b0508893897488ea34849a0108fbb1e96ac4490",
+    "preprocessing_config_sha256": "279d88db96dc1fe467d8148ef4df52a9b09d75fbae06339042f077532c079856",
+    "protocol": {
+      "ablation_eligibility": "Original valid first identity plus substantive source still represented by retained base features; any lost train/validation row coverage stops affected comparison for review",
+      "approval": "A11",
+      "balanced_weight_formula": "N/(2*N_class), original training labels only, mean weight 1; native class_weight remains None",
+      "cpu": {
+        "execution": "sequential",
+        "quota": 1,
+        "threads": 1
+      },
+      "models": [
+        "M02",
+        "M04"
+      ],
+      "not_authorized": [
+        "I04",
+        "I05",
+        "F06",
+        "HPO",
+        "calibration",
+        "serving threshold",
+        "final refit",
+        "final artifact",
+        "Phase 4"
+      ],
+      "oversampler": {
+        "class": "RandomOverSampler",
+        "shrinkage": null
+      },
+      "robustness": {
+        "application": "One corruption at a time to every original held-out raw session, production re-extraction, fitted state reused without refit",
+        "maximum_additional_per_model": 1,
+        "required": [
+          "M02-I00",
+          "M04-I00"
+        ],
+        "scenarios": {
+          "blank_timestamp": {
+            "field": "event_ts",
+            "operation": "blank"
+          },
+          "invalid_handshake": {
+            "field": "handshake_ms",
+            "value": "N/A"
+          },
+          "invalid_retry": {
+            "field": "retry_count",
+            "value": "-"
+          },
+          "truncated_sensor": {
+            "field": "sensor_payload",
+            "operation": "remove_final_character"
+          }
+        },
+        "score_difference_tolerance": 1e-12,
+        "selection": "After B, one treatment per model if mean AP loss <=0.01 and positive low-FPR recall difference on at least two folds, or AP improves on all three folds. Prefer mean AP among qualifying treatments; record rationale before D."
+      },
+      "sampling_ratio": 0.25,
+      "seed": 42,
+      "serving": {
+        "additional": "Same competitive treatments selected for D",
+        "dependency_test": "Actual selected intermediate bundles in fresh serving image; pandas closure allowed under A5, no samplers/experiment/test dependencies",
+        "folds": [
+          1,
+          2,
+          3
+        ],
+        "load_repetitions": 3,
+        "parity_atol": 1e-12,
+        "parity_rtol": 1e-12,
+        "records_per_fold": 64,
+        "repetitions": 3,
+        "required": [
+          "M02-I00",
+          "M04-I00",
+          "M08-I00"
+        ],
+        "selection": "Deterministic evenly spaced original validation positions, source order retained",
+        "warmup_records": 8
+      },
+      "stage_a_reference_commit": "434b84d2e34a0269861d1331ae21782d23553814",
+      "stage_b_new_fits": 18,
+      "stage_b_strategies": [
+        "I01",
+        "I02",
+        "I03"
+      ],
+      "stage_c_hgb": "Execute approved second representative; stop optional fits if measured B+LR ablation exceeds 600 seconds; protect pipeline budget",
+      "stage_c_imbalance": "I00",
+      "stage_c_new_fits": 30,
+      "stage_c_variants": [
+        "F00",
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05"
+      ],
+      "subgroups": {
+        "configurations": "All five Stage A F01 I00 and six Stage B F01 treatments only; existing predictions, no fitting",
+        "definitions": [
+          "all",
+          "dominant_six",
+          "outside_dominant_six"
+        ],
+        "membership_source": "Fixed Phase 1 private accounts.csv top six positive counts; verify against retained aggregates before metrics",
+        "scope": "Exploratory label-aware retrospective diagnostics, not independent test or causal evidence"
+      },
+      "training_order": "Fit A9 preprocessing on original training rows; transform; weight/resample training only; original validation unchanged",
+      "undersampler": {
+        "class": "RandomUnderSampler",
+        "replacement": false
+      },
+      "version": "1.0.0"
+    },
+    "protocol_sha256": "a98006e8e13159d37328d54d1d5bd08aaa1848780a4ed523bb9d4c5d94351ed0",
+    "runtime": {
+      "imbalanced-learn": "0.14.2",
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1"
+    },
+    "schema_sha256": "4ff7c7690249c08a52f94ca1a05095ddf21a5efe1bcd8ec15056b97061d08061",
+    "source_sha256": "2cb1b464d706010b75d61e134142b4140bd9797a2f221c13231a9257a070d853",
+    "stage": "D/subgroups"
+  },
+  "created_utc_before_diagnostics": "2026-12-08T14:54:10.434160+00:00",
+  "selection_evidence": {
+    "M02": {
+      "I01": {
+        "AP_better_all_folds": false,
+        "low_FPR_recall_better_folds": 0,
+        "mean_paired_AP_change": -0.02352718145990651,
+        "qualifies": false
+      },
+      "I02": {
+        "AP_better_all_folds": false,
+        "low_FPR_recall_better_folds": 2,
+        "mean_paired_AP_change": 0.001970631250335105,
+        "qualifies": true
+      },
+      "I03": {
+        "AP_better_all_folds": false,
+        "low_FPR_recall_better_folds": 1,
+        "mean_paired_AP_change": -0.017713996114502712,
+        "qualifies": false
+      }
+    },
+    "M04": {
+      "I01": {
+        "AP_better_all_folds": false,
+        "low_FPR_recall_better_folds": 1,
+        "mean_paired_AP_change": -0.048440003838667756,
+        "qualifies": false
+      },
+      "I02": {
+        "AP_better_all_folds": false,
+        "low_FPR_recall_better_folds": 1,
+        "mean_paired_AP_change": -0.06137004665153034,
+        "qualifies": false
+      },
+      "I03": {
+        "AP_better_all_folds": false,
+        "low_FPR_recall_better_folds": 1,
+        "mean_paired_AP_change": -0.05592452862377939,
+        "qualifies": false
+      }
+    }
+  }
+}
