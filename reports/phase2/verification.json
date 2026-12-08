@@ -1,0 +1,6006 @@
+{
+  "canonical_slots": 69,
+  "datasets": {
+    "stream": {
+      "canonical_missingness": {
+        "app_build_channel": 0,
+        "battery_level": 327,
+        "connection_type": 0,
+        "event_utc_hour_cos": 2,
+        "event_utc_hour_sin": 2,
+        "event_utc_weekday_cos": 2,
+        "event_utc_weekday_sin": 2,
+        "handshake_ms": 2,
+        "hour_of_day": 0,
+        "noise_a": 0,
+        "noise_b": 0,
+        "noise_c": 0,
+        "os_family": 0,
+        "permission_accounts": 0,
+        "permission_camera": 0,
+        "permission_contacts": 0,
+        "permission_count": 0,
+        "permission_loc_coarse": 0,
+        "permission_loc_fine": 0,
+        "permission_net_state": 0,
+        "permission_phone_state": 0,
+        "permission_sms": 0,
+        "permission_storage_read": 0,
+        "permission_wifi_state": 0,
+        "process_count": 0,
+        "ram_used_ratio": 0,
+        "retry_count": 2,
+        "scan_duration_ms": 0,
+        "sensor_accel_mean": 1720,
+        "sensor_accel_n": 1720,
+        "sensor_accel_var": 1720,
+        "sensor_baro_mean": 1670,
+        "sensor_baro_n": 1670,
+        "sensor_baro_var": 1670,
+        "sensor_consistency": 181,
+        "sensor_count": 2,
+        "sensor_grav_mean": 1697,
+        "sensor_grav_n": 1697,
+        "sensor_grav_var": 1697,
+        "sensor_gyro_mean": 1638,
+        "sensor_gyro_n": 1638,
+        "sensor_gyro_var": 1638,
+        "sensor_light_mean": 1711,
+        "sensor_light_n": 1711,
+        "sensor_light_var": 1711,
+        "sensor_mag_mean": 1690,
+        "sensor_mag_n": 1690,
+        "sensor_mag_var": 1690,
+        "sensor_present_accel": 2,
+        "sensor_present_baro": 2,
+        "sensor_present_grav": 2,
+        "sensor_present_gyro": 2,
+        "sensor_present_light": 2,
+        "sensor_present_mag": 2,
+        "sensor_present_prox": 2,
+        "sensor_present_rot": 2,
+        "sensor_prox_mean": 1677,
+        "sensor_prox_n": 1677,
+        "sensor_prox_var": 1677,
+        "sensor_rot_mean": 1635,
+        "sensor_rot_n": 1635,
+        "sensor_rot_var": 1635,
+        "session_duration_s": 0,
+        "step_ratio": 0,
+        "storage_free_ratio": 0,
+        "ua_major": 0,
+        "ua_minor": 0,
+        "ua_patch": 0,
+        "visible_network_count": 0
+      },
+      "canonical_shape": [
+        4430,
+        69
+      ],
+      "categorical_slots": 3,
+      "dtypes": {
+        "app_build_channel": "nullable_string",
+        "battery_level": "float64",
+        "connection_type": "nullable_string",
+        "event_utc_hour_cos": "float64",
+        "event_utc_hour_sin": "float64",
+        "event_utc_weekday_cos": "float64",
+        "event_utc_weekday_sin": "float64",
+        "handshake_ms": "float64",
+        "hour_of_day": "float64",
+        "noise_a": "float64",
+        "noise_b": "float64",
+        "noise_c": "float64",
+        "os_family": "nullable_string",
+        "permission_accounts": "float64",
+        "permission_camera": "float64",
+        "permission_contacts": "float64",
+        "permission_count": "float64",
+        "permission_loc_coarse": "float64",
+        "permission_loc_fine": "float64",
+        "permission_net_state": "float64",
+        "permission_phone_state": "float64",
+        "permission_sms": "float64",
+        "permission_storage_read": "float64",
+        "permission_wifi_state": "float64",
+        "process_count": "float64",
+        "ram_used_ratio": "float64",
+        "retry_count": "float64",
+        "scan_duration_ms": "float64",
+        "sensor_accel_mean": "float64",
+        "sensor_accel_n": "float64",
+        "sensor_accel_var": "float64",
+        "sensor_baro_mean": "float64",
+        "sensor_baro_n": "float64",
+        "sensor_baro_var": "float64",
+        "sensor_consistency": "float64",
+        "sensor_count": "float64",
+        "sensor_grav_mean": "float64",
+        "sensor_grav_n": "float64",
+        "sensor_grav_var": "float64",
+        "sensor_gyro_mean": "float64",
+        "sensor_gyro_n": "float64",
+        "sensor_gyro_var": "float64",
+        "sensor_light_mean": "float64",
+        "sensor_light_n": "float64",
+        "sensor_light_var": "float64",
+        "sensor_mag_mean": "float64",
+        "sensor_mag_n": "float64",
+        "sensor_mag_var": "float64",
+        "sensor_present_accel": "float64",
+        "sensor_present_baro": "float64",
+        "sensor_present_grav": "float64",
+        "sensor_present_gyro": "float64",
+        "sensor_present_light": "float64",
+        "sensor_present_mag": "float64",
+        "sensor_present_prox": "float64",
+        "sensor_present_rot": "float64",
+        "sensor_prox_mean": "float64",
+        "sensor_prox_n": "float64",
+        "sensor_prox_var": "float64",
+        "sensor_rot_mean": "float64",
+        "sensor_rot_n": "float64",
+        "sensor_rot_var": "float64",
+        "session_duration_s": "float64",
+        "step_ratio": "float64",
+        "storage_free_ratio": "float64",
+        "ua_major": "float64",
+        "ua_minor": "float64",
+        "ua_patch": "float64",
+        "visible_network_count": "float64"
+      },
+      "eligible": 4430,
+      "expected_missing_cells": {
+        "battery_level": 327,
+        "sensor_consistency": 181
+      },
+      "feature_order": [
+        "handshake_ms",
+        "retry_count",
+        "sensor_consistency",
+        "session_duration_s",
+        "scan_duration_ms",
+        "visible_network_count",
+        "battery_level",
+        "storage_free_ratio",
+        "ram_used_ratio",
+        "process_count",
+        "step_ratio",
+        "hour_of_day",
+        "noise_a",
+        "noise_b",
+        "noise_c",
+        "connection_type",
+        "os_family",
+        "app_build_channel",
+        "sensor_count",
+        "sensor_present_accel",
+        "sensor_present_gyro",
+        "sensor_present_grav",
+        "sensor_present_rot",
+        "sensor_present_mag",
+        "sensor_present_prox",
+        "sensor_present_baro",
+        "sensor_present_light",
+        "sensor_accel_mean",
+        "sensor_accel_var",
+        "sensor_accel_n",
+        "sensor_gyro_mean",
+        "sensor_gyro_var",
+        "sensor_gyro_n",
+        "sensor_grav_mean",
+        "sensor_grav_var",
+        "sensor_grav_n",
+        "sensor_rot_mean",
+        "sensor_rot_var",
+        "sensor_rot_n",
+        "sensor_mag_mean",
+        "sensor_mag_var",
+        "sensor_mag_n",
+        "sensor_prox_mean",
+        "sensor_prox_var",
+        "sensor_prox_n",
+        "sensor_baro_mean",
+        "sensor_baro_var",
+        "sensor_baro_n",
+        "sensor_light_mean",
+        "sensor_light_var",
+        "sensor_light_n",
+        "event_utc_hour_sin",
+        "event_utc_hour_cos",
+        "event_utc_weekday_sin",
+        "event_utc_weekday_cos",
+        "permission_accounts",
+        "permission_camera",
+        "permission_contacts",
+        "permission_loc_coarse",
+        "permission_loc_fine",
+        "permission_net_state",
+        "permission_phone_state",
+        "permission_sms",
+        "permission_storage_read",
+        "permission_wifi_state",
+        "permission_count",
+        "ua_major",
+        "ua_minor",
+        "ua_patch"
+      ],
+      "ineligible": 0,
+      "input_records": 4430,
+      "issue_counts": {
+        "malformed:handshake_ms": 2,
+        "malformed:retry_count": 2,
+        "malformed:sensor_payload": 2,
+        "unexpected_missing:event_ts": 2
+      },
+      "issue_record_categories": {
+        "malformed": 6,
+        "unexpected_missing": 2
+      },
+      "numeric_slots": 66,
+      "original_zero_based_index_preserved": true,
+      "output_rows": 4430,
+      "quality": {
+        "clean": 4422,
+        "recovered": 8
+      },
+      "records_with_recovery_issues": 8,
+      "sensor_partial_recovery_records": 0,
+      "source_and_feature_states": {
+        "app_build_channel": {
+          "OBSERVED_VALID": 4430
+        },
+        "battery_level": {
+          "MISSING": 327,
+          "OBSERVED_VALID": 4103
+        },
+        "client_ua": {
+          "OBSERVED_VALID": 4430
+        },
+        "connection_type": {
+          "OBSERVED_VALID": 4246,
+          "UNINFORMATIVE_UNKNOWN": 184
+        },
+        "event_ts": {
+          "MISSING": 2,
+          "OBSERVED_VALID": 4428
+        },
+        "event_utc_hour_cos": {
+          "MISSING": 2,
+          "OBSERVED_VALID": 4428
+        },
+        "event_utc_hour_sin": {
+          "MISSING": 2,
+          "OBSERVED_VALID": 4428
+        },
+        "event_utc_weekday_cos": {
+          "MISSING": 2,
+          "OBSERVED_VALID": 4428
+        },
+        "event_utc_weekday_sin": {
+          "MISSING": 2,
+          "OBSERVED_VALID": 4428
+        },
+        "granted_permissions": {
+          "OBSERVED_VALID": 4430
+        },
+        "handshake_ms": {
+          "MALFORMED": 2,
+          "OBSERVED_VALID": 4428
+        },
+        "hour_of_day": {
+          "OBSERVED_VALID": 4430
+        },
+        "noise_a": {
+          "OBSERVED_VALID": 4430
+        },
+        "noise_b": {
+          "OBSERVED_VALID": 4430
+        },
+        "noise_c": {
+          "OBSERVED_VALID": 4430
+        },
+        "os_family": {
+          "OBSERVED_VALID": 4430
+        },
+        "permission_accounts": {
+          "ABSENT": 2637,
+          "OBSERVED_VALID": 1793
+        },
+        "permission_camera": {
+          "ABSENT": 2656,
+          "OBSERVED_VALID": 1774
+        },
+        "permission_contacts": {
+          "ABSENT": 2547,
+          "OBSERVED_VALID": 1883
+        },
+        "permission_count": {
+          "OBSERVED_VALID": 4430
+        },
+        "permission_loc_coarse": {
+          "ABSENT": 2633,
+          "OBSERVED_VALID": 1797
+        },
+        "permission_loc_fine": {
+          "ABSENT": 2649,
+          "OBSERVED_VALID": 1781
+        },
+        "permission_net_state": {
+          "ABSENT": 2654,
+          "OBSERVED_VALID": 1776
+        },
+        "permission_phone_state": {
+          "ABSENT": 2642,
+          "OBSERVED_VALID": 1788
+        },
+        "permission_sms": {
+          "ABSENT": 2717,
+          "OBSERVED_VALID": 1713
+        },
+        "permission_storage_read": {
+          "ABSENT": 2629,
+          "OBSERVED_VALID": 1801
+        },
+        "permission_wifi_state": {
+          "ABSENT": 2600,
+          "OBSERVED_VALID": 1830
+        },
+        "process_count": {
+          "OBSERVED_VALID": 4430
+        },
+        "ram_used_ratio": {
+          "OBSERVED_VALID": 4430
+        },
+        "retry_count": {
+          "MALFORMED": 2,
+          "OBSERVED_VALID": 4428
+        },
+        "scan_duration_ms": {
+          "OBSERVED_VALID": 4430
+        },
+        "sensor_accel_mean": {
+          "ABSENT": 1718,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2710
+        },
+        "sensor_accel_n": {
+          "ABSENT": 1718,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2710
+        },
+        "sensor_accel_var": {
+          "ABSENT": 1718,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2710
+        },
+        "sensor_baro_mean": {
+          "ABSENT": 1668,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2760
+        },
+        "sensor_baro_n": {
+          "ABSENT": 1668,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2760
+        },
+        "sensor_baro_var": {
+          "ABSENT": 1668,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2760
+        },
+        "sensor_consistency": {
+          "MISSING": 181,
+          "OBSERVED_VALID": 4249
+        },
+        "sensor_count": {
+          "INVALID": 2,
+          "OBSERVED_VALID": 4428
+        },
+        "sensor_grav_mean": {
+          "ABSENT": 1695,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2733
+        },
+        "sensor_grav_n": {
+          "ABSENT": 1695,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2733
+        },
+        "sensor_grav_var": {
+          "ABSENT": 1695,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2733
+        },
+        "sensor_gyro_mean": {
+          "ABSENT": 1636,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2792
+        },
+        "sensor_gyro_n": {
+          "ABSENT": 1636,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2792
+        },
+        "sensor_gyro_var": {
+          "ABSENT": 1636,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2792
+        },
+        "sensor_light_mean": {
+          "ABSENT": 1709,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2719
+        },
+        "sensor_light_n": {
+          "ABSENT": 1709,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2719
+        },
+        "sensor_light_var": {
+          "ABSENT": 1709,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2719
+        },
+        "sensor_mag_mean": {
+          "ABSENT": 1688,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2740
+        },
+        "sensor_mag_n": {
+          "ABSENT": 1688,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2740
+        },
+        "sensor_mag_var": {
+          "ABSENT": 1688,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2740
+        },
+        "sensor_payload": {
+          "INVALID": 2,
+          "OBSERVED_VALID": 4428
+        },
+        "sensor_present_accel": {
+          "ABSENT": 1718,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2710
+        },
+        "sensor_present_baro": {
+          "ABSENT": 1668,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2760
+        },
+        "sensor_present_grav": {
+          "ABSENT": 1695,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2733
+        },
+        "sensor_present_gyro": {
+          "ABSENT": 1636,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2792
+        },
+        "sensor_present_light": {
+          "ABSENT": 1709,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2719
+        },
+        "sensor_present_mag": {
+          "ABSENT": 1688,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2740
+        },
+        "sensor_present_prox": {
+          "ABSENT": 1675,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2753
+        },
+        "sensor_present_rot": {
+          "ABSENT": 1633,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2795
+        },
+        "sensor_prox_mean": {
+          "ABSENT": 1675,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2753
+        },
+        "sensor_prox_n": {
+          "ABSENT": 1675,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2753
+        },
+        "sensor_prox_var": {
+          "ABSENT": 1675,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2753
+        },
+        "sensor_rot_mean": {
+          "ABSENT": 1633,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2795
+        },
+        "sensor_rot_n": {
+          "ABSENT": 1633,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2795
+        },
+        "sensor_rot_var": {
+          "ABSENT": 1633,
+          "INVALID": 2,
+          "OBSERVED_VALID": 2795
+        },
+        "session_duration_s": {
+          "OBSERVED_VALID": 4430
+        },
+        "step_ratio": {
+          "OBSERVED_VALID": 4430
+        },
+        "storage_free_ratio": {
+          "OBSERVED_VALID": 4430
+        },
+        "ua_major": {
+          "OBSERVED_VALID": 4430
+        },
+        "ua_minor": {
+          "OBSERVED_VALID": 4430
+        },
+        "ua_patch": {
+          "OBSERVED_VALID": 4430
+        },
+        "visible_network_count": {
+          "OBSERVED_VALID": 4430
+        }
+      },
+      "source_sha256": "3174f7b50fad612fbb3a52da7bb48f5746154d9fd6e123631cda5b2e6f221483"
+    },
+    "train": {
+      "canonical_missingness": {
+        "app_build_channel": 0,
+        "battery_level": 1005,
+        "connection_type": 0,
+        "event_utc_hour_cos": 0,
+        "event_utc_hour_sin": 0,
+        "event_utc_weekday_cos": 0,
+        "event_utc_weekday_sin": 0,
+        "handshake_ms": 0,
+        "hour_of_day": 0,
+        "noise_a": 0,
+        "noise_b": 0,
+        "noise_c": 0,
+        "os_family": 0,
+        "permission_accounts": 0,
+        "permission_camera": 0,
+        "permission_contacts": 0,
+        "permission_count": 0,
+        "permission_loc_coarse": 0,
+        "permission_loc_fine": 0,
+        "permission_net_state": 0,
+        "permission_phone_state": 0,
+        "permission_sms": 0,
+        "permission_storage_read": 0,
+        "permission_wifi_state": 0,
+        "process_count": 0,
+        "ram_used_ratio": 0,
+        "retry_count": 0,
+        "scan_duration_ms": 0,
+        "sensor_accel_mean": 5811,
+        "sensor_accel_n": 5811,
+        "sensor_accel_var": 5811,
+        "sensor_baro_mean": 5833,
+        "sensor_baro_n": 5833,
+        "sensor_baro_var": 5833,
+        "sensor_consistency": 634,
+        "sensor_count": 0,
+        "sensor_grav_mean": 5879,
+        "sensor_grav_n": 5879,
+        "sensor_grav_var": 5879,
+        "sensor_gyro_mean": 5784,
+        "sensor_gyro_n": 5784,
+        "sensor_gyro_var": 5784,
+        "sensor_light_mean": 5787,
+        "sensor_light_n": 5787,
+        "sensor_light_var": 5787,
+        "sensor_mag_mean": 5806,
+        "sensor_mag_n": 5806,
+        "sensor_mag_var": 5806,
+        "sensor_present_accel": 0,
+        "sensor_present_baro": 0,
+        "sensor_present_grav": 0,
+        "sensor_present_gyro": 0,
+        "sensor_present_light": 0,
+        "sensor_present_mag": 0,
+        "sensor_present_prox": 0,
+        "sensor_present_rot": 0,
+        "sensor_prox_mean": 5792,
+        "sensor_prox_n": 5792,
+        "sensor_prox_var": 5792,
+        "sensor_rot_mean": 5820,
+        "sensor_rot_n": 5820,
+        "sensor_rot_var": 5820,
+        "session_duration_s": 0,
+        "step_ratio": 0,
+        "storage_free_ratio": 0,
+        "ua_major": 0,
+        "ua_minor": 0,
+        "ua_patch": 0,
+        "visible_network_count": 0
+      },
+      "canonical_shape": [
+        15368,
+        69
+      ],
+      "categorical_slots": 3,
+      "dtypes": {
+        "app_build_channel": "nullable_string",
+        "battery_level": "float64",
+        "connection_type": "nullable_string",
+        "event_utc_hour_cos": "float64",
+        "event_utc_hour_sin": "float64",
+        "event_utc_weekday_cos": "float64",
+        "event_utc_weekday_sin": "float64",
+        "handshake_ms": "float64",
+        "hour_of_day": "float64",
+        "noise_a": "float64",
+        "noise_b": "float64",
+        "noise_c": "float64",
+        "os_family": "nullable_string",
+        "permission_accounts": "float64",
+        "permission_camera": "float64",
+        "permission_contacts": "float64",
+        "permission_count": "float64",
+        "permission_loc_coarse": "float64",
+        "permission_loc_fine": "float64",
+        "permission_net_state": "float64",
+        "permission_phone_state": "float64",
+        "permission_sms": "float64",
+        "permission_storage_read": "float64",
+        "permission_wifi_state": "float64",
+        "process_count": "float64",
+        "ram_used_ratio": "float64",
+        "retry_count": "float64",
+        "scan_duration_ms": "float64",
+        "sensor_accel_mean": "float64",
+        "sensor_accel_n": "float64",
+        "sensor_accel_var": "float64",
+        "sensor_baro_mean": "float64",
+        "sensor_baro_n": "float64",
+        "sensor_baro_var": "float64",
+        "sensor_consistency": "float64",
+        "sensor_count": "float64",
+        "sensor_grav_mean": "float64",
+        "sensor_grav_n": "float64",
+        "sensor_grav_var": "float64",
+        "sensor_gyro_mean": "float64",
+        "sensor_gyro_n": "float64",
+        "sensor_gyro_var": "float64",
+        "sensor_light_mean": "float64",
+        "sensor_light_n": "float64",
+        "sensor_light_var": "float64",
+        "sensor_mag_mean": "float64",
+        "sensor_mag_n": "float64",
+        "sensor_mag_var": "float64",
+        "sensor_present_accel": "float64",
+        "sensor_present_baro": "float64",
+        "sensor_present_grav": "float64",
+        "sensor_present_gyro": "float64",
+        "sensor_present_light": "float64",
+        "sensor_present_mag": "float64",
+        "sensor_present_prox": "float64",
+        "sensor_present_rot": "float64",
+        "sensor_prox_mean": "float64",
+        "sensor_prox_n": "float64",
+        "sensor_prox_var": "float64",
+        "sensor_rot_mean": "float64",
+        "sensor_rot_n": "float64",
+        "sensor_rot_var": "float64",
+        "session_duration_s": "float64",
+        "step_ratio": "float64",
+        "storage_free_ratio": "float64",
+        "ua_major": "float64",
+        "ua_minor": "float64",
+        "ua_patch": "float64",
+        "visible_network_count": "float64"
+      },
+      "eligible": 15368,
+      "expected_missing_cells": {
+        "battery_level": 1005,
+        "sensor_consistency": 634
+      },
+      "feature_order": [
+        "handshake_ms",
+        "retry_count",
+        "sensor_consistency",
+        "session_duration_s",
+        "scan_duration_ms",
+        "visible_network_count",
+        "battery_level",
+        "storage_free_ratio",
+        "ram_used_ratio",
+        "process_count",
+        "step_ratio",
+        "hour_of_day",
+        "noise_a",
+        "noise_b",
+        "noise_c",
+        "connection_type",
+        "os_family",
+        "app_build_channel",
+        "sensor_count",
+        "sensor_present_accel",
+        "sensor_present_gyro",
+        "sensor_present_grav",
+        "sensor_present_rot",
+        "sensor_present_mag",
+        "sensor_present_prox",
+        "sensor_present_baro",
+        "sensor_present_light",
+        "sensor_accel_mean",
+        "sensor_accel_var",
+        "sensor_accel_n",
+        "sensor_gyro_mean",
+        "sensor_gyro_var",
+        "sensor_gyro_n",
+        "sensor_grav_mean",
+        "sensor_grav_var",
+        "sensor_grav_n",
+        "sensor_rot_mean",
+        "sensor_rot_var",
+        "sensor_rot_n",
+        "sensor_mag_mean",
+        "sensor_mag_var",
+        "sensor_mag_n",
+        "sensor_prox_mean",
+        "sensor_prox_var",
+        "sensor_prox_n",
+        "sensor_baro_mean",
+        "sensor_baro_var",
+        "sensor_baro_n",
+        "sensor_light_mean",
+        "sensor_light_var",
+        "sensor_light_n",
+        "event_utc_hour_sin",
+        "event_utc_hour_cos",
+        "event_utc_weekday_sin",
+        "event_utc_weekday_cos",
+        "permission_accounts",
+        "permission_camera",
+        "permission_contacts",
+        "permission_loc_coarse",
+        "permission_loc_fine",
+        "permission_net_state",
+        "permission_phone_state",
+        "permission_sms",
+        "permission_storage_read",
+        "permission_wifi_state",
+        "permission_count",
+        "ua_major",
+        "ua_minor",
+        "ua_patch"
+      ],
+      "ineligible": 0,
+      "input_records": 15368,
+      "issue_counts": {},
+      "issue_record_categories": {},
+      "numeric_slots": 66,
+      "original_zero_based_index_preserved": true,
+      "output_rows": 15368,
+      "quality": {
+        "clean": 15368
+      },
+      "records_with_recovery_issues": 0,
+      "sensor_partial_recovery_records": 0,
+      "source_and_feature_states": {
+        "app_build_channel": {
+          "OBSERVED_VALID": 15368
+        },
+        "battery_level": {
+          "MISSING": 1005,
+          "OBSERVED_VALID": 14363
+        },
+        "client_ua": {
+          "OBSERVED_VALID": 15368
+        },
+        "connection_type": {
+          "OBSERVED_VALID": 14682,
+          "UNINFORMATIVE_UNKNOWN": 686
+        },
+        "event_ts": {
+          "OBSERVED_VALID": 15368
+        },
+        "event_utc_hour_cos": {
+          "OBSERVED_VALID": 15368
+        },
+        "event_utc_hour_sin": {
+          "OBSERVED_VALID": 15368
+        },
+        "event_utc_weekday_cos": {
+          "OBSERVED_VALID": 15368
+        },
+        "event_utc_weekday_sin": {
+          "OBSERVED_VALID": 15368
+        },
+        "granted_permissions": {
+          "OBSERVED_VALID": 15368
+        },
+        "handshake_ms": {
+          "OBSERVED_VALID": 15368
+        },
+        "hour_of_day": {
+          "OBSERVED_VALID": 15368
+        },
+        "noise_a": {
+          "OBSERVED_VALID": 15368
+        },
+        "noise_b": {
+          "OBSERVED_VALID": 15368
+        },
+        "noise_c": {
+          "OBSERVED_VALID": 15368
+        },
+        "os_family": {
+          "OBSERVED_VALID": 15368
+        },
+        "permission_accounts": {
+          "ABSENT": 9047,
+          "OBSERVED_VALID": 6321
+        },
+        "permission_camera": {
+          "ABSENT": 9168,
+          "OBSERVED_VALID": 6200
+        },
+        "permission_contacts": {
+          "ABSENT": 9101,
+          "OBSERVED_VALID": 6267
+        },
+        "permission_count": {
+          "OBSERVED_VALID": 15368
+        },
+        "permission_loc_coarse": {
+          "ABSENT": 9158,
+          "OBSERVED_VALID": 6210
+        },
+        "permission_loc_fine": {
+          "ABSENT": 9034,
+          "OBSERVED_VALID": 6334
+        },
+        "permission_net_state": {
+          "ABSENT": 9123,
+          "OBSERVED_VALID": 6245
+        },
+        "permission_phone_state": {
+          "ABSENT": 9147,
+          "OBSERVED_VALID": 6221
+        },
+        "permission_sms": {
+          "ABSENT": 9133,
+          "OBSERVED_VALID": 6235
+        },
+        "permission_storage_read": {
+          "ABSENT": 9235,
+          "OBSERVED_VALID": 6133
+        },
+        "permission_wifi_state": {
+          "ABSENT": 9133,
+          "OBSERVED_VALID": 6235
+        },
+        "process_count": {
+          "OBSERVED_VALID": 15368
+        },
+        "ram_used_ratio": {
+          "OBSERVED_VALID": 15368
+        },
+        "retry_count": {
+          "OBSERVED_VALID": 15368
+        },
+        "scan_duration_ms": {
+          "OBSERVED_VALID": 15368
+        },
+        "sensor_accel_mean": {
+          "ABSENT": 5811,
+          "OBSERVED_VALID": 9557
+        },
+        "sensor_accel_n": {
+          "ABSENT": 5811,
+          "OBSERVED_VALID": 9557
+        },
+        "sensor_accel_var": {
+          "ABSENT": 5811,
+          "OBSERVED_VALID": 9557
+        },
+        "sensor_baro_mean": {
+          "ABSENT": 5833,
+          "OBSERVED_VALID": 9535
+        },
+        "sensor_baro_n": {
+          "ABSENT": 5833,
+          "OBSERVED_VALID": 9535
+        },
+        "sensor_baro_var": {
+          "ABSENT": 5833,
+          "OBSERVED_VALID": 9535
+        },
+        "sensor_consistency": {
+          "MISSING": 634,
+          "OBSERVED_VALID": 14734
+        },
+        "sensor_count": {
+          "OBSERVED_VALID": 15368
+        },
+        "sensor_grav_mean": {
+          "ABSENT": 5879,
+          "OBSERVED_VALID": 9489
+        },
+        "sensor_grav_n": {
+          "ABSENT": 5879,
+          "OBSERVED_VALID": 9489
+        },
+        "sensor_grav_var": {
+          "ABSENT": 5879,
+          "OBSERVED_VALID": 9489
+        },
+        "sensor_gyro_mean": {
+          "ABSENT": 5784,
+          "OBSERVED_VALID": 9584
+        },
+        "sensor_gyro_n": {
+          "ABSENT": 5784,
+          "OBSERVED_VALID": 9584
+        },
+        "sensor_gyro_var": {
+          "ABSENT": 5784,
+          "OBSERVED_VALID": 9584
+        },
+        "sensor_light_mean": {
+          "ABSENT": 5787,
+          "OBSERVED_VALID": 9581
+        },
+        "sensor_light_n": {
+          "ABSENT": 5787,
+          "OBSERVED_VALID": 9581
+        },
+        "sensor_light_var": {
+          "ABSENT": 5787,
+          "OBSERVED_VALID": 9581
+        },
+        "sensor_mag_mean": {
+          "ABSENT": 5806,
+          "OBSERVED_VALID": 9562
+        },
+        "sensor_mag_n": {
+          "ABSENT": 5806,
+          "OBSERVED_VALID": 9562
+        },
+        "sensor_mag_var": {
+          "ABSENT": 5806,
+          "OBSERVED_VALID": 9562
+        },
+        "sensor_payload": {
+          "OBSERVED_VALID": 15368
+        },
+        "sensor_present_accel": {
+          "ABSENT": 5811,
+          "OBSERVED_VALID": 9557
+        },
+        "sensor_present_baro": {
+          "ABSENT": 5833,
+          "OBSERVED_VALID": 9535
+        },
+        "sensor_present_grav": {
+          "ABSENT": 5879,
+          "OBSERVED_VALID": 9489
+        },
+        "sensor_present_gyro": {
+          "ABSENT": 5784,
+          "OBSERVED_VALID": 9584
+        },
+        "sensor_present_light": {
+          "ABSENT": 5787,
+          "OBSERVED_VALID": 9581
+        },
+        "sensor_present_mag": {
+          "ABSENT": 5806,
+          "OBSERVED_VALID": 9562
+        },
+        "sensor_present_prox": {
+          "ABSENT": 5792,
+          "OBSERVED_VALID": 9576
+        },
+        "sensor_present_rot": {
+          "ABSENT": 5820,
+          "OBSERVED_VALID": 9548
+        },
+        "sensor_prox_mean": {
+          "ABSENT": 5792,
+          "OBSERVED_VALID": 9576
+        },
+        "sensor_prox_n": {
+          "ABSENT": 5792,
+          "OBSERVED_VALID": 9576
+        },
+        "sensor_prox_var": {
+          "ABSENT": 5792,
+          "OBSERVED_VALID": 9576
+        },
+        "sensor_rot_mean": {
+          "ABSENT": 5820,
+          "OBSERVED_VALID": 9548
+        },
+        "sensor_rot_n": {
+          "ABSENT": 5820,
+          "OBSERVED_VALID": 9548
+        },
+        "sensor_rot_var": {
+          "ABSENT": 5820,
+          "OBSERVED_VALID": 9548
+        },
+        "session_duration_s": {
+          "OBSERVED_VALID": 15368
+        },
+        "step_ratio": {
+          "OBSERVED_VALID": 15368
+        },
+        "storage_free_ratio": {
+          "OBSERVED_VALID": 15368
+        },
+        "ua_major": {
+          "OBSERVED_VALID": 15368
+        },
+        "ua_minor": {
+          "OBSERVED_VALID": 15368
+        },
+        "ua_patch": {
+          "OBSERVED_VALID": 15368
+        },
+        "visible_network_count": {
+          "OBSERVED_VALID": 15368
+        }
+      },
+      "source_sha256": "2cb1b464d706010b75d61e134142b4140bd9797a2f221c13231a9257a070d853"
+    }
+  },
+  "deferred": [
+    "Full T08 fitted classifier score parity and final artifact round-trip",
+    "T09-T17 runtime/replay/final packaging",
+    "Phase 3 predictive experiments"
+  ],
+  "feature_parity": {
+    "stream": {
+      "canonical_values_order_dtypes": true,
+      "records_checked": 4430,
+      "repeated_extraction_deterministic": true,
+      "source_states_and_eligibility": true
+    },
+    "train": {
+      "canonical_values_order_dtypes": true,
+      "records_checked": 15368,
+      "repeated_extraction_deterministic": true,
+      "source_states_and_eligibility": true
+    }
+  },
+  "frozen_binding_verified": true,
+  "frozen_partition_set_sha256": "30223ea2bfa56a651d8223b51b0508893897488ea34849a0108fbb1e96ac4490",
+  "frozen_private_document_sha256": "54cd9ae3f528fb256b9c829183739a9717d5f8e1df1cb960dc04f515e23c57ed",
+  "implementation_sha256": {
+    "features.py": "0d3158fb0700efa8c5b0372ca5814d2ec0347d7c23e78caa2f08a380de7d8870",
+    "preprocessing.py": "1405cf16ef6420697e7e41e5d0c85f791d28b4192467ecba13809919381ad0fb",
+    "schema.py": "3e9bcad33d8e1386efe2b5c22f68c7a9c0485c1abd70e7513cede7116975e0fd",
+    "validation.py": "7fd214e512b846502999165660430151d1d60aba4d4e15b12a9082856a200808"
+  },
+  "phase1_reconciliation": {
+    "stream": {
+      "all_previous_damaged_records_eligible": true,
+      "exact_private_row_identity_and_field_match": true,
+      "new_issue_records": 0,
+      "previous_damaged_records": 8,
+      "production_issue_records": 8
+    },
+    "train": {
+      "all_previous_damaged_records_eligible": true,
+      "exact_private_row_identity_and_field_match": true,
+      "new_issue_records": 0,
+      "previous_damaged_records": 0,
+      "production_issue_records": 0
+    }
+  },
+  "predictive_estimators_fitted": 0,
+  "preprocessing_config_sha256": "279d88db96dc1fe467d8148ef4df52a9b09d75fbae06339042f077532c079856",
+  "preprocessing_fit_calls": 30,
+  "preprocessing_fold_checks": [
+    {
+      "all_missing_training_numeric_columns": [],
+      "dtype": "float64",
+      "encoded_dimension": 1,
+      "fold": 1,
+      "heldout_perturbation_negative_control": true,
+      "heldout_transform_state_unchanged": true,
+      "model_id": "M01",
+      "numeric_missing_masks": 0,
+      "original_partition_indices_preserved": true,
+      "output_layout_sha256": "0284cd620d67a2b2979084cae0ab07e134027927f23b30ace569140d6d421530",
+      "repeated_training_fit_same_manifest": true,
+      "single_batch_transform_parity": true,
+      "stream_transform_only_state_unchanged": true,
+      "training_only_fit": true,
+      "training_rows": 10230,
+      "validation_native_nan_cells": 0,
+      "validation_rows": 5138,
+      "vocabulary_sizes_including_reserved_missing": {}
+    },
+    {
+      "all_missing_training_numeric_columns": [],
+      "dtype": "float64",
+      "encoded_dimension": 145,
+      "fold": 1,
+      "heldout_perturbation_negative_control": true,
+      "heldout_transform_state_unchanged": true,
+      "model_id": "M02",
+      "numeric_missing_masks": 66,
+      "original_partition_indices_preserved": true,
+      "output_layout_sha256": "cf2993996535a631ea470a79423fae1b1e9277ed9eceb8048a88f985cc933257",
+      "repeated_training_fit_same_manifest": true,
+      "single_batch_transform_parity": true,
+      "stream_transform_only_state_unchanged": true,
+      "training_only_fit": true,
+      "training_rows": 10230,
+      "validation_native_nan_cells": 0,
+      "validation_rows": 5138,
+      "vocabulary_sizes_including_reserved_missing": {
+        "app_build_channel": 4,
+        "connection_type": 5,
+        "os_family": 4
+      }
+    },
+    {
+      "all_missing_training_numeric_columns": [],
+      "dtype": "float64",
+      "encoded_dimension": 145,
+      "fold": 1,
+      "heldout_perturbation_negative_control": true,
+      "heldout_transform_state_unchanged": true,
+      "model_id": "M03",
+      "numeric_missing_masks": 66,
+      "original_partition_indices_preserved": true,
+      "output_layout_sha256": "6db7a832a7d93d9e7daac5a1d04615a05968952e4abaf5ca6119a591ef830a45",
+      "repeated_training_fit_same_manifest": true,
+      "single_batch_transform_parity": true,
+      "stream_transform_only_state_unchanged": true,
+      "training_only_fit": true,
+      "training_rows": 10230,
+      "validation_native_nan_cells": 0,
+      "validation_rows": 5138,
+      "vocabulary_sizes_including_reserved_missing": {
+        "app_build_channel": 4,
+        "connection_type": 5,
+        "os_family": 4
+      }
+    },
+    {
+      "all_missing_training_numeric_columns": [],
+      "dtype": "float64",
+      "encoded_dimension": 79,
+      "fold": 1,
+      "heldout_perturbation_negative_control": true,
+      "heldout_transform_state_unchanged": true,
+      "model_id": "M04",
+      "numeric_missing_masks": 0,
+      "original_partition_indices_preserved": true,
+      "output_layout_sha256": "b9fd734d9741f72516db3ed1735884b3cd7a491a9ee291fe89a3dad918583074",
+      "repeated_training_fit_same_manifest": true,
+      "single_batch_transform_parity": true,
+      "stream_transform_only_state_unchanged": true,
+      "training_only_fit": true,
+      "training_rows": 10230,
+      "validation_native_nan_cells": 47172,
+      "validation_rows": 5138,
+      "vocabulary_sizes_including_reserved_missing": {
+        "app_build_channel": 4,
+        "connection_type": 5,
+        "os_family": 4
+      }
+    },
+    {
+      "all_missing_training_numeric_columns": [],
+      "dtype": "float64",
+      "encoded_dimension": 145,
+      "fold": 1,
+      "heldout_perturbation_negative_control": true,
+      "heldout_transform_state_unchanged": true,
+      "model_id": "M08",
+      "numeric_missing_masks": 66,
+      "original_partition_indices_preserved": true,
+      "output_layout_sha256": "cf2993996535a631ea470a79423fae1b1e9277ed9eceb8048a88f985cc933257",
+      "repeated_training_fit_same_manifest": true,
+      "single_batch_transform_parity": true,
+      "stream_transform_only_state_unchanged": true,
+      "training_only_fit": true,
+      "training_rows": 10230,
+      "validation_native_nan_cells": 0,
+      "validation_rows": 5138,
+      "vocabulary_sizes_including_reserved_missing": {
+        "app_build_channel": 4,
+        "connection_type": 5,
+        "os_family": 4
+      }
+    },
+    {
+      "all_missing_training_numeric_columns": [],
+      "dtype": "float64",
+      "encoded_dimension": 1,
+      "fold": 2,
+      "heldout_perturbation_negative_control": true,
+      "heldout_transform_state_unchanged": true,
+      "model_id": "M01",
+      "numeric_missing_masks": 0,
+      "original_partition_indices_preserved": true,
+      "output_layout_sha256": "0284cd620d67a2b2979084cae0ab07e134027927f23b30ace569140d6d421530",
+      "repeated_training_fit_same_manifest": true,
+      "single_batch_transform_parity": true,
+      "stream_transform_only_state_unchanged": true,
+      "training_only_fit": true,
+      "training_rows": 10294,
+      "validation_native_nan_cells": 0,
+      "validation_rows": 5074,
+      "vocabulary_sizes_including_reserved_missing": {}
+    },
+    {
+      "all_missing_training_numeric_columns": [],
+      "dtype": "float64",
+      "encoded_dimension": 145,
+      "fold": 2,
+      "heldout_perturbation_negative_control": true,
+      "heldout_transform_state_unchanged": true,
+      "model_id": "M02",
+      "numeric_missing_masks": 66,
+      "original_partition_indices_preserved": true,
+      "output_layout_sha256": "cf2993996535a631ea470a79423fae1b1e9277ed9eceb8048a88f985cc933257",
+      "repeated_training_fit_same_manifest": true,
+      "single_batch_transform_parity": true,
+      "stream_transform_only_state_unchanged": true,
+      "training_only_fit": true,
+      "training_rows": 10294,
+      "validation_native_nan_cells": 0,
+      "validation_rows": 5074,
+      "vocabulary_sizes_including_reserved_missing": {
+        "app_build_channel": 4,
+        "connection_type": 5,
+        "os_family": 4
+      }
+    },
+    {
+      "all_missing_training_numeric_columns": [],
+      "dtype": "float64",
+      "encoded_dimension": 145,
+      "fold": 2,
+      "heldout_perturbation_negative_control": true,
+      "heldout_transform_state_unchanged": true,
+      "model_id": "M03",
+      "numeric_missing_masks": 66,
+      "original_partition_indices_preserved": true,
+      "output_layout_sha256": "6db7a832a7d93d9e7daac5a1d04615a05968952e4abaf5ca6119a591ef830a45",
+      "repeated_training_fit_same_manifest": true,
+      "single_batch_transform_parity": true,
+      "stream_transform_only_state_unchanged": true,
+      "training_only_fit": true,
+      "training_rows": 10294,
+      "validation_native_nan_cells": 0,
+      "validation_rows": 5074,
+      "vocabulary_sizes_including_reserved_missing": {
+        "app_build_channel": 4,
+        "connection_type": 5,
+        "os_family": 4
+      }
+    },
+    {
+      "all_missing_training_numeric_columns": [],
+      "dtype": "float64",
+      "encoded_dimension": 79,
+      "fold": 2,
+      "heldout_perturbation_negative_control": true,
+      "heldout_transform_state_unchanged": true,
+      "model_id": "M04",
+      "numeric_missing_masks": 0,
+      "original_partition_indices_preserved": true,
+      "output_layout_sha256": "b9fd734d9741f72516db3ed1735884b3cd7a491a9ee291fe89a3dad918583074",
+      "repeated_training_fit_same_manifest": true,
+      "single_batch_transform_parity": true,
+      "stream_transform_only_state_unchanged": true,
+      "training_only_fit": true,
+      "training_rows": 10294,
+      "validation_native_nan_cells": 46495,
+      "validation_rows": 5074,
+      "vocabulary_sizes_including_reserved_missing": {
+        "app_build_channel": 4,
+        "connection_type": 5,
+        "os_family": 4
+      }
+    },
+    {
+      "all_missing_training_numeric_columns": [],
+      "dtype": "float64",
+      "encoded_dimension": 145,
+      "fold": 2,
+      "heldout_perturbation_negative_control": true,
+      "heldout_transform_state_unchanged": true,
+      "model_id": "M08",
+      "numeric_missing_masks": 66,
+      "original_partition_indices_preserved": true,
+      "output_layout_sha256": "cf2993996535a631ea470a79423fae1b1e9277ed9eceb8048a88f985cc933257",
+      "repeated_training_fit_same_manifest": true,
+      "single_batch_transform_parity": true,
+      "stream_transform_only_state_unchanged": true,
+      "training_only_fit": true,
+      "training_rows": 10294,
+      "validation_native_nan_cells": 0,
+      "validation_rows": 5074,
+      "vocabulary_sizes_including_reserved_missing": {
+        "app_build_channel": 4,
+        "connection_type": 5,
+        "os_family": 4
+      }
+    },
+    {
+      "all_missing_training_numeric_columns": [],
+      "dtype": "float64",
+      "encoded_dimension": 1,
+      "fold": 3,
+      "heldout_perturbation_negative_control": true,
+      "heldout_transform_state_unchanged": true,
+      "model_id": "M01",
+      "numeric_missing_masks": 0,
+      "original_partition_indices_preserved": true,
+      "output_layout_sha256": "0284cd620d67a2b2979084cae0ab07e134027927f23b30ace569140d6d421530",
+      "repeated_training_fit_same_manifest": true,
+      "single_batch_transform_parity": true,
+      "stream_transform_only_state_unchanged": true,
+      "training_only_fit": true,
+      "training_rows": 10212,
+      "validation_native_nan_cells": 0,
+      "validation_rows": 5156,
+      "vocabulary_sizes_including_reserved_missing": {}
+    },
+    {
+      "all_missing_training_numeric_columns": [],
+      "dtype": "float64",
+      "encoded_dimension": 145,
+      "fold": 3,
+      "heldout_perturbation_negative_control": true,
+      "heldout_transform_state_unchanged": true,
+      "model_id": "M02",
+      "numeric_missing_masks": 66,
+      "original_partition_indices_preserved": true,
+      "output_layout_sha256": "cf2993996535a631ea470a79423fae1b1e9277ed9eceb8048a88f985cc933257",
+      "repeated_training_fit_same_manifest": true,
+      "single_batch_transform_parity": true,
+      "stream_transform_only_state_unchanged": true,
+      "training_only_fit": true,
+      "training_rows": 10212,
+      "validation_native_nan_cells": 0,
+      "validation_rows": 5156,
+      "vocabulary_sizes_including_reserved_missing": {
+        "app_build_channel": 4,
+        "connection_type": 5,
+        "os_family": 4
+      }
+    },
+    {
+      "all_missing_training_numeric_columns": [],
+      "dtype": "float64",
+      "encoded_dimension": 145,
+      "fold": 3,
+      "heldout_perturbation_negative_control": true,
+      "heldout_transform_state_unchanged": true,
+      "model_id": "M03",
+      "numeric_missing_masks": 66,
+      "original_partition_indices_preserved": true,
+      "output_layout_sha256": "6db7a832a7d93d9e7daac5a1d04615a05968952e4abaf5ca6119a591ef830a45",
+      "repeated_training_fit_same_manifest": true,
+      "single_batch_transform_parity": true,
+      "stream_transform_only_state_unchanged": true,
+      "training_only_fit": true,
+      "training_rows": 10212,
+      "validation_native_nan_cells": 0,
+      "validation_rows": 5156,
+      "vocabulary_sizes_including_reserved_missing": {
+        "app_build_channel": 4,
+        "connection_type": 5,
+        "os_family": 4
+      }
+    },
+    {
+      "all_missing_training_numeric_columns": [],
+      "dtype": "float64",
+      "encoded_dimension": 79,
+      "fold": 3,
+      "heldout_perturbation_negative_control": true,
+      "heldout_transform_state_unchanged": true,
+      "model_id": "M04",
+      "numeric_missing_masks": 0,
+      "original_partition_indices_preserved": true,
+      "output_layout_sha256": "b9fd734d9741f72516db3ed1735884b3cd7a491a9ee291fe89a3dad918583074",
+      "repeated_training_fit_same_manifest": true,
+      "single_batch_transform_parity": true,
+      "stream_transform_only_state_unchanged": true,
+      "training_only_fit": true,
+      "training_rows": 10212,
+      "validation_native_nan_cells": 47508,
+      "validation_rows": 5156,
+      "vocabulary_sizes_including_reserved_missing": {
+        "app_build_channel": 4,
+        "connection_type": 5,
+        "os_family": 4
+      }
+    },
+    {
+      "all_missing_training_numeric_columns": [],
+      "dtype": "float64",
+      "encoded_dimension": 145,
+      "fold": 3,
+      "heldout_perturbation_negative_control": true,
+      "heldout_transform_state_unchanged": true,
+      "model_id": "M08",
+      "numeric_missing_masks": 66,
+      "original_partition_indices_preserved": true,
+      "output_layout_sha256": "cf2993996535a631ea470a79423fae1b1e9277ed9eceb8048a88f985cc933257",
+      "repeated_training_fit_same_manifest": true,
+      "single_batch_transform_parity": true,
+      "stream_transform_only_state_unchanged": true,
+      "training_only_fit": true,
+      "training_rows": 10212,
+      "validation_native_nan_cells": 0,
+      "validation_rows": 5156,
+      "vocabulary_sizes_including_reserved_missing": {
+        "app_build_channel": 4,
+        "connection_type": 5,
+        "os_family": 4
+      }
+    }
+  ],
+  "provenance_contract_verified": true,
+  "risk_scores_produced": 0,
+  "runtime": {
+    "machine": "x86_64",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "python": "3.12.16",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.18.1",
+    "system": "Linux"
+  },
+  "schema_sha256": "4ff7c7690249c08a52f94ca1a05095ddf21a5efe1bcd8ec15056b97061d08061",
+  "schema_version": "1.0.0",
+  "scope": "A9 Phase 2 feature/preprocessing verification only; no classifier fitting, scores or predictive metrics",
+  "source_and_assignments_unchanged": true,
+  "transformed_output_layouts": {
+    "0284cd620d67a2b2979084cae0ab07e134027927f23b30ace569140d6d421530": {
+      "categories": {},
+      "dtype": "float64_dense",
+      "output_names": [
+        "dummy_input"
+      ],
+      "provenance": [
+        {
+          "ablation_dependencies": [],
+          "base_feature": null,
+          "name": "dummy_input",
+          "operation": "constant",
+          "source": []
+        }
+      ]
+    },
+    "6db7a832a7d93d9e7daac5a1d04615a05968952e4abaf5ca6119a591ef830a45": {
+      "categories": {
+        "app_build_channel": [
+          "__MISSING__",
+          "beta",
+          "internal",
+          "stable"
+        ],
+        "connection_type": [
+          "__MISSING__",
+          "cellular",
+          "ethernet",
+          "unknown",
+          "wifi"
+        ],
+        "os_family": [
+          "__MISSING__",
+          "os_a",
+          "os_b",
+          "os_c"
+        ]
+      },
+      "dtype": "float64_dense",
+      "output_names": [
+        "value__handshake_ms",
+        "value__retry_count",
+        "value__sensor_consistency",
+        "value__session_duration_s",
+        "value__scan_duration_ms",
+        "value__visible_network_count",
+        "value__battery_level",
+        "value__storage_free_ratio",
+        "value__ram_used_ratio",
+        "value__process_count",
+        "value__step_ratio",
+        "value__hour_of_day",
+        "value__noise_a",
+        "value__noise_b",
+        "value__noise_c",
+        "value__sensor_count",
+        "value__sensor_present_accel",
+        "value__sensor_present_gyro",
+        "value__sensor_present_grav",
+        "value__sensor_present_rot",
+        "value__sensor_present_mag",
+        "value__sensor_present_prox",
+        "value__sensor_present_baro",
+        "value__sensor_present_light",
+        "value__sensor_accel_mean",
+        "value__sensor_accel_var",
+        "value__sensor_accel_n",
+        "value__sensor_gyro_mean",
+        "value__sensor_gyro_var",
+        "value__sensor_gyro_n",
+        "value__sensor_grav_mean",
+        "value__sensor_grav_var",
+        "value__sensor_grav_n",
+        "value__sensor_rot_mean",
+        "value__sensor_rot_var",
+        "value__sensor_rot_n",
+        "value__sensor_mag_mean",
+        "value__sensor_mag_var",
+        "value__sensor_mag_n",
+        "value__sensor_prox_mean",
+        "value__sensor_prox_var",
+        "value__sensor_prox_n",
+        "value__sensor_baro_mean",
+        "value__sensor_baro_var",
+        "value__sensor_baro_n",
+        "value__sensor_light_mean",
+        "value__sensor_light_var",
+        "value__sensor_light_n",
+        "value__event_utc_hour_sin",
+        "value__event_utc_hour_cos",
+        "value__event_utc_weekday_sin",
+        "value__event_utc_weekday_cos",
+        "value__permission_accounts",
+        "value__permission_camera",
+        "value__permission_contacts",
+        "value__permission_loc_coarse",
+        "value__permission_loc_fine",
+        "value__permission_net_state",
+        "value__permission_phone_state",
+        "value__permission_sms",
+        "value__permission_storage_read",
+        "value__permission_wifi_state",
+        "value__permission_count",
+        "value__ua_major",
+        "value__ua_minor",
+        "value__ua_patch",
+        "missing__handshake_ms",
+        "missing__retry_count",
+        "missing__sensor_consistency",
+        "missing__session_duration_s",
+        "missing__scan_duration_ms",
+        "missing__visible_network_count",
+        "missing__battery_level",
+        "missing__storage_free_ratio",
+        "missing__ram_used_ratio",
+        "missing__process_count",
+        "missing__step_ratio",
+        "missing__hour_of_day",
+        "missing__noise_a",
+        "missing__noise_b",
+        "missing__noise_c",
+        "missing__sensor_count",
+        "missing__sensor_present_accel",
+        "missing__sensor_present_gyro",
+        "missing__sensor_present_grav",
+        "missing__sensor_present_rot",
+        "missing__sensor_present_mag",
+        "missing__sensor_present_prox",
+        "missing__sensor_present_baro",
+        "missing__sensor_present_light",
+        "missing__sensor_accel_mean",
+        "missing__sensor_accel_var",
+        "missing__sensor_accel_n",
+        "missing__sensor_gyro_mean",
+        "missing__sensor_gyro_var",
+        "missing__sensor_gyro_n",
+        "missing__sensor_grav_mean",
+        "missing__sensor_grav_var",
+        "missing__sensor_grav_n",
+        "missing__sensor_rot_mean",
+        "missing__sensor_rot_var",
+        "missing__sensor_rot_n",
+        "missing__sensor_mag_mean",
+        "missing__sensor_mag_var",
+        "missing__sensor_mag_n",
+        "missing__sensor_prox_mean",
+        "missing__sensor_prox_var",
+        "missing__sensor_prox_n",
+        "missing__sensor_baro_mean",
+        "missing__sensor_baro_var",
+        "missing__sensor_baro_n",
+        "missing__sensor_light_mean",
+        "missing__sensor_light_var",
+        "missing__sensor_light_n",
+        "missing__event_utc_hour_sin",
+        "missing__event_utc_hour_cos",
+        "missing__event_utc_weekday_sin",
+        "missing__event_utc_weekday_cos",
+        "missing__permission_accounts",
+        "missing__permission_camera",
+        "missing__permission_contacts",
+        "missing__permission_loc_coarse",
+        "missing__permission_loc_fine",
+        "missing__permission_net_state",
+        "missing__permission_phone_state",
+        "missing__permission_sms",
+        "missing__permission_storage_read",
+        "missing__permission_wifi_state",
+        "missing__permission_count",
+        "missing__ua_major",
+        "missing__ua_minor",
+        "missing__ua_patch",
+        "category__connection_type____MISSING__",
+        "category__connection_type__cellular",
+        "category__connection_type__ethernet",
+        "category__connection_type__unknown",
+        "category__connection_type__wifi",
+        "category__os_family____MISSING__",
+        "category__os_family__os_a",
+        "category__os_family__os_b",
+        "category__os_family__os_c",
+        "category__app_build_channel____MISSING__",
+        "category__app_build_channel__beta",
+        "category__app_build_channel__internal",
+        "category__app_build_channel__stable"
+      ],
+      "provenance": [
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "handshake_ms",
+          "name": "value__handshake_ms",
+          "operation": "value",
+          "source": [
+            "handshake_ms"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "retry_count",
+          "name": "value__retry_count",
+          "operation": "value",
+          "source": [
+            "retry_count"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "sensor_consistency",
+          "name": "value__sensor_consistency",
+          "operation": "value",
+          "source": [
+            "sensor_consistency"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "session_duration_s",
+          "name": "value__session_duration_s",
+          "operation": "value",
+          "source": [
+            "session_duration_s"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "scan_duration_ms",
+          "name": "value__scan_duration_ms",
+          "operation": "value",
+          "source": [
+            "scan_duration_ms"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "visible_network_count",
+          "name": "value__visible_network_count",
+          "operation": "value",
+          "source": [
+            "visible_network_count"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "battery_level",
+          "name": "value__battery_level",
+          "operation": "value",
+          "source": [
+            "battery_level"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "storage_free_ratio",
+          "name": "value__storage_free_ratio",
+          "operation": "value",
+          "source": [
+            "storage_free_ratio"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "ram_used_ratio",
+          "name": "value__ram_used_ratio",
+          "operation": "value",
+          "source": [
+            "ram_used_ratio"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "process_count",
+          "name": "value__process_count",
+          "operation": "value",
+          "source": [
+            "process_count"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "step_ratio",
+          "name": "value__step_ratio",
+          "operation": "value",
+          "source": [
+            "step_ratio"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "hour_of_day",
+          "name": "value__hour_of_day",
+          "operation": "value",
+          "source": [
+            "hour_of_day"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "noise_a",
+          "name": "value__noise_a",
+          "operation": "value",
+          "source": [
+            "noise_a"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "noise_b",
+          "name": "value__noise_b",
+          "operation": "value",
+          "source": [
+            "noise_b"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "noise_c",
+          "name": "value__noise_c",
+          "operation": "value",
+          "source": [
+            "noise_c"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_count",
+          "name": "value__sensor_count",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_accel",
+          "name": "value__sensor_present_accel",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_gyro",
+          "name": "value__sensor_present_gyro",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_grav",
+          "name": "value__sensor_present_grav",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_rot",
+          "name": "value__sensor_present_rot",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_mag",
+          "name": "value__sensor_present_mag",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_prox",
+          "name": "value__sensor_present_prox",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_baro",
+          "name": "value__sensor_present_baro",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_light",
+          "name": "value__sensor_present_light",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_accel_mean",
+          "name": "value__sensor_accel_mean",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_accel_var",
+          "name": "value__sensor_accel_var",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_accel_n",
+          "name": "value__sensor_accel_n",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_gyro_mean",
+          "name": "value__sensor_gyro_mean",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_gyro_var",
+          "name": "value__sensor_gyro_var",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_gyro_n",
+          "name": "value__sensor_gyro_n",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_grav_mean",
+          "name": "value__sensor_grav_mean",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_grav_var",
+          "name": "value__sensor_grav_var",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_grav_n",
+          "name": "value__sensor_grav_n",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_rot_mean",
+          "name": "value__sensor_rot_mean",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_rot_var",
+          "name": "value__sensor_rot_var",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_rot_n",
+          "name": "value__sensor_rot_n",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_mag_mean",
+          "name": "value__sensor_mag_mean",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_mag_var",
+          "name": "value__sensor_mag_var",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_mag_n",
+          "name": "value__sensor_mag_n",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_prox_mean",
+          "name": "value__sensor_prox_mean",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_prox_var",
+          "name": "value__sensor_prox_var",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_prox_n",
+          "name": "value__sensor_prox_n",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_baro_mean",
+          "name": "value__sensor_baro_mean",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_baro_var",
+          "name": "value__sensor_baro_var",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_baro_n",
+          "name": "value__sensor_baro_n",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_light_mean",
+          "name": "value__sensor_light_mean",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_light_var",
+          "name": "value__sensor_light_var",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_light_n",
+          "name": "value__sensor_light_n",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_hour_sin",
+          "name": "value__event_utc_hour_sin",
+          "operation": "value",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_hour_cos",
+          "name": "value__event_utc_hour_cos",
+          "operation": "value",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_weekday_sin",
+          "name": "value__event_utc_weekday_sin",
+          "operation": "value",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_weekday_cos",
+          "name": "value__event_utc_weekday_cos",
+          "operation": "value",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_accounts",
+          "name": "value__permission_accounts",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_camera",
+          "name": "value__permission_camera",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_contacts",
+          "name": "value__permission_contacts",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_loc_coarse",
+          "name": "value__permission_loc_coarse",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_loc_fine",
+          "name": "value__permission_loc_fine",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_net_state",
+          "name": "value__permission_net_state",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_phone_state",
+          "name": "value__permission_phone_state",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_sms",
+          "name": "value__permission_sms",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_storage_read",
+          "name": "value__permission_storage_read",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_wifi_state",
+          "name": "value__permission_wifi_state",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_count",
+          "name": "value__permission_count",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "ua_version"
+          ],
+          "base_feature": "ua_major",
+          "name": "value__ua_major",
+          "operation": "value",
+          "source": [
+            "client_ua"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "ua_version"
+          ],
+          "base_feature": "ua_minor",
+          "name": "value__ua_minor",
+          "operation": "value",
+          "source": [
+            "client_ua"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "ua_version"
+          ],
+          "base_feature": "ua_patch",
+          "name": "value__ua_patch",
+          "operation": "value",
+          "source": [
+            "client_ua"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "handshake_ms",
+          "name": "missing__handshake_ms",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "handshake_ms"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "retry_count",
+          "name": "missing__retry_count",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "retry_count"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "sensor_consistency",
+          "name": "missing__sensor_consistency",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_consistency"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "session_duration_s",
+          "name": "missing__session_duration_s",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "session_duration_s"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "scan_duration_ms",
+          "name": "missing__scan_duration_ms",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "scan_duration_ms"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "visible_network_count",
+          "name": "missing__visible_network_count",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "visible_network_count"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "battery_level",
+          "name": "missing__battery_level",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "battery_level"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "storage_free_ratio",
+          "name": "missing__storage_free_ratio",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "storage_free_ratio"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "ram_used_ratio",
+          "name": "missing__ram_used_ratio",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "ram_used_ratio"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "process_count",
+          "name": "missing__process_count",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "process_count"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "step_ratio",
+          "name": "missing__step_ratio",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "step_ratio"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "hour_of_day",
+          "name": "missing__hour_of_day",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "hour_of_day"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "noise_a",
+          "name": "missing__noise_a",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "noise_a"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "noise_b",
+          "name": "missing__noise_b",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "noise_b"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "noise_c",
+          "name": "missing__noise_c",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "noise_c"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_count",
+          "name": "missing__sensor_count",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_accel",
+          "name": "missing__sensor_present_accel",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_gyro",
+          "name": "missing__sensor_present_gyro",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_grav",
+          "name": "missing__sensor_present_grav",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_rot",
+          "name": "missing__sensor_present_rot",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_mag",
+          "name": "missing__sensor_present_mag",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_prox",
+          "name": "missing__sensor_present_prox",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_baro",
+          "name": "missing__sensor_present_baro",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_light",
+          "name": "missing__sensor_present_light",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_accel_mean",
+          "name": "missing__sensor_accel_mean",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_accel_var",
+          "name": "missing__sensor_accel_var",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_accel_n",
+          "name": "missing__sensor_accel_n",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_gyro_mean",
+          "name": "missing__sensor_gyro_mean",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_gyro_var",
+          "name": "missing__sensor_gyro_var",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_gyro_n",
+          "name": "missing__sensor_gyro_n",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_grav_mean",
+          "name": "missing__sensor_grav_mean",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_grav_var",
+          "name": "missing__sensor_grav_var",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_grav_n",
+          "name": "missing__sensor_grav_n",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_rot_mean",
+          "name": "missing__sensor_rot_mean",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_rot_var",
+          "name": "missing__sensor_rot_var",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_rot_n",
+          "name": "missing__sensor_rot_n",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_mag_mean",
+          "name": "missing__sensor_mag_mean",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_mag_var",
+          "name": "missing__sensor_mag_var",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_mag_n",
+          "name": "missing__sensor_mag_n",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_prox_mean",
+          "name": "missing__sensor_prox_mean",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_prox_var",
+          "name": "missing__sensor_prox_var",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_prox_n",
+          "name": "missing__sensor_prox_n",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_baro_mean",
+          "name": "missing__sensor_baro_mean",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_baro_var",
+          "name": "missing__sensor_baro_var",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_baro_n",
+          "name": "missing__sensor_baro_n",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_light_mean",
+          "name": "missing__sensor_light_mean",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_light_var",
+          "name": "missing__sensor_light_var",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_light_n",
+          "name": "missing__sensor_light_n",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_hour_sin",
+          "name": "missing__event_utc_hour_sin",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_hour_cos",
+          "name": "missing__event_utc_hour_cos",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_weekday_sin",
+          "name": "missing__event_utc_weekday_sin",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_weekday_cos",
+          "name": "missing__event_utc_weekday_cos",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_accounts",
+          "name": "missing__permission_accounts",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_camera",
+          "name": "missing__permission_camera",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_contacts",
+          "name": "missing__permission_contacts",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_loc_coarse",
+          "name": "missing__permission_loc_coarse",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_loc_fine",
+          "name": "missing__permission_loc_fine",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_net_state",
+          "name": "missing__permission_net_state",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_phone_state",
+          "name": "missing__permission_phone_state",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_sms",
+          "name": "missing__permission_sms",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_storage_read",
+          "name": "missing__permission_storage_read",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_wifi_state",
+          "name": "missing__permission_wifi_state",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_count",
+          "name": "missing__permission_count",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "ua_version"
+          ],
+          "base_feature": "ua_major",
+          "name": "missing__ua_major",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "client_ua"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "ua_version"
+          ],
+          "base_feature": "ua_minor",
+          "name": "missing__ua_minor",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "client_ua"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "ua_version"
+          ],
+          "base_feature": "ua_patch",
+          "name": "missing__ua_patch",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "client_ua"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "connection_type",
+          "name": "category__connection_type____MISSING__",
+          "operation": "one_hot",
+          "source": [
+            "connection_type"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "connection_type",
+          "name": "category__connection_type__cellular",
+          "operation": "one_hot",
+          "source": [
+            "connection_type"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "connection_type",
+          "name": "category__connection_type__ethernet",
+          "operation": "one_hot",
+          "source": [
+            "connection_type"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "connection_type",
+          "name": "category__connection_type__unknown",
+          "operation": "one_hot",
+          "source": [
+            "connection_type"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "connection_type",
+          "name": "category__connection_type__wifi",
+          "operation": "one_hot",
+          "source": [
+            "connection_type"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "os_family",
+          "name": "category__os_family____MISSING__",
+          "operation": "one_hot",
+          "source": [
+            "os_family"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "os_family",
+          "name": "category__os_family__os_a",
+          "operation": "one_hot",
+          "source": [
+            "os_family"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "os_family",
+          "name": "category__os_family__os_b",
+          "operation": "one_hot",
+          "source": [
+            "os_family"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "os_family",
+          "name": "category__os_family__os_c",
+          "operation": "one_hot",
+          "source": [
+            "os_family"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "app_build_channel",
+          "name": "category__app_build_channel____MISSING__",
+          "operation": "one_hot",
+          "source": [
+            "app_build_channel"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "app_build_channel",
+          "name": "category__app_build_channel__beta",
+          "operation": "one_hot",
+          "source": [
+            "app_build_channel"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "app_build_channel",
+          "name": "category__app_build_channel__internal",
+          "operation": "one_hot",
+          "source": [
+            "app_build_channel"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "app_build_channel",
+          "name": "category__app_build_channel__stable",
+          "operation": "one_hot",
+          "source": [
+            "app_build_channel"
+          ]
+        }
+      ]
+    },
+    "b9fd734d9741f72516db3ed1735884b3cd7a491a9ee291fe89a3dad918583074": {
+      "categories": {
+        "app_build_channel": [
+          "__MISSING__",
+          "beta",
+          "internal",
+          "stable"
+        ],
+        "connection_type": [
+          "__MISSING__",
+          "cellular",
+          "ethernet",
+          "unknown",
+          "wifi"
+        ],
+        "os_family": [
+          "__MISSING__",
+          "os_a",
+          "os_b",
+          "os_c"
+        ]
+      },
+      "dtype": "float64_dense",
+      "output_names": [
+        "value__handshake_ms",
+        "value__retry_count",
+        "value__sensor_consistency",
+        "value__session_duration_s",
+        "value__scan_duration_ms",
+        "value__visible_network_count",
+        "value__battery_level",
+        "value__storage_free_ratio",
+        "value__ram_used_ratio",
+        "value__process_count",
+        "value__step_ratio",
+        "value__hour_of_day",
+        "value__noise_a",
+        "value__noise_b",
+        "value__noise_c",
+        "value__sensor_count",
+        "value__sensor_present_accel",
+        "value__sensor_present_gyro",
+        "value__sensor_present_grav",
+        "value__sensor_present_rot",
+        "value__sensor_present_mag",
+        "value__sensor_present_prox",
+        "value__sensor_present_baro",
+        "value__sensor_present_light",
+        "value__sensor_accel_mean",
+        "value__sensor_accel_var",
+        "value__sensor_accel_n",
+        "value__sensor_gyro_mean",
+        "value__sensor_gyro_var",
+        "value__sensor_gyro_n",
+        "value__sensor_grav_mean",
+        "value__sensor_grav_var",
+        "value__sensor_grav_n",
+        "value__sensor_rot_mean",
+        "value__sensor_rot_var",
+        "value__sensor_rot_n",
+        "value__sensor_mag_mean",
+        "value__sensor_mag_var",
+        "value__sensor_mag_n",
+        "value__sensor_prox_mean",
+        "value__sensor_prox_var",
+        "value__sensor_prox_n",
+        "value__sensor_baro_mean",
+        "value__sensor_baro_var",
+        "value__sensor_baro_n",
+        "value__sensor_light_mean",
+        "value__sensor_light_var",
+        "value__sensor_light_n",
+        "value__event_utc_hour_sin",
+        "value__event_utc_hour_cos",
+        "value__event_utc_weekday_sin",
+        "value__event_utc_weekday_cos",
+        "value__permission_accounts",
+        "value__permission_camera",
+        "value__permission_contacts",
+        "value__permission_loc_coarse",
+        "value__permission_loc_fine",
+        "value__permission_net_state",
+        "value__permission_phone_state",
+        "value__permission_sms",
+        "value__permission_storage_read",
+        "value__permission_wifi_state",
+        "value__permission_count",
+        "value__ua_major",
+        "value__ua_minor",
+        "value__ua_patch",
+        "category__connection_type____MISSING__",
+        "category__connection_type__cellular",
+        "category__connection_type__ethernet",
+        "category__connection_type__unknown",
+        "category__connection_type__wifi",
+        "category__os_family____MISSING__",
+        "category__os_family__os_a",
+        "category__os_family__os_b",
+        "category__os_family__os_c",
+        "category__app_build_channel____MISSING__",
+        "category__app_build_channel__beta",
+        "category__app_build_channel__internal",
+        "category__app_build_channel__stable"
+      ],
+      "provenance": [
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "handshake_ms",
+          "name": "value__handshake_ms",
+          "operation": "value",
+          "source": [
+            "handshake_ms"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "retry_count",
+          "name": "value__retry_count",
+          "operation": "value",
+          "source": [
+            "retry_count"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "sensor_consistency",
+          "name": "value__sensor_consistency",
+          "operation": "value",
+          "source": [
+            "sensor_consistency"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "session_duration_s",
+          "name": "value__session_duration_s",
+          "operation": "value",
+          "source": [
+            "session_duration_s"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "scan_duration_ms",
+          "name": "value__scan_duration_ms",
+          "operation": "value",
+          "source": [
+            "scan_duration_ms"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "visible_network_count",
+          "name": "value__visible_network_count",
+          "operation": "value",
+          "source": [
+            "visible_network_count"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "battery_level",
+          "name": "value__battery_level",
+          "operation": "value",
+          "source": [
+            "battery_level"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "storage_free_ratio",
+          "name": "value__storage_free_ratio",
+          "operation": "value",
+          "source": [
+            "storage_free_ratio"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "ram_used_ratio",
+          "name": "value__ram_used_ratio",
+          "operation": "value",
+          "source": [
+            "ram_used_ratio"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "process_count",
+          "name": "value__process_count",
+          "operation": "value",
+          "source": [
+            "process_count"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "step_ratio",
+          "name": "value__step_ratio",
+          "operation": "value",
+          "source": [
+            "step_ratio"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "hour_of_day",
+          "name": "value__hour_of_day",
+          "operation": "value",
+          "source": [
+            "hour_of_day"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "noise_a",
+          "name": "value__noise_a",
+          "operation": "value",
+          "source": [
+            "noise_a"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "noise_b",
+          "name": "value__noise_b",
+          "operation": "value",
+          "source": [
+            "noise_b"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "noise_c",
+          "name": "value__noise_c",
+          "operation": "value",
+          "source": [
+            "noise_c"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_count",
+          "name": "value__sensor_count",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_accel",
+          "name": "value__sensor_present_accel",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_gyro",
+          "name": "value__sensor_present_gyro",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_grav",
+          "name": "value__sensor_present_grav",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_rot",
+          "name": "value__sensor_present_rot",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_mag",
+          "name": "value__sensor_present_mag",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_prox",
+          "name": "value__sensor_present_prox",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_baro",
+          "name": "value__sensor_present_baro",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_light",
+          "name": "value__sensor_present_light",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_accel_mean",
+          "name": "value__sensor_accel_mean",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_accel_var",
+          "name": "value__sensor_accel_var",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_accel_n",
+          "name": "value__sensor_accel_n",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_gyro_mean",
+          "name": "value__sensor_gyro_mean",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_gyro_var",
+          "name": "value__sensor_gyro_var",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_gyro_n",
+          "name": "value__sensor_gyro_n",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_grav_mean",
+          "name": "value__sensor_grav_mean",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_grav_var",
+          "name": "value__sensor_grav_var",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_grav_n",
+          "name": "value__sensor_grav_n",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_rot_mean",
+          "name": "value__sensor_rot_mean",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_rot_var",
+          "name": "value__sensor_rot_var",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_rot_n",
+          "name": "value__sensor_rot_n",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_mag_mean",
+          "name": "value__sensor_mag_mean",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_mag_var",
+          "name": "value__sensor_mag_var",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_mag_n",
+          "name": "value__sensor_mag_n",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_prox_mean",
+          "name": "value__sensor_prox_mean",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_prox_var",
+          "name": "value__sensor_prox_var",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_prox_n",
+          "name": "value__sensor_prox_n",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_baro_mean",
+          "name": "value__sensor_baro_mean",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_baro_var",
+          "name": "value__sensor_baro_var",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_baro_n",
+          "name": "value__sensor_baro_n",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_light_mean",
+          "name": "value__sensor_light_mean",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_light_var",
+          "name": "value__sensor_light_var",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_light_n",
+          "name": "value__sensor_light_n",
+          "operation": "value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_hour_sin",
+          "name": "value__event_utc_hour_sin",
+          "operation": "value",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_hour_cos",
+          "name": "value__event_utc_hour_cos",
+          "operation": "value",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_weekday_sin",
+          "name": "value__event_utc_weekday_sin",
+          "operation": "value",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_weekday_cos",
+          "name": "value__event_utc_weekday_cos",
+          "operation": "value",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_accounts",
+          "name": "value__permission_accounts",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_camera",
+          "name": "value__permission_camera",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_contacts",
+          "name": "value__permission_contacts",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_loc_coarse",
+          "name": "value__permission_loc_coarse",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_loc_fine",
+          "name": "value__permission_loc_fine",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_net_state",
+          "name": "value__permission_net_state",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_phone_state",
+          "name": "value__permission_phone_state",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_sms",
+          "name": "value__permission_sms",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_storage_read",
+          "name": "value__permission_storage_read",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_wifi_state",
+          "name": "value__permission_wifi_state",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_count",
+          "name": "value__permission_count",
+          "operation": "value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "ua_version"
+          ],
+          "base_feature": "ua_major",
+          "name": "value__ua_major",
+          "operation": "value",
+          "source": [
+            "client_ua"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "ua_version"
+          ],
+          "base_feature": "ua_minor",
+          "name": "value__ua_minor",
+          "operation": "value",
+          "source": [
+            "client_ua"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "ua_version"
+          ],
+          "base_feature": "ua_patch",
+          "name": "value__ua_patch",
+          "operation": "value",
+          "source": [
+            "client_ua"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "connection_type",
+          "name": "category__connection_type____MISSING__",
+          "operation": "one_hot",
+          "source": [
+            "connection_type"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "connection_type",
+          "name": "category__connection_type__cellular",
+          "operation": "one_hot",
+          "source": [
+            "connection_type"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "connection_type",
+          "name": "category__connection_type__ethernet",
+          "operation": "one_hot",
+          "source": [
+            "connection_type"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "connection_type",
+          "name": "category__connection_type__unknown",
+          "operation": "one_hot",
+          "source": [
+            "connection_type"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "connection_type",
+          "name": "category__connection_type__wifi",
+          "operation": "one_hot",
+          "source": [
+            "connection_type"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "os_family",
+          "name": "category__os_family____MISSING__",
+          "operation": "one_hot",
+          "source": [
+            "os_family"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "os_family",
+          "name": "category__os_family__os_a",
+          "operation": "one_hot",
+          "source": [
+            "os_family"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "os_family",
+          "name": "category__os_family__os_b",
+          "operation": "one_hot",
+          "source": [
+            "os_family"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "os_family",
+          "name": "category__os_family__os_c",
+          "operation": "one_hot",
+          "source": [
+            "os_family"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "app_build_channel",
+          "name": "category__app_build_channel____MISSING__",
+          "operation": "one_hot",
+          "source": [
+            "app_build_channel"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "app_build_channel",
+          "name": "category__app_build_channel__beta",
+          "operation": "one_hot",
+          "source": [
+            "app_build_channel"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "app_build_channel",
+          "name": "category__app_build_channel__internal",
+          "operation": "one_hot",
+          "source": [
+            "app_build_channel"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "app_build_channel",
+          "name": "category__app_build_channel__stable",
+          "operation": "one_hot",
+          "source": [
+            "app_build_channel"
+          ]
+        }
+      ]
+    },
+    "cf2993996535a631ea470a79423fae1b1e9277ed9eceb8048a88f985cc933257": {
+      "categories": {
+        "app_build_channel": [
+          "__MISSING__",
+          "beta",
+          "internal",
+          "stable"
+        ],
+        "connection_type": [
+          "__MISSING__",
+          "cellular",
+          "ethernet",
+          "unknown",
+          "wifi"
+        ],
+        "os_family": [
+          "__MISSING__",
+          "os_a",
+          "os_b",
+          "os_c"
+        ]
+      },
+      "dtype": "float64_dense",
+      "output_names": [
+        "value__handshake_ms",
+        "value__retry_count",
+        "value__sensor_consistency",
+        "value__session_duration_s",
+        "value__scan_duration_ms",
+        "value__visible_network_count",
+        "value__battery_level",
+        "value__storage_free_ratio",
+        "value__ram_used_ratio",
+        "value__process_count",
+        "value__step_ratio",
+        "value__hour_of_day",
+        "value__noise_a",
+        "value__noise_b",
+        "value__noise_c",
+        "value__sensor_count",
+        "value__sensor_present_accel",
+        "value__sensor_present_gyro",
+        "value__sensor_present_grav",
+        "value__sensor_present_rot",
+        "value__sensor_present_mag",
+        "value__sensor_present_prox",
+        "value__sensor_present_baro",
+        "value__sensor_present_light",
+        "value__sensor_accel_mean",
+        "value__sensor_accel_var",
+        "value__sensor_accel_n",
+        "value__sensor_gyro_mean",
+        "value__sensor_gyro_var",
+        "value__sensor_gyro_n",
+        "value__sensor_grav_mean",
+        "value__sensor_grav_var",
+        "value__sensor_grav_n",
+        "value__sensor_rot_mean",
+        "value__sensor_rot_var",
+        "value__sensor_rot_n",
+        "value__sensor_mag_mean",
+        "value__sensor_mag_var",
+        "value__sensor_mag_n",
+        "value__sensor_prox_mean",
+        "value__sensor_prox_var",
+        "value__sensor_prox_n",
+        "value__sensor_baro_mean",
+        "value__sensor_baro_var",
+        "value__sensor_baro_n",
+        "value__sensor_light_mean",
+        "value__sensor_light_var",
+        "value__sensor_light_n",
+        "value__event_utc_hour_sin",
+        "value__event_utc_hour_cos",
+        "value__event_utc_weekday_sin",
+        "value__event_utc_weekday_cos",
+        "value__permission_accounts",
+        "value__permission_camera",
+        "value__permission_contacts",
+        "value__permission_loc_coarse",
+        "value__permission_loc_fine",
+        "value__permission_net_state",
+        "value__permission_phone_state",
+        "value__permission_sms",
+        "value__permission_storage_read",
+        "value__permission_wifi_state",
+        "value__permission_count",
+        "value__ua_major",
+        "value__ua_minor",
+        "value__ua_patch",
+        "missing__handshake_ms",
+        "missing__retry_count",
+        "missing__sensor_consistency",
+        "missing__session_duration_s",
+        "missing__scan_duration_ms",
+        "missing__visible_network_count",
+        "missing__battery_level",
+        "missing__storage_free_ratio",
+        "missing__ram_used_ratio",
+        "missing__process_count",
+        "missing__step_ratio",
+        "missing__hour_of_day",
+        "missing__noise_a",
+        "missing__noise_b",
+        "missing__noise_c",
+        "missing__sensor_count",
+        "missing__sensor_present_accel",
+        "missing__sensor_present_gyro",
+        "missing__sensor_present_grav",
+        "missing__sensor_present_rot",
+        "missing__sensor_present_mag",
+        "missing__sensor_present_prox",
+        "missing__sensor_present_baro",
+        "missing__sensor_present_light",
+        "missing__sensor_accel_mean",
+        "missing__sensor_accel_var",
+        "missing__sensor_accel_n",
+        "missing__sensor_gyro_mean",
+        "missing__sensor_gyro_var",
+        "missing__sensor_gyro_n",
+        "missing__sensor_grav_mean",
+        "missing__sensor_grav_var",
+        "missing__sensor_grav_n",
+        "missing__sensor_rot_mean",
+        "missing__sensor_rot_var",
+        "missing__sensor_rot_n",
+        "missing__sensor_mag_mean",
+        "missing__sensor_mag_var",
+        "missing__sensor_mag_n",
+        "missing__sensor_prox_mean",
+        "missing__sensor_prox_var",
+        "missing__sensor_prox_n",
+        "missing__sensor_baro_mean",
+        "missing__sensor_baro_var",
+        "missing__sensor_baro_n",
+        "missing__sensor_light_mean",
+        "missing__sensor_light_var",
+        "missing__sensor_light_n",
+        "missing__event_utc_hour_sin",
+        "missing__event_utc_hour_cos",
+        "missing__event_utc_weekday_sin",
+        "missing__event_utc_weekday_cos",
+        "missing__permission_accounts",
+        "missing__permission_camera",
+        "missing__permission_contacts",
+        "missing__permission_loc_coarse",
+        "missing__permission_loc_fine",
+        "missing__permission_net_state",
+        "missing__permission_phone_state",
+        "missing__permission_sms",
+        "missing__permission_storage_read",
+        "missing__permission_wifi_state",
+        "missing__permission_count",
+        "missing__ua_major",
+        "missing__ua_minor",
+        "missing__ua_patch",
+        "category__connection_type____MISSING__",
+        "category__connection_type__cellular",
+        "category__connection_type__ethernet",
+        "category__connection_type__unknown",
+        "category__connection_type__wifi",
+        "category__os_family____MISSING__",
+        "category__os_family__os_a",
+        "category__os_family__os_b",
+        "category__os_family__os_c",
+        "category__app_build_channel____MISSING__",
+        "category__app_build_channel__beta",
+        "category__app_build_channel__internal",
+        "category__app_build_channel__stable"
+      ],
+      "provenance": [
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "handshake_ms",
+          "name": "value__handshake_ms",
+          "operation": "scaled_value",
+          "source": [
+            "handshake_ms"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "retry_count",
+          "name": "value__retry_count",
+          "operation": "scaled_value",
+          "source": [
+            "retry_count"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "sensor_consistency",
+          "name": "value__sensor_consistency",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_consistency"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "session_duration_s",
+          "name": "value__session_duration_s",
+          "operation": "scaled_value",
+          "source": [
+            "session_duration_s"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "scan_duration_ms",
+          "name": "value__scan_duration_ms",
+          "operation": "scaled_value",
+          "source": [
+            "scan_duration_ms"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "visible_network_count",
+          "name": "value__visible_network_count",
+          "operation": "scaled_value",
+          "source": [
+            "visible_network_count"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "battery_level",
+          "name": "value__battery_level",
+          "operation": "scaled_value",
+          "source": [
+            "battery_level"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "storage_free_ratio",
+          "name": "value__storage_free_ratio",
+          "operation": "scaled_value",
+          "source": [
+            "storage_free_ratio"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "ram_used_ratio",
+          "name": "value__ram_used_ratio",
+          "operation": "scaled_value",
+          "source": [
+            "ram_used_ratio"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "process_count",
+          "name": "value__process_count",
+          "operation": "scaled_value",
+          "source": [
+            "process_count"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "step_ratio",
+          "name": "value__step_ratio",
+          "operation": "scaled_value",
+          "source": [
+            "step_ratio"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "hour_of_day",
+          "name": "value__hour_of_day",
+          "operation": "scaled_value",
+          "source": [
+            "hour_of_day"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "noise_a",
+          "name": "value__noise_a",
+          "operation": "scaled_value",
+          "source": [
+            "noise_a"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "noise_b",
+          "name": "value__noise_b",
+          "operation": "scaled_value",
+          "source": [
+            "noise_b"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "noise_c",
+          "name": "value__noise_c",
+          "operation": "scaled_value",
+          "source": [
+            "noise_c"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_count",
+          "name": "value__sensor_count",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_accel",
+          "name": "value__sensor_present_accel",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_gyro",
+          "name": "value__sensor_present_gyro",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_grav",
+          "name": "value__sensor_present_grav",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_rot",
+          "name": "value__sensor_present_rot",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_mag",
+          "name": "value__sensor_present_mag",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_prox",
+          "name": "value__sensor_present_prox",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_baro",
+          "name": "value__sensor_present_baro",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_light",
+          "name": "value__sensor_present_light",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_accel_mean",
+          "name": "value__sensor_accel_mean",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_accel_var",
+          "name": "value__sensor_accel_var",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_accel_n",
+          "name": "value__sensor_accel_n",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_gyro_mean",
+          "name": "value__sensor_gyro_mean",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_gyro_var",
+          "name": "value__sensor_gyro_var",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_gyro_n",
+          "name": "value__sensor_gyro_n",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_grav_mean",
+          "name": "value__sensor_grav_mean",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_grav_var",
+          "name": "value__sensor_grav_var",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_grav_n",
+          "name": "value__sensor_grav_n",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_rot_mean",
+          "name": "value__sensor_rot_mean",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_rot_var",
+          "name": "value__sensor_rot_var",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_rot_n",
+          "name": "value__sensor_rot_n",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_mag_mean",
+          "name": "value__sensor_mag_mean",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_mag_var",
+          "name": "value__sensor_mag_var",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_mag_n",
+          "name": "value__sensor_mag_n",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_prox_mean",
+          "name": "value__sensor_prox_mean",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_prox_var",
+          "name": "value__sensor_prox_var",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_prox_n",
+          "name": "value__sensor_prox_n",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_baro_mean",
+          "name": "value__sensor_baro_mean",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_baro_var",
+          "name": "value__sensor_baro_var",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_baro_n",
+          "name": "value__sensor_baro_n",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_light_mean",
+          "name": "value__sensor_light_mean",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_light_var",
+          "name": "value__sensor_light_var",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_light_n",
+          "name": "value__sensor_light_n",
+          "operation": "scaled_value",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_hour_sin",
+          "name": "value__event_utc_hour_sin",
+          "operation": "scaled_value",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_hour_cos",
+          "name": "value__event_utc_hour_cos",
+          "operation": "scaled_value",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_weekday_sin",
+          "name": "value__event_utc_weekday_sin",
+          "operation": "scaled_value",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_weekday_cos",
+          "name": "value__event_utc_weekday_cos",
+          "operation": "scaled_value",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_accounts",
+          "name": "value__permission_accounts",
+          "operation": "scaled_value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_camera",
+          "name": "value__permission_camera",
+          "operation": "scaled_value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_contacts",
+          "name": "value__permission_contacts",
+          "operation": "scaled_value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_loc_coarse",
+          "name": "value__permission_loc_coarse",
+          "operation": "scaled_value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_loc_fine",
+          "name": "value__permission_loc_fine",
+          "operation": "scaled_value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_net_state",
+          "name": "value__permission_net_state",
+          "operation": "scaled_value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_phone_state",
+          "name": "value__permission_phone_state",
+          "operation": "scaled_value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_sms",
+          "name": "value__permission_sms",
+          "operation": "scaled_value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_storage_read",
+          "name": "value__permission_storage_read",
+          "operation": "scaled_value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_wifi_state",
+          "name": "value__permission_wifi_state",
+          "operation": "scaled_value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_count",
+          "name": "value__permission_count",
+          "operation": "scaled_value",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "ua_version"
+          ],
+          "base_feature": "ua_major",
+          "name": "value__ua_major",
+          "operation": "scaled_value",
+          "source": [
+            "client_ua"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "ua_version"
+          ],
+          "base_feature": "ua_minor",
+          "name": "value__ua_minor",
+          "operation": "scaled_value",
+          "source": [
+            "client_ua"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "ua_version"
+          ],
+          "base_feature": "ua_patch",
+          "name": "value__ua_patch",
+          "operation": "scaled_value",
+          "source": [
+            "client_ua"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "handshake_ms",
+          "name": "missing__handshake_ms",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "handshake_ms"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "retry_count",
+          "name": "missing__retry_count",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "retry_count"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "sensor_consistency",
+          "name": "missing__sensor_consistency",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_consistency"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "session_duration_s",
+          "name": "missing__session_duration_s",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "session_duration_s"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "scan_duration_ms",
+          "name": "missing__scan_duration_ms",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "scan_duration_ms"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "visible_network_count",
+          "name": "missing__visible_network_count",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "visible_network_count"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "battery_level",
+          "name": "missing__battery_level",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "battery_level"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "storage_free_ratio",
+          "name": "missing__storage_free_ratio",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "storage_free_ratio"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "ram_used_ratio",
+          "name": "missing__ram_used_ratio",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "ram_used_ratio"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "process_count",
+          "name": "missing__process_count",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "process_count"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "step_ratio",
+          "name": "missing__step_ratio",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "step_ratio"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "hour_of_day",
+          "name": "missing__hour_of_day",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "hour_of_day"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "noise_a",
+          "name": "missing__noise_a",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "noise_a"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "noise_b",
+          "name": "missing__noise_b",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "noise_b"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_numeric"
+          ],
+          "base_feature": "noise_c",
+          "name": "missing__noise_c",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "noise_c"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_count",
+          "name": "missing__sensor_count",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_accel",
+          "name": "missing__sensor_present_accel",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_gyro",
+          "name": "missing__sensor_present_gyro",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_grav",
+          "name": "missing__sensor_present_grav",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_rot",
+          "name": "missing__sensor_present_rot",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_mag",
+          "name": "missing__sensor_present_mag",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_prox",
+          "name": "missing__sensor_present_prox",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_baro",
+          "name": "missing__sensor_present_baro",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_present_light",
+          "name": "missing__sensor_present_light",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_accel_mean",
+          "name": "missing__sensor_accel_mean",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_accel_var",
+          "name": "missing__sensor_accel_var",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_accel_n",
+          "name": "missing__sensor_accel_n",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_gyro_mean",
+          "name": "missing__sensor_gyro_mean",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_gyro_var",
+          "name": "missing__sensor_gyro_var",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_gyro_n",
+          "name": "missing__sensor_gyro_n",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_grav_mean",
+          "name": "missing__sensor_grav_mean",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_grav_var",
+          "name": "missing__sensor_grav_var",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_grav_n",
+          "name": "missing__sensor_grav_n",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_rot_mean",
+          "name": "missing__sensor_rot_mean",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_rot_var",
+          "name": "missing__sensor_rot_var",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_rot_n",
+          "name": "missing__sensor_rot_n",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_mag_mean",
+          "name": "missing__sensor_mag_mean",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_mag_var",
+          "name": "missing__sensor_mag_var",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_mag_n",
+          "name": "missing__sensor_mag_n",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_prox_mean",
+          "name": "missing__sensor_prox_mean",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_prox_var",
+          "name": "missing__sensor_prox_var",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_prox_n",
+          "name": "missing__sensor_prox_n",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_baro_mean",
+          "name": "missing__sensor_baro_mean",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_baro_var",
+          "name": "missing__sensor_baro_var",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_baro_n",
+          "name": "missing__sensor_baro_n",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_light_mean",
+          "name": "missing__sensor_light_mean",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_light_var",
+          "name": "missing__sensor_light_var",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "sensor"
+          ],
+          "base_feature": "sensor_light_n",
+          "name": "missing__sensor_light_n",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "sensor_payload"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_hour_sin",
+          "name": "missing__event_utc_hour_sin",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_hour_cos",
+          "name": "missing__event_utc_hour_cos",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_weekday_sin",
+          "name": "missing__event_utc_weekday_sin",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "timestamp"
+          ],
+          "base_feature": "event_utc_weekday_cos",
+          "name": "missing__event_utc_weekday_cos",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "event_ts"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_accounts",
+          "name": "missing__permission_accounts",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_camera",
+          "name": "missing__permission_camera",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_contacts",
+          "name": "missing__permission_contacts",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_loc_coarse",
+          "name": "missing__permission_loc_coarse",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_loc_fine",
+          "name": "missing__permission_loc_fine",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_net_state",
+          "name": "missing__permission_net_state",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_phone_state",
+          "name": "missing__permission_phone_state",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_sms",
+          "name": "missing__permission_sms",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_storage_read",
+          "name": "missing__permission_storage_read",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_wifi_state",
+          "name": "missing__permission_wifi_state",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "permissions"
+          ],
+          "base_feature": "permission_count",
+          "name": "missing__permission_count",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "granted_permissions"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "ua_version"
+          ],
+          "base_feature": "ua_major",
+          "name": "missing__ua_major",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "client_ua"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "ua_version"
+          ],
+          "base_feature": "ua_minor",
+          "name": "missing__ua_minor",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "client_ua"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "ua_version"
+          ],
+          "base_feature": "ua_patch",
+          "name": "missing__ua_patch",
+          "operation": "pre_imputation_missing_mask",
+          "source": [
+            "client_ua"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "connection_type",
+          "name": "category__connection_type____MISSING__",
+          "operation": "one_hot",
+          "source": [
+            "connection_type"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "connection_type",
+          "name": "category__connection_type__cellular",
+          "operation": "one_hot",
+          "source": [
+            "connection_type"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "connection_type",
+          "name": "category__connection_type__ethernet",
+          "operation": "one_hot",
+          "source": [
+            "connection_type"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "connection_type",
+          "name": "category__connection_type__unknown",
+          "operation": "one_hot",
+          "source": [
+            "connection_type"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "connection_type",
+          "name": "category__connection_type__wifi",
+          "operation": "one_hot",
+          "source": [
+            "connection_type"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "os_family",
+          "name": "category__os_family____MISSING__",
+          "operation": "one_hot",
+          "source": [
+            "os_family"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "os_family",
+          "name": "category__os_family__os_a",
+          "operation": "one_hot",
+          "source": [
+            "os_family"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "os_family",
+          "name": "category__os_family__os_b",
+          "operation": "one_hot",
+          "source": [
+            "os_family"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "os_family",
+          "name": "category__os_family__os_c",
+          "operation": "one_hot",
+          "source": [
+            "os_family"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "app_build_channel",
+          "name": "category__app_build_channel____MISSING__",
+          "operation": "one_hot",
+          "source": [
+            "app_build_channel"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "app_build_channel",
+          "name": "category__app_build_channel__beta",
+          "operation": "one_hot",
+          "source": [
+            "app_build_channel"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "app_build_channel",
+          "name": "category__app_build_channel__internal",
+          "operation": "one_hot",
+          "source": [
+            "app_build_channel"
+          ]
+        },
+        {
+          "ablation_dependencies": [
+            "structured_categorical"
+          ],
+          "base_feature": "app_build_channel",
+          "name": "category__app_build_channel__stable",
+          "operation": "one_hot",
+          "source": [
+            "app_build_channel"
+          ]
+        }
+      ]
+    }
+  },
+  "version": "1.0.0"
+}

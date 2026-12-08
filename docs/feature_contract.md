@@ -1,11 +1,14 @@
 # Canonical feature and recovery contract v1.0.0
 
-Authority: A8, following independent technical review. **Approved design, not an
-implemented or tested production extractor.** The ordered machine-readable contract is
+Authority: A8 source contract and A9 implementation/preprocessing authorization,
+following independent technical review. **Implemented and verified at the Phase 2
+feature/preprocessing boundary.** The ordered machine-readable contract is
 [feature_schema.v1.json](../configs/feature_schema.v1.json): 15 structured numeric +
 3 structured categorical + 33 sensor + 4 UTC + 11 permission + 3 UA slots = **69**.
-The encoded model dimension is model-specific. No additional predictive quality/missing
-indicators are approved by this schema; such indicators need separate review.
+The encoded model dimension is model-specific. A9 approves fixed pre-imputation missing
+masks for all 66 numeric slots in LR/RF/MLP transformed inputs, with complete base-feature
+provenance. These masks do not expand this 69-slot canonical schema. Parser-state enums,
+issue codes and operational metadata remain excluded.
 
 Every feature entry specifies name, order, provenance, meaning, rationale, dtype,
 nullability, units, constraints, parser-state rule and ablation dependencies. Canonical
@@ -231,20 +234,43 @@ storage_free_ratio and all three UA version slots (69-6=63 base slots). Retain s
 consistency because the existing within-account association merits study, not because
 importance is established. Separate approval/workload assessment precedes any execution.
 
-Shared deterministic extraction remains the common train/serve boundary. Later fitted
-preprocessing may differ by model while preserving the same source information: LR/MLP
-compatible imputation/encoding/scaling; RF compatible missing handling/encoding without
-unnecessary scaling; HGB preferably compatible native numeric missing handling. Exact
-imputation, predictive missing indicators, encoders/scalers, estimator settings, ratios,
-weight formulas and inner-validation configuration remain deferred to Phase 2 or before
-their dependent Phase 3 experiments. All learned state fits training partitions only;
-validation distribution stays original, all-missing columns keep stable schema, and
-unknown handling never refits on held-out/stream data. No outer-validation early stopping
-or hidden row-random inner validation is permitted.
+The shared implementation is `fraud_pipeline.features.extract_record`, wrapped by
+`validation.process_record`/`extract_dataset` for per-dataset identity reservation and
+quality accounting. A structurally wrong-width CSV row has no trustworthy column mapping:
+its boundary/index is retained as a failed row, its identity is unset, and no columns are
+invented or shifted. Exact first-ID reservation applies to trustworthy mapped records,
+including a first record that has no substantive information. Per-record extraction
+cannot create eligibility from finite fallback/count values.
 
-Phase 2 acceptance must implement and test every state/edge case above, plus train/serve
-feature parity, 69 ordered slots, dtype stability, order/dedup invariance, all-missing-fold
-handling and explicit metadata exclusion. T03-T08/E12 are **NOT RUN** here. This contract
-documents deterministic design; analytical parsers and design checks are not production
-extractor verification. No predictive model, fitted preprocessing or stream is implemented
-by this document.
+A9 fitted settings are executable in `fraud_pipeline.preprocessing.ModelPreprocessor`
+and [preprocessing.v1.json](../configs/preprocessing.v1.json). LR/MLP use training numeric
+medians, fixed unscaled missing masks, StandardScaler on numeric values and categorical
+one-hot; RF uses the same imputation/masks/encoding without scaling. HGB retains native
+numeric NaN, dense categorical one-hot and no additional masks/scaling. Dummy uses one
+constant compatible input after the same eligibility checks. If a training numeric column
+is entirely missing, imputed models substitute 0 only at missing positions; observed
+held-out values survive. HGB retains its native missing representation.
+
+The categorical vocabulary is learned from training only, augmented with the fixed
+`__MISSING__` category outside the canonical token grammar. That category always has a
+dedicated column; unseen nonmissing values have an all-zero block. Transform never refits
+or adds categories. Output values, masks, then category blocks are dense float64; fitted
+names/dimensions/vocabularies/full provenance are exposed by `manifest()` and recorded in
+the [aggregate verification report](../reports/phase2/verification.json). F00-F05 mappings
+remove complete transformed dependencies; this static check is not a predictive ablation.
+
+All learned state fits training partitions only; validation distribution stays original.
+No outer-validation early stopping or hidden row-random inner validation is permitted.
+Static estimator-default audit requires HGB `early_stopping=False` and retaining MLP's
+disabled early stopping before Phase 3. Exact predictive estimator settings, imbalance
+ratios/formulas and experiment configurations remain deferred until authorized Phase 3
+readiness, before corresponding runs.
+
+`make feature-test` runs independent synthetic T03-T07/E12 production checks without
+private inputs. `make feature-verify` loads/verifies existing frozen assignments, extracts
+both supplied datasets read-only and fits preprocessing only on training partitions.
+Actual outcomes and limitations are in the [Phase 2 review](../reports/phase2/review.md).
+Feature-level parity is verified; full T08 fitted-classifier score parity/artifact
+round-trip and T09-T17 remain deferred. No classifier, scores or streaming runtime exists
+at this gate. Feature-stage `quality` is a data-quality outcome; A2 terminal scored status
+still requires a genuine score. Eligibility is not predictive reliability.

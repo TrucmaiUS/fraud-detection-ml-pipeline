@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
   "approval": "A8",
-  "status": "APPROVED_DESIGN_NOT_IMPLEMENTED",
+  "status": "IMPLEMENTED_FEATURE_STAGE_VERIFIED_A9",
   "canonical_base_dimension": 69,
   "model_encoded_dimension": "model-specific; not fixed at 69",
   "feature_order_convention": "zero-based order field; never infer order from input header",
   "missing_runtime_value": "NaN for float64, missing nullable string for categorical; JSON null in design examples",
-  "predictive_indicators": "No additional indicators approved here; any extras require separate review and provenance",
+  "predictive_indicators": "Canonical base slots unchanged; A9 separately approves fixed 66 numeric missing masks in LR/RF/MLP transformed inputs with full base provenance; parser states/issues remain metadata",
   "excluded_predictive_sources": [
     "session_id",
     "account_id",

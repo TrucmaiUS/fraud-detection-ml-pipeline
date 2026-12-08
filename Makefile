@@ -5,6 +5,11 @@ EXPERIMENT_IMAGE ?= fraud-pipeline-experiment:dev
 MODEL_DIR ?= artifacts
 INPUT_DIR ?= data
 PRIVATE_DIR ?= ../internal-evidence/phase1
+FEATURE_PRIVATE_DIR ?= ../internal-evidence/phase2
+FEATURE_TEST_RUN = docker run --rm --platform linux/amd64 \
+	--mount "type=bind,source=$(CURDIR),target=/app,readonly" \
+	-e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
+	"$(EXPERIMENT_IMAGE)"
 ANALYSIS_RUN = docker run --rm --platform linux/amd64 \
 	--mount "type=bind,source=$(CURDIR),target=/app,readonly" \
 	--mount "type=bind,source=$(abspath $(INPUT_DIR)),target=/data,readonly" \
@@ -14,11 +19,11 @@ ANALYSIS_RUN = docker run --rm --platform linux/amd64 \
 	-e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MPLCONFIGDIR=/tmp/mpl \
 	"$(EXPERIMENT_IMAGE)"
 
-.PHONY: help build dev-build run prepare-analysis audit splits charts notebooks analysis-check freeze-splits verify-splits closure-check
+.PHONY: help build dev-build run prepare-analysis audit splits charts notebooks analysis-check freeze-splits verify-splits closure-check feature-test feature-verify
 
 help:
 	@printf '%s\n' \
-	  'Phase 1 analysis available; no trained artifact or streaming implementation yet.' \
+	  'Phase 1 analysis and Phase 2 features available; no trained artifact or streaming implementation yet.' \
 	  'make build      Build the Linux amd64 serving dependency environment.' \
 	  'make dev-build  Build the Linux amd64 experiment dependency environment.' \
 	  'make audit      Raw-first integrity audit and structured/raw-feature EDA.' \
@@ -29,8 +34,10 @@ help:
 	  'make charts     Aggregate visualizations after audit and splits.' \
 	  'make notebooks  Execute aggregate-only EDA notebook in a fresh kernel.' \
 	  'make analysis-check  Synthetic analytical tests and publication checks.' \
+	  'make feature-test  Independent synthetic production feature/preprocessing tests; no private data.' \
+	  'make feature-verify  Read-only actual extraction and frozen-fold preprocessing checks; no classifier fit.' \
 	  'make run        Unavailable until the serving application is implemented.' \
-	  'Overrides: SERVING_IMAGE, EXPERIMENT_IMAGE, MODEL_DIR, INPUT_DIR, PRIVATE_DIR.'
+	  'Overrides: SERVING_IMAGE, EXPERIMENT_IMAGE, MODEL_DIR, INPUT_DIR, PRIVATE_DIR, FEATURE_PRIVATE_DIR.'
 
 build:
 	docker build --platform linux/amd64 --target serving -t "$(SERVING_IMAGE)" .
@@ -72,3 +79,19 @@ analysis-check: prepare-analysis
 run:
 	@test -f "$(MODEL_DIR)/model.joblib" || { printf 'Missing serving artifact: %s/model.joblib. Automatic training is disabled.\n' "$(MODEL_DIR)" >&2; exit 1; }
 	@printf '%s\n' 'Streaming inference is not implemented yet; no sessions have been processed.' >&2; exit 1
+
+feature-test:
+	$(FEATURE_TEST_RUN) python -m pytest -q -p no:cacheprovider tests/test_features.py tests/test_preprocessing.py
+
+feature-verify: prepare-analysis
+	@mkdir -p reports/phase2 "$(FEATURE_PRIVATE_DIR)"
+	@case "$$(cd "$(FEATURE_PRIVATE_DIR)" && pwd -P)/" in "$$(pwd -P)/"*) printf '%s\n' 'FEATURE_PRIVATE_DIR must be outside the public repository.' >&2; exit 1;; esac
+	docker run --rm --platform linux/amd64 \
+	  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
+	  --mount "type=bind,source=$(abspath $(INPUT_DIR)),target=/data,readonly" \
+	  --mount "type=bind,source=$(abspath $(PRIVATE_DIR)),target=/frozen-private,readonly" \
+	  --mount "type=bind,source=$(abspath $(FEATURE_PRIVATE_DIR)),target=/evidence" \
+	  --mount "type=bind,source=$(CURDIR)/reports/phase2,target=/app/reports/phase2" \
+	  -e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
+	  "$(EXPERIMENT_IMAGE)" python -m verification.features \
+	  --data-dir /data --frozen-private-dir /frozen-private --evidence-dir /evidence

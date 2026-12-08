@@ -1,10 +1,11 @@
 # Fraud Detection ML Streaming Pipeline
 
-**Status: A8 Phase 1 decisions approved; S03 frozen and 69-slot design documented.** Reproducible
-raw-first audit, deep EDA, split feasibility scripts and an executed narrative notebook
-are available. Phase 2 execution is not yet authorized. Feature extraction for production, training and streaming inference are
-not implemented. No trained model, classification metrics or supplied-stream replay
-verification results are available yet. Evaluation assignments are frozen privately; public evidence contains aggregates and fingerprints only.
+**Status: Phase 2 shared features and model-specific preprocessing implemented and verified.**
+The production path enforces the approved 69-slot contract and source-state eligibility.
+Read-only supplied-data extraction and frozen-fold preprocessing checks are available;
+no classifier has been fitted and no risk scores or predictive metrics have been produced.
+Training and streaming runtime implementation remain behind their execution gates.
+Evaluation assignments are frozen privately; public evidence contains aggregates and fingerprints only.
 This is not a runnable submission yet.
 
 ## How to run
@@ -118,14 +119,47 @@ CSV and pinned runtime; the historical S01-S08 study is not rerun by these freez
 [Feature schema v1](configs/feature_schema.v1.json) and the
 [parser/eligibility contract](docs/feature_contract.md) document 69 approved base slots,
 source states, normalization/recovery, pre-imputation eligibility and provenance. They
-are declarative design, not a production extractor or fitted preprocessor. Exact fitted
-preprocessing/indicators/settings remain deferred; F06 and subgroup diagnostics remain
-proposals, not authorized experiments. The full baseline retains all 69 slots.
+are implemented in the importable `src/fraud_pipeline` package. The full baseline retains
+all 69 slots. A9 additionally approves fixed numeric missing masks in transformed LR/RF/MLP
+inputs. F06 and subgroup diagnostics remain proposals, not authorized experiments.
 
 `analysis-check` publication scanning explicitly covers the public English notebook and
 aggregate reports/charts. Internal Vietnamese learning notes remain local. Review every
 new staged artifact separately; this scan is not comprehensive privacy certification.
 
+
+## Verify production features and preprocessing
+
+The independent synthetic tests require the experiment image and no supplied data or
+private assignments:
+
+```sh
+make dev-build
+make feature-test
+```
+
+The actual-data command additionally requires both unchanged supplied CSVs and the existing
+frozen S03 file from the approved freeze procedure above. It verifies the saved bindings
+without regenerating assignments. Configure separate private Phase 1 and Phase 2 directories:
+
+```sh
+make feature-verify INPUT_DIR=data PRIVATE_DIR=../internal-evidence/phase1 FEATURE_PRIVATE_DIR=../internal-evidence/phase2
+```
+
+It writes aggregate `reports/phase2/verification.json`; row diagnostics and fitted
+preprocessing manifests stay in the external private evidence directory. It preserves
+source order and all frozen rows, fits preprocessing only on each training partition,
+and transforms validation and stream inputs without learning from them. No classifier
+fit or risk-score output occurs. See the [Phase 2 evidence and rationale](reports/phase2/review.md)
+and [versioned preprocessing settings](configs/preprocessing.v1.json).
+
+For direct Python imports in the approved dependency environment, set `PYTHONPATH=src`.
+`fraud_pipeline.features.extract_record` accepts one exact 24-column mapping;
+`fraud_pipeline.validation.extract_dataset` calls that same function for batches and adds
+per-dataset identity checks. `canonical_frame` supplies stable order and dtypes.
+`ModelPreprocessor` exposes `fit`, inference-only `transform`, output names and provenance.
+Eligibility and feature-stage quality are checked before preprocessing; scores and final
+`clean`/`recovered` terminal statuses require the later classifier and streaming runtime.
 
 ## Design direction
 
@@ -149,9 +183,9 @@ not permitted. These behaviors still require implementation and failure tests.
 
 ## Model and evaluation plan
 
-Deliberate feature engineering will address timestamps, sensor JSON, permission lists
-and client strings, alongside eligible structured fields. Training and serving will
-share deterministic extraction and fitted preprocessing. Identifiers, target labels
+The shared feature pipeline extracts UTC cycles, sensor coverage and measurements,
+permission sets/counts and UA version components, alongside all structured fields.
+Training and future serving use the same deterministic extraction and fitted preprocessing. Identifiers, target labels
 and future information are excluded from predictive features.
 
 The candidate pool is Logistic Regression, Random Forest, HistGradientBoosting and a
@@ -184,17 +218,21 @@ remain to be verified. A successful image build alone will not establish reprodu
 
 ```text
 Dockerfile                  Separate serving / experiment environment targets
-Makefile                    Bootstrap help/build/dev-build and explicit run guard
+Makefile                    Analysis, feature checks, environment builds and explicit run guard
 analysis/                   Shared descriptive audit, EDA, split and notebook tools
-tests/                      Independent synthetic analysis checks
+src/fraud_pipeline/          Production schema, validation, extraction and preprocessing
+verification/               Actual-data feature and preprocessing verification command
+configs/                    Versioned evaluation, feature and preprocessing contracts
+tests/                      Independent synthetic analytical and production feature checks
 notebooks/                  Executed aggregate-only research narrative
 reports/phase1/             Aggregate JSON, figures and review proposals
+reports/phase2/             Safe aggregate feature/preprocessing verification evidence
 requirements/serving.txt     Provisional serving dependency closure
 requirements/experiment.txt Tested exact experiment dependency freeze
 requirements/analysis.txt   Experiment-only notebook and plotting pins
 ```
 
-Production feature/model/stream modules and the approved final artifact remain future
+Predictive training, streaming runtime and the approved final artifact remain future
 work behind the review gates. Raw records, private identifiers, raw predictions, internal
 logs and intermediate models remain outside the public repository.
 

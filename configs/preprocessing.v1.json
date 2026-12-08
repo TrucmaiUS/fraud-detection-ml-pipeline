@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "approval": "A9",
+  "canonical_schema_version": "1.0.0",
+  "implementation": "fraud_pipeline.preprocessing.ModelPreprocessor",
+  "runtime": {"python": "3.12.16", "scikit-learn": "1.8.0", "numpy": "2.5.5", "pandas": "3.1.2"},
+  "models": {
+    "M01": {"numeric": "constant_dummy_input", "scale": false, "masks": false},
+    "M02": {"numeric": "median_fallback_zero", "scale": true, "masks": true},
+    "M03": {"numeric": "median_fallback_zero", "scale": false, "masks": true},
+    "M04": {"numeric": "native_nan", "scale": false, "masks": false},
+    "M08": {"numeric": "median_fallback_zero", "scale": true, "masks": true}
+  },
+  "numeric": {
+    "order": "canonical numeric base order (66 in F01)",
+    "imputation": "per-column training median; constant 0 only if no observed training statistic; substitute missing positions only",
+    "masks": "all numeric slots, created before imputation, fixed names/order, unscaled float64 binary values",
+    "scaling": "StandardScaler(copy=True, with_mean=True, with_std=True) on imputed values only for M02/M08",
+    "hgb": "native numeric NaN, no extra masks or scaling"
+  },
+  "categorical": {
+    "order": ["connection_type", "os_family", "app_build_channel"],
+    "vocabulary": "sorted distinct training canonical strings plus fixed reserved sentinel per column",
+    "missing_sentinel": "__MISSING__",
+    "missing": "always has a dedicated one-hot column, including if training has no missing",
+    "unseen": "all-zero block, handle_unknown=ignore; no vocabulary update",
+    "encoding": "OneHotEncoder(drop=None, sparse_output=False, dtype=float64); no frequency grouping"
+  },
+  "output": {
+    "dtype": "float64_dense",
+    "order": "numeric values; fixed numeric masks if approved for model; categorical blocks",
+    "names_and_dimension": "ModelPreprocessor.get_feature_names_out() and manifest(); learned vocabulary makes dimension fold-specific",
+    "provenance": "every value/mask/one-hot names its base feature, source and full ablation dependencies; M01 is one constant compatible input"
+  },
+  "fitting": "training partition only; transform never fits or mutates learned state",
+  "estimator_default_audit": {
+    "M01": "No internal validation",
+    "M02": "No internal validation",
+    "M03": "No internal validation; oob_score default false",
+    "M04": "HistGradientBoostingClassifier default early_stopping=auto; require early_stopping=false before Phase 3",
+    "M08": "MLPClassifier default early_stopping=false; keep disabled before Phase 3",
+    "status": "static defaults audited, no estimator fitting authorized; exact predictive configs deferred"
+  }
+}
