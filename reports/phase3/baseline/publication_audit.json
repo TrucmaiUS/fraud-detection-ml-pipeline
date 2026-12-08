@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "private_identifier_matches": 0,
+  "bundle_members": [
+    "preprocessor",
+    "estimator"
+  ],
+  "serialized_object_classes": [
+    "fraud_pipeline.inference.FittedInference",
+    "fraud_pipeline.preprocessing.ModelPreprocessor",
+    "sklearn.linear_model._logistic.LogisticRegression",
+    "sklearn.preprocessing._data.StandardScaler",
+    "sklearn.preprocessing._encoders.OneHotEncoder"
+  ],
+  "raw_training_rows_or_label_vectors_absent": true,
+  "samplers_and_training_orchestration_absent": true,
+  "model_sha256": "dc26787a1e1a660bf92ebbfddfafdc4f1bd3d3fd33c43b6697009f0a43c1faa1",
+  "synthetic_tests": {
+    "status": "PASS",
+    "total": 122,
+    "regression": 86,
+    "new_artifact": 36,
+    "seconds": 18.37
+  },
+  "classifier_fits": 1,
+  "fit_only_timer": "NOT_RECORDED; see refit.json"
+}

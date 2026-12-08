@@ -1,0 +1,1823 @@
+{
+  "schema_version": "1.0.0",
+  "approval": "A8",
+  "status": "IMPLEMENTED_FEATURE_STAGE_VERIFIED_A9",
+  "canonical_base_dimension": 69,
+  "model_encoded_dimension": "model-specific; not fixed at 69",
+  "feature_order_convention": "zero-based order field; never infer order from input header",
+  "missing_runtime_value": "NaN for float64, missing nullable string for categorical; JSON null in design examples",
+  "predictive_indicators": "Canonical base slots unchanged; A9 separately approves fixed 66 numeric missing masks in LR/RF/MLP transformed inputs with full base provenance; parser states/issues remain metadata",
+  "excluded_predictive_sources": [
+    "session_id",
+    "account_id",
+    "label",
+    "record_index",
+    "operational_timestamps",
+    "issue_codes",
+    "runtime_metadata",
+    "account_aggregates"
+  ],
+  "input_schema": {
+    "train_columns": [
+      "session_id",
+      "account_id",
+      "event_ts",
+      "sensor_payload",
+      "granted_permissions",
+      "client_ua",
+      "handshake_ms",
+      "retry_count",
+      "sensor_consistency",
+      "session_duration_s",
+      "scan_duration_ms",
+      "visible_network_count",
+      "battery_level",
+      "storage_free_ratio",
+      "ram_used_ratio",
+      "process_count",
+      "step_ratio",
+      "hour_of_day",
+      "connection_type",
+      "os_family",
+      "app_build_channel",
+      "noise_a",
+      "noise_b",
+      "noise_c",
+      "label"
+    ],
+    "stream_columns": [
+      "session_id",
+      "account_id",
+      "event_ts",
+      "sensor_payload",
+      "granted_permissions",
+      "client_ua",
+      "handshake_ms",
+      "retry_count",
+      "sensor_consistency",
+      "session_duration_s",
+      "scan_duration_ms",
+      "visible_network_count",
+      "battery_level",
+      "storage_free_ratio",
+      "ram_used_ratio",
+      "process_count",
+      "step_ratio",
+      "hour_of_day",
+      "connection_type",
+      "os_family",
+      "app_build_channel",
+      "noise_a",
+      "noise_b",
+      "noise_c"
+    ],
+    "header_reorder": true,
+    "reject_missing_duplicate_unexpected_headers": true
+  },
+  "known_categories": {
+    "connection_type": [
+      "wifi",
+      "cellular",
+      "ethernet",
+      "unknown"
+    ],
+    "os_family": [
+      "os_a",
+      "os_b",
+      "os_c"
+    ],
+    "app_build_channel": [
+      "stable",
+      "beta",
+      "internal"
+    ]
+  },
+  "sensor_vocabulary": [
+    "accel",
+    "gyro",
+    "grav",
+    "rot",
+    "mag",
+    "prox",
+    "baro",
+    "light"
+  ],
+  "permission_vocabulary": [
+    "accounts",
+    "camera",
+    "contacts",
+    "loc.coarse",
+    "loc.fine",
+    "net.state",
+    "phone.state",
+    "sms",
+    "storage.read",
+    "wifi.state"
+  ],
+  "state_contract": "../docs/feature_contract.md",
+  "features": [
+    {
+      "order": 0,
+      "name": "handshake_ms",
+      "group": "structured_numeric",
+      "source": "handshake_ms",
+      "source_path": "handshake_ms",
+      "provenance": [
+        "handshake_ms"
+      ],
+      "meaning": "Handshake duration",
+      "rationale": "Retain approved structured source information without clipping or correlation-based removal",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "milliseconds",
+      "constraints": [
+        "finite_when_observed",
+        "nonnegative_duration"
+      ],
+      "state_rule": "N",
+      "ablation_dependencies": [
+        "structured_numeric"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 1,
+      "name": "retry_count",
+      "group": "structured_numeric",
+      "source": "retry_count",
+      "source_path": "retry_count",
+      "provenance": [
+        "retry_count"
+      ],
+      "meaning": "Observed retry count",
+      "rationale": "Retain approved structured source information without clipping or correlation-based removal",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "count",
+      "constraints": [
+        "finite_when_observed",
+        "integer",
+        "nonnegative",
+        "safe_float64_integer_le_9007199254740991"
+      ],
+      "state_rule": "N",
+      "ablation_dependencies": [
+        "structured_numeric"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 2,
+      "name": "sensor_consistency",
+      "group": "structured_numeric",
+      "source": "sensor_consistency",
+      "source_path": "sensor_consistency",
+      "provenance": [
+        "sensor_consistency"
+      ],
+      "meaning": "Supplied structured sensor consistency measure",
+      "rationale": "Retain approved structured source information without clipping or correlation-based removal",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_source_scale",
+      "constraints": [
+        "finite_when_observed"
+      ],
+      "state_rule": "N",
+      "ablation_dependencies": [
+        "structured_numeric"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 3,
+      "name": "session_duration_s",
+      "group": "structured_numeric",
+      "source": "session_duration_s",
+      "source_path": "session_duration_s",
+      "provenance": [
+        "session_duration_s"
+      ],
+      "meaning": "Session duration",
+      "rationale": "Retain approved structured source information without clipping or correlation-based removal",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "seconds",
+      "constraints": [
+        "finite_when_observed",
+        "nonnegative_duration"
+      ],
+      "state_rule": "N",
+      "ablation_dependencies": [
+        "structured_numeric"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 4,
+      "name": "scan_duration_ms",
+      "group": "structured_numeric",
+      "source": "scan_duration_ms",
+      "source_path": "scan_duration_ms",
+      "provenance": [
+        "scan_duration_ms"
+      ],
+      "meaning": "Scan duration",
+      "rationale": "Retain approved structured source information without clipping or correlation-based removal",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "milliseconds",
+      "constraints": [
+        "finite_when_observed",
+        "nonnegative_duration"
+      ],
+      "state_rule": "N",
+      "ablation_dependencies": [
+        "structured_numeric"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 5,
+      "name": "visible_network_count",
+      "group": "structured_numeric",
+      "source": "visible_network_count",
+      "source_path": "visible_network_count",
+      "provenance": [
+        "visible_network_count"
+      ],
+      "meaning": "Visible network count",
+      "rationale": "Retain approved structured source information without clipping or correlation-based removal",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "count",
+      "constraints": [
+        "finite_when_observed",
+        "integer",
+        "nonnegative",
+        "safe_float64_integer_le_9007199254740991"
+      ],
+      "state_rule": "N",
+      "ablation_dependencies": [
+        "structured_numeric"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 6,
+      "name": "battery_level",
+      "group": "structured_numeric",
+      "source": "battery_level",
+      "source_path": "battery_level",
+      "provenance": [
+        "battery_level"
+      ],
+      "meaning": "Supplied battery level; scale not independently specified",
+      "rationale": "Retain approved structured source information without clipping or correlation-based removal",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_source_scale",
+      "constraints": [
+        "finite_when_observed"
+      ],
+      "state_rule": "N",
+      "ablation_dependencies": [
+        "structured_numeric"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 7,
+      "name": "storage_free_ratio",
+      "group": "structured_numeric",
+      "source": "storage_free_ratio",
+      "source_path": "storage_free_ratio",
+      "provenance": [
+        "storage_free_ratio"
+      ],
+      "meaning": "Supplied storage-free ratio; denominator semantics unspecified",
+      "rationale": "Retain approved structured source information without clipping or correlation-based removal",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_source_scale",
+      "constraints": [
+        "finite_when_observed"
+      ],
+      "state_rule": "N",
+      "ablation_dependencies": [
+        "structured_numeric"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 8,
+      "name": "ram_used_ratio",
+      "group": "structured_numeric",
+      "source": "ram_used_ratio",
+      "source_path": "ram_used_ratio",
+      "provenance": [
+        "ram_used_ratio"
+      ],
+      "meaning": "Supplied RAM-used ratio; denominator semantics unspecified",
+      "rationale": "Retain approved structured source information without clipping or correlation-based removal",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_source_scale",
+      "constraints": [
+        "finite_when_observed"
+      ],
+      "state_rule": "N",
+      "ablation_dependencies": [
+        "structured_numeric"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 9,
+      "name": "process_count",
+      "group": "structured_numeric",
+      "source": "process_count",
+      "source_path": "process_count",
+      "provenance": [
+        "process_count"
+      ],
+      "meaning": "Observed process count",
+      "rationale": "Retain approved structured source information without clipping or correlation-based removal",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "count",
+      "constraints": [
+        "finite_when_observed",
+        "integer",
+        "nonnegative",
+        "safe_float64_integer_le_9007199254740991"
+      ],
+      "state_rule": "N",
+      "ablation_dependencies": [
+        "structured_numeric"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 10,
+      "name": "step_ratio",
+      "group": "structured_numeric",
+      "source": "step_ratio",
+      "source_path": "step_ratio",
+      "provenance": [
+        "step_ratio"
+      ],
+      "meaning": "Supplied step ratio; exact semantics unspecified",
+      "rationale": "Retain approved structured source information without clipping or correlation-based removal",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_source_scale",
+      "constraints": [
+        "finite_when_observed"
+      ],
+      "state_rule": "N",
+      "ablation_dependencies": [
+        "structured_numeric"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 11,
+      "name": "hour_of_day",
+      "group": "structured_numeric",
+      "source": "hour_of_day",
+      "source_path": "hour_of_day",
+      "provenance": [
+        "hour_of_day"
+      ],
+      "meaning": "Supplied structured hour; provenance distinct from event_ts",
+      "rationale": "Retain approved structured source information without clipping or correlation-based removal",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "hour",
+      "constraints": [
+        "finite_when_observed",
+        "integer",
+        "0_to_23"
+      ],
+      "state_rule": "N",
+      "ablation_dependencies": [
+        "structured_numeric"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 12,
+      "name": "noise_a",
+      "group": "structured_numeric",
+      "source": "noise_a",
+      "source_path": "noise_a",
+      "provenance": [
+        "noise_a"
+      ],
+      "meaning": "Supplied numeric measurement with unknown semantics and substantial account dependence",
+      "rationale": "Retain approved structured source information without clipping or correlation-based removal",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_source_scale",
+      "constraints": [
+        "finite_when_observed"
+      ],
+      "state_rule": "N",
+      "ablation_dependencies": [
+        "structured_numeric"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 13,
+      "name": "noise_b",
+      "group": "structured_numeric",
+      "source": "noise_b",
+      "source_path": "noise_b",
+      "provenance": [
+        "noise_b"
+      ],
+      "meaning": "Supplied numeric measurement with unknown semantics",
+      "rationale": "Retain approved structured source information without clipping or correlation-based removal",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_source_scale",
+      "constraints": [
+        "finite_when_observed"
+      ],
+      "state_rule": "N",
+      "ablation_dependencies": [
+        "structured_numeric"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 14,
+      "name": "noise_c",
+      "group": "structured_numeric",
+      "source": "noise_c",
+      "source_path": "noise_c",
+      "provenance": [
+        "noise_c"
+      ],
+      "meaning": "Supplied numeric measurement with unknown semantics",
+      "rationale": "Retain approved structured source information without clipping or correlation-based removal",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_source_scale",
+      "constraints": [
+        "finite_when_observed"
+      ],
+      "state_rule": "N",
+      "ablation_dependencies": [
+        "structured_numeric"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 15,
+      "name": "connection_type",
+      "group": "structured_categorical",
+      "source": "connection_type",
+      "source_path": "connection_type",
+      "provenance": [
+        "connection_type"
+      ],
+      "meaning": "Normalized supplied categorical value",
+      "rationale": "Retain structured source; no UA overwrite",
+      "dtype": "nullable_string",
+      "nullable": true,
+      "units": "unspecified",
+      "constraints": [
+        "ASCII_token_after_trim_lower",
+        "known_vocabulary_is_semantic_contract_not_fitted_encoder_vocabulary"
+      ],
+      "state_rule": "C",
+      "ablation_dependencies": [
+        "structured_categorical"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 16,
+      "name": "os_family",
+      "group": "structured_categorical",
+      "source": "os_family",
+      "source_path": "os_family",
+      "provenance": [
+        "os_family"
+      ],
+      "meaning": "Normalized supplied categorical value",
+      "rationale": "Retain structured source; no UA overwrite",
+      "dtype": "nullable_string",
+      "nullable": true,
+      "units": "unspecified",
+      "constraints": [
+        "ASCII_token_after_trim_lower",
+        "known_vocabulary_is_semantic_contract_not_fitted_encoder_vocabulary"
+      ],
+      "state_rule": "C",
+      "ablation_dependencies": [
+        "structured_categorical"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 17,
+      "name": "app_build_channel",
+      "group": "structured_categorical",
+      "source": "app_build_channel",
+      "source_path": "app_build_channel",
+      "provenance": [
+        "app_build_channel"
+      ],
+      "meaning": "Normalized supplied categorical value",
+      "rationale": "Retain structured source; no UA overwrite",
+      "dtype": "nullable_string",
+      "nullable": true,
+      "units": "unspecified",
+      "constraints": [
+        "ASCII_token_after_trim_lower",
+        "known_vocabulary_is_semantic_contract_not_fitted_encoder_vocabulary"
+      ],
+      "state_rule": "C",
+      "ablation_dependencies": [
+        "structured_categorical"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 18,
+      "name": "sensor_count",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Number of distinct recognized sensor keys in a valid outer object",
+      "rationale": "Represent recognized coverage even with incomplete statistics",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "count",
+      "constraints": [
+        "integer",
+        "0_to_8",
+        "equals_sum_recognized_presence_when_coverage_known"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 19,
+      "name": "sensor_present_accel",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.accel",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Recognized key presence, independent of nested-statistic validity",
+      "rationale": "Distinguish absent sensor from invalid/missing statistic",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "binary",
+      "constraints": [
+        "0_or_1_when_coverage_known"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 20,
+      "name": "sensor_present_gyro",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.gyro",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Recognized key presence, independent of nested-statistic validity",
+      "rationale": "Distinguish absent sensor from invalid/missing statistic",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "binary",
+      "constraints": [
+        "0_or_1_when_coverage_known"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 21,
+      "name": "sensor_present_grav",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.grav",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Recognized key presence, independent of nested-statistic validity",
+      "rationale": "Distinguish absent sensor from invalid/missing statistic",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "binary",
+      "constraints": [
+        "0_or_1_when_coverage_known"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 22,
+      "name": "sensor_present_rot",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.rot",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Recognized key presence, independent of nested-statistic validity",
+      "rationale": "Distinguish absent sensor from invalid/missing statistic",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "binary",
+      "constraints": [
+        "0_or_1_when_coverage_known"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 23,
+      "name": "sensor_present_mag",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.mag",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Recognized key presence, independent of nested-statistic validity",
+      "rationale": "Distinguish absent sensor from invalid/missing statistic",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "binary",
+      "constraints": [
+        "0_or_1_when_coverage_known"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 24,
+      "name": "sensor_present_prox",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.prox",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Recognized key presence, independent of nested-statistic validity",
+      "rationale": "Distinguish absent sensor from invalid/missing statistic",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "binary",
+      "constraints": [
+        "0_or_1_when_coverage_known"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 25,
+      "name": "sensor_present_baro",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.baro",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Recognized key presence, independent of nested-statistic validity",
+      "rationale": "Distinguish absent sensor from invalid/missing statistic",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "binary",
+      "constraints": [
+        "0_or_1_when_coverage_known"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 26,
+      "name": "sensor_present_light",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.light",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Recognized key presence, independent of nested-statistic validity",
+      "rationale": "Distinguish absent sensor from invalid/missing statistic",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "binary",
+      "constraints": [
+        "0_or_1_when_coverage_known"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 27,
+      "name": "sensor_accel_mean",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.accel.mean",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor mean",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_sensor_units",
+      "constraints": [
+        "finite_JSON_number_not_boolean"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 28,
+      "name": "sensor_accel_var",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.accel.var",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor variance",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_sensor_units_squared",
+      "constraints": [
+        "finite_JSON_number_not_boolean",
+        "nonnegative_variance"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 29,
+      "name": "sensor_accel_n",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.accel.n",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor sample count",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "sample_count",
+      "constraints": [
+        "finite_JSON_number_not_boolean",
+        "integer",
+        "nonnegative",
+        "safe_float64_integer_le_9007199254740991"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 30,
+      "name": "sensor_gyro_mean",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.gyro.mean",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor mean",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_sensor_units",
+      "constraints": [
+        "finite_JSON_number_not_boolean"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 31,
+      "name": "sensor_gyro_var",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.gyro.var",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor variance",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_sensor_units_squared",
+      "constraints": [
+        "finite_JSON_number_not_boolean",
+        "nonnegative_variance"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 32,
+      "name": "sensor_gyro_n",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.gyro.n",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor sample count",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "sample_count",
+      "constraints": [
+        "finite_JSON_number_not_boolean",
+        "integer",
+        "nonnegative",
+        "safe_float64_integer_le_9007199254740991"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 33,
+      "name": "sensor_grav_mean",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.grav.mean",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor mean",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_sensor_units",
+      "constraints": [
+        "finite_JSON_number_not_boolean"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 34,
+      "name": "sensor_grav_var",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.grav.var",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor variance",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_sensor_units_squared",
+      "constraints": [
+        "finite_JSON_number_not_boolean",
+        "nonnegative_variance"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 35,
+      "name": "sensor_grav_n",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.grav.n",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor sample count",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "sample_count",
+      "constraints": [
+        "finite_JSON_number_not_boolean",
+        "integer",
+        "nonnegative",
+        "safe_float64_integer_le_9007199254740991"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 36,
+      "name": "sensor_rot_mean",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.rot.mean",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor mean",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_sensor_units",
+      "constraints": [
+        "finite_JSON_number_not_boolean"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 37,
+      "name": "sensor_rot_var",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.rot.var",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor variance",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_sensor_units_squared",
+      "constraints": [
+        "finite_JSON_number_not_boolean",
+        "nonnegative_variance"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 38,
+      "name": "sensor_rot_n",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.rot.n",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor sample count",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "sample_count",
+      "constraints": [
+        "finite_JSON_number_not_boolean",
+        "integer",
+        "nonnegative",
+        "safe_float64_integer_le_9007199254740991"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 39,
+      "name": "sensor_mag_mean",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.mag.mean",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor mean",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_sensor_units",
+      "constraints": [
+        "finite_JSON_number_not_boolean"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 40,
+      "name": "sensor_mag_var",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.mag.var",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor variance",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_sensor_units_squared",
+      "constraints": [
+        "finite_JSON_number_not_boolean",
+        "nonnegative_variance"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 41,
+      "name": "sensor_mag_n",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.mag.n",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor sample count",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "sample_count",
+      "constraints": [
+        "finite_JSON_number_not_boolean",
+        "integer",
+        "nonnegative",
+        "safe_float64_integer_le_9007199254740991"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 42,
+      "name": "sensor_prox_mean",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.prox.mean",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor mean",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_sensor_units",
+      "constraints": [
+        "finite_JSON_number_not_boolean"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 43,
+      "name": "sensor_prox_var",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.prox.var",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor variance",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_sensor_units_squared",
+      "constraints": [
+        "finite_JSON_number_not_boolean",
+        "nonnegative_variance"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 44,
+      "name": "sensor_prox_n",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.prox.n",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor sample count",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "sample_count",
+      "constraints": [
+        "finite_JSON_number_not_boolean",
+        "integer",
+        "nonnegative",
+        "safe_float64_integer_le_9007199254740991"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 45,
+      "name": "sensor_baro_mean",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.baro.mean",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor mean",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_sensor_units",
+      "constraints": [
+        "finite_JSON_number_not_boolean"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 46,
+      "name": "sensor_baro_var",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.baro.var",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor variance",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_sensor_units_squared",
+      "constraints": [
+        "finite_JSON_number_not_boolean",
+        "nonnegative_variance"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 47,
+      "name": "sensor_baro_n",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.baro.n",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor sample count",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "sample_count",
+      "constraints": [
+        "finite_JSON_number_not_boolean",
+        "integer",
+        "nonnegative",
+        "safe_float64_integer_le_9007199254740991"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 48,
+      "name": "sensor_light_mean",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.light.mean",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor mean",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_sensor_units",
+      "constraints": [
+        "finite_JSON_number_not_boolean"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 49,
+      "name": "sensor_light_var",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.light.var",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor variance",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "unspecified_sensor_units_squared",
+      "constraints": [
+        "finite_JSON_number_not_boolean",
+        "nonnegative_variance"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 50,
+      "name": "sensor_light_n",
+      "group": "sensor",
+      "source": "sensor_payload",
+      "source_path": "sensor_payload.light.n",
+      "provenance": [
+        "sensor_payload"
+      ],
+      "meaning": "Per-sensor sample count",
+      "rationale": "Keep measurements sensor-specific; no cross-unit pooling",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "sample_count",
+      "constraints": [
+        "finite_JSON_number_not_boolean",
+        "integer",
+        "nonnegative",
+        "safe_float64_integer_le_9007199254740991"
+      ],
+      "state_rule": "S",
+      "ablation_dependencies": [
+        "sensor"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 51,
+      "name": "event_utc_hour_sin",
+      "group": "timestamp",
+      "source": "event_ts",
+      "source_path": "event_ts",
+      "provenance": [
+        "event_ts"
+      ],
+      "meaning": "sin(2*pi*UTC_hour/24)",
+      "rationale": "Cyclic UTC representation; never replace structured hour_of_day",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "dimensionless",
+      "constraints": [
+        "finite",
+        "minus_one_to_one",
+        "period_24",
+        "integer_UTC_hour_0_to_23"
+      ],
+      "state_rule": "T",
+      "ablation_dependencies": [
+        "timestamp"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 52,
+      "name": "event_utc_hour_cos",
+      "group": "timestamp",
+      "source": "event_ts",
+      "source_path": "event_ts",
+      "provenance": [
+        "event_ts"
+      ],
+      "meaning": "cos(2*pi*UTC_hour/24)",
+      "rationale": "Cyclic UTC representation; never replace structured hour_of_day",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "dimensionless",
+      "constraints": [
+        "finite",
+        "minus_one_to_one",
+        "period_24",
+        "integer_UTC_hour_0_to_23"
+      ],
+      "state_rule": "T",
+      "ablation_dependencies": [
+        "timestamp"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 53,
+      "name": "event_utc_weekday_sin",
+      "group": "timestamp",
+      "source": "event_ts",
+      "source_path": "event_ts",
+      "provenance": [
+        "event_ts"
+      ],
+      "meaning": "sin(2*pi*UTC_weekday/7)",
+      "rationale": "Cyclic UTC representation; never replace structured hour_of_day",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "dimensionless",
+      "constraints": [
+        "finite",
+        "minus_one_to_one",
+        "period_7",
+        "Monday_0"
+      ],
+      "state_rule": "T",
+      "ablation_dependencies": [
+        "timestamp"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 54,
+      "name": "event_utc_weekday_cos",
+      "group": "timestamp",
+      "source": "event_ts",
+      "source_path": "event_ts",
+      "provenance": [
+        "event_ts"
+      ],
+      "meaning": "cos(2*pi*UTC_weekday/7)",
+      "rationale": "Cyclic UTC representation; never replace structured hour_of_day",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "dimensionless",
+      "constraints": [
+        "finite",
+        "minus_one_to_one",
+        "period_7",
+        "Monday_0"
+      ],
+      "state_rule": "T",
+      "ablation_dependencies": [
+        "timestamp"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 55,
+      "name": "permission_accounts",
+      "group": "permissions",
+      "source": "granted_permissions",
+      "source_path": "granted_permissions token accounts",
+      "provenance": [
+        "granted_permissions"
+      ],
+      "meaning": "Presence of known permission token accounts",
+      "rationale": "Represent reviewed permission identity with set semantics",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "binary",
+      "constraints": [
+        "0_or_1_if_at_least_one_valid_token"
+      ],
+      "state_rule": "P",
+      "ablation_dependencies": [
+        "permissions"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 56,
+      "name": "permission_camera",
+      "group": "permissions",
+      "source": "granted_permissions",
+      "source_path": "granted_permissions token camera",
+      "provenance": [
+        "granted_permissions"
+      ],
+      "meaning": "Presence of known permission token camera",
+      "rationale": "Represent reviewed permission identity with set semantics",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "binary",
+      "constraints": [
+        "0_or_1_if_at_least_one_valid_token"
+      ],
+      "state_rule": "P",
+      "ablation_dependencies": [
+        "permissions"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 57,
+      "name": "permission_contacts",
+      "group": "permissions",
+      "source": "granted_permissions",
+      "source_path": "granted_permissions token contacts",
+      "provenance": [
+        "granted_permissions"
+      ],
+      "meaning": "Presence of known permission token contacts",
+      "rationale": "Represent reviewed permission identity with set semantics",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "binary",
+      "constraints": [
+        "0_or_1_if_at_least_one_valid_token"
+      ],
+      "state_rule": "P",
+      "ablation_dependencies": [
+        "permissions"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 58,
+      "name": "permission_loc_coarse",
+      "group": "permissions",
+      "source": "granted_permissions",
+      "source_path": "granted_permissions token loc.coarse",
+      "provenance": [
+        "granted_permissions"
+      ],
+      "meaning": "Presence of known permission token loc.coarse",
+      "rationale": "Represent reviewed permission identity with set semantics",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "binary",
+      "constraints": [
+        "0_or_1_if_at_least_one_valid_token"
+      ],
+      "state_rule": "P",
+      "ablation_dependencies": [
+        "permissions"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 59,
+      "name": "permission_loc_fine",
+      "group": "permissions",
+      "source": "granted_permissions",
+      "source_path": "granted_permissions token loc.fine",
+      "provenance": [
+        "granted_permissions"
+      ],
+      "meaning": "Presence of known permission token loc.fine",
+      "rationale": "Represent reviewed permission identity with set semantics",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "binary",
+      "constraints": [
+        "0_or_1_if_at_least_one_valid_token"
+      ],
+      "state_rule": "P",
+      "ablation_dependencies": [
+        "permissions"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 60,
+      "name": "permission_net_state",
+      "group": "permissions",
+      "source": "granted_permissions",
+      "source_path": "granted_permissions token net.state",
+      "provenance": [
+        "granted_permissions"
+      ],
+      "meaning": "Presence of known permission token net.state",
+      "rationale": "Represent reviewed permission identity with set semantics",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "binary",
+      "constraints": [
+        "0_or_1_if_at_least_one_valid_token"
+      ],
+      "state_rule": "P",
+      "ablation_dependencies": [
+        "permissions"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 61,
+      "name": "permission_phone_state",
+      "group": "permissions",
+      "source": "granted_permissions",
+      "source_path": "granted_permissions token phone.state",
+      "provenance": [
+        "granted_permissions"
+      ],
+      "meaning": "Presence of known permission token phone.state",
+      "rationale": "Represent reviewed permission identity with set semantics",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "binary",
+      "constraints": [
+        "0_or_1_if_at_least_one_valid_token"
+      ],
+      "state_rule": "P",
+      "ablation_dependencies": [
+        "permissions"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 62,
+      "name": "permission_sms",
+      "group": "permissions",
+      "source": "granted_permissions",
+      "source_path": "granted_permissions token sms",
+      "provenance": [
+        "granted_permissions"
+      ],
+      "meaning": "Presence of known permission token sms",
+      "rationale": "Represent reviewed permission identity with set semantics",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "binary",
+      "constraints": [
+        "0_or_1_if_at_least_one_valid_token"
+      ],
+      "state_rule": "P",
+      "ablation_dependencies": [
+        "permissions"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 63,
+      "name": "permission_storage_read",
+      "group": "permissions",
+      "source": "granted_permissions",
+      "source_path": "granted_permissions token storage.read",
+      "provenance": [
+        "granted_permissions"
+      ],
+      "meaning": "Presence of known permission token storage.read",
+      "rationale": "Represent reviewed permission identity with set semantics",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "binary",
+      "constraints": [
+        "0_or_1_if_at_least_one_valid_token"
+      ],
+      "state_rule": "P",
+      "ablation_dependencies": [
+        "permissions"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 64,
+      "name": "permission_wifi_state",
+      "group": "permissions",
+      "source": "granted_permissions",
+      "source_path": "granted_permissions token wifi.state",
+      "provenance": [
+        "granted_permissions"
+      ],
+      "meaning": "Presence of known permission token wifi.state",
+      "rationale": "Represent reviewed permission identity with set semantics",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "binary",
+      "constraints": [
+        "0_or_1_if_at_least_one_valid_token"
+      ],
+      "state_rule": "P",
+      "ablation_dependencies": [
+        "permissions"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 65,
+      "name": "permission_count",
+      "group": "permissions",
+      "source": "granted_permissions",
+      "source_path": "granted_permissions",
+      "provenance": [
+        "granted_permissions"
+      ],
+      "meaning": "Count of all distinct syntactically valid known and unknown tokens",
+      "rationale": "Retain unknown-token count without adding columns",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "count",
+      "constraints": [
+        "integer",
+        "nonnegative",
+        "safe_float64_integer_le_9007199254740991",
+        "may_exceed_sum_known_multi_hot"
+      ],
+      "state_rule": "P",
+      "ablation_dependencies": [
+        "permissions"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 66,
+      "name": "ua_major",
+      "group": "ua_version",
+      "source": "client_ua",
+      "source_path": "client_ua",
+      "provenance": [
+        "client_ua"
+      ],
+      "meaning": "Parsed app version major",
+      "rationale": "Represent version structure without raw-string/format encoding",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "version_component",
+      "constraints": [
+        "integer",
+        "nonnegative",
+        "safe_float64_integer_le_9007199254740991"
+      ],
+      "state_rule": "U",
+      "ablation_dependencies": [
+        "ua_version"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 67,
+      "name": "ua_minor",
+      "group": "ua_version",
+      "source": "client_ua",
+      "source_path": "client_ua",
+      "provenance": [
+        "client_ua"
+      ],
+      "meaning": "Parsed app version minor",
+      "rationale": "Represent version structure without raw-string/format encoding",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "version_component",
+      "constraints": [
+        "integer",
+        "nonnegative",
+        "safe_float64_integer_le_9007199254740991"
+      ],
+      "state_rule": "U",
+      "ablation_dependencies": [
+        "ua_version"
+      ],
+      "predictor": true
+    },
+    {
+      "order": 68,
+      "name": "ua_patch",
+      "group": "ua_version",
+      "source": "client_ua",
+      "source_path": "client_ua",
+      "provenance": [
+        "client_ua"
+      ],
+      "meaning": "Parsed app version patch",
+      "rationale": "Represent version structure without raw-string/format encoding",
+      "dtype": "float64",
+      "nullable": true,
+      "units": "version_component",
+      "constraints": [
+        "integer",
+        "nonnegative",
+        "safe_float64_integer_le_9007199254740991"
+      ],
+      "state_rule": "U",
+      "ablation_dependencies": [
+        "ua_version"
+      ],
+      "predictor": true
+    }
+  ],
+  "ablations": {
+    "F00": {
+      "retain_groups": [
+        "structured_numeric",
+        "structured_categorical"
+      ]
+    },
+    "F01": {
+      "retain": "all_69_base_slots"
+    },
+    "F02": {
+      "remove_groups": [
+        "sensor"
+      ]
+    },
+    "F03": {
+      "remove_groups": [
+        "timestamp"
+      ]
+    },
+    "F04": {
+      "remove_groups": [
+        "permissions"
+      ]
+    },
+    "F05": {
+      "remove_groups": [
+        "ua_version"
+      ]
+    },
+    "F06": {
+      "status": "PROPOSED_CONDITIONAL_NOT_AUTHORIZED",
+      "remove_features": [
+        "noise_a",
+        "process_count",
+        "storage_free_ratio",
+        "ua_major",
+        "ua_minor",
+        "ua_patch"
+      ],
+      "expected_base_dimension": 63,
+      "dependency_rule": "If separately approved, remove all corresponding indicators/interactions/fitted transformations; do not execute now"
+    }
+  }
+}

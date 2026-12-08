@@ -25,8 +25,9 @@ ANALYSIS_RUN = docker run --rm --platform linux/amd64 \
 
 help:
 	@printf '%s\n' \
-	  'Phase 3 B-E experiments available; final artifact and streaming runtime remain pending.' \
+	  'Phase 3 baseline artifact available; streaming runtime remains pending.' \
 	  'make build      Build the Linux amd64 serving dependency environment.' \
+	  'make artifact-check  Validate committed baseline using synthetic inputs; no data or fitting.' \
 	  'make continuation-test  Synthetic A11 tests and Stage A regression tests.' \
 	  'make continuation-train / continuation-diagnostics / continuation-serving / continuation-isolated / continuation-report  Explicit A11 targets; private prerequisites required.' \
 	  'make dev-build  Build the Linux amd64 experiment dependency environment.' \

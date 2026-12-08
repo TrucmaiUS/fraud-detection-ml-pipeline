@@ -1,14 +1,13 @@
 # Fraud Detection ML Streaming Pipeline
 
-**Status: Phase 3 B–E review package completed; final model approval/refit remains pending.**
-All 48 new bounded imbalance/ablation fits passed, with no convergence warnings.
-Frozen-fold subgroup diagnostics, raw-input recovery stress and intermediate serving
-checks are in the [B–E review](reports/phase3/continuation/review.md). The
-[Stage A comparison](reports/phase3/stage_a/review.md) is retained unchanged.
-The shared production path retains the approved 69-slot contract and A9 preprocessing.
-LR I00/F01 is recommended for review; there is no approved final model, committed
-final artifact or streaming runtime yet. Public evidence contains aggregates and
-fingerprints only. This is not a runnable streaming submission yet.
+**Status: approved LR baseline artifact verified; streaming runtime remains pending.**
+A12 selects Logistic Regression M02 / I00 / F01, with the approved 69-slot features,
+A9 preprocessing and A10 estimator settings. One full-training refit produced the
+committed inference-only [model](artifacts/model.joblib), [manifest](artifacts/manifest.json)
+and [feature schema](artifacts/feature_schema.json). See the [baseline report](reports/phase3/baseline/review.md)
+for final-artifact verification, limitations and the documented post-fit hash correction.
+No streaming producer/worker/sink is implemented yet; this is not a submission-ready
+end-to-end application. Baseline engineering comes before further modeling improvements.
 
 ## How to run
 
@@ -28,13 +27,22 @@ make help
 `make help` lists the available targets and the incomplete application status.
 `make build` and `make dev-build` define the serving and experiment image builds;
 the experiment image has been used for the analysis below; the serving image has verified
-intermediate fold-bundle inference compatibility. Final-artifact closure and the streaming
-application remain pending. Both images currently
+the actual final baseline artifact and inference-only dependency boundary. The streaming
+application remains pending. Both images currently
 default to printing the Python version, not running inference.
 
-`make run` deliberately fails while the artifact/application is absent. It never
-trains a model or fits preprocessing as a fallback. The final checkout-to-inference
-commands and expected scored outputs will be verified and documented when implemented.
+Check the committed artifact without any private CSV or retraining:
+
+```sh
+make build
+make artifact-check
+```
+
+Expected: five genuine synthetic scores and four ineligible inputs rejected, with an
+explicit PASS summary. This checks loading/inference only. `make run` deliberately fails
+while streaming remains unimplemented; it never trains or fits preprocessing as a fallback.
+Final checkout-to-streaming commands will be verified in the later engineering phases.
+See [artifact lifecycle and explicit developer reproduction](docs/baseline_artifact.md).
 
 ### Supplied data
 
@@ -232,7 +240,7 @@ Aggregate reports go to `reports/phase3/stage_a`; intermediate fitted fold inter
 full private logs and held-out predictions stay in the external experiment directory.
 Existing reports are never overwritten. To explicitly reproduce a published run, choose
 a new report location, for example `STAGE_A_REPORT_DIR=../reproduced-stage-a-results`.
-Stage B-E, final refit/artifact and streaming are separate gates.
+Stage B–E and the approved full-training baseline artifact are complete; streaming remains a separate gate.
 
 The accepted run produced 15/15 PASS fits and 41/41 new synthetic experiment tests.
 LR had the highest AP on all three folds (mean 0.894352, descriptive sample SD 0.062468).
@@ -255,25 +263,36 @@ feature-group ablations and raw-input recovery robustness. No hyperparameter sea
 The main evaluation target is unseen accounts. A8 approves S03 SGKF3/shuffle=True/seed42
 under scikit-learn 1.8.0; exact assignments are frozen and verified. Average Precision is primary and
 ROC-AUC secondary; validation samples stay unchanged and learned transforms/resampling
-are confined to training partitions. Model and imbalance selection remain pending.
+are confined to training partitions. The approved baseline is LR I00/F01; stronger alternatives and selection limitations are documented in the baseline report.
 Stages A–E provide development grouped-CV evidence, with label-aware EDA, repeated model
 comparisons and sparse positive-account support. Outside the dominant six accounts,
 LR I00 mean fold AP is 0.168850; successful recovery does not establish prediction reliability. There is no measured hidden-stream performance or future-time guarantee.
 
 ## Artifact and reproducibility
 
-The planned final artifact is an inference-only `artifacts/model.joblib`, accompanied
-by `artifacts/manifest.json` and `artifacts/feature_schema.json`. It will contain fitted
-preprocessing and estimator state, without training-only samplers. Manifest/schema,
-versions, checksums, fitted state and positive-label mapping must be checked at startup.
-Only trusted joblib artifacts may be loaded: deserialization can execute arbitrary code,
-and a checksum does not establish authenticity.
+The release is an inference-only `artifacts/model.joblib`, accompanied by
+`artifacts/manifest.json` and `artifacts/feature_schema.json`. It contains fitted A9
+preprocessing and the final LR estimator, with no raw records, identifiers, training
+label vectors, predictions, samplers or training orchestration. Startup validates
+format/runtime/schema/code/checksums, fitted state/layout/provenance, positive mapping
+and estimator compatibility; inference never trains on failure.
 
-The Dockerfile pins the accepted Python base digest. Experiment dependencies are frozen
-separately from the serving closure. Actual intermediate bundles require the already-approved
-pandas/dateutil/tzdata/cloudpickle pins, now explicit in serving requirements. Their
-serialization and inference-only compatibility passed. Final dependency closure,
-final-artifact round-trip and a fresh checkout streaming run remain to be verified. A successful image build alone will not establish reproducibility.
+`fraud_pipeline.artifacts.load_artifact` loads once at startup. The returned
+`LoadedArtifact.score_outcome` refuses ineligible records before classifier inference;
+`predict_canonical` accepts a typed canonical frame. Output is the continuous original
+label-1 score, finite in [0,1], with no calibration or serving decision threshold.
+
+Only trusted joblib artifacts may be loaded: deserialization can execute arbitrary code,
+and checksums establish integrity relative to a manifest, not authenticity or safety.
+The final model is 10,553 bytes; batch/single and pre/post-load parity passed at 1e-12.
+The first training command exposed a representation-sensitive state-hash error after
+its sole fit. The correction and successful verification retained identical model bytes;
+no second fit was run and the missing fit-only timer is disclosed in the report.
+
+The unchanged pinned Python base and nine exact serving dependencies passed actual
+isolated final-artifact verification. No experiment/sampler/test/plot package is needed
+for inference. Full fresh-checkout streaming reproduction remains a later gate; an
+image build or artifact-only check does not establish end-to-end runnable submission.
 
 ## Repository layout and remaining work
 
@@ -291,13 +310,15 @@ reports/phase1/             Aggregate JSON, figures and review proposals
 reports/phase2/             Safe aggregate feature/preprocessing verification evidence
 reports/phase3/stage_a/     Aggregate Stage A results, effective defaults and review report
 reports/phase3/continuation/ Aggregate B–E comparisons and serving evidence
-requirements/serving.txt     Verified intermediate inference dependency closure
+artifacts/                  Approved fitted baseline, manifest and canonical schema
+reports/phase3/baseline/     Final refit, artifact verification and baseline rationale
+requirements/serving.txt     Verified final baseline inference dependency closure
 requirements/experiment.txt Tested exact experiment dependency freeze
 requirements/analysis.txt   Experiment-only notebook and plotting pins
 ```
 
-Explicit final model/imbalance approval, final refit/artifact and streaming runtime remain
-future work behind the review gates. Raw records, private identifiers, raw predictions, internal
+The baseline model/artifact is approved and verified. Streaming, reliability/benchmarking
+and full packaging/reproducibility remain behind their authorization gates. Raw records, private identifiers, raw predictions, internal
 logs and intermediate models remain outside the public repository.
 
 Before completion, this README will include verified run commands, measured evaluation

@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "scope": "Final-artifact T08 within declared sample workload; T09\u2013T17 streaming tests NOT RUN",
+  "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "dependencies": {
+      "cloudpickle": "3.1.3",
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "python-dateutil": "4.0.0",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "tzdata": "2026.6"
+    }
+  },
+  "isolated_serving": true,
+  "training_imports_absent": true,
+  "fitting_APIs_blocked": true,
+  "actual_inputs": 72,
+  "actual_quality_counts": {
+    "clean": 64,
+    "recovered": 8
+  },
+  "actual_damaged_stream_genuine_scores": 8,
+  "synthetic_eligible_genuine_scores": 5,
+  "synthetic_ineligible_classifier_calls": 0,
+  "synthetic_ineligible_records": 4,
+  "canonical_dimension": 69,
+  "transformed_dimension": 145,
+  "positive_class": {
+    "classes": [
+      0,
+      1
+    ],
+    "index": 1,
+    "label": 1,
+    "method": "predict_proba",
+    "semantics": "Continuous positive-class ranking score in [0,1]; not a calibrated probability or serving decision threshold"
+  },
+  "all_scores_finite_in_unit_interval": true,
+  "fitted_state_unchanged": true,
+  "pre_serialization_raw_score_max_absolute_difference": 0.0,
+  "batch_single_max_absolute_score_difference": 6.938893903907228e-17,
+  "parity_rtol": 1e-12,
+  "parity_atol": 1e-12,
+  "load_time_ms": {
+    "samples": [
+      363.650247,
+      137.002242,
+      127.912873
+    ],
+    "median": 137.002242,
+    "boundary": "Manifest/runtime/source/hash checks, trusted joblib load and fitted-state/interface validation; imports excluded, warm OS cache"
+  },
+  "component_bytes": {
+    "model.joblib": 10553,
+    "manifest.json": 53216,
+    "feature_schema.json": 50057
+  },
+  "component_sha256": {
+    "model.joblib": "dc26787a1e1a660bf92ebbfddfafdc4f1bd3d3fd33c43b6697009f0a43c1faa1",
+    "manifest.json": "1a17a3e9bbf6267fbf10fc6fc6463c7c441011137868b969a38add9a82dd4091",
+    "feature_schema.json": "4ff7c7690249c08a52f94ca1a05095ddf21a5efe1bcd8ec15056b97061d08061"
+  },
+  "load_failures": [
+    {
+      "scenario": "missing_model",
+      "status": "PASS",
+      "observed": "Explicit ArtifactLoadError"
+    },
+    {
+      "scenario": "corrupt_model",
+      "status": "PASS",
+      "observed": "Explicit ArtifactLoadError"
+    },
+    {
+      "scenario": "corrupt_schema",
+      "status": "PASS",
+      "observed": "Explicit ArtifactLoadError"
+    },
+    {
+      "scenario": "unsupported_format",
+      "status": "PASS",
+      "observed": "Explicit ArtifactLoadError"
+    },
+    {
+      "scenario": "incompatible_runtime",
+      "status": "PASS",
+      "observed": "Explicit ArtifactLoadError"
+    },
+    {
+      "scenario": "invalid_mapping",
+      "status": "PASS",
+      "observed": "Explicit ArtifactLoadError"
+    },
+    {
+      "scenario": "invalid_dimension",
+      "status": "PASS",
+      "observed": "Explicit ArtifactLoadError"
+    }
+  ],
+  "limits": "Eight supplied damaged records are targeted feature/artifact verification, not full4430-row replay, throughput, SLA or hidden-label performance"
+}

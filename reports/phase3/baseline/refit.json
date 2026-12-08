@@ -1,0 +1,50 @@
+{
+  "all_training_scores_finite_in_unit_interval": true,
+  "approval": "A12",
+  "canonical_shape": [
+    15368,
+    69
+  ],
+  "checkpoint_interval_boundary": "Includes preprocessing fit, transform, classifier fit, invariant scores and serialization; not fit-only time",
+  "classes": [
+    0,
+    1
+  ],
+  "classifier_fits": 1,
+  "closure_recovery_timings": {
+    "post_load_scoring_seconds": 0.1719504560023779,
+    "read_only_reextraction_for_parity_seconds": 5.419837293004093,
+    "startup_validation_seconds": 0.15673039400280686,
+    "total_seconds": 5.988737740000943
+  },
+  "component_bytes": {
+    "feature_schema.json": 50057,
+    "manifest.json": 53216,
+    "model.joblib": 10553
+  },
+  "component_sha256": {
+    "feature_schema.json": "4ff7c7690249c08a52f94ca1a05095ddf21a5efe1bcd8ec15056b97061d08061",
+    "manifest.json": "1a17a3e9bbf6267fbf10fc6fc6463c7c441011137868b969a38add9a82dd4091",
+    "model.joblib": "dc26787a1e1a660bf92ebbfddfafdc4f1bd3d3fd33c43b6697009f0a43c1faa1"
+  },
+  "eligible_training_rows": 15368,
+  "fit_only_wall_seconds": null,
+  "fit_timer_status": "NOT_RECORDED: initial command failed before phase timers were persisted; not reconstructed or refitted to obtain timing",
+  "fitted_state_unchanged": true,
+  "in_sample_predictive_metrics": "NOT REPORTED; scores verify invariants/parity only",
+  "initial_refit_command": "FAIL after successful classifier fit: stride-sensitive estimator-state hash; recovered without refit",
+  "n_iter": [
+    23
+  ],
+  "original_model_bytes_unchanged": true,
+  "phase4": "NOT RUN",
+  "positive_class_index": 1,
+  "pre_fit_to_serialized_UTC_checkpoint_interval_seconds": 0.621639,
+  "pre_post_load_max_absolute_score_difference": 0.0,
+  "status": "PASS",
+  "transformed_shape": [
+    15368,
+    145
+  ],
+  "warnings": []
+}
