@@ -1,0 +1,404 @@
+"""Build and execute the narrative notebook from aggregate script results."""
+
+from pathlib import Path
+import hashlib
+import platform
+
+import nbformat as nbf
+from nbclient import NotebookClient
+
+
+def build():
+    cells=[]
+
+    def md(text):
+        cells.append(nbf.v4.new_markdown_cell(text.strip()))
+
+    def code(text):
+        cells.append(nbf.v4.new_code_cell(text.strip()))
+
+    md("""
+# Session data: independent audit and feature research
+
+**Phase 1 review package — proposed decisions, not a frozen feature/evaluation contract.**
+
+The research questions are: what does each source actually contain; which raw distinctions
+must recovery preserve; which associations depend on a few accounts; and which validation
+partitions can support the unseen-account target? No predictive model is trained here.
+
+`analysis.audit` and `analysis.splits` perform the analysis independently of this notebook.
+This notebook loads only their aggregate JSON outputs; it never displays raw records,
+account/session identifiers or detailed partition assignments. Charts are linked to the
+same aggregate-derived PNG files rather than duplicated as opaque embedded attachments.
+
+The original CSVs are opened read-only with `csv.reader(strict=True)` before any pandas
+NA/type conversion. Blank, literal `N/A`, literal `-`, nonfinite and malformed values
+remain distinct. Subsequent numeric summaries use only finite parsed values. Tukey 1.5 IQR
+flags describe tails, not invalid records; no rows/features are removed. SD uses ddof=1.
+Correlations, Cramer's V and eta-squared are descriptive; no independent-session p-values
+are claimed in this repeated-account dataset. Vocabulary discovery is exploratory, never
+preprocessing fitted on stream data.
+""")
+    code("""
+import json
+from pathlib import Path
+import pandas as pd
+from IPython.display import display
+from analysis.common import NUMERIC, CATEGORICAL
+from analysis.tables import (integrity_table, numeric_table, class_table,
+                             categorical_table, split_table, missing_table, shift_table)
+root = Path.cwd()
+audit = json.loads((root/'reports/phase1/audit.json').read_text())
+splits = json.loads((root/'reports/phase1/splits.json').read_text())
+pd.set_option('display.max_rows', 60)
+pd.set_option('display.max_columns', None)
+pd.set_option('display.float_format', lambda x: f'{x:.5g}')
+display(pd.Series(audit['method'], name='Method and runtime').to_frame())
+""")
+    md("""
+## 1. Can the supplied files be trusted as inputs?
+
+The identity/schema/count audit is independent of the earlier audit. The expected header
+is checked by names; original ordering is also recorded. SHA-256 fingerprints below bind
+the result to the input bytes. Logical records, rather than physical lines, are counted.
+There are no duplicate session identifiers, exact records or records identical after
+removing identifiers; cross-file account and session intersections are empty.
+""")
+    code("""
+display(integrity_table(audit))
+display(pd.DataFrame({name: {'SHA256': audit['integrity'][name]['sha256'],
+                           'schema_matches': audit['integrity'][name]['schema_matches'],
+                           'structural_errors': audit['integrity'][name]['structural_error_count']}
+                     for name in ('train','stream')}))
+display(pd.Series(audit['integrity']['cross_dataset_overlap'], name='Cross-file overlap').to_frame())
+display(pd.DataFrame({name: audit['integrity'][name]['anomalies_by_field'] for name in ('train','stream')}).fillna(0))
+""")
+    md("""
+**Prior-audit reconciliation:** counts, label totals, hashes, missingness, account separation,
+positive concentration, sensor/permission vocabularies, timestamp hour-match counts, UA
+formats and eight anomaly locations/types agree with the retained prior audit. The script
+discovered anomalies without matching a known list. A separate private evidence check
+compares positions/types after analysis. No further anomaly was observed by these validators;
+this is not certification of undocumented business rules. Train has no detected malformed
+records. The eight stream cases are two blank timestamps, two invalid JSON payloads and
+four nonblank invalid numeric tokens. Private locations/examples stay outside this notebook.
+""")
+    code("""
+for name in ('train','stream'):
+    print(name, 'numeric parsing states')
+    display(pd.DataFrame(audit['integrity'][name]['numeric_states']).T.fillna(0).astype(int))
+display(pd.DataFrame(audit['integrity']['train']['numeric_lexical_forms']).T.fillna(0).astype(int))
+display(pd.DataFrame({name: {'raw UA cardinality': audit['integrity'][name]['ua_raw_cardinality'],
+                            'normalized UA cardinality': audit['integrity'][name]['ua_normalized_cardinality']}
+                     for name in ('train','stream')}))
+""")
+    md("""
+## 2. What are the structured distributions and unusual concentrations?
+
+All 15 numeric fields appear below, including `noise_a/b/c`. The machine-readable report
+also contains p05/p25/p75/p95, IQR, finite/integer/negative/zero counts, repeated-value
+frequencies (minimum count five), class-specific distributions and top-value share. All
+structured categorical fields are examined in section 4. Count integrality is checked
+only for count-named fields; no unsupported business limits are invented for other fields.
+
+No structured numeric field is constant or meets the descriptive 99% top-value review
+threshold. Some fields are strongly skewed or have IQR tail flags; neither justifies
+automatic clipping/removal. `sensor_consistency` has a substantial repeated value at 1,
+and its missingness is separate from this valid endpoint.
+""")
+    code("display(numeric_table(audit))")
+    md("""
+![Class-conditional distributions](../reports/phase1/figures/structured_distributions.png)
+
+Each class is normalized separately, avoiding domination by the normal-session count.
+Histograms use all finite training values and common bins; a low-frequency tail can be
+hard to see, so quantiles remain necessary. Strong session-level separation in handshake,
+retry, sensor consistency or duration is a hypothesis for grouped validation, not proven
+predictive contribution. Labels were inspected during development, so later CV cannot be
+described as an untouched independent test.
+""")
+    code("display(class_table(audit, list(NUMERIC)))")
+    md("""
+## 3. Are missingness patterns and feature relationships meaningful?
+
+Two fields contain ordinary blanks in train. Joint patterns and class rates below preserve
+that distinction from malformed stream tokens. Missingness indicators are candidates to
+review with the feature contract; operational issue codes will remain side-channel metadata.
+The report includes missingness by category and the distribution of account-level missing
+rates. Missing-value correlations with their own observed values are undefined and stored
+as null, rather than interpreted as zero association.
+""")
+    code("""
+display(missing_table(audit))
+display(pd.DataFrame(audit['train']['missingness']['patterns']))
+display(pd.Series({'missingness_phi': audit['train']['missingness']['phi']}).to_frame())
+matrix = pd.DataFrame(audit['train']['spearman'])
+pairs = [(a,b,matrix.loc[a,b]) for i,a in enumerate(NUMERIC) for b in NUMERIC[i+1:]]
+display(pd.DataFrame(sorted(pairs,key=lambda x:abs(x[2]),reverse=True)[:12],
+                     columns=['field_a','field_b','Spearman_rho']))
+display(pd.Series(audit['train']['structured_category_pairs_cramers_v'],name='Cramers V').to_frame())
+""")
+    md("""
+![Feature relationships](../reports/phase1/figures/relationships.png)
+
+The report provides Pearson and Spearman for every explored numeric field and eta-squared
+for every structured numeric/category pair. Redundancy between structured sensor consistency
+and sensor count should be inspected alongside per-sensor statistics, not replaced by an
+unjustified sum of sensor means/variances. Correlated fields can encode different processes.
+Candidate interactions include retry with handshake duration, count with per-sensor presence,
+and permission presence with total count. They remain hypotheses; adding interactions would
+require explicit provenance and fold-safe preprocessing, not an EDA significance filter.
+""")
+    code("""
+display(pd.DataFrame({'sensor_consistency_rho': matrix['sensor_consistency']}).loc[
+    [c for c in matrix if c.startswith('sensor:') or c=='sensor_count']])
+""")
+    md("""
+## 4. Do categorical fields carry distinct information?
+
+Category counts, class prevalence and unadjusted Cramer's V are population descriptions.
+`unknown` is an observed literal category for connection type, not a pandas missing value.
+The report records rare categories using a stated 1% descriptive threshold; there is no
+automatic rare-category grouping or supervised transformation. OS/build channel redundancy
+with UA is audited explicitly below.
+""")
+    code("display(categorical_table(audit, list(CATEGORICAL)))")
+    md("""
+## 5. What is actually inside sensor_payload?
+
+Eight sensor keys are observed. Each valid payload maps sensor names to `mean`, `var`, `n`;
+types, finite values, duplicate JSON keys, missing/extra nested keys, variance nonnegativity
+and nonnegative integral sample count are checked. Train has no empty/invalid/nested-invalid
+payload in these checks; stream has two invalid JSON payloads. Invalid JSON is excluded
+from sensor-absence denominators, not treated as a valid zero-sensor reading.
+
+Per-sensor means and variances have unspecified physical units and are kept separate.
+Presence/count and per-sensor `mean/var/n` are representation candidates. Absence, valid empty,
+missing statistic and malformed payload must be distinguishable in the future contract.
+Partial valid-JSON recovery should retain unaffected statistics; truncated JSON must not
+be reconstructed. Fewer sensors is not intrinsically suspicious.
+""")
+    code("""
+display(pd.DataFrame({name:audit['integrity'][name]['sensor_vocabulary'] for name in ('train','stream')}))
+display(class_table(audit, ['sensor_count']+[c for c in audit['train']['numeric'] if c.startswith('sensor:')]))
+display(pd.DataFrame({name:audit[name]['numeric']['sensor_count']['all'] for name in ('train','stream')}).drop(index=['quantiles','repeated_top_values_min_count5']))
+""")
+    md("""
+![Sensor and permission class coverage](../reports/phase1/figures/raw_coverage.png)
+
+![Sensor and permission co-occurrence](../reports/phase1/figures/cooccurrence.png)
+
+Jaccard uses joint presence divided by union, with diagonals equal to one for observed
+tokens. It describes co-occurrence, not importance. The report includes joint counts,
+per-class presence and account-centered/equal-account summaries. Associations can be driven
+by account composition, and a missing sensor is not evidence of fraud on its own.
+""")
+    md("""
+## 6. Do event_ts and hour_of_day mean the same thing?
+
+The supplied definition identifies `event_ts` as UTC. All nonblank timestamps parse with
+timezone information; the observed suffix is UTC. Train is not ordered; stream is nondecreasing
+after excluding its two blank timestamps. UTC hour/weekday and the structured hour field
+have separate provenance. Exact match counts are 616/15,368 and 207/4,428 valid stream
+timestamps. These low match rates do not establish a bug, local timezone or spoofing.
+
+Offsets vary within every account; no account has a single modulo-24 offset. This argues
+against assuming a fixed per-account timezone correction, while leaving generator semantics
+unknown. Preserve the two sources, avoid overwrite/timezone-mismatch features, and consider
+a targeted temporal ablation only through later review within the approved workload.
+""")
+    code("""
+keys=['minimum_utc','maximum_utc','valid_count','exact_hour_matches',
+      'adjacent_decreases_ignoring_missing','tied_timestamp_excess','accounts_single_offset','maximum_modal_offset_share']
+display(pd.DataFrame({name:{k:audit[name]['temporal'][k] for k in keys} for name in ('train','stream')}))
+display(pd.DataFrame({name:audit[name]['temporal']['utc_weekday']['counts'] for name in ('train','stream')}).fillna(0))
+display(pd.DataFrame(audit['train']['temporal']['hour_offset']['by_class']).T)
+""")
+    md("![Separate temporal sources](../reports/phase1/figures/temporal_provenance.png)")
+    md("""
+## 7. What does the permission list encode?
+
+Ten permission tokens are observed in both files. The audit checks lexical structure,
+duplicate tokens, empty tokens, normalization changes and ordering, and compares ordered
+strings with canonical sets. The supplied lists are lexicographically ordered without
+duplicates; that observation is not an order contract for future clients. A set representation
+with explicit count/multi-hot fields is a candidate. No external vocabulary or missing-vs-empty
+sentinel contract is supplied, so an empty future string remains semantically ambiguous.
+No permission is assigned a suspicious/sensitive meaning from its name.
+""")
+    code("""
+display(categorical_table(audit, [c for c in audit['train']['categorical'] if c.startswith('permission:')]))
+display(pd.Series(audit['train']['permission_combinations']['top20_set_counts'],name='Combination count').to_frame())
+display(pd.DataFrame({name:{k:v for k,v in audit[name]['permission_combinations'].items() if k not in ('top20_set_counts','count_distribution')}
+                     for name in ('train','stream')}))
+""")
+    md("""
+## 8. How much new information does client_ua provide?
+
+Three anchored, case-insensitive formats parse all supplied client strings. After normalization,
+OS and channel agree with the structured fields in every row. Retaining both copies as
+predictors would duplicate observed information; parsed copies can support validation metadata.
+Major/minor/patch components preserve version structure without ordinal-encoding the raw string.
+Unknown formats need a stable future fallback.
+
+UA major version is constant within all 140 training accounts; inspect the component-level
+account evidence below before interpreting its session association. A client version can
+act as an account signature without being an identifier column. Format or version is not
+assumed predictive, and no field is removed here.
+""")
+    code("""
+display(pd.DataFrame({name:audit['integrity'][name]['ua_formats'] for name in ('train','stream')}))
+display(pd.DataFrame({name:{k:audit['integrity'][name][k] for k in ('ua_os_mismatch','ua_channel_mismatch','ua_raw_cardinality','ua_normalized_cardinality')}
+                     for name in ('train','stream')}))
+display(categorical_table(audit, ['ua_format','ua_major','ua_minor','ua_patch']))
+display(class_table(audit,['ua_format','ua_major','ua_minor','ua_patch']))
+""")
+    md("""
+## 9. Are session associations concentrated in a few accounts?
+
+There are 646 positives among 15,368 sessions (4.2035%), but 583 positives (90.2477%) belong
+to six accounts. Fifty-four accounts contain a positive; the remaining 48 positive-containing
+accounts contribute just 63 positives. All accounts have at least one negative. Positive
+session shares yield an inverse-Simpson effective count around 7.11 accounts; this concentration
+descriptor is not a formal sample-size estimate or uncertainty interval.
+
+Random oversampling can change the optimization objective, not create independent accounts.
+Keep group-aware validation; review ordinary class weighting first. Conditional account-aware
+weighting needs a justified train-only formula, normalized weights, extremes and objective-shift
+analysis. No formula, ratio or sampler is selected in Phase 1.
+""")
+    code("""
+keys=['accounts','positive_containing_accounts','mixed_label_accounts','all_positive_accounts',
+      'top6_positives','top6_share','outside_top6_positives','effective_positive_account_count_inverse_simpson']
+display(pd.Series({k:audit['accounts'][k] for k in keys},name='Account evidence').to_frame())
+display(pd.Series(audit['accounts']['sessions_per_account']['quantiles'],name='Sessions/account quantiles').to_frame())
+display(class_table(audit,['handshake_ms','sensor_consistency','sensor_count','permission_count',
+                           'noise_a','noise_b','noise_c','ua_major']))
+""")
+    md("""
+![Account concentration and variance](../reports/phase1/figures/account_dependence.png)
+
+`noise_a` has approximately 93.8% between-account variance, weak account-centered label
+correlation, and a much weaker session association outside the six heavy accounts.
+`noise_b/c` show small marginal rank associations here. These are evidence about dependence,
+not proof of usefulness, uselessness or leakage. Keep them available pending approved
+fold-safe validation/ablation. The same caution applies to version and other stable account
+attributes. Excluding six accounts is a sensitivity description with only 63 positives left,
+not a substitute evaluation set or a new selection procedure.
+""")
+    md("""
+## 10. How do train and stream inputs differ?
+
+The account populations are disjoint but timestamp ranges overlap. KS statistics and normalized
+Wasserstein distances below describe input differences; no p-values are interpreted as if
+sessions were independent. `noise_a`, UA components, UTC hour and sensor consistency warrant
+distribution-risk reporting. Category differences and missing/malformed rates also matter.
+Account-equal means in the JSON help distinguish session weighting from composition.
+These observations do not identify causes, hidden fraud prevalence or stream classification
+performance. Stream values never fit vocabulary/preprocessing or select predictors/models.
+""")
+    code("""
+display(shift_table(audit)[['ks_statistic','wasserstein_over_train_iqr',
+                           'missing_rate_difference_stream_minus_train','train_mean','stream_mean']].head(18))
+display(pd.DataFrame({name:{k:v for k,v in data.items() if k in ('total_variation','unseen_stream_categories')}
+                     for name,data in audit['train_stream']['categorical'].items()}))
+display(pd.DataFrame({name:{k:audit['integrity'][name][k] for k in ('timestamp_states','sensor_issues','permission_quality')}
+                     for name in ('train','stream')}))
+""")
+    md("![Train-stream comparisons](../reports/phase1/figures/train_stream.png)")
+    md("""
+## 11. Which split is feasible for unseen accounts?
+
+Policies were fixed before predictive metrics: seed 42, 20% holdout, shuffled SGKF with
+3/4/5/6 folds. The temporal cutoff is the 80th-percentile timestamp order statistic;
+ties stay together. S08 reports both all-future-plus-purge and a group-first restricted
+variant, exposing their different estimands/utilization. There is no seed search.
+Detailed candidate assignments are private, labelled not frozen, and never used to fit a model.
+""")
+    code("""
+display(pd.Series(splits['policy'],name='Predeclared study policy').to_frame())
+print('Temporal cutoff UTC:', splits['cutoff_utc'])
+table=split_table(splits)
+display(table[['split','fold','train_sessions','train_accounts','train_positive','train_negative',
+               'validation_sessions','validation_accounts','validation_positive','validation_negative']])
+display(table[['split','fold','validation_prevalence','validation_positive_containing_accounts',
+               'validation_positive_heavy_accounts_present','account_overlap',
+               'strict_temporal_separation','utilization_fraction','unseen_account_class_feasible']])
+""")
+    md("""
+![Split composition](../reports/phase1/figures/split_composition.png)
+
+**Recommendation — PROPOSED:** S03, three shuffled stratified group folds with seed 42 under
+the pinned scikit-learn 1.8.0 runtime. Each validation fold has 213/218/215 positives, 47/46/47
+accounts and two of the six heavy-positive accounts. Validation prevalence is approximately
+4.146/4.296/4.170%; all accounts are disjoint from that fold's training partition. Every row
+is used once for validation across the three folds. Four to six folds retain class support
+but produce greater prevalence/heavy-account variation and more experiment fits.
+
+S01 and S07 each overlap all 140 accounts. S02 supports unseen accounts but puts only one
+heavy-positive account in a single holdout. S08 all-future purging leaves no training data;
+group-first S08 is feasible but retains 68.09% of rows and has only 19 validation positives
+from 28 held-out accounts, with a different joint future/unseen-account target.
+
+The independently reproduced three-fold feasibility supports the external preliminary
+preference. A full external assignment/composition table is unavailable here, so exact
+external row-assignment parity cannot be certified. This is not final protocol approval:
+user review must select the protocol, then a later authorized step freezes assignments
+with the source/config/runtime fingerprint for every model, imbalance and ablation run.
+""")
+    md("""
+## 12. Decisions proposed for feature engineering and later evaluation
+
+| Topic | Evidence and recommended direction (PROPOSED) | Alternative / limitation |
+|---|---|---|
+| Input schema | Require the 24 named stream columns at dataset level; `label` only for labelled training; allow header reorder. Record-level field corruption can recover. | Optional column omission would need an explicit revised schema, not silent imputation of a wrong dataset. |
+| Provenance | Structured group plus four raw groups; per-feature type/order/nullability/meaning and dependency groups. IDs/target/operational metadata excluded. | Interactions need multi-source provenance so ablation removes every dependent feature. |
+| Sensor features | Sensor count/presence and separate per-sensor mean/var/n, with explicit absent/stat-missing/invalid handling. | Presence/count only is smaller but discards nested information; cross-sensor mean/variance sums have no unit justification. |
+| Temporal features | UTC hour/weekday cyclic candidates; retain structured hour provenance separately. | One-hot is an alternative; no overwrite, local-time assumption, mismatch/spoofing feature or absolute date trend is justified yet. |
+| Permissions | Normalized set, multi-hot/count, stable unseen token handling. | Count-only loses token identity; semantic groupings lack external evidence. Blank-vs-empty semantics remain unresolved. |
+| UA | Anchored normalization, version components, unknown fallback; OS/channel consistency side-channel. | Duplicating parsed OS/channel adds redundant predictors. Version may memorize account context; raw format has no established predictive role. |
+| Missing/malformed | Finite zero remains zero. Ordinary blanks, absence, unknown and malformed are separate parser states; indicators require explicit predictive schema. | Broad zero fill conflates valid zero; extra flags unobserved in training have no learned recovery benefit. |
+| Eligibility | Before imputation require nonempty usable identity and at least one valid substantive canonical predictor; indicators/metadata alone do not establish eligibility. All supplied anomalies retain other usable groups. | Rejecting every damaged record loses recoverable data; an arbitrary missing-percent threshold lacks evidence. Exact usable-feature rules still require approval. |
+| Preprocessing | Train-fold-only median+explicit missing/unknown handling and scaling for LR/MLP; one-hot categories; HGB native numeric missing handling can be reviewed; RF compatible imputation. Stable all-missing dimensions. | A universal encoded matrix is simpler but may hide model-specific strengths. No fitted transform or full-data supervised feature selection is performed here. |
+| Synthetic sampling | I04 remains conditional: integer counts, binary presence/count links, per-sensor absence/stat constraints and categorical/version semantics make unconstrained interpolation unsafe. | ROS/RUS do not invent impossible numeric combinations; SMOTENC still interpolates continuous-coded counts. No arbitrary rounding/repair or formula/ratio selected. |
+| Account-aware weighting | Consider only after ordinary weighting and train-only weight-extreme/objective analysis. | May reduce domination while amplifying sparse/noisy accounts; it cannot create more independent positive accounts. |
+| Evaluation | S03 proposed for primary unseen-account CV, original validation distribution, per-fold metrics and concentration caveats. | Grouped holdout/4-6 folds are feasible alternatives; no untouched external test or future-time claim. |
+
+## 13. Limits and next gate
+
+Verified facts, descriptive associations and feature hypotheses are separate. Dataset semantics
+remain incomplete: sensor physical units, structured-hour generation, permission blank meaning,
+version lifecycle and the cause of train-stream composition differences. No causal interpretation
+or feature contribution is established by this EDA. Label-driven development may influence
+design; learned selection/transforms must remain inside training folds and the later report
+must disclose development/selection limitations.
+
+Eight supplied error cases establish recovery test patterns, not successful production recovery.
+T01 audit evidence is complete; T02/E08 feasibility is executed but their protocol-approval/freeze
+gate remains pending. Feature tests, masked robustness, model evaluation, artifact creation and
+stream replay have not been run in Phase 1. The next action is independent review and user
+approval of the evaluation protocol and detailed feature/eligibility/preprocessing directions.
+Phase 1 is **IN PROGRESS — review package ready, not VERIFIED**; Phase 2 is not started.
+""")
+    notebook=nbf.v4.new_notebook(cells=cells,metadata={"kernelspec":{"display_name":"Python 3", "language":"python", "name":"python3"}})
+    return notebook
+
+
+def main():
+    root=Path(__file__).resolve().parents[1]
+    output=root/'notebooks/01_data_audit_and_eda.ipynb'
+    output.parent.mkdir(exist_ok=True)
+    notebook=build()
+    # A newly generated notebook and a new Jupyter kernel: no execution history reused.
+    NotebookClient(notebook,timeout=180,kernel_name='python3',resources={"metadata":{"path":str(root)}}).execute()
+    notebook.metadata={"kernelspec":{"display_name":"Python 3", "language":"python", "name":"python3"},
+                       "language_info":{"name":"python", "version":platform.python_version()}}
+    for index,cell in enumerate(notebook.cells):
+        cell.metadata={}
+        cell.id=hashlib.sha256(f'{index}:{cell.cell_type}:{cell.source}'.encode()).hexdigest()[:12]
+    nbf.write(notebook,output)
+    print('Executed clean-kernel narrative notebook:', output.relative_to(root), 'cells:',len(notebook.cells))
+
+
+if __name__=='__main__':
+    main()

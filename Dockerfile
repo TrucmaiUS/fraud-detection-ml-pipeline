@@ -13,4 +13,7 @@ CMD ["python", "--version"]
 FROM base AS experiment
 COPY requirements/experiment.txt /tmp/requirements.txt
 RUN python -m pip install --no-cache-dir -r /tmp/requirements.txt
+COPY requirements/analysis.txt /tmp/analysis.txt
+RUN python -m pip install --no-cache-dir -c /tmp/requirements.txt -r /tmp/analysis.txt \
+    && python -m pip check
 CMD ["python", "--version"]

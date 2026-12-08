@@ -1,9 +1,10 @@
 # Fraud Detection ML Streaming Pipeline
 
-**Status: Phase 0 design and repository setup.** This repository currently contains
-environment specifications and bootstrap commands. Data audit, feature extraction,
-training, evaluation and streaming inference are not implemented. No trained model,
-classification metrics or supplied-stream verification results are available yet.
+**Status: Phase 1 analysis ready for protocol and feature-contract review.** Reproducible
+raw-first audit, deep EDA, split feasibility scripts and an executed narrative notebook
+are available. Feature extraction for production, training and streaming inference are
+not implemented. No trained model, classification metrics or supplied-stream replay
+verification results are available yet. Evaluation assignments are not frozen.
 This is not a runnable submission yet.
 
 ## How to run
@@ -21,9 +22,10 @@ cd fraud-detection-ml-pipeline
 make help
 ```
 
-`make help` lists the available bootstrap targets and the incomplete application status.
+`make help` lists the available targets and the incomplete application status.
 `make build` and `make dev-build` define the serving and experiment image builds;
-their project-specific execution has not yet been verified. Both images currently
+the experiment image has been built and used for the analysis below; the actual serving
+application and dependency closure remain unverified. Both images currently
 default to printing the Python version, not running inference.
 
 `make run` deliberately fails while the artifact/application is absent. It never
@@ -53,6 +55,46 @@ Future pretrained inference will require only the supplied stream, committed fin
 artifact and documented prerequisites; training data and retraining will not be required.
 Configurable external input paths, read-only data/model mounts and separate writable
 outputs will be documented with the actual application commands.
+
+## Reproduce the data research
+
+After provisioning both supplied CSVs, run from the repository root in a POSIX shell:
+
+```sh
+make dev-build
+make audit
+make splits
+make charts
+make notebooks
+make analysis-check
+```
+
+`audit` reads original string representations before any NA/type coercion, then writes
+aggregate `reports/phase1/audit.json`. `splits` writes 23 candidate fold/holdout compositions
+to `reports/phase1/splits.json`; it does not approve or freeze an evaluation protocol.
+`charts` creates eight aggregate figures. `notebooks` generates and executes the
+[research notebook](notebooks/01_data_audit_and_eda.ipynb) in a fresh Jupyter kernel using
+those aggregate results; edit its narrative source in `analysis/notebook.py`.
+`analysis-check` runs synthetic analytical tests and scans reports/notebook outputs and
+chart metadata for private identifiers and local paths. The analysis does not fit models
+or production preprocessing. The [review summary](reports/phase1/review.md) records
+findings, limitations and proposals awaiting approval.
+
+Raw anomaly details, account evidence and candidate row assignments are written to
+`../internal-evidence/phase1` by default, **outside this repository**. Override `INPUT_DIR`
+with a directory containing the two CSVs, and `PRIVATE_DIR` with an external private
+directory. Paths with spaces are supported. For example:
+
+```sh
+make audit splits INPUT_DIR="../supplied files" PRIVATE_DIR="../private evidence"
+```
+
+Data and code are mounted read-only into the experiment container; reviewed aggregate
+reports, the notebook directory and external private evidence have separate writable
+mounts. No supplied CSV is copied into an image. Jupyter execution and Matplotlib are
+experiment-only, fully pinned in `requirements/analysis.txt` with the accepted core
+requirements constrained unchanged. A Jupyter server or browser is not required to
+execute the notebook. The serving target has no new analysis dependencies.
 
 ## Design direction
 
@@ -112,14 +154,18 @@ remain to be verified. A successful image build alone will not establish reprodu
 ```text
 Dockerfile                  Separate serving / experiment environment targets
 Makefile                    Bootstrap help/build/dev-build and explicit run guard
+analysis/                   Shared descriptive audit, EDA, split and notebook tools
+tests/                      Independent synthetic analysis checks
+notebooks/                  Executed aggregate-only research narrative
+reports/phase1/             Aggregate JSON, figures and review proposals
 requirements/serving.txt     Provisional serving dependency closure
 requirements/experiment.txt Tested exact experiment dependency freeze
+requirements/analysis.txt   Experiment-only notebook and plotting pins
 ```
 
-Source modules, reproducible audit/split/experiment scripts, independent synthetic tests,
-aggregate reports and the approved final artifact will be added when their actual work
-begins. Raw records, private identifiers, raw predictions, internal logs and intermediate
-models remain outside the public repository.
+Production feature/model/stream modules and the approved final artifact remain future
+work behind the review gates. Raw records, private identifiers, raw predictions, internal
+logs and intermediate models remain outside the public repository.
 
 Before completion, this README will include verified run commands, measured evaluation
 results and limitations, failure behavior, artifact lifecycle, latency/throughput evidence,
