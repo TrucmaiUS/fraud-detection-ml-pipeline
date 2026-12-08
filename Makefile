@@ -133,3 +133,26 @@ feature-verify: prepare-analysis
 	  -e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
 	  "$(EXPERIMENT_IMAGE)" python -m verification.features \
 	  --data-dir /data --frozen-private-dir /frozen-private --evidence-dir /evidence
+
+# A11: private retained evidence is mandatory; no automatic Stage A retraining.
+CONTINUATION_PRIVATE_DIR ?= ../internal-evidence/phase3/continuation
+STAGE_A_EVIDENCE_DIR ?= $(EXPERIMENT_PRIVATE_DIR)
+CONTINUATION_REPORT_DIR ?= reports/phase3/continuation
+CONTINUATION_RUN = docker run --rm --platform linux/amd64 --cpus=1 \
+  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
+  --mount "type=bind,source=$(abspath $(INPUT_DIR))/sessions_train.csv,target=/data/sessions_train.csv,readonly" \
+  --mount "type=bind,source=$(abspath $(PRIVATE_DIR)),target=/frozen-private,readonly" \
+  --mount "type=bind,source=$(abspath $(STAGE_A_EVIDENCE_DIR)),target=/stage-a,readonly" \
+  --mount "type=bind,source=$(abspath $(CONTINUATION_PRIVATE_DIR)),target=/evidence" \
+  --mount "type=bind,source=$(abspath $(CONTINUATION_REPORT_DIR)),target=/app/reports/phase3/continuation" \
+  -e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
+  -e MKL_NUM_THREADS=1 -e NUMEXPR_NUM_THREADS=1 "$(EXPERIMENT_IMAGE)"
+CONTINUATION_ARGS = --train /data/sessions_train.csv --frozen-private-dir /frozen-private --stage-a-evidence /stage-a --evidence-dir /evidence
+
+.PHONY: continuation-test continuation-train
+continuation-test:
+	$(FEATURE_TEST_RUN) python -m pytest -q -p no:cacheprovider tests/test_experiments.py tests/test_continuation.py
+
+continuation-train:
+	@mkdir -p "$(CONTINUATION_PRIVATE_DIR)" "$(CONTINUATION_REPORT_DIR)"
+	$(CONTINUATION_RUN) python -m experiments.continuation $(CONTINUATION_ARGS)
