@@ -1,5 +1,17 @@
 .DEFAULT_GOAL := help
 
+# Experimental branch: synthetic input only, no private data or classifier fitting.
+.PHONY: demo extension-test
+demo:
+	docker run --rm --platform linux/amd64 --cpus=1 \
+	  --mount "type=bind,source=$(CURDIR),target=/code,readonly" \
+	  --mount "type=bind,source=$(abspath $(MODEL_DIR)),target=/models,readonly" \
+	  -e PYTHONPATH=/app/src:/code "$(SERVING_IMAGE)" \
+	  python -m verification.synthetic_demo --model-dir /models
+
+extension-test:
+	$(FEATURE_TEST_RUN) python -m pytest -q -p no:cacheprovider tests/test_extensions.py
+
 SERVING_IMAGE ?= fraud-pipeline-serving:dev
 EXPERIMENT_IMAGE ?= fraud-pipeline-experiment:dev
 BUILD_FLAGS ?=

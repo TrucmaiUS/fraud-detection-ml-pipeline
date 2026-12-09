@@ -1,5 +1,12 @@
 # Fraud Detection ML Streaming Pipeline
 
+> This is the isolated `phase7/intelligent-monitoring` development branch. The submission-ready
+> checkpoint remains [`0eb47de`](https://github.com/TrucmaiUS/fraud-detection-ml-pipeline/tree/0eb47de9e190d4ee3ee5b15ffa067416058e2006).
+> Core scoring, both pretrained releases and the default application are preserved.
+> [Experimental extension guide](docs/phase7_extensions.md): synthetic CI/demo, reference novelty,
+> bounded monitoring, exact logit explanations and a separate NumPy prototype. None is promoted.
+> After `make build`, `make demo` needs no private data or retraining.
+
 A pretrained session-risk classifier served by an incremental, bounded producer–consumer
 pipeline. **Inference needs the supplied unlabeled stream, not training data or retraining.**
 The default release is `ua-major-i00-v1`. Target label1 means confirmed suspicious;

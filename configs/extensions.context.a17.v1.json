@@ -1,0 +1,13 @@
+{
+  "version": "a17.context.1.0.0",
+  "status": "EXPERIMENTAL_ONLY",
+  "trigger": "Initial matched512 application run: core26.92/s, all-sidecars10.44/s. Sidecar code repeats full schema validation and fitted transformation.",
+  "hypothesis": "Reusing the same immutable outcome's successfully validated frame and transformed matrix removes redundant work without weakening the schema boundary.",
+  "change": "DirectInference keeps one bounded record witness after genuine validated scoring; novelty internal evaluation and exact LR explanation reuse it only on object-identity match.",
+  "invariants": ["Public transform and novelty APIs always validate", "All69 slots and joint rules remain checked by the authoritative validator before genuine score", "No sidecar can create eligibility or feed an unvalidated matrix to classifier", "No protected core/artifact changes", "Only one worker; witness memory O(one record)", "Missing witness falls back to validating public APIs", "Failed/ineligible records cannot reuse a previous record witness"],
+  "acceptance": {"matched_sidecar_median_latency_reduction_min": 0.30, "prediction_rtol": 1e-12, "prediction_atol": 1e-12, "transform": "exact"},
+  "evaluation": "Keep first prototype image unchanged. Compare second image on same512/4430 workloads, three prefix repetitions and one full replay, independent reconciliation. No new novelty or classifier fits.",
+  "stopping": "One context-reuse change, regression and matched measurement; no further core optimization research or production promotion",
+  "metrics_preservation": "Advisory completes before primary CSV write/flush. C6 timestamps remain at the actual primary flush. Optional observations do not assert terminal delivery. Initial prototype timings included post-flush advisory work and are diagnostic only.",
+  "fixed_missing_bucket": "Categorical monitoring always reserves a fixed missing comparison bucket, including when absent from training; missing must not inflate unseen-category rate. No reference vocabulary is learned from inference."
+}

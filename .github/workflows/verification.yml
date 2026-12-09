@@ -1,0 +1,27 @@
+name: Synthetic release verification
+on:
+  push:
+    branches: [main, 'phase7/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  private-data-free:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Build pinned serving and test runtimes
+        run: make build dev-build
+      - name: Complete regression suite without supplied data
+        run: make release-test
+      - name: Both trusted release integrity checks
+        run: make release-check artifact-check
+      - name: Synthetic incremental clean, recovered and failed demonstration
+        run: make demo

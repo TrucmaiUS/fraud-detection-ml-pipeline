@@ -1,0 +1,33 @@
+{
+  "version": "a17.1.0.0",
+  "status": "EXPERIMENTAL_BRANCH_ONLY",
+  "supervised_release": "ua-major-i00-v1",
+  "seed": 42,
+  "dependency_graph": {
+    "P7-01": [], "P7-05": ["P7-01"], "P7-04": ["P7-05"],
+    "P7-02": ["P7-01"], "P7-03": ["P7-02"], "integration": ["P7-02", "P7-03", "P7-04", "P7-05"], "P7-06": []
+  },
+  "novelty": {
+    "methods": ["robust_group_distance", "isolation_forest"],
+    "proper_fit_accounts_fraction": 0.8,
+    "calibration_max_rows": 2048,
+    "upper_tail_probability": 0.01,
+    "forest": {"n_estimators": 100, "max_samples": 256, "random_state": 42, "n_jobs": 1, "contamination": "auto"},
+    "hypothesis": "Group-balanced reference deviations may detect unfamiliar inputs without treating account identity or fraud labels as predictors.",
+    "acceptance": {"legitimate_alert_rate_mean_max": 0.05, "legitimate_alert_rate_fold_max": 0.10, "strong_shift_detection_min": 0.80, "strong_shift_auc_min": 0.80},
+    "stopping": "Compare two fixed methods on three frozen folds; no threshold search or supervised refit. Retain negative evidence.",
+    "shifts": ["numeric", "sensor_missing", "unknown_category", "ua_rollout"],
+    "recurrence": {"window": 256, "min_sessions": 3, "min_accounts": 2},
+    "clustering": {"dbscan_eps": 1.5, "min_samples": 4, "hdbscan_min_cluster_size": 4}
+  },
+  "monitoring": {
+    "window": 512, "minimum_support": 128, "stride": 128,
+    "histogram_bins": 10, "js_divergence": 0.03, "psi": 0.20, "binned_ks": 0.20,
+    "missing_delta": 0.10, "unknown_rate": 0.05, "consecutive_checks": 2, "cooldown_checks": 4,
+    "meaning": "Investigation warnings for distribution changes, not concept drift or predictive degradation. No formal multiple-testing guarantee."
+  },
+  "direct_numpy": {"median_latency_improvement_min": 0.15, "prediction_rtol": 1e-12, "prediction_atol": 1e-12, "canonical_and_transform": "exact", "validation": "authoritative schema.validate_frame; never bypassed"},
+  "behavior": {"max_accounts": 256, "max_events_per_account": 32, "retry_history": 16, "window_seconds": 300, "status": "FEASIBILITY_ONLY_NO_MODEL_FIT"},
+  "selection": "No automatic production promotion. Review novelty false-alert burden, controlled shifts, stability, overhead, failure isolation and privacy before extension decision gate.",
+  "limitations": ["Repeated S03 development is not untouched test evidence", "Retrospective label-based diagnostics do not establish novelty as fraud", "Stream has no labels and must not select thresholds", "Core identity state still grows with unique sessions"]
+}
