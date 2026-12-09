@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "tested_public_commit": "c059bdc8cb87b5ade38af814d8274661f14394b6",
+  "local_full_regression": {
+    "passed": 520,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 64.23,
+    "new_integration_profile_tests": 36
+  },
+  "initial_targeted_regression": {
+    "passed": 98,
+    "seconds": 24.46
+  },
+  "clean_make_targets": [
+    "build",
+    "release-check",
+    "artifact-check",
+    "demo",
+    "extension-smoke",
+    "monitoring-demo",
+    "explain"
+  ],
+  "clean_make_result": "PASS",
+  "integration_branch_ci": {
+    "id": 48360063575,
+    "head_sha": "c059bdc8cb87b5ade38af814d8274661f14394b6",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/TrucmaiUS/fraud-detection-ml-pipeline/actions/runs/48360063575",
+    "created_at": "2026-12-09T17:18:49Z",
+    "updated_at": "2026-12-09T17:20:29Z"
+  },
+  "reproduction": "New anonymous public checkout; pinned serving image built there; original stream and accepted reference mounted externally/read-only; no private datasets or models copied into checkout",
+  "no_new_classifier_fits": true,
+  "no_new_actual_novelty_fits": true,
+  "research_and_benchmarks": "Accepted A17 evidence reused; no new model search, profiling or benchmark matrix"
+}

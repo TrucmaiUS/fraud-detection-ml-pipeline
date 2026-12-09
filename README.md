@@ -124,6 +124,11 @@ These are host-specific instrumented results, not a production SLA.
 for the frozen technical release, plus actual Make/container checks.
 [Verification matrix](reports/phase5/release/review.md) · [Assignment traceability](docs/requirements.md).
 
+The selective integration additionally passes **520 complete regression tests** and fresh
+default/optional 4,430-session correctness replays. See the
+[final integration report](reports/final_integration/review.md); the historical benchmark
+above was reused, not repeated or reinterpreted as a new integration benchmark.
+
 ## Architecture and inference lifecycle
 
 ```mermaid

@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "source": "All reference and replay sessions are synthetic; existing U01 classifier only",
+  "reference_kind": "synthetic_demo",
+  "no_private_inputs": true,
+  "risk_classifier_fits": 0,
+  "reference_preparation": "Synthetic-only unsupervised reference; all fit APIs blocked during serving",
+  "records": 265,
+  "counters": {
+    "received": 265,
+    "accepted": 265,
+    "scores_computed": 261,
+    "scored": 261,
+    "clean": 1,
+    "recovered": 260,
+    "failed": 4,
+    "finalized": 265,
+    "received_not_accepted": 0,
+    "unfinalized": 0
+  },
+  "demo_replay_exit": 3,
+  "demo_exit": 0,
+  "default_fast_path_prediction_parity": "PASS, rtol=atol=1e-12",
+  "high_novelty_observations": 260,
+  "recurring_signature_observations": 254,
+  "distribution_warning_checks": 1,
+  "reference_compatibility_validation": "PASS",
+  "reference_fitted_state_unchanged": true,
+  "synthetic_explanation": {
+    "risk_score": 3.931154092236825e-30,
+    "intercept": -2.2239387467608647,
+    "logit": -67.7086197449037,
+    "groups": {
+      "structured_numeric": -59.68404401098351,
+      "sensor": -3.8175703501516205,
+      "timestamp": 0.04628428180159571,
+      "permissions": -0.5934125391071078,
+      "structured_categorical": -1.4668936570211168,
+      "ua_version": 0.030955277318913545
+    }
+  },
+  "meaning": "Novelty means unfamiliarity; drift means reference distribution change; recurring signatures are repeated source patterns, not validated emerging fraud clusters. None confirms fraud."
+}

@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "dependencies": {
+      "cloudpickle": "3.1.3",
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "python-dateutil": "4.0.0",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "tzdata": "2026.6"
+    }
+  },
+  "default": {
+    "status": "PASS",
+    "method": "Independent offline production extraction + batch inference, no streaming import",
+    "rows_observed": 4430,
+    "counters_independently_reconciled": {
+      "received": 4430,
+      "accepted": 4430,
+      "scores_computed": 4430,
+      "scored": 4430,
+      "clean": 4422,
+      "recovered": 8,
+      "failed": 0,
+      "finalized": 4430,
+      "unfinalized": 0,
+      "received_not_accepted": 0
+    },
+    "ordered_indices_identity_multiplicity_status_and_issue_codes": "PASS",
+    "finite_range_and_genuine_reference_parity": "PASS",
+    "tolerance": {
+      "rtol": 1e-12,
+      "atol": 1e-12
+    },
+    "max_absolute_score_difference": 1.1102230246251565e-15,
+    "source_sha256": "3174f7b50fad612fbb3a52da7bb48f5746154d9fd6e123631cda5b2e6f221483",
+    "artifact_components_sha256": {
+      "feature_schema.json": "78786aba278e478a67192cd20d30e4702dbd23c1b03c74be21ff7712d3570f64",
+      "manifest.json": "56134ec2eb0a549870fecda2d413d08a72ba8d5a5426ae4eb229c56a23558643",
+      "model.joblib": "f78c88ab8a9dc68c92194b4543964458968668b33a8cd77e5b764706eb8476dd"
+    },
+    "input_and_artifact_unchanged": true,
+    "reference_fitted_state_unchanged": true,
+    "issue_counts": {
+      "unexpected_missing:event_ts": 2,
+      "malformed:sensor_payload": 2,
+      "malformed:handshake_ms": 2,
+      "malformed:retry_count": 2
+    },
+    "limitation": "Unlabelled stream; no predictive accuracy evidence. One replay, not a benchmark matrix.",
+    "command_wall_seconds": 156.78821281800265,
+    "fit_APIs_blocked": true,
+    "inference_dependency_isolation": "PASS"
+  },
+  "optional": {
+    "status": "PASS",
+    "method": "Independent offline production extraction + batch inference, no streaming import",
+    "rows_observed": 4430,
+    "counters_independently_reconciled": {
+      "received": 4430,
+      "accepted": 4430,
+      "scores_computed": 4430,
+      "scored": 4430,
+      "clean": 4422,
+      "recovered": 8,
+      "failed": 0,
+      "finalized": 4430,
+      "unfinalized": 0,
+      "received_not_accepted": 0
+    },
+    "ordered_indices_identity_multiplicity_status_and_issue_codes": "PASS",
+    "finite_range_and_genuine_reference_parity": "PASS",
+    "tolerance": {
+      "rtol": 1e-12,
+      "atol": 1e-12
+    },
+    "max_absolute_score_difference": 1.1102230246251565e-15,
+    "source_sha256": "3174f7b50fad612fbb3a52da7bb48f5746154d9fd6e123631cda5b2e6f221483",
+    "artifact_components_sha256": {
+      "feature_schema.json": "78786aba278e478a67192cd20d30e4702dbd23c1b03c74be21ff7712d3570f64",
+      "manifest.json": "56134ec2eb0a549870fecda2d413d08a72ba8d5a5426ae4eb229c56a23558643",
+      "model.joblib": "f78c88ab8a9dc68c92194b4543964458968668b33a8cd77e5b764706eb8476dd"
+    },
+    "input_and_artifact_unchanged": true,
+    "reference_fitted_state_unchanged": true,
+    "issue_counts": {
+      "unexpected_missing:event_ts": 2,
+      "malformed:sensor_payload": 2,
+      "malformed:handshake_ms": 2,
+      "malformed:retry_count": 2
+    },
+    "limitation": "Unlabelled stream; no predictive accuracy evidence. One replay, not a benchmark matrix.",
+    "command_wall_seconds": 160.79250456099908,
+    "fit_APIs_blocked": true,
+    "inference_dependency_isolation": "PASS"
+  },
+  "default_path": "Unchanged FastCandidateInference; no experimental inference modules imported",
+  "profile_compatibility": "Model/schema/configuration/runtime/implementation/reference pins and fitted state PASS",
+  "profile_packaging": "Accepted A17 reference bytes preserved; no novelty or classifier refit",
+  "optional_reference_state_unchanged": true,
+  "optional_failures": {},
+  "all_eight_recovered_inputs_scored": true,
+  "on_demand_explanations": {
+    "actual_inputs_checked": 12,
+    "recovered_inputs_checked": 8,
+    "default_path_score_and_exact_logit_parity": "PASS",
+    "individual_results": "Private only"
+  },
+  "new_classifier_fits": 0,
+  "new_actual_novelty_fits": 0,
+  "limitations": "Correctness/reproducibility verification, not repeated research or a controlled benchmark; unlabelled stream has no accuracy evidence"
+}

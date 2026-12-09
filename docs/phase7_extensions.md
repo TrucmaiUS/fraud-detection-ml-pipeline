@@ -246,3 +246,8 @@ stay outside Git. Aggregate files still require publication review.
 the review report records workload counts, image revisions, CPU/thread settings and
 limitations. Run each measurement in a fresh CPU1 container, sequentially, with read-only
 inputs/models and a new private output directory; reconcile every application result.
+
+These historical research commands are not integration prerequisites. Use the frozen A17
+snapshot `22b85a9` to reproduce its legacy benchmark/raw-profile command interface. Current
+runtime execution requires the compatibility manifest described above. Selective integration
+reuses the accepted research and benchmark evidence and runs fresh correctness checks only.

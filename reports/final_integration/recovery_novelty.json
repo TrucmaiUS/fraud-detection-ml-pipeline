@@ -1,0 +1,22 @@
+{
+  "source": "Fresh integrated optional replay; all eight known recovered inputs",
+  "by_issue": {
+    "unexpected_missing:event_ts": {
+      "records": 2,
+      "high_novelty": 2
+    },
+    "malformed:sensor_payload": {
+      "records": 2,
+      "high_novelty": 2
+    },
+    "malformed:handshake_ms": {
+      "records": 2,
+      "high_novelty": 0
+    },
+    "malformed:retry_count": {
+      "records": 2,
+      "high_novelty": 0
+    }
+  },
+  "meaning": "Input unfamiliarity only; no fraud labels/accuracy claim"
+}
