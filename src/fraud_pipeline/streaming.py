@@ -10,6 +10,7 @@ import sys
 import threading
 import time
 
+import joblib
 import numpy as np
 from threadpoolctl import threadpool_limits
 
@@ -121,6 +122,7 @@ def run_pipeline(config,*,loader=None,source_factory=None,sink_factory=None,proc
     try:
         run_dir=config.validate();validate_input_header(config.input_path)
         clock=time.perf_counter();load_calls+=1;loaded=loader(config.model_dir);load_seconds=time.perf_counter()-clock
+        fitted_state=joblib.hash(loaded.inference)
         manifest_sha=file_sha(Path(config.model_dir)/'manifest.json')
         create_run(run_dir);owned=True;sink=sink_factory(run_dir/'scores.csv')
     except BaseException as error:
@@ -232,6 +234,11 @@ def run_pipeline(config,*,loader=None,source_factory=None,sink_factory=None,proc
     try:sink.close()
     except BaseException as error:control.fail('output_close',error)
     processing_seconds=time.perf_counter()-processing_start
+    try:
+        fitted_state_unchanged=joblib.hash(loaded.inference)==fitted_state
+        if not fitted_state_unchanged:control.fail('fitted_state',RuntimeError('Serving mutated fitted state'))
+    except BaseException as error:
+        fitted_state_unchanged=False;control.fail('fitted_state',error)
     snapshot=metrics.snapshot();c=snapshot['counters']
     invariants={'scored_equals_clean_plus_recovered':c['scored']==c['clean']+c['recovered'],
         'finalized_equals_scored_plus_failed':c['finalized']==c['scored']+c['failed'],
@@ -257,7 +264,7 @@ def run_pipeline(config,*,loader=None,source_factory=None,sink_factory=None,proc
         'configuration':{'input_path':str(config.input_path),'model_dir':str(config.model_dir),'queue_capacity':config.queue_capacity,
             'replay_rate':config.replay_rate,'expected_record_count':config.expected_record_count,'metric_sample_capacity':config.metric_sample_capacity},
         'artifact':{'release_id':loaded.manifest['release_id'],'load_calls':load_calls,'model':loaded.manifest['model'],
-            'components':loaded.manifest['components'],'manifest_sha256':manifest_sha},
+            'components':loaded.manifest['components'],'manifest_sha256':manifest_sha,'fitted_state_unchanged':fitted_state_unchanged},
         'exit_code':code,'status':status,'completion':{'complete':complete,'eof':control.eof,'producer_completed':control.producer_done.is_set(),
             'graceful_stop_requested':control.graceful.is_set(),'expected_record_count_matches':expected_matches},
         **metrics.snapshot(),'invariants':invariants,'root_error':control.root,

@@ -67,13 +67,14 @@ def run(args):
     assert len(rows)==len(originals)==c['received']==c['accepted']==c['scored']==c['finalized']
     assert c['recovered']==expected_recovered and c['failed']==c['received_not_accepted']==c['unfinalized']==0
     assert summary['completion']['eof'] and summary['completion']['complete'] and summary['artifact']['load_calls']==1
+    assert summary['artifact']['fitted_state_unchanged']
     assert [r['session_id'] for r in rows]==[r['session_id'] for r in originals]
     assert [int(r['record_index']) for r in rows]==list(range(1,len(rows)+1))
     reference=load_artifact(model).predict_canonical(canonical_frame([extract_record(r) for r in originals]))
     scores=np.array([float(r['risk_score']) for r in rows]);np.testing.assert_allclose(scores,reference,rtol=1e-12,atol=1e-12)
     assert all(summary['invariants'].values())
     results.append({'case':'normal','status':'PASS','exit_code':0,'records':len(rows),'recovered':c['recovered'],'failed':0,
-        'model_load_calls':1,'eof':True,'reference_batch_max_absolute_difference':float(np.max(np.abs(scores-reference)))})
+        'model_load_calls':1,'fitted_state_unchanged':True,'eof':True,'reference_batch_max_absolute_difference':float(np.max(np.abs(scores-reference)))})
     failed=root/'record-failures.csv';write_csv(failed,cases)
     directory=invoke('record-failures',failed,3,('--expected-record-count','9'))
     partial=json.loads((directory/'summary.json').read_text());assert partial['counters']['scored']==5 and partial['counters']['failed']==4

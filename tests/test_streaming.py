@@ -8,6 +8,7 @@ import threading
 import time
 from unittest.mock import patch
 
+import numpy as np
 import pytest
 from sklearn.linear_model import LogisticRegression
 
@@ -35,7 +36,7 @@ def config(tmp_path):
 
 
 class FakeArtifact:
-    def __init__(self):self.calls=0;self.manifest={'release_id':'synthetic','model':{},'components':{}}
+    def __init__(self):self.calls=0;self.inference=np.array([.25]);self.manifest={'release_id':'synthetic','model':{},'components':{}}
     def score_outcome(self,outcome):
         assert outcome.eligible;self.calls+=1;return .375
 
@@ -246,6 +247,14 @@ def test_invalid_score_is_fatal_not_a_failed_record(config,score):
     value=execute(config,loader=lambda _:Invalid())
     assert value.exit_code==1 and value.summary['root_error']['error_type']=='ScoreInvariantError'
     assert value.summary['counters']['scores_computed']==value.summary['counters']['failed']==0
+
+
+def test_learned_state_mutation_is_detected_without_model_specific_logic(config):
+    class Mutating(FakeArtifact):
+        def score_outcome(self,outcome):self.inference[0]+=1;return super().score_outcome(outcome)
+    value=execute(config,loader=lambda _:Mutating())
+    assert value.exit_code==1 and value.summary['root_error']['phase']=='fitted_state'
+    assert not value.summary['artifact']['fitted_state_unchanged']
 
 
 def test_structured_logs_and_header_only_eof(config):
