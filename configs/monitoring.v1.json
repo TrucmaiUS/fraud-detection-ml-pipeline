@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "status": "EXPERIMENTAL_OPT_IN",
+  "model_release": "ua-major-i00-v1",
+  "schema_version": "1.0.0",
+  "novelty_method": "robust_group_distance",
+  "tail_probability": 0.01,
+  "window": 512,
+  "minimum_support": 128,
+  "stride": 128,
+  "consecutive_checks": 2,
+  "cooldown_checks": 4,
+  "recurrence": {"capacity": 256, "min_sessions": 3, "min_accounts": 2},
+  "thresholds": {"js": 0.03, "psi": 0.2, "binned_ks": 0.2, "missing_delta": 0.1, "unknown_rate": 0.05, "quality_delta": 0.1},
+  "interpretation": "Unfamiliarity, distribution changes and recurring source signatures are investigation diagnostics, not confirmed fraud or validated emerging fraud clusters."
+}

@@ -23,6 +23,7 @@ from fraud_pipeline.extension_explain import explain
 from fraud_pipeline.extension_novelty import RecurringPatterns
 from fraud_pipeline.stream_output import CsvSink
 from fraud_pipeline.streaming import Config, run_pipeline
+from fraud_pipeline.monitoring_profiles import load_profile, ValidatedProfile, ProfileLoadError, binding, validate_reference, validate_state
 
 
 class Advisory:
@@ -125,19 +126,33 @@ class AdvisorySink(CsvSink):
             except Exception as error: self.advisory.failure("optional_close", error)
 
 
-def replay(config, direct=False, profile=None, sidecars=False, explanations=True, stop_requested=None):
+def replay(config, direct=False, profile=None, sidecars=False, explanations=True, stop_requested=None,
+           profile_dir=None, profile_manifest_sha256=None, reference_id=None, stderr=None):
     context = {}
     def loader(path):
         loaded = load_release(path)  # Exactly once; all strict integrity checks retained.
+        selected = (load_profile(profile_dir, loaded, reference_id, profile_manifest_sha256)
+                    if profile_dir is not None else profile)
+        if selected is not None and not isinstance(selected, ValidatedProfile):
+            raise ProfileLoadError("Use a compatibility-validated monitoring profile")
+        if selected is not None:
+            if selected.manifest["binding"] != binding(loaded):
+                raise ProfileLoadError("Monitoring profile does not match this model/configuration")
+            validate_reference(selected.manifest["reference"], loaded)
+            validate_state(selected.data, selected.manifest["reference"])
+            if joblib.hash(selected.data) != selected.manifest["fitted_state_hash"]:
+                raise ProfileLoadError("Monitoring profile state changed before replay")
+        context["profile"] = selected
         if direct: loaded = DirectInference(loaded)
         context["loaded"] = loaded
-        context["advisory"] = Advisory(loaded, profile, explanations)
+        context["advisory"] = Advisory(loaded, selected, explanations)
         return loaded
     result = run_pipeline(config, loader=loader,
         sink_factory=(lambda path: AdvisorySink(path, context["advisory"])) if sidecars else None,
-        stop_requested=stop_requested)
+        stop_requested=stop_requested, stderr=stderr)
     if result.run_dir is not None and "advisory" in context:
         advisory = context["advisory"]
+        profile = context["profile"]
         try:
             novelty_unchanged = profile is None or joblib.hash(profile["novelty"]) == advisory.novelty_state
             reference_unchanged = profile is None or joblib.hash(profile["monitor"].reference) == advisory.monitor_reference_state
@@ -149,6 +164,8 @@ def replay(config, direct=False, profile=None, sidecars=False, explanations=True
         try:
             (result.run_dir/"extensions_summary.json").write_text(json.dumps({
                 "experimental": True, "direct": direct, "enabled": sidecars,
+                "reference_id": None if profile is None else profile.manifest["reference_id"],
+                "reference_kind": None if profile is None else profile.manifest["reference"]["kind"],
                 "rows": advisory.count, "seconds": advisory.seconds, "failures": advisory.failures,
                 "disabled": sorted(advisory.disabled), "primary_exit_code": result.exit_code,
                 "novelty_fitted_state_unchanged": novelty_unchanged,
@@ -165,16 +182,15 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", required=True); p.add_argument("--model-dir", default=DEFAULT_MODEL_DIR)
     p.add_argument("--run-dir", required=True); p.add_argument("--direct", action="store_true")
-    p.add_argument("--sidecars", action="store_true"); p.add_argument("--trusted-profile")
+    p.add_argument("--sidecars", action="store_true"); p.add_argument("--profile-dir")
     p.add_argument("--no-explanations", action="store_true")
-    p.add_argument("--profile-sha256"); p.add_argument("--queue-capacity", type=int, default=64)
+    p.add_argument("--profile-manifest-sha256"); p.add_argument("--profile-reference-id")
+    p.add_argument("--queue-capacity", type=int, default=64)
     p.add_argument("--replay-rate",type=float);p.add_argument("--expected-record-count",type=int)
-    args = p.parse_args(); profile = None
-    if args.trusted_profile:
-        # Trusted local profile only, same joblib security limitations as model artifacts.
-        payload = Path(args.trusted_profile).read_bytes()
-        if hashlib.sha256(payload).hexdigest() != args.profile_sha256: p.error("Profile checksum mismatch")
-        profile = joblib.load(args.trusted_profile)
+    args = p.parse_args()
+    supplied = (args.profile_dir, args.profile_manifest_sha256, args.profile_reference_id)
+    if any(supplied) and (not all(supplied) or not args.sidecars):
+        p.error("Monitoring requires --sidecars and all three profile compatibility arguments")
     observed_signal = [False]
     def interrupted(signum, frame): observed_signal[0] = True
     previous = {sig: signal.signal(sig, interrupted) for sig in (signal.SIGINT, signal.SIGTERM)}
@@ -183,7 +199,9 @@ if __name__ == "__main__":
             result = replay(Config(input_path=Path(args.input), model_dir=Path(args.model_dir),
                 run_dir=Path(args.run_dir), queue_capacity=args.queue_capacity, metric_sample_capacity=8192,
                 replay_rate=args.replay_rate, expected_record_count=args.expected_record_count),
-                direct=args.direct, profile=profile, sidecars=args.sidecars, explanations=not args.no_explanations,
+                direct=args.direct, sidecars=args.sidecars, explanations=not args.no_explanations,
+                profile_dir=args.profile_dir, profile_manifest_sha256=args.profile_manifest_sha256,
+                reference_id=args.profile_reference_id,
                 stop_requested=lambda: observed_signal[0])
     finally:
         for sig, handler in previous.items(): signal.signal(sig, handler)

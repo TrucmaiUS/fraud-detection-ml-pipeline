@@ -1,7 +1,7 @@
 name: Synthetic release verification
 on:
   push:
-    branches: [main, 'phase7/**']
+    branches: [main, 'phase7/**', 'integration/**']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -27,3 +27,5 @@ jobs:
         run: make demo
       - name: Optional sidecar incrementality and real SIGINT/SIGTERM drain
         run: make extension-smoke
+      - name: Synthetic intelligent monitoring and optional explanations
+        run: make monitoring-demo

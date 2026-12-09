@@ -1,11 +1,11 @@
 # Fraud Detection ML Streaming Pipeline
 
-> This is the isolated `phase7/intelligent-monitoring` development branch. The submission-ready
-> checkpoint remains [`0eb47de`](https://github.com/TrucmaiUS/fraud-detection-ml-pipeline/tree/0eb47de9e190d4ee3ee5b15ffa067416058e2006).
-> Core scoring, both pretrained releases and the default application are preserved.
-> [Experimental extension guide](docs/phase7_extensions.md): synthetic CI/demo, reference novelty,
-> bounded monitoring, exact logit explanations and a separate NumPy prototype. None is promoted.
-> After `make build`, `make demo` needs no private data or retraining.
+The core assignment solution uses the unchanged verified U01 fast path. CI, synthetic demos
+and optional exact LR explanations are included. Novelty, recurring source signatures,
+distribution monitoring and the separate NumPy/context-reuse path are **experimental and
+disabled by default**. Behavioral features remain a feasibility prototype. The preserved
+[Phase 6 checkpoint](https://github.com/TrucmaiUS/fraud-detection-ml-pipeline/tree/0eb47de9e190d4ee3ee5b15ffa067416058e2006)
+and both pretrained artifacts remain available. [Integration report](reports/final_integration/review.md).
 
 A pretrained session-risk classifier served by an incremental, bounded producer–consumer
 pipeline. **Inference needs the supplied unlabeled stream, not training data or retraining.**
@@ -32,6 +32,8 @@ cd fraud-detection-ml-pipeline
 make help
 make build
 make release-check
+# Optional: run without any supplied private dataset:
+make demo
 mkdir -p data
 cp "/path/to/supplied/stream_sessions.csv" data/stream_sessions.csv
 make run EXPECTED_RECORD_COUNT=4430
@@ -65,6 +67,41 @@ make run REPLAY_RATE=20 QUEUE_CAPACITY=64 RUN_DIR=new-run EXPECTED_RECORD_COUNT=
 Default replay is unthrottled. Input/model mounts are read-only; output is separate. Existing
 run destinations are rejected: no implicit overwrite or append. Restart replays from the
 beginning into a new directory. [Clean-checkout execution evidence](reports/phase6/review.md).
+
+## Optional explanations and experimental monitoring
+
+Core scoring needs none of these extensions. For one exact Logistic Regression explanation,
+using the default fitted inference path and a new private output destination:
+
+```sh
+make explain RECORD_INDEX=1 OUTPUT_ROOT=../private-explanation
+```
+
+Inspect `explanation.json`: intercept plus transformed-feature contributions equals the
+positive-class logit; contributions are also grouped by source provenance. They describe
+the fitted model, not causal effects. Actual-session explanations stay private; output
+files are never overwritten. Ineligible records are not explained or scored.
+
+For an entirely synthetic intelligent-monitoring demonstration:
+
+```sh
+make monitoring-demo
+```
+
+This uses a fictional reference, existing U01 classifier and controlled synthetic inputs;
+it needs no private datasets or risk-model retraining. It verifies default/optional score
+parity, clean/recovered/failed handling, unfamiliarity, distribution warnings, recurring
+source signatures and exact explanations. Synthetic reference fitting happens only during
+demo setup; fit APIs are blocked during replay. The demo does not measure fraud accuracy.
+
+Real monitoring is a separate explicit opt-in command. Private profiles require a trusted,
+versioned compatibility manifest bound to model release, schema, configuration, runtime and
+reference identity. Legacy raw joblib alone is rejected; no reference is fitted from stream
+data. See the [extension guide](docs/phase7_extensions.md) for packaging and CLI commands,
+the [retained study](reports/phase7/review.md) for both positive and negative results, and
+the [integration verification](reports/final_integration/review.md) for current checks.
+Novelty is unfamiliarity; drift is distribution change; recurring signatures are repeated
+source patterns. **None confirms fraud or validates discovery of emerging fraud clusters.**
 
 ## Results: distinguish prediction, coverage, parity and performance
 

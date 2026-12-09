@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
 
 # Experimental branch: synthetic input only, no private data or classifier fitting.
-.PHONY: demo extension-test extension-smoke
+.PHONY: demo extension-test extension-smoke monitoring-demo explain
 demo:
 	docker run --rm --platform linux/amd64 --cpus=1 \
 	  --mount "type=bind,source=$(CURDIR),target=/code,readonly" \
@@ -18,6 +18,28 @@ extension-smoke:
 	  --mount "type=bind,source=$(abspath $(MODEL_DIR)),target=/models,readonly" \
 	  -e PYTHONPATH=/app/src:/code "$(SERVING_IMAGE)" \
 	  python -m verification.extension_integration --model-dir /models --report /tmp/extension-integration.json
+
+monitoring-demo:
+	docker run --rm --init --platform linux/amd64 --cpus=1 \
+	  --mount "type=bind,source=$(CURDIR),target=/code,readonly" \
+	  --mount "type=bind,source=$(abspath $(MODEL_DIR)),target=/models,readonly" \
+	  -e PYTHONPATH=/app/src:/code "$(SERVING_IMAGE)" \
+	  python -m verification.intelligent_demo --model-dir /models
+
+RECORD_INDEX ?= 1
+explain:
+	@set -eu; \
+	  input_file="$$(realpath -- "$(INPUT_FILE)")"; \
+	  model_path="$$(realpath -- "$(MODEL_DIR)")"; \
+	  output_path="$$(realpath -m -- "$(OUTPUT_ROOT)")"; \
+	  case "$$output_path/" in "$$model_path/"*) printf '%s\n' 'Output must not be inside the model directory.' >&2; exit 2;; esac; \
+	  mkdir -p "$$output_path"; \
+	  exec docker run --rm --platform linux/amd64 --cpus=1 \
+	  --mount "type=bind,source=$$input_file,target=/input/stream.csv,readonly" \
+	  --mount "type=bind,source=$$model_path,target=/models,readonly" \
+	  --mount "type=bind,source=$$output_path,target=/outputs" \
+	  "$(SERVING_IMAGE)" python -m fraud_pipeline.explanations --input /input/stream.csv \
+	  --model-dir /models --record-index "$(RECORD_INDEX)" --output /outputs/explanation.json
 
 SERVING_IMAGE ?= fraud-pipeline-serving:dev
 EXPERIMENT_IMAGE ?= fraud-pipeline-experiment:dev
@@ -50,6 +72,8 @@ help:
 	  '  make build              Build pinned Linux amd64 serving image.' \
 	  '  make release-check      Validate the pretrained default release with synthetic inputs.' \
 	  '  make demo               Show synthetic clean, recovered and failed terminal records.' \
+	  '  make monitoring-demo    Show synthetic novelty, drift, signatures and explanations.' \
+	  '  make explain            Write one optional private explanation; RECORD_INDEX defaults to 1.' \
 	  '  make extension-smoke    Check optional-sidecar incrementality and signal drain.' \
 	  '  make run                Incrementally replay INPUT_FILE; default data/stream_sessions.csv.' \
 	  '  make run MODEL_DIR=artifacts   Use the preserved full-version reference explicitly.' \

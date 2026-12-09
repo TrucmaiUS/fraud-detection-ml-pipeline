@@ -11,3 +11,6 @@
 !configs/feature_schema.v1.json
 !configs/preprocessing.v1.json
 !configs/release.ua-major.v2.json
+!configs/monitoring.v1.json
+!configs/extensions.a17.v1.json
+!configs/extensions.context.a17.v1.json

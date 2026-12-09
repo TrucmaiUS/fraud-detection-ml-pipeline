@@ -1,15 +1,17 @@
 # Experimental intelligent-monitoring extensions
 
-These modules live on `phase7/intelligent-monitoring`; they do not change the submission
-release or `scores.csv`. Both pretrained artifacts, the shared extractor, schema, fitted
-preprocessing, versioned loader and streaming coordinator remain unchanged. No supervised
-classifier was refitted. The [review report](../reports/phase7/review.md) contains observed
-results, negative evidence and integration recommendations. Research does not automatically
-authorize a merge or production promotion.
+The submission includes CI/demo and optional on-demand exact Logistic Regression explanations.
+Novelty, recurring signatures, drift monitoring and the DirectInference/context-reuse path
+remain experimental, opt-in and disabled by default. Behavioral features remain a feasibility
+prototype. Default U01 scoring, `scores.csv`, both pretrained artifacts, the shared extractor,
+schema, preprocessing, versioned model loader and streaming coordinator remain unchanged.
+No supervised classifier was refitted. The [retained A17 study](../reports/phase7/review.md)
+preserves positive and negative research evidence; the [integration report](../reports/final_integration/review.md)
+records selective integration and current verification. The A17 branch remains available.
 
 ## Private-data-free start and CI
 
-Use the existing Docker/Make prerequisites from the README, from this branch:
+Use the existing Docker/Make prerequisites from the README, from the repository root:
 
 ```sh
 make build dev-build
@@ -17,6 +19,7 @@ make release-test
 make release-check artifact-check
 make demo
 make extension-smoke
+make monitoring-demo
 ```
 
 `demo` calls the real incremental application with nine synthetic sessions, validates EOF,
@@ -144,14 +147,39 @@ serving image with the corresponding read-only input/model mounts and private ou
 ```sh
 python -m fraud_pipeline.extension_replay \
   --input /input/stream.csv --model-dir /models --run-dir /outputs/new-run \
-  --direct --sidecars --trusted-profile /reference/trusted-reference-v2.joblib \
-  --profile-sha256 "$TRUSTED_PROFILE_SHA256"
+  --direct --sidecars --profile-dir /reference/compatible-profile \
+  --profile-manifest-sha256 "$TRUSTED_MANIFEST_SHA256" \
+  --profile-reference-id "$EXPECTED_REFERENCE_ID"
 ```
 
-The reference is a **trusted local joblib** created from the private training-only study;
-it is intentionally not published. Its supplied checksum is checked before deserialization.
+The reference is a **trusted local profile** with `profile.joblib` and `manifest.json`;
+actual training references are intentionally not published. The caller pins both the manifest
+checksum and expected reference identity. Before deserialization, compatibility checks bind
+the model release and manifest/components, canonical schema, fitted output layout, all three
+monitoring configurations, implementation hashes, runtime and reference identity. Component
+size/checksum is checked against the same bytes passed to joblib. After loading, concrete
+classes, finite learned state, counts/layout/calibration, fresh monitor state and fitted-state
+hash are checked. Missing/incompatible profiles fail explicitly before any record is accepted.
 A checksum is integrity relative to a trusted value, not authentication or safe loading of
-untrusted pickle content. There is no automatic reference fitting during serving.
+untrusted pickle content. There is no automatic repair or reference fitting during serving.
+
+An accepted A17 private reference can be explicitly packaged offline without fitting or
+changing its bytes. In the pinned serving runtime, with existing trusted inputs mounted:
+
+```sh
+python -m verification.package_monitoring_profile \
+  --legacy-profile /reference/accepted-a17.joblib --legacy-sha256 "$TRUSTED_A17_PROFILE_SHA256" \
+  --model-dir /models --output /private/new-compatible-profile \
+  --proper-rows 12366 --calibration-rows 2048
+```
+
+The aggregate counts above apply to the accepted A17 full reference. The command validates
+its original checksum, source/configuration and fitted support, copies the exact existing
+payload and emits reference/manifest pins. It rejects an existing destination. Legacy raw
+joblib flags alone are no longer accepted by the streaming extension CLI. Reference identity
+is bound to origin bytes, source, protocol and support; no account/session identities are
+stored in the compatibility manifest. A synthetic demo reference is explicitly tagged
+`synthetic_demo` and cannot be represented as the actual training reference.
 `--no-explanations` disables local explanations; omitting `--sidecars` disables advisory
 output, and omitting `--direct` uses the unchanged fitted inference path. No profile means
 explanation-only sidecars; novelty and monitoring are not fabricated. The experimental CLI
