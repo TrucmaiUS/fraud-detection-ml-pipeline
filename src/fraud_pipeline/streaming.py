@@ -119,6 +119,10 @@ def run_pipeline(config,*,loader=None,source_factory=None,sink_factory=None,proc
         try:logger.emit(event,**values)
         except BaseException as error:control.fail('logging',error)
 
+    def request_stop():
+        if not control.graceful.is_set():
+            control.graceful.set();log('shutdown_requested',mode='graceful')
+
     try:
         run_dir=config.validate();validate_input_header(config.input_path)
         clock=time.perf_counter();load_calls+=1;loaded=loader(config.model_dir);load_seconds=time.perf_counter()-clock
@@ -222,18 +226,19 @@ def run_pipeline(config,*,loader=None,source_factory=None,sink_factory=None,proc
     threads=[threading.Thread(target=consume,name='inference-worker'),threading.Thread(target=produce,name='csv-producer')]
     started=[]
     try:
-        if stop_requested is not None and stop_requested():control.graceful.set()
+        if stop_requested is not None and stop_requested():request_stop()
         for thread in threads:thread.start();started.append(thread)
     except BaseException as error:control.fail('thread_start',error)
     while any(thread.is_alive() for thread in started):
         try:
-            if stop_requested is not None and stop_requested():control.graceful.set()
+            if stop_requested is not None and stop_requested():request_stop()
             for thread in started:thread.join(timeout=POLL_SECONDS)
-        except KeyboardInterrupt:control.graceful.set()
+        except KeyboardInterrupt:request_stop()
         except BaseException as error:control.fail('coordinator',error)
     try:sink.close()
     except BaseException as error:control.fail('output_close',error)
     processing_seconds=time.perf_counter()-processing_start
+    log('shutdown',mode='fatal' if control.abort.is_set() else 'graceful' if control.graceful.is_set() else 'normal',eof=control.eof)
     try:
         fitted_state_unchanged=joblib.hash(loaded.inference)==fitted_state
         if not fitted_state_unchanged:control.fail('fitted_state',RuntimeError('Serving mutated fitted state'))

@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "approval": "A13",
+  "synthetic_tests": {
+    "total": 211,
+    "streaming": 33,
+    "feature_preprocessing_regression": 142,
+    "artifact_regression": 36,
+    "seconds": 25.59
+  },
+  "T09": {
+    "status": "PASS",
+    "test": "test_t09_real_classifier_row_flushed_before_producer_eof",
+    "method": "Gated producer, actual baseline classifier, independently read flushed row from disk while producer EOF is false"
+  },
+  "provided_stream_smoke_rows": 72,
+  "full_4430_replay": "NOT RUN; Phase5",
+  "runtime_exit_cases": [
+    0,
+    1,
+    2,
+    3,
+    130
+  ],
+  "make_wrapper_exit": {
+    "observed_application_exit": 3,
+    "observed_make_exit": 2,
+    "documented": true
+  },
+  "baseline_model_sha256": "dc26787a1e1a660bf92ebbfddfafdc4f1bd3d3fd33c43b6697009f0a43c1faa1",
+  "serving_image_id": "sha256:00c7e82d4f87eb366092aa8648edd4e5a05b39f619750afd87aef59939d17419",
+  "protected_feature_schema_preprocessing_artifact_and_VI_bytes_preserved": true,
+  "predictive_fits": 0,
+  "improvement_experiments": "NOT RUN; DEFERRED / NOT_AUTHORIZED"
+}

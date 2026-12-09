@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "case": "Make run with spaced input/output paths",
+  "exit_code": 0,
+  "counters": {
+    "accepted": 5,
+    "clean": 1,
+    "failed": 0,
+    "finalized": 5,
+    "received": 5,
+    "received_not_accepted": 0,
+    "recovered": 4,
+    "scored": 5,
+    "scores_computed": 5,
+    "unfinalized": 0
+  },
+  "eof": true,
+  "queue_capacity": 1,
+  "artifact_load_calls": 1,
+  "fitted_state_unchanged": true
+}

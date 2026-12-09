@@ -1,13 +1,16 @@
 # Fraud Detection ML Streaming Pipeline
 
-**Status: approved LR baseline artifact verified; streaming runtime remains pending.**
-A12 selects Logistic Regression M02 / I00 / F01, with the approved 69-slot features,
-A9 preprocessing and A10 estimator settings. One full-training refit produced the
-committed inference-only [model](artifacts/model.joblib), [manifest](artifacts/manifest.json)
-and [feature schema](artifacts/feature_schema.json). See the [baseline report](reports/phase3/baseline/review.md)
-for final-artifact verification, limitations and the documented post-fit hash correction.
-No streaming producer/worker/sink is implemented yet; this is not a submission-ready
-end-to-end application. Baseline engineering comes before further modeling improvements.
+**Status: Phase 4 streaming application implemented and smoke-verified; comprehensive reliability and packaging verification remain pending.**
+The application replays CSV records incrementally through a bounded FIFO and one inference
+worker using the unchanged approved LR baseline. It flushes each terminal row, supports
+recoverable/failed records, cancellation/fatal propagation, operational accounting and
+structured logs. See [Phase 4 evidence](reports/phase4/review.md) and [runtime contract](docs/streaming.md).
+
+The approved model remains M02 / I00 / F01, with 69 canonical slots and 145 fitted inputs.
+[Baseline evidence](reports/phase3/baseline/review.md) includes the documented serialization
+fingerprint correction and limitations. No model, feature-core or artifact was changed.
+Full supplied-file reliability/controlled benchmarking and clean-checkout packaging remain
+Phase 5/6 gates; this is not a claim of complete submission readiness.
 
 ## How to run
 
@@ -24,25 +27,44 @@ cd fraud-detection-ml-pipeline
 make help
 ```
 
-`make help` lists the available targets and the incomplete application status.
-`make build` and `make dev-build` define the serving and experiment image builds;
-the experiment image has been used for the analysis below; the serving image has verified
-the actual final baseline artifact and inference-only dependency boundary. The streaming
-application remains pending. Both images currently
-default to printing the Python version, not running inference.
-
-Check the committed artifact without any private CSV or retraining:
+`make help` lists explicit targets. The serving build includes only code, feature contracts
+and nine pinned runtime dependencies; models/input are read-only runtime mounts.
+Provision the original supplied stream (external reviewer access is assumed), then run:
 
 ```sh
+mkdir -p data
+cp "/path/to/supplied/stream_sessions.csv" data/stream_sessions.csv
 make build
-make artifact-check
+make run EXPECTED_RECORD_COUNT=4430
 ```
 
-Expected: five genuine synthetic scores and four ineligible inputs rejected, with an
-explicit PASS summary. This checks loading/inference only. `make run` deliberately fails
-while streaming remains unimplemented; it never trains or fits preprocessing as a fallback.
-Final checkout-to-streaming commands will be verified in the later engineering phases.
-See [artifact lifecycle and explicit developer reproduction](docs/baseline_artifact.md).
+Inspect `outputs/<new-run-id>/scores.csv` and `summary.json`; the JSON startup log gives
+the run path. The expected supplied-file target is 4,430 genuine scores, but the Phase 4
+authoring evidence is a 72-row private excerpt, **not** that full replay. The application
+accepts generic strict 24-column inputs and reports actual counters/EOF/reference matching.
+No training CSV, frozen assignments, experiment packages or retraining is required.
+
+Optional configuration:
+
+```sh
+make run INPUT_FILE="/path/with spaces/stream.csv" OUTPUT_ROOT=outputs \
+  RUN_DIR=new-run QUEUE_CAPACITY=64 REPLAY_RATE=10 EXPECTED_RECORD_COUNT=4430
+```
+
+Default is unthrottled; rate is positive finite and never uses event_ts or catch-up bursts.
+Default queue capacity64 is a reasonable bounded burst buffer, not benchmark-tuned.
+Explicit run directories must be new; restart replays from the beginning into new output.
+The runtime emits exactly `record_index,session_id,risk_score,status,issue_codes`, with
+JSON-array issue codes. Clean/recovered require genuine finite label-1 scores; failed
+records have empty scores. Processing status is not a fraud classification.
+
+Application/Docker exits are 0 complete/all-scored, 1 fatal, 2 invalid configuration,
+3 complete/failed-records and 130 interrupted/incomplete. GNU Make wraps any nonzero
+recipe result as2; use the summary or direct CLI/Docker for the exact application code.
+[Streaming documentation](docs/streaming.md) records lifecycle, accounting, timing/memory
+boundaries and cooperative-cancellation/flush limitations. `make artifact-check` remains
+a private-data-free artifact smoke; [artifact lifecycle](docs/baseline_artifact.md)
+separates developer refitting from inference. The application never trains as a fallback.
 
 ### Supplied data
 
@@ -61,15 +83,16 @@ Developers will also need the supplied training CSV for audit and training:
 cp "/path/to/supplied/sessions_train.csv" data/sessions_train.csv
 ```
 
-These are manual provisioning instructions, not a claim that replay is implemented.
+These are manual provisioning instructions; the Phase 4 replay uses shared production validation and inference.
 `data/` and CSV files are Git ignored and excluded from the Docker build context.
-Future pretrained inference will require only the supplied stream, committed final
-artifact and documented prerequisites; training data and retraining will not be required.
-Configurable external input paths, read-only data/model mounts and separate writable
-outputs will be documented with the actual application commands.
+Pretrained streaming inference requires only the supplied stream, committed artifact and
+documented prerequisites; training data and retraining are not required.
+External input paths, read-only data/model mounts and separate writable outputs are
+implemented in `make run`; see the runtime contract for exact CLI options.
 
 ## Reproduce the data research
 
+The commands below reproduce historical developer research; they are **not inference prerequisites**.
 After provisioning both supplied CSVs, run from the repository root in a POSIX shell:
 
 ```sh
@@ -169,8 +192,8 @@ For direct Python imports in the approved dependency environment, set `PYTHONPAT
 `fraud_pipeline.validation.extract_dataset` calls that same function for batches and adds
 per-dataset identity checks. `canonical_frame` supplies stable order and dtypes.
 `ModelPreprocessor` exposes `fit`, inference-only `transform`, output names and provenance.
-Eligibility and feature-stage quality are checked before preprocessing; scores and final
-`clean`/`recovered` terminal statuses require the later classifier and streaming runtime.
+Eligibility and feature-stage quality are checked before preprocessing; the Phase 4 runtime adds genuine scores and final
+`clean`/`recovered` terminal statuses after successful per-record output flush.
 
 ### Read the executed feature walkthrough
 
@@ -195,8 +218,8 @@ the notebook. Internal translated learning notebooks remain local and Git ignore
 
 ## Design direction
 
-The intended architecture is a single process with one CSV replay producer, one
-inference worker and a bounded FIFO queue:
+The implemented architecture is a single process with a main coordinator, one CSV replay
+producer, one inference worker and a bounded FIFO queue:
 
 ```text
 CSV replay -> bounded queue -> validation/recovery -> shared features
@@ -211,7 +234,8 @@ or distributed orchestration is required.
 Recoverable malformed fields should retain genuine inference when enough usable input
 remains. Record failures must be accounted for; model/worker/output system failures
 must propagate explicitly. Arbitrary replacement scores and silent record drops are
-not permitted. These behaviors still require implementation and failure tests.
+not permitted. Basic behavior has independent Phase 4 tests and actual serving-runtime
+smoke evidence; the comprehensive reliability matrix remains Phase 5.
 
 ## Model and evaluation plan
 
@@ -240,7 +264,7 @@ Aggregate reports go to `reports/phase3/stage_a`; intermediate fitted fold inter
 full private logs and held-out predictions stay in the external experiment directory.
 Existing reports are never overwritten. To explicitly reproduce a published run, choose
 a new report location, for example `STAGE_A_REPORT_DIR=../reproduced-stage-a-results`.
-Stage B–E and the approved full-training baseline artifact are complete; streaming remains a separate gate.
+Stage B–E, the approved full-training baseline artifact and first streaming implementation are complete in their declared scopes; comprehensive reliability/packaging remain separate gates.
 
 The accepted run produced 15/15 PASS fits and 41/41 new synthetic experiment tests.
 LR had the highest AP on all three folds (mean 0.894352, descriptive sample SD 0.062468).
@@ -252,7 +276,7 @@ prerequisites from `make continuation-test`, which needs synthetic inputs only.
 
 The shared feature pipeline extracts UTC cycles, sensor coverage and measurements,
 permission sets/counts and UA version components, alongside all structured fields.
-Training and future serving use the same deterministic extraction and fitted preprocessing. Identifiers, target labels
+Training and streaming serving use the same deterministic extraction and fitted preprocessing. Identifiers, target labels
 and future information are excluded from predictive features.
 
 The candidate pool is Logistic Regression, Random Forest, HistGradientBoosting and a
@@ -298,10 +322,10 @@ image build or artifact-only check does not establish end-to-end runnable submis
 
 ```text
 Dockerfile                  Separate serving / experiment environment targets
-Makefile                    Analysis, feature checks, environment builds and explicit run guard
+Makefile                    Explicit run, synthetic checks, environment builds and developer targets
 analysis/                   Shared descriptive audit, EDA, split and notebook tools
 experiments/                Bounded A–E training, metrics and private evidence orchestration
-src/fraud_pipeline/          Production schema, validation, extraction and preprocessing
+src/fraud_pipeline/          Shared features/artifacts plus streaming, output and metrics
 verification/               Actual-data feature and intermediate serving verification
 configs/                    Versioned evaluation, feature and preprocessing contracts
 tests/                      Independent synthetic analytical and production feature checks
@@ -312,13 +336,15 @@ reports/phase3/stage_a/     Aggregate Stage A results, effective defaults and re
 reports/phase3/continuation/ Aggregate B–E comparisons and serving evidence
 artifacts/                  Approved fitted baseline, manifest and canonical schema
 reports/phase3/baseline/     Final refit, artifact verification and baseline rationale
+reports/phase4/              Safe aggregate streaming implementation evidence
 requirements/serving.txt     Verified final baseline inference dependency closure
 requirements/experiment.txt Tested exact experiment dependency freeze
 requirements/analysis.txt   Experiment-only notebook and plotting pins
 ```
 
-The baseline model/artifact is approved and verified. Streaming, reliability/benchmarking
-and full packaging/reproducibility remain behind their authorization gates. Raw records, private identifiers, raw predictions, internal
+The baseline artifact and first functioning streaming application are implemented and verified
+in their declared scopes. Comprehensive reliability/benchmarking and full packaging/reproducibility
+remain behind their authorization gates. Raw records, private identifiers, raw predictions, internal
 logs and intermediate models remain outside the public repository.
 
 Before completion, this README will include verified run commands, measured evaluation

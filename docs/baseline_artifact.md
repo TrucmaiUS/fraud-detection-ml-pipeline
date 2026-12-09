@@ -25,8 +25,8 @@ make artifact-check SERVING_IMAGE=fraud-pipeline-serving:a11
 ```
 
 No training CSV, stream CSV, private frozen assignments, experiment packages or retraining
-is needed for this check. This verifies the artifact boundary; the streaming application
-is not implemented yet. `make run` continues to fail explicitly instead of training.
+is needed for this check. This verifies the artifact boundary. Phase 4 now provides `make run`; see the
+[streaming guide](streaming.md). Neither target trains as a fallback.
 
 ## Reproduce training only when explicitly authorized
 
@@ -87,7 +87,7 @@ identity = IdentityPolicy()  # One policy per input dataset/replay.
 outcome = process_record(raw_record, identity)
 if outcome.eligible:
     score = artifact.score_outcome(outcome)
-# The future orchestrator accounts for ineligible outcomes without classifier calls.
+# The streaming orchestrator accounts for ineligible outcomes without classifier calls.
 ```
 
 The example describes the interface, not a running producer/queue/worker/sink. The
@@ -109,9 +109,9 @@ Load only a trusted release. Joblib deserialization can execute arbitrary code; 
 do not authenticate a manifest or make an untrusted pickle safe. Artifact contents were
 audited for the baseline, not certified safe for arbitrary replacement files.
 
-Training/experiments, fitted artifact, loading, shared extraction, future streaming and
+Training/experiments, fitted artifact, loading, shared extraction, streaming orchestration and
 output accounting remain separate. Replacement needs explicit model/config approval,
 versioned metadata/fingerprint, reproducible refit, compatibility/regression/replay and
 updated documentation. Preserve this baseline commit and evidence. No registry, plugin
-framework or hot swapping is required. Phase 4 and improvement experiments require
+framework or hot swapping is required. Comprehensive Phase 5/6 work and improvement experiments require
 separate authorization.

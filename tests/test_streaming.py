@@ -263,5 +263,6 @@ def test_structured_logs_and_header_only_eof(config):
     assert value.exit_code==0 and value.summary['completion']['eof']
     events=[json.loads(line) for line in logs.getvalue().splitlines()]
     assert events[0]['event']=='startup' and events[-1]['event']=='completion'
+    assert 'shutdown' in [e['event'] for e in events]
     assert all('timestamp_utc' in e for e in events)
     assert 'sensor_payload' not in logs.getvalue() and csv_rows(value)==[]

@@ -255,3 +255,16 @@ artifact-check:
 	  "$(SERVING_IMAGE)" python -m verification.baseline_artifact --synthetic-only
 
 .PHONY: stream-test
+
+STREAM_PRIVATE_DIR ?= ../internal-evidence/phase4
+STREAM_REPORT_DIR ?= ../reproduced-phase4-results
+.PHONY: stream-smoke
+stream-smoke:
+	@mkdir -p "$(STREAM_PRIVATE_DIR)" "$(STREAM_REPORT_DIR)"
+	docker run --rm --init --platform linux/amd64 --cpus=1 \
+	  --mount "type=bind,source=$(CURDIR),target=/code,readonly" \
+	  --mount "type=bind,source=$(abspath $(MODEL_DIR)),target=/models,readonly" \
+	  --mount "type=bind,source=$(abspath $(STREAM_PRIVATE_DIR)),target=/evidence" \
+	  --mount "type=bind,source=$(abspath $(STREAM_REPORT_DIR)),target=/reports" \
+	  -e PYTHONPATH=/app/src:/code "$(SERVING_IMAGE)" python -m verification.streaming_smoke \
+	  --model-dir /models --evidence-dir /evidence/cli-smoke --report /reports/smoke.json
