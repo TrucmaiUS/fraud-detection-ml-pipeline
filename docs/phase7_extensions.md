@@ -21,7 +21,7 @@ make extension-smoke
 
 `demo` calls the real incremental application with nine synthetic sessions, validates EOF,
 accounting and output columns, and displays one clean, four recovered and four failed rows.
-Exit3 belongs to the deliberately mixed replay; the validating demo itself exits0. Failed
+Exit 3 belongs to the deliberately mixed replay; the validating demo itself exits 0. Failed
 rows have an empty score. Temporary row outputs are deleted with the temporary directory.
 No private source, frozen assignments, novelty profile or training is required.
 
@@ -32,7 +32,7 @@ permissions, a SHA-pinned checkout action and no credentials or private data dep
 ## Reference novelty: unfamiliar does not mean suspicious
 
 `extension_novelty.ReferenceNovelty` compares two fixed methods. The robust method uses
-training-only medians and IQR (standard-deviation fallback, then1 for constants),
+training-only medians and IQR (standard-deviation fallback, then 1 for constants),
 `log1p(abs(value - median)/scale)` for observed numeric deviations, smoothed missingness
 surprise for missing values, and smoothed categorical surprise with an unseen bucket.
 The U01 projection excludes UA minor/patch; their original canonical slots are still
@@ -43,16 +43,16 @@ reference comparison; they are not classifier coefficients or causal explanation
 For Isolation Forest these drivers are input-deviation diagnostics, not an exact
 decomposition of its forest score.
 
-The second method fits a100-tree Isolation Forest on those six group-deviation coordinates,
-with seed42, max_samples256, n_jobs1 and automatic contamination. Negated `score_samples`
+The second method fits a 100-tree Isolation Forest on those six group-deviation coordinates,
+with seed 42, max_samples 256, n_jobs 1 and automatic contamination. Negated `score_samples`
 gives larger values to more unfamiliar examples; no built-in forest classification
 threshold is used. [API reference](https://scikit-learn.org/1.8/modules/generated/sklearn.ensemble.IsolationForest.html).
 
-Each frozen outer training fold is partitioned by account into80% proper-reference and20%
-calibration accounts, seed42. Calibration is deterministically capped at2048 rows. Neither
+Each frozen outer training fold is partitioned by account into 80% proper-reference and 20%
+calibration accounts, seed 42. Calibration is deterministically capped at 2,048 rows. Neither
 outer validation nor stream data learns the reference, vocabulary or alert criterion.
 The upper-tail rank is `(1 + count(calibration_score >= score)) / (n_calibration + 1)`;
-ties are conservative. Values at most0.01 set a high-novelty observation. This is a
+ties are conservative. Values at most 0.01 set a high-novelty observation. This is a
 reference-relative rank, not a fraud probability or a conformal coverage guarantee:
 sessions within accounts are dependent. A classifier score below its training-reference
 median only supplies a descriptive low-risk/high-novelty intersection; it is not a
@@ -60,7 +60,7 @@ production decision threshold or a probability calibration.
 
 The two fixed methods are evaluated on all three account-disjoint S03 validation folds,
 legitimate-account investigation burden, and separately applied raw-input shifts: handshake
-times3 and retry+5, truncated sensor JSON, a valid unseen transport category, and a hypothetical
+times 3 and retry+5, truncated sensor JSON, a valid unseen transport category, and a hypothetical
 UA major+100 rollout. Every shift goes through the production extractor and eligibility
 policy. Shift-membership AUC measures unfamiliarity detection, not fraud detection. Labels
 are used only for retrospective burden/support diagnostics. Repeated S03 development is
@@ -69,15 +69,15 @@ not untouched-test evidence. No threshold search rescues a failed preregistered 
 DBSCAN and HDBSCAN are compared on fixed, explicitly synthetic separated patterns, and
 DBSCAN also describes a bounded set of actual held-out alerts. Their clusters do not prove
 emerging fraud. Runtime recurrence deliberately uses a simpler top-source signature over
-the last256 high-novelty observations; at least3 sessions and2 distinct account lookup keys
+the last 256 high-novelty observations; at least 3 sessions and 2 distinct account lookup keys
 are required. Keys are per-run HMAC digests and are never emitted. Signatures are coarse
 investigation candidates and can merge unrelated changes. They are observation flags,
 not an automated notification, blocking or retraining mechanism.
 
 ## Bounded monitoring
 
-`extension_monitor.WindowMonitor` stores512 observations, requires128 eligible observations
-for distribution comparisons, and checks every128 terminal records. Frozen training-reference
+`extension_monitor.WindowMonitor` stores 512 observations, requires 128 eligible observations
+for distribution comparisons, and checks every 128 terminal records. Frozen training-reference
 quantile bins, categorical vocabularies, missingness, risk and novelty histograms are not
 updated from inference. Failed terminal rows enter the data-quality denominator even when
 no feature distribution can be evaluated. The reference quality assumption is clean training
@@ -88,7 +88,7 @@ Distribution warnings require JSD>=0.03 and either PSI>=0.20 or binned-CDF dista
 missing-rate changes>=0.10, unseen-category rates>=0.05, or recovered/failed terminal-rate
 increases>=0.10 also qualify. Two consecutive checks and a four-check per-condition cooldown
 limit repeated monitor warnings. These are fixed engineering investigation criteria,
-not tuned statistical guarantees. PSI/JSD use pseudocount0.5; the binned CDF distance is
+not tuned statistical guarantees. PSI/JSD use pseudocount 0.5; the binned CDF distance is
 an approximation to KS and has no associated p-value. An exact two-sample KS comparison is
 reported only as a separate descriptive diagnostic. Dependent observations and correlated
 features prevent a simple multiple-testing or false-alarm interpretation.
@@ -103,7 +103,7 @@ distribution warnings, which the actual fold diagnostics quantify.
 
 For transformed coordinate `x_j`, the fitted Logistic Regression contribution is
 `x_j * coefficient_j`; intercept plus their sum equals the positive-class logit. Applying
-the logistic function recovers its continuous risk score within1e-12. Contributions are
+the logistic function recovers its continuous risk score within 1e-12. Contributions are
 also summed by canonical provenance. Missing masks, one-hot values and UA major are all
 included in the exact transformed ordering. Global mean absolute contributions describe
 this fitted classifier and this observed sample; they are neither causal feature effects
@@ -117,8 +117,8 @@ physical device or an independent intervention. See the executed
 
 `extension_direct.DirectInference` wraps an already strictly loaded U01 artifact. It reuses
 the unchanged medians, scaling parameters, missing masks, categorical lookup and classifier.
-It checks the complete69-slot frame with the existing authoritative validator, including
-joint sensor/permission rules, then produces the exact141-coordinate order. Missing,
+It checks the complete 69-slot frame with the existing authoritative validator, including
+joint sensor/permission rules, then produces the exact 141-coordinate order. Missing,
 unseen and all-missing-training-column behavior is preserved. Post-scaling overflow is
 rejected as in the authoritative base transform. Classifier scoring still uses the existing
 positive-class adapter; fused manual sigmoid prediction was not introduced because the
@@ -168,8 +168,8 @@ not assert terminal delivery. Initial prototype post-flush measurements are diag
 the final wrapper fixes this boundary before its integration measurements.
 No durability or exactly-once guarantee is added.
 
-Reference state is bounded by fixed feature/profile sizes and at most2048 calibration
-scores; monitor512, recurrence256, behavioral history256 accounts×32 event times and16
+Reference state is bounded by fixed feature/profile sizes and at most 2048 calibration
+scores; monitor 512, recurrence 256, behavioral history 256 accounts×32 event times and 16
 retry values, plus one inference witness. These bounds do not make the entire application
 constant-memory: core first-occurrence identity tracking remains O(unique session IDs),
 and output files grow with records.
