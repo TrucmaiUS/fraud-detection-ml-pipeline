@@ -11,9 +11,11 @@ from test_streaming import FakeArtifact, execute, write_csv, csv_rows, assert_co
 from test_features import valid
 from fraud_pipeline.streaming import Config
 from fraud_pipeline.artifacts import ROOT
+import pytest
 
 
-def test_last_enqueue_after_empty_before_done_is_drained(tmp_path):
+@pytest.mark.parametrize('ending',['eof','graceful','fatal'])
+def test_last_enqueue_after_empty_before_done_is_drained(tmp_path,ending):
     """Force the exact Empty -> last put -> done -> consumer resumes interleaving."""
     source_path=tmp_path/'input.csv'
     write_csv(source_path,[valid(session_id='synthetic-final')])
@@ -25,6 +27,13 @@ def test_last_enqueue_after_empty_before_done_is_drained(tmp_path):
         def __init__(self,metrics):super().__init__(metrics);controls.append(self)
 
     class GatedQueue(ObservedQueue):
+        def _put(self,item):
+            super()._put(item)
+            # Set stop/abort BEFORE the producer begins its next iteration.
+            # Doing so after generator yield would require next(), reaching EOF.
+            if ending=='graceful':controls[0].graceful.set()
+            elif ending=='fatal':controls[0].fail('synthetic_root',RuntimeError('Synthetic producer abort'))
+
         def get(self,block=True,timeout=None):
             if not empty_observed.is_set():
                 try:super().get(block=False)
@@ -38,8 +47,8 @@ def test_last_enqueue_after_empty_before_done_is_drained(tmp_path):
     def source(path):
         from fraud_pipeline.validation import read_csv
         assert empty_observed.wait(4),'Consumer did not reach Empty gate'
-        yield next(read_csv(path))
-        interleaving.append('last_put')
+        try:yield next(read_csv(path))
+        finally:interleaving.append('last_put')
 
     result=[]
     with patch.object(streaming,'Control',CapturedControl),patch.object(streaming,'ObservedQueue',GatedQueue):
@@ -51,10 +60,32 @@ def test_last_enqueue_after_empty_before_done_is_drained(tmp_path):
         'queue':observed.summary['queue'],'completion':observed.summary['completion'],
         'root_error':observed.summary['root_error']},sort_keys=True))
     assert interleaving==['empty','last_put','done']
-    assert observed.exit_code==0,observed.summary
-    assert observed.summary['counters']['accepted']==observed.summary['counters']['finalized']==1
-    assert observed.summary['queue']['pending']==0 and observed.summary['counters']['unfinalized']==0
-    assert observed.summary['completion']['eof']
-    assert [r['session_id'] for r in csv_rows(observed)]==['synthetic-final']
+    assert observed.exit_code=={'eof':0,'graceful':130,'fatal':1}[ending],observed.summary
+    assert observed.summary['counters']['accepted']==1
+    assert observed.summary['queue']['pending']==0
+    if ending=='fatal':
+        assert observed.summary['counters']['unfinalized']==1
+        assert observed.summary['root_error']['phase']=='synthetic_root'
+        assert csv_rows(observed)==[]
+    else:
+        assert observed.summary['counters']['finalized']==1 and observed.summary['counters']['unfinalized']==0
+        assert [r['session_id'] for r in csv_rows(observed)]==['synthetic-final']
+    assert observed.summary['completion']['eof']==(ending=='eof')
     assert not any(t.name in ('inference-worker','csv-producer') for t in threading.enumerate())
     assert_counts(observed.summary)
+
+
+@pytest.mark.parametrize('field,value',[('record_index','2'),('session_id','fabricated'),('status','recovered'),
+    ('issue_codes','["fabricated"]'),('risk_score','0.123432232')])
+def test_independent_reference_rejects_corrupted_output(tmp_path,field,value):
+    from verification.replay_reference import reconcile
+    source=tmp_path/'input.csv';write_csv(source,[valid(session_id='synthetic-reference')])
+    config=Config(source,ROOT/'artifacts',tmp_path/'outputs',expected_record_count=1)
+    result=execute(config)
+    assert result.exit_code==0
+    assert reconcile(source,config.model_dir,result.run_dir)['status']=='PASS'
+    path=result.run_dir/'scores.csv';rows=csv_rows(result);rows[0][field]=value
+    import csv
+    with path.open('w',newline='') as handle:
+        writer=csv.DictWriter(handle,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+    with pytest.raises(AssertionError):reconcile(source,config.model_dir,result.run_dir)

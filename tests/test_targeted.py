@@ -5,6 +5,7 @@ import pytest
 from fraud_pipeline.candidate_ua import MajorPreprocessor,CandidateInference
 from fraud_pipeline.features import extract_record
 from fraud_pipeline.schema import canonical_frame
+from fraud_pipeline.schema import SchemaInvariantError
 from fraud_pipeline.validation import process_record,RawRecord,IdentityPolicy
 from experiments.targeted_protocols import account_weights,objective_mass,account_diagnostics
 from test_features import valid,blank
@@ -79,3 +80,25 @@ def test_f05_cannot_use_removed_ua_to_create_eligibility():
     bundle=CandidateInference(None,None,'F05')
     assert not bundle.eligible(outcome)
     with pytest.raises(ValueError):bundle.score_outcome(outcome)
+
+
+@pytest.mark.parametrize('name,value',[('ua_major',-1.),('ua_minor',.5),('ua_patch',np.inf),
+    ('handshake_ms',-1.),('sensor_accel_var',-1.),('sensor_count',7.),('permission_count',0.)])
+def test_localized_validation_preserves_all_constraints(name,value):
+    pre=MajorPreprocessor('major_numeric').fit(frame(2,4));bad=frame(2)
+    bad.loc[0,name]=value
+    with pytest.raises(SchemaInvariantError):pre.transform(bad)
+
+
+def test_localized_validation_preserves_schema_order_dtype():
+    pre=MajorPreprocessor('major_numeric').fit(frame(2,4));bad=frame(2)
+    with pytest.raises(SchemaInvariantError):pre.transform(bad.iloc[:,::-1])
+    with pytest.raises(SchemaInvariantError):pre.transform(bad.drop(columns=['ua_patch']))
+    with pytest.raises(SchemaInvariantError):pre.transform(bad.assign(ua_major=bad.ua_major.astype('int64')))
+
+
+def test_independent_metric_recomputation_retains_insufficient_support():
+    from verification.targeted_results import independent_metrics
+    assert independent_metrics(np.array([1,0]),np.array([.9,.1]))==(1.,1.,None)
+    labels=np.r_[1,np.zeros(100,dtype=int)]
+    assert independent_metrics(labels,np.ones(101))==pytest.approx((1/101,.5,0.))

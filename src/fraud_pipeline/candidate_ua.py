@@ -1,10 +1,11 @@
 """A14 isolated candidate representations; the approved baseline core is unchanged."""
 import numpy as np
+import pandas as pd
 from sklearn.base import BaseEstimator,TransformerMixin
 from sklearn.preprocessing import OneHotEncoder,StandardScaler
 from sklearn.utils.validation import check_is_fitted
 from fraud_pipeline.preprocessing import ModelPreprocessor,MISSING_CATEGORY
-from fraud_pipeline.schema import canonical_frame,feature_names_for,validate_frame
+from fraud_pipeline.schema import canonical_frame,feature_names_for,validate_frame,FEATURE_NAMES,UA_FEATURES,SchemaInvariantError
 from fraud_pipeline.inference import positive_class_scores
 
 
@@ -34,7 +35,13 @@ class MajorPreprocessor(TransformerMixin,BaseEstimator):
         return self
 
     def transform(self,frame):
-        check_is_fitted(self,'output_names_');validate_frame(frame)
+        check_is_fitted(self,'output_names_')
+        if not isinstance(frame,pd.DataFrame) or tuple(frame.columns)!=FEATURE_NAMES:
+            raise SchemaInvariantError('Canonical feature names/order mismatch; metadata is forbidden')
+        # The unchanged A9 base transform validates all 66 retained non-UA
+        # columns, including joint sensor/permission constraints. Validate the
+        # remaining three here, avoiding a SECOND validation of the same 66.
+        validate_frame(frame.loc[:,UA_FEATURES],UA_FEATURES)
         base=self.base_.transform(frame.loc[:,feature_names_for('F05')])
         if self.representation=='major_numeric':
             values=frame[['ua_major']].to_numpy(dtype=float);missing=np.isnan(values)

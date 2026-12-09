@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import time
 import warnings
+from shutil import copyfile
 
 import joblib
 import numpy as np
@@ -45,16 +46,18 @@ def run(args):
         'implementation_sha256':{str(p.relative_to(root)):sha256(p) for p in sorted(list((root/'src/fraud_pipeline').glob('*.py'))+list((root/'experiments').glob('*.py')))},
         'runtime':{n:version(n) for n in ['scikit-learn','numpy','scipy','pandas','joblib']},'hardware':hardware()}
     write_json(output/'effective_config.json',snapshot);write_json(report/'effective_config.json',snapshot)
-    bundles={};scores={};rows=[];private_accounts=[]
+    bundles={};scores={};rows=[];private_accounts=[];retained_predictions={}
     frame_hash=joblib.hash(ctx.frame);started=time.perf_counter()
     for fold in [1,2,3]:
         full=ctx.accepted_bundle('M02',fold)
         bundles[('F01-I00',fold)]=CandidateInference(full.preprocessor,full.estimator,'F01')
         scores[('F01-I00',fold)]=ctx.scores[('M02','I00',fold)]
         row=ctx.refs[('M02','I00',fold)]
+        retained_predictions[('F01-I00',fold)]=ctx.stage_a/row['experiment_id']/'heldout_predictions.csv'
         rows.append({'candidate':'F01-I00','fold':fold,'status':'REUSED','metrics':row['metrics'],'encoded_dimension':len(full.preprocessor.get_feature_names_out()),'new_classifier_fit':False})
         row=next(r for r in accepted['rows'] if r['model_id']=='M02' and r['variant']=='F05' and r['fold']==fold)
         folder=retained/row['experiment_id'];bundle=joblib.load(folder/'fold_inference.joblib')
+        retained_predictions[('F05-I00',fold)]=folder/'heldout_predictions.csv'
         require(fingerprint(bundle.preprocessor.manifest())==row['preprocessing_manifest_sha256'],'F05 preprocessing identity changed')
         require(clean_json(bundle.estimator.get_params())==snapshot['effective_estimator']['parameters'],'F05 estimator differs')
         with (folder/'heldout_predictions.csv').open(newline='') as handle:prediction=list(csv.DictReader(handle))
@@ -119,6 +122,8 @@ def run(args):
                 account_rows.append({'candidate':candidate,'fold':fold,'group':name,**aggregate})
                 private_accounts.extend({'candidate':candidate,'fold':fold,'group':name,**r} for r in private)
             bundle=bundles[(candidate,fold)];directory=output/f'{candidate}-f{fold}';directory.mkdir(exist_ok=True)
+            if (candidate,fold) in retained_predictions:
+                copyfile(retained_predictions[(candidate,fold)],directory/'heldout_predictions.csv')
             joblib.dump(bundle,directory/'candidate.joblib',compress=3)
             selection=idx[:8]
             fixture=[{n:ctx.raw[i][n] for n in STREAM_COLUMNS} for i in selection]
