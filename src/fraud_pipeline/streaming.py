@@ -195,8 +195,12 @@ def run_pipeline(config,*,loader=None,source_factory=None,sink_factory=None,proc
                 phase='dequeue'
                 try:item=pending.get(timeout=POLL_SECONDS)
                 except queue.Empty:
-                    if control.producer_done.is_set():break
-                    continue
+                    if not control.producer_done.is_set():continue
+                    # Empty predates the completion observation: the producer
+                    # may have put its last item between them. Completion means
+                    # no future puts, so only a NEW empty observation is final.
+                    try:item=pending.get_nowait()
+                    except queue.Empty:break
                 if control.abort.is_set():break
                 phase='validation';timer=ExtractionTimer();outcome=timer.process(processor,item.raw,identity)
                 with metrics.lock:metrics.issues.update(outcome.issue_codes)
