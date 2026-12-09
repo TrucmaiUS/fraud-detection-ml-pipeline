@@ -57,3 +57,6 @@ secrets*
 # User-authored internal report translation.
 /reports/phase3/stage_a/review_VI.md
 !/artifacts/releases/ua-major-i00-v1/model.joblib
+/notebooks/03_model_training_and_evaluation_VI.ipynb
+/notebooks/04_streaming_pipeline_VI.ipynb
+/notebooks/05_reliability_and_performance_VI.ipynb

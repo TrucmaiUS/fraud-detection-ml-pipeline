@@ -2,6 +2,7 @@
 
 SERVING_IMAGE ?= fraud-pipeline-serving:dev
 EXPERIMENT_IMAGE ?= fraud-pipeline-experiment:dev
+BUILD_FLAGS ?=
 MODEL_DIR ?= artifacts/releases/ua-major-i00-v1
 A12_MODEL_DIR ?= artifacts
 INPUT_DIR ?= data
@@ -26,37 +27,23 @@ ANALYSIS_RUN = docker run --rm --platform linux/amd64 \
 
 help:
 	@printf '%s\n' \
-	  'U01 approved release; Phase 5 comprehensive verification commands below.' \
-	  'make a14-test / a14-targeted  Bounded candidate/lifecycle checks and explicit training-only experiments; private retained prerequisites required for fits.' \
-	  'make a15a-test / a15a-targeted  Final one-configuration, three-fit delta and candidate-only prototype checks; no final refit/promotion.' \
-	  'make build      Build the Linux amd64 serving dependency environment.' \
-	  'make artifact-check  Validate committed baseline using synthetic inputs; no data or fitting.' \
-	  'make continuation-test  Synthetic A11 tests and Stage A regression tests.' \
-	  'make continuation-train / continuation-diagnostics / continuation-serving / continuation-isolated / continuation-report  Explicit A11 targets; private prerequisites required.' \
-	  'make dev-build  Build the Linux amd64 experiment dependency environment.' \
-	  'make audit      Raw-first integrity audit and structured/raw-feature EDA.' \
-	  'make splits     S01-S08 candidate split compositions; no freeze.' \
-	  'make freeze-splits  Freeze the approved S03 assignments privately.' \
-	  'make verify-splits  Verify existing frozen assignments without regeneration.' \
-	  'make closure-check  Check A8 source identity, declarative schema and saved partitions.' \
-	  'make charts     Aggregate visualizations after audit and splits.' \
-	  'make notebooks  Execute aggregate-only EDA notebook in a fresh kernel.' \
-	  'make analysis-check  Synthetic analytical tests and publication checks.' \
-	  'make feature-test  Independent synthetic production feature/preprocessing tests; no private data.' \
-	  'make feature-verify  Read-only actual extraction and frozen-fold preprocessing checks; no classifier fit.' \
-	  'make feature-notebook  Fresh-kernel feature walkthrough using synthetic rows and accepted aggregates only.' \
-	  'make experiment-test  Independent Stage A score/metric/fitting-boundary tests; no private data.' \
-	  'make stage-a    Authorized A10 I00/F01 screening only; existing private S03 required.' \
-	  'make stage-a-report  Render existing Stage A aggregates without fitting.' \
-	  'make run        Replay supplied input incrementally using the approved U01 release (MODEL_DIR=artifacts for A12).' \
-	  'make stream-test  Independent streaming/lifecycle and shared feature/artifact regression checks.' \
-	  'Overrides: SERVING_IMAGE, EXPERIMENT_IMAGE, MODEL_DIR, INPUT_DIR, PRIVATE_DIR, FEATURE_PRIVATE_DIR, EXPERIMENT_PRIVATE_DIR, STAGE_A_REPORT_DIR.'
+	  'Inference (no training data or refit required):' \
+	  '  make build              Build pinned Linux amd64 serving image.' \
+	  '  make release-check      Validate the pretrained default release with synthetic inputs.' \
+	  '  make run                Incrementally replay INPUT_FILE; default data/stream_sessions.csv.' \
+	  '  make run MODEL_DIR=artifacts   Use the preserved full-version reference explicitly.' \
+	  '  make artifact-check     Check the preserved reference artifact.' \
+	  'Fresh build: make build BUILD_FLAGS="--no-cache --pull"' \
+	  'Walkthroughs / tests (optional experiment environment):' \
+	  '  make dev-build; make release-test; make walkthrough-notebooks' \
+	  'Historical audit/training targets remain available for developer reproduction; see docs/development.md.' \
+	  'Runtime overrides: SERVING_IMAGE, MODEL_DIR, INPUT_FILE, OUTPUT_ROOT, RUN_DIR, QUEUE_CAPACITY, REPLAY_RATE, EXPECTED_RECORD_COUNT, METRIC_SAMPLE_CAPACITY.'
 
 build:
-	docker build --platform linux/amd64 --target serving -t "$(SERVING_IMAGE)" .
+	docker build $(BUILD_FLAGS) --platform linux/amd64 --target serving -t "$(SERVING_IMAGE)" .
 
 dev-build:
-	docker build --platform linux/amd64 --target experiment -t "$(EXPERIMENT_IMAGE)" .
+	docker build $(BUILD_FLAGS) --platform linux/amd64 --target experiment -t "$(EXPERIMENT_IMAGE)" .
 
 prepare-analysis:
 	@mkdir -p reports/phase1 notebooks "$(PRIVATE_DIR)"
