@@ -27,6 +27,7 @@ help:
 	@printf '%s\n' \
 	  'A14 targeted Phase 5 package at candidate review; final promotion/comprehensive verification remain gated.' \
 	  'make a14-test / a14-targeted  Bounded candidate/lifecycle checks and explicit training-only experiments; private retained prerequisites required for fits.' \
+	  'make a15a-test / a15a-targeted  Final one-configuration, three-fit delta and candidate-only prototype checks; no final refit/promotion.' \
 	  'make build      Build the Linux amd64 serving dependency environment.' \
 	  'make artifact-check  Validate committed baseline using synthetic inputs; no data or fitting.' \
 	  'make continuation-test  Synthetic A11 tests and Stage A regression tests.' \
@@ -293,3 +294,24 @@ a14-targeted:
 	  -e MKL_NUM_THREADS=1 -e NUMEXPR_NUM_THREADS=1 "$(EXPERIMENT_IMAGE)" \
 	  python -m experiments.targeted --train /data/sessions_train.csv --frozen-private-dir /frozen \
 	  --stage-a-evidence /stage-a --evidence-dir /retained-a11 --output-private /evidence/$(A14_CANDIDATE_RUN) --output-report /reports
+
+A15A_PRIVATE_DIR ?= ../internal-evidence/phase5-a15a
+A15A_REPORT_DIR ?= ../reproduced-phase5-a15a
+.PHONY: a15a-test a15a-targeted
+a15a-test:
+	$(FEATURE_TEST_RUN) python -m pytest -q -p no:cacheprovider tests/test_delta.py tests/test_targeted.py tests/test_features.py tests/test_preprocessing.py tests/test_artifacts.py tests/test_experiments.py
+
+a15a-targeted:
+	@mkdir -p "$(A15A_PRIVATE_DIR)" "$(A15A_REPORT_DIR)"
+	@case "$$(cd "$(A15A_PRIVATE_DIR)" && pwd -P)/" in "$$(pwd -P)/"*) printf '%s\n' 'A15A_PRIVATE_DIR must be outside the public repository.' >&2; exit 1;; esac
+	docker run --rm --platform linux/amd64 --cpus=1 \
+	  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
+	  --mount "type=bind,source=$(abspath $(INPUT_DIR))/sessions_train.csv,target=/data/train.csv,readonly" \
+	  --mount "type=bind,source=$(abspath $(PRIVATE_DIR)),target=/frozen,readonly" \
+	  --mount "type=bind,source=$(abspath $(A14_PRIVATE_DIR)),target=/evidence,readonly" \
+	  --mount "type=bind,source=$(abspath $(A15A_PRIVATE_DIR)),target=/delta" \
+	  --mount "type=bind,source=$(abspath $(A15A_REPORT_DIR)),target=/reports" \
+	  -e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
+	  -e MKL_NUM_THREADS=1 -e NUMEXPR_NUM_THREADS=1 "$(EXPERIMENT_IMAGE)" \
+	  python -m experiments.final_delta --train /data/train.csv --frozen-dir /frozen \
+	  --a14-registry /evidence/$(A14_CANDIDATE_RUN)/serving_registry.json --output /delta/weighted --report /reports
