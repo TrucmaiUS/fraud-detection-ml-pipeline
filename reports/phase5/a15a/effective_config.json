@@ -1,0 +1,127 @@
+{
+  "approval": "A15A",
+  "code_sha256": {
+    "experiments/__init__.py": "83fa14501f6a92281995f57eb94442ddf5492004006eb1bf1fb0e114a0359c2a",
+    "experiments/config.py": "387ce351daf4b2be2e4f93f3c4afffdc6e6c385c179207f0b51d1d47e890aafe",
+    "experiments/continuation.py": "56ad834774aa0264f0656aecfe6e0336ac57d9badc01519fa3c15e1361eae617",
+    "experiments/delta_protocols.py": "2fab111c8d2eb84b1a6b11fd7afe7c9101c6f812d56807ff69e29dcc33bde7fd",
+    "experiments/diagnostics.py": "7b6861ea0cbbd094ea067d49f37a94b9e93419707a3a6b61a9434862a566d9f7",
+    "experiments/final_baseline.py": "e5d9adc406b270d51422687fcf6fa0850689c4b472e3d25313d81d0f0c7f9a33",
+    "experiments/final_delta.py": "a2046eb8ea2bedae3014dcb651dca52c87258ff2da7d70f7bf599ba8cd99bcce",
+    "experiments/metrics.py": "fff8baf16973ec4cd5cc5f209b18db00c3b48048b07e02da3e54639956ae895a",
+    "experiments/protocols.py": "027bfa9da92328aaf635a0329991ead043653000f476a78f370898e1db9605c7",
+    "experiments/serving_evaluation.py": "f503b770f620c767c5025a85933574516e03db7ba2e7821b085a228e2c9e06ea",
+    "experiments/stage_a.py": "9d02628184d060703c8247d04c1ef1230f3bbb0c0c99b35543b8ad6a8358ebe4",
+    "experiments/targeted.py": "2ce4269b3c761d324a91b6fde66705a73dd156e9f20ec9aef56f0670e2550c25",
+    "experiments/targeted_protocols.py": "0d8e4c4f38e176b873bb41084c805a8f39092e9d1484a5d6195f8041d02bd1f3",
+    "src/fraud_pipeline/__init__.py": "18a36b675e40dafe02c5a138411360cc3e10722601de192e6c4f2bbc5b5598a9",
+    "src/fraud_pipeline/artifacts.py": "cc93d18872d512f4b1aaa82e02b49457c805d3575b0ccb15e041cd370cf6ffb1",
+    "src/fraud_pipeline/candidate_fast.py": "8b06a2331f5faf06d139071ad50547a6e0ba2cda8d68624877495026a68b8a59",
+    "src/fraud_pipeline/candidate_ua.py": "7e5ef4e4ce62fd991f01f779d9c7bc6bbb12a2c93942132f07db90b808174cce",
+    "src/fraud_pipeline/features.py": "0d3158fb0700efa8c5b0372ca5814d2ec0347d7c23e78caa2f08a380de7d8870",
+    "src/fraud_pipeline/inference.py": "17e041bdbeca8022de712520ecdfdb91853ec98b72bba36bdaed6352fd397646",
+    "src/fraud_pipeline/preprocessing.py": "1405cf16ef6420697e7e41e5d0c85f791d28b4192467ecba13809919381ad0fb",
+    "src/fraud_pipeline/schema.py": "3e9bcad33d8e1386efe2b5c22f68c7a9c0485c1abd70e7513cede7116975e0fd",
+    "src/fraud_pipeline/stream_metrics.py": "104fe6eab9c404101c62f930822b61c9831e6075436162b8b753901483c0d67a",
+    "src/fraud_pipeline/stream_output.py": "a574a4a049ce7a101c3fd77f5ef4f62bedcf5ac9e12f4ecf1e544c0d6eaac030",
+    "src/fraud_pipeline/streaming.py": "2542139c11928fbb9c0edb22c3f44e5cf6b111d447633aab529f1e343a1dcb6c",
+    "src/fraud_pipeline/validation.py": "7fd214e512b846502999165660430151d1d60aba4d4e15b12a9082856a200808"
+  },
+  "created_utc_before_fits": "2026-12-09T08:41:17.498486+00:00",
+  "effective_estimator": {
+    "C": 1.0,
+    "class_weight": null,
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": 0.0,
+    "max_iter": 1000,
+    "n_jobs": null,
+    "penalty": "deprecated",
+    "random_state": 42,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "fixed_group_table_sha256": "f4295fee337d160740e3337b62f1a1bd0d50c26d1aeba8b428d4bdf3f2cdb096",
+  "frozen_sha256": "54cd9ae3f528fb256b9c829183739a9717d5f8e1df1cb960dc04f515e23c57ed",
+  "hardware": {
+    "cgroup_cpu_max": "100000 100000",
+    "cpu_model": "AMD Ryzen 7 8845H w/ Radeon 780M Graphics",
+    "machine": "x86_64",
+    "system": "Linux",
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "threadpools": [
+      {
+        "architecture": null,
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "user_api": "openmp",
+        "version": null
+      },
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas",
+        "version": "0.3.31.dev"
+      },
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas",
+        "version": "0.3.34.237.2"
+      }
+    ],
+    "visible_logical_cpus": 16
+  },
+  "partition_set_sha256": "30223ea2bfa56a651d8223b51b0508893897488ea34849a0108fbb1e96ac4490",
+  "protocol": {
+    "approval": "A15A",
+    "candidate": "U01-W15T",
+    "classifier": "Exact effective A10 M02 LogisticRegression settings, class_weight=None",
+    "comparison_considerations_before_results": {
+      "interpretation": "Practical predeclared review bands, not significance tests, deployment thresholds, a composite score or automatic promotion. Marginal/inconclusive evidence retains U01-I00. Explicit final approval still required.",
+      "low_fpr_guardrail": "Flag overall mean recall loss>0.01 or any fold loss>0.03",
+      "meaningful_generalization": "Outside AP mean gain>=0.01 with gains in at least2folds, and nondecreasing outside TP sums at BOTH diagnostic threshold definitions; account distributions must not contradict the apparent gain",
+      "overall_ranking_guardrail": "Flag mean AP loss>0.005 or any fold loss>0.02 versus U01",
+      "robustness_guardrail": "Flag mean AP loss>0.01 for any predeclared corruption scenario; inspect outside-specific evidence and support"
+    },
+    "corruption_scenarios": [
+      "blank_timestamp",
+      "truncated_sensor",
+      "invalid_handshake",
+      "invalid_retry"
+    ],
+    "diagnostics": "Fixed Phase1 dominant-six groups, natural original validation rows; support/account distributions; subgroup-specific threshold AND the overall fold diagnostic threshold with TP/FP/FPR/recall separately labelled",
+    "estimated_cost": "Three LR fits expected below seconds to low minutes; extraction/stress/independent/serving checks bounded to minutes, one simple performance prototype; no comprehensive matrix",
+    "fallback": "baseline-a12-v1 / F01-I00",
+    "folds": [
+      1,
+      2,
+      3
+    ],
+    "formula": "negative w=1; positive w=0.5 + 0.5*N_positive/(A_positive*n_positive_for_account)",
+    "hypothesis": "Tempering positive-account balancing reduces dominant positive objective mass and may improve unseen-account ranking/detection without excessive leverage or ranking/robustness loss",
+    "limits": "Repeated S03 development/selection bias, retrospective label-aware subgroups and sparse positive accounts; no untouched independent test or calibrated probability claim; no final refit/promotion before approval",
+    "mass_invariant": "Sum positive weights=N_positive and negative weights=N_negative; overall mean1. Fixed 0.5 mixture is an approved bounded design choice, not tuned.",
+    "new_classifier_fits": 3,
+    "performance_investigation": "One candidate-specific grouped numeric/string frame construction; delegate complete existing69-slot validation to unchanged U01 preprocessor before any score. Compare exact canonical dtypes/values, all rejection and joint invariants, predictions/state, matchedABBA. Keep original U01 implementation if no meaningful benefit; protected core/artifact/loader not edited.",
+    "preprocessing": "Reuse exact verified U01 training-fold fitted preprocessor after source/frozen/config/bundle/prediction and training-state checks; no refit or validation fitting",
+    "reference": "U01-I00",
+    "representation": "major_numeric / unchanged a14.ua.1.0.0 / 141 encoded slots",
+    "statistics": "Original training-fold labels/accounts only; no validation/stream information; no additional normalization, resampling or native class_weight",
+    "stopping": "Stop on source/frozen/config/coverage/score/state invariant failure or failed fit, no silent retry. Exactly3classifierfits, no additional weighting/coefficient search/combination. Target60min combined investigation; defer unfinished nonessential work, never skip correctness checks.",
+    "version": "a15a.1.0.0"
+  },
+  "protocol_sha256": "5e28061d89ea251b4ba33e65c7439c9331d9a8581ce17c4b7e20242f88f9292e",
+  "retained_A14_registry_sha256": "f14db5f267b0bc17ac69514b4a7d56c14f57bba17f21514c8ca0ce222fd63728",
+  "source_sha256": "2cb1b464d706010b75d61e134142b4140bd9797a2f221c13231a9257a070d853"
+}

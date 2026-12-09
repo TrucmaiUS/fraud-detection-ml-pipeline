@@ -1,0 +1,221 @@
+{
+  "approval": "A15A",
+  "status": "PASS",
+  "independent_fold_checks": [
+    {
+      "candidate": "F01-I00",
+      "fold": 1,
+      "status": "PASS",
+      "rows": 5138
+    },
+    {
+      "candidate": "F01-I00",
+      "fold": 2,
+      "status": "PASS",
+      "rows": 5074
+    },
+    {
+      "candidate": "F01-I00",
+      "fold": 3,
+      "status": "PASS",
+      "rows": 5156
+    },
+    {
+      "candidate": "U01-I00",
+      "fold": 1,
+      "status": "PASS",
+      "rows": 5138
+    },
+    {
+      "candidate": "U01-I00",
+      "fold": 2,
+      "status": "PASS",
+      "rows": 5074
+    },
+    {
+      "candidate": "U01-I00",
+      "fold": 3,
+      "status": "PASS",
+      "rows": 5156
+    },
+    {
+      "candidate": "U01-W15T",
+      "fold": 1,
+      "status": "PASS",
+      "rows": 5138
+    },
+    {
+      "candidate": "U01-W15T",
+      "fold": 2,
+      "status": "PASS",
+      "rows": 5074
+    },
+    {
+      "candidate": "U01-W15T",
+      "fold": 3,
+      "status": "PASS",
+      "rows": 5156
+    }
+  ],
+  "heldout_prediction_rows": 46104,
+  "weighted_corruption_checks": 12,
+  "canonical_actual_rows_checked": 128,
+  "prototype_roundtrips": [
+    {
+      "candidate": "U01-I00",
+      "fold": 1,
+      "status": "PASS",
+      "rows": 12,
+      "bytes": 10539,
+      "max_score_difference": 3.0357660829594124e-18,
+      "fitted_state_unchanged": true
+    },
+    {
+      "candidate": "U01-I00",
+      "fold": 2,
+      "status": "PASS",
+      "rows": 12,
+      "bytes": 10556,
+      "max_score_difference": 6.938893903907228e-17,
+      "fitted_state_unchanged": true
+    },
+    {
+      "candidate": "U01-I00",
+      "fold": 3,
+      "status": "PASS",
+      "rows": 12,
+      "bytes": 10575,
+      "max_score_difference": 4.336808689942018e-19,
+      "fitted_state_unchanged": true
+    },
+    {
+      "candidate": "U01-W15T",
+      "fold": 1,
+      "status": "PASS",
+      "rows": 12,
+      "bytes": 10551,
+      "max_score_difference": 5.204170427930421e-18,
+      "fitted_state_unchanged": true
+    },
+    {
+      "candidate": "U01-W15T",
+      "fold": 2,
+      "status": "PASS",
+      "rows": 12,
+      "bytes": 10569,
+      "max_score_difference": 1.1102230246251565e-16,
+      "fitted_state_unchanged": true
+    },
+    {
+      "candidate": "U01-W15T",
+      "fold": 3,
+      "status": "PASS",
+      "rows": 12,
+      "bytes": 10583,
+      "max_score_difference": 1.3877787807814457e-17,
+      "fitted_state_unchanged": true
+    }
+  ],
+  "performance": [
+    {
+      "fold": 1,
+      "status": "PASS",
+      "records": 12,
+      "calls_each_path": 24,
+      "before_mean_seconds": 0.07284828675000672,
+      "after_mean_seconds": 0.027443552833313827,
+      "reduction_fraction": 0.623277992418795,
+      "blocks": [
+        {
+          "path": "before",
+          "mean_seconds": 0.06901866224999746
+        },
+        {
+          "path": "after",
+          "mean_seconds": 0.029725499916641713
+        },
+        {
+          "path": "after",
+          "mean_seconds": 0.025161605749985938
+        },
+        {
+          "path": "before",
+          "mean_seconds": 0.076677911250016
+        }
+      ],
+      "transform_exact": true,
+      "canonical_values_dtypes_exact": true,
+      "prediction_parity": true,
+      "fitted_state_unchanged": true
+    },
+    {
+      "fold": 2,
+      "status": "PASS",
+      "records": 12,
+      "calls_each_path": 24,
+      "before_mean_seconds": 0.07215313974998121,
+      "after_mean_seconds": 0.027306387000000616,
+      "reduction_fraction": 0.6215495667323648,
+      "blocks": [
+        {
+          "path": "before",
+          "mean_seconds": 0.06720088241663309
+        },
+        {
+          "path": "after",
+          "mean_seconds": 0.026518410500007878
+        },
+        {
+          "path": "after",
+          "mean_seconds": 0.028094363499993353
+        },
+        {
+          "path": "before",
+          "mean_seconds": 0.07710539708332931
+        }
+      ],
+      "transform_exact": true,
+      "canonical_values_dtypes_exact": true,
+      "prediction_parity": true,
+      "fitted_state_unchanged": true
+    },
+    {
+      "fold": 3,
+      "status": "PASS",
+      "records": 12,
+      "calls_each_path": 24,
+      "before_mean_seconds": 0.0735976772083357,
+      "after_mean_seconds": 0.027948953041663078,
+      "reduction_fraction": 0.6202468053095354,
+      "blocks": [
+        {
+          "path": "before",
+          "mean_seconds": 0.07322936599998305
+        },
+        {
+          "path": "after",
+          "mean_seconds": 0.02750880208332281
+        },
+        {
+          "path": "after",
+          "mean_seconds": 0.028389104000003346
+        },
+        {
+          "path": "before",
+          "mean_seconds": 0.07396598841668833
+        }
+      ],
+      "transform_exact": true,
+      "canonical_values_dtypes_exact": true,
+      "prediction_parity": true,
+      "fitted_state_unchanged": true
+    }
+  ],
+  "training_weight_formula_class_masses_and_state_verified": true,
+  "both_threshold_scopes_independently_verified": true,
+  "inference_only_dependencies": true,
+  "fit_APIs_blocked": true,
+  "new_classifier_fits": 0,
+  "method": "Warm ABBA matched within-process12rawfixtures/fold, oneCPU/threads1; raw validation/extraction through genuine score, no queue/sink/import/load. Fresh identity per independent call, not replay duplicate bypass.",
+  "limits": "Candidate-only prototype, protected core/default artifact/loader unchanged; not production promotion/full streaming benchmark or final artifact verification"
+}

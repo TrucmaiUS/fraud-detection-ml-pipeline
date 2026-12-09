@@ -18,6 +18,11 @@ review, with unresolved outside-account low-FPR trade-offs. Experimental artifac
 no candidate final refit or promotion occurred. Comprehensive selected-release reliability,
 controlled benchmarking and clean-checkout packaging remain Phase 5/6 gates.
 
+The [final bounded A15A delta](reports/phase5/a15a/review.md) retains unweighted U01 after
+three tempered positive-account fits regressed ranking/robustness. A candidate-only allocation
+prototype passed parity/validation checks and reduced matched raw-to-score latency by 62.2%.
+Its exact versioned artifact/loader integration is proposed for approval; the default is unchanged.
+
 ## How to run
 
 The supported target is Docker-first **Linux x86-64 / Python 3.12.16**. Install Git,

@@ -1,0 +1,31 @@
+{
+  "approval": "A15A",
+  "status": "PASS_BOUNDED_DELTA",
+  "Phase5": "IN PROGRESS / final candidate decision gate",
+  "new_classifier_fits": 3,
+  "fit_attempts_each_fold": 1,
+  "fit_PASS": 3,
+  "fit_FAIL": 0,
+  "fit_NOT_RUN": 0,
+  "convergence_warnings": 0,
+  "preprocessor_fits": 0,
+  "regression_tests": {
+    "passed": 270,
+    "seconds": 33.64,
+    "new_delta_tests": 32,
+    "accepted_candidate_feature_artifact_metric_regressions": 238
+  },
+  "accepted_lifecycle_review": "User accepts independent3lifecycle/19candidate review; lifecycle/source unchanged, no lifecycle rerun",
+  "performance_prototypes": 1,
+  "canonical_actual_row_checks": 128,
+  "independent_heldout_prediction_rows": 46104,
+  "new_weighted_stress_checks": 12,
+  "private_prototype_roundtrips": 6,
+  "protected_A12_core_artifact_and_retained_A14_implementation": "UNCHANGED",
+  "production_integration": "NOT RUN / NOT_AUTHORIZED",
+  "final_refit": "NOT RUN / NOT_AUTHORIZED",
+  "default_promotion": "NOT RUN / NOT_AUTHORIZED",
+  "comprehensive_selected_release_benchmark": "NOT RUN / NOT_AUTHORIZED",
+  "initial_environment_failure": "Docker Desktop was stopped, first test container did not start. Started installed Desktop hidden, same existing pinned images/dependencies used; no WSL reset/runtime change",
+  "candidate_recommendation": "Retain U01-I00; reject U01-W15T; recommend the verified candidate-only FastCandidateInference for explicit integration approval"
+}
