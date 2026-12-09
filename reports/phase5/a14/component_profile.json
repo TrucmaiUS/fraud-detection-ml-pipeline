@@ -1,0 +1,299 @@
+{
+  "status": "PASS",
+  "records_per_repetition": 32,
+  "repetitions": 3,
+  "rows": [
+    {
+      "operation": "validation_extraction_no_profile",
+      "repetition": 1,
+      "calls": 32,
+      "mean_seconds": 0.00019029434429285175,
+      "median_seconds": 0.0001765060005709529,
+      "p95_seconds": 0.00027013439794245644
+    },
+    {
+      "operation": "validation_extraction_with_profile",
+      "repetition": 1,
+      "calls": 32,
+      "mean_seconds": 0.0004848187495554157,
+      "median_seconds": 0.000472099502076162,
+      "p95_seconds": 0.0005817152035888284
+    },
+    {
+      "operation": "typed_frame",
+      "repetition": 1,
+      "calls": 32,
+      "mean_seconds": 0.04123527571846353,
+      "median_seconds": 0.03793146650059498,
+      "p95_seconds": 0.06498535089813229
+    },
+    {
+      "operation": "fitted_preprocessing",
+      "repetition": 1,
+      "calls": 32,
+      "mean_seconds": 0.022943217094280044,
+      "median_seconds": 0.02227353199850768,
+      "p95_seconds": 0.027971480747146414
+    },
+    {
+      "operation": "classifier_score_adapter",
+      "repetition": 1,
+      "calls": 32,
+      "mean_seconds": 0.0001060254689946305,
+      "median_seconds": 9.172950012725778e-05,
+      "p95_seconds": 0.00017153054941445586
+    },
+    {
+      "operation": "complete_unprofiled_inference",
+      "repetition": 1,
+      "calls": 32,
+      "mean_seconds": 0.061255936218231,
+      "median_seconds": 0.05783335449814331,
+      "p95_seconds": 0.07671718534911634
+    },
+    {
+      "operation": "complete_unprofiled_inference",
+      "repetition": 2,
+      "calls": 32,
+      "mean_seconds": 0.0634020096574659,
+      "median_seconds": 0.06050885950025986,
+      "p95_seconds": 0.07827398500412527
+    },
+    {
+      "operation": "classifier_score_adapter",
+      "repetition": 2,
+      "calls": 32,
+      "mean_seconds": 9.941187545337016e-05,
+      "median_seconds": 8.885400166036561e-05,
+      "p95_seconds": 0.0001635106000321684
+    },
+    {
+      "operation": "fitted_preprocessing",
+      "repetition": 2,
+      "calls": 32,
+      "mean_seconds": 0.02520081353122805,
+      "median_seconds": 0.02262739349680487,
+      "p95_seconds": 0.03560840464706416
+    },
+    {
+      "operation": "typed_frame",
+      "repetition": 2,
+      "calls": 32,
+      "mean_seconds": 0.035214082812899505,
+      "median_seconds": 0.0327177785038657,
+      "p95_seconds": 0.03898689555098826
+    },
+    {
+      "operation": "validation_extraction_with_profile",
+      "repetition": 2,
+      "calls": 32,
+      "mean_seconds": 0.0004929281885779346,
+      "median_seconds": 0.0004697794975072611,
+      "p95_seconds": 0.0006287008040089858
+    },
+    {
+      "operation": "validation_extraction_no_profile",
+      "repetition": 2,
+      "calls": 32,
+      "mean_seconds": 0.00021315515709829924,
+      "median_seconds": 0.0001915554967126809,
+      "p95_seconds": 0.0002802719027386047
+    },
+    {
+      "operation": "validation_extraction_no_profile",
+      "repetition": 3,
+      "calls": 32,
+      "mean_seconds": 0.00018965049935104616,
+      "median_seconds": 0.00017469249723944813,
+      "p95_seconds": 0.0002582007015007548
+    },
+    {
+      "operation": "validation_extraction_with_profile",
+      "repetition": 3,
+      "calls": 32,
+      "mean_seconds": 0.000585204063099809,
+      "median_seconds": 0.000563788998988457,
+      "p95_seconds": 0.0007820202983566559
+    },
+    {
+      "operation": "typed_frame",
+      "repetition": 3,
+      "calls": 32,
+      "mean_seconds": 0.034805590188170754,
+      "median_seconds": 0.033806112503953045,
+      "p95_seconds": 0.04060814670265245
+    },
+    {
+      "operation": "fitted_preprocessing",
+      "repetition": 3,
+      "calls": 32,
+      "mean_seconds": 0.03181290518750757,
+      "median_seconds": 0.026646498001355212,
+      "p95_seconds": 0.06437927720253356
+    },
+    {
+      "operation": "classifier_score_adapter",
+      "repetition": 3,
+      "calls": 32,
+      "mean_seconds": 0.0001857082511378394,
+      "median_seconds": 0.00020482100080698729,
+      "p95_seconds": 0.0003151239507133141
+    },
+    {
+      "operation": "complete_unprofiled_inference",
+      "repetition": 3,
+      "calls": 32,
+      "mean_seconds": 0.06352258300034919,
+      "median_seconds": 0.06142109649954364,
+      "p95_seconds": 0.07894067484812695
+    }
+  ],
+  "csv_read": {
+    "rows": 4430,
+    "seconds": 0.16086012800224125
+  },
+  "intrusive_single_call_cprofile": [
+    {
+      "file": "runtime_profile.py",
+      "function": "<lambda>",
+      "calls": 1,
+      "self_seconds": 6.2001e-05,
+      "cumulative_seconds": 0.167316451
+    },
+    {
+      "file": "artifacts.py",
+      "function": "score_outcome",
+      "calls": 1,
+      "self_seconds": 8.317300000000001e-05,
+      "cumulative_seconds": 0.16667347200000002
+    },
+    {
+      "file": "inference.py",
+      "function": "score_outcome",
+      "calls": 1,
+      "self_seconds": 1.1834e-05,
+      "cumulative_seconds": 0.166590299
+    },
+    {
+      "file": "schema.py",
+      "function": "validate_frame",
+      "calls": 2,
+      "self_seconds": 0.004552615,
+      "cumulative_seconds": 0.112214645
+    },
+    {
+      "file": "schema.py",
+      "function": "canonical_frame",
+      "calls": 1,
+      "self_seconds": 0.000499183,
+      "cumulative_seconds": 0.109130188
+    },
+    {
+      "file": "inference.py",
+      "function": "predict_canonical",
+      "calls": 1,
+      "self_seconds": 1.1142000000000001e-05,
+      "cumulative_seconds": 0.057448277000000006
+    },
+    {
+      "file": "_set_output.py",
+      "function": "wrapped",
+      "calls": 3,
+      "self_seconds": 2.7626000000000003e-05,
+      "cumulative_seconds": 0.05703702200000001
+    },
+    {
+      "file": "preprocessing.py",
+      "function": "transform",
+      "calls": 1,
+      "self_seconds": 0.00012254800000000002,
+      "cumulative_seconds": 0.057024297
+    },
+    {
+      "file": "indexing.py",
+      "function": "__getitem__",
+      "calls": 108,
+      "self_seconds": 0.000515611,
+      "cumulative_seconds": 0.034965835
+    },
+    {
+      "file": "indexing.py",
+      "function": "_getitem_tuple",
+      "calls": 66,
+      "self_seconds": 0.000516935,
+      "cumulative_seconds": 0.02747238
+    },
+    {
+      "file": "indexing.py",
+      "function": "_getitem_lowerdim",
+      "calls": 66,
+      "self_seconds": 0.000931326,
+      "cumulative_seconds": 0.027185747000000003
+    },
+    {
+      "file": "indexing.py",
+      "function": "_getitem_axis",
+      "calls": 62,
+      "self_seconds": 0.000287198,
+      "cumulative_seconds": 0.025364702000000003
+    },
+    {
+      "file": "frame.py",
+      "function": "__setitem__",
+      "calls": 69,
+      "self_seconds": 0.000511791,
+      "cumulative_seconds": 0.025275969000000002
+    },
+    {
+      "file": "frame.py",
+      "function": "__getitem__",
+      "calls": 503,
+      "self_seconds": 0.002244671,
+      "cumulative_seconds": 0.024574048
+    },
+    {
+      "file": "frame.py",
+      "function": "_set_item",
+      "calls": 69,
+      "self_seconds": 0.0005481840000000001,
+      "cumulative_seconds": 0.024500068
+    },
+    {
+      "file": "frame.py",
+      "function": "_set_item_mgr",
+      "calls": 69,
+      "self_seconds": 0.000138415,
+      "cumulative_seconds": 0.022319891
+    },
+    {
+      "file": "series.py",
+      "function": "dropna",
+      "calls": 138,
+      "self_seconds": 0.000528672,
+      "cumulative_seconds": 0.022036372000000002
+    },
+    {
+      "file": "frame.py",
+      "function": "_iset_item_mgr",
+      "calls": 69,
+      "self_seconds": 0.00023176200000000002,
+      "cumulative_seconds": 0.021976497
+    },
+    {
+      "file": "managers.py",
+      "function": "iset",
+      "calls": 69,
+      "self_seconds": 0.003104547,
+      "cumulative_seconds": 0.021744735
+    },
+    {
+      "file": "generic.py",
+      "function": "astype",
+      "calls": 93,
+      "self_seconds": 0.000542622,
+      "cumulative_seconds": 0.021240593000000002
+    }
+  ],
+  "fitted_state_unchanged": true,
+  "scope": "Single CPU, threads1; warm component diagnosis, not full application benchmark. cProfile separately intrusive."
+}

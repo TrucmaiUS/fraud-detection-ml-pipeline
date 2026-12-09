@@ -1,5 +1,9 @@
 # Streaming application and Phase 4 boundaries
 
+A14 update: the last-enqueue completion race is corrected and the immutable-baseline
+full4,430-row replay has independent reconciliation. [Targeted Phase 5 evidence](../reports/phase5/a14/review.md)
+does not close comprehensive selected-release reliability/benchmarking or packaging.
+
 The application uses one main coordinator, one CSV producer, one inference worker and
 a bounded standard-library FIFO queue. It loads the approved baseline once before
 ingestion. No training, calibration, threshold, feature redesign or model-specific

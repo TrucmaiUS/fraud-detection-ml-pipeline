@@ -1,0 +1,81 @@
+{
+  "approval": "A14",
+  "status": "PASS_TARGETED_SCOPE",
+  "Phase5": "IN PROGRESS; final candidate decision gate",
+  "regression_tests": {
+    "passed": 324,
+    "seconds": 34.13,
+    "new_phase5_lifecycle_reconciliation": 8,
+    "new_candidate_protocol": 19,
+    "retained_stream_feature_artifact_experiment_regression": 297,
+    "command": "docker run approved experiment image, pytest tests/test_phase5.py tests/test_targeted.py tests/test_streaming.py tests/test_features.py tests/test_preprocessing.py tests/test_artifacts.py tests/test_experiments.py tests/test_continuation.py"
+  },
+  "new_classifier_fits": 12,
+  "new_fits_PASS": 12,
+  "new_fits_FAIL": 0,
+  "new_fits_NOT_RUN": 0,
+  "reused_classifier_folds": 6,
+  "convergence_warnings": 0,
+  "baseline_full_replay": {
+    "received": 4430,
+    "genuine_scored": 4430,
+    "clean": 4422,
+    "recovered": 8,
+    "failed": 0,
+    "pending": 0,
+    "unfinalized": 0,
+    "exit": 0,
+    "load_count": 1,
+    "fitted_state_unchanged": true,
+    "independent_reference": "PASS"
+  },
+  "actual_candidate_serving_before": {
+    "fold_bundles": 18,
+    "timed_calls": 648,
+    "roundtrip_parity": "PASS"
+  },
+  "actual_candidate_serving_after": {
+    "affected_fold_bundles": 6,
+    "timed_calls": 216,
+    "roundtrip_parity": "PASS"
+  },
+  "matched_ABBA_performance": {
+    "fold_bundles": 6,
+    "calls_each_path": 144,
+    "parity": "PASS"
+  },
+  "protected_core_and_A12_artifact": "UNCHANGED",
+  "candidate_final_refit": "NOT RUN / NOT_AUTHORIZED",
+  "candidate_promotion": "NOT RUN / NOT_AUTHORIZED",
+  "comprehensive_post_selection_matrix": "NOT RUN / NOT_AUTHORIZED",
+  "Phase6": "NOT RUN",
+  "make_a14_test_actual_launch": "NOT RUN: host WSL/Ubuntu startup failed before Docker; equivalent exact Docker command PASS",
+  "failures_retained": [
+    "Deterministic old-code lifecycle regression expected FAIL",
+    "Initial candidate class missing sklearn BaseEstimator tags, fixed before predictive fits",
+    "Initial reuse metadata KeyError before any new fit, corrected in separate source commit",
+    "Independent verifier None/NOT_REPORTED handling corrected without predictive refit",
+    "Two new stop fixtures initially reached EOF before requesting stop; fixture gates corrected",
+    "Host WSL/Ubuntu launch failure, no system reset; direct Docker fallback"
+  ],
+  "runtime_images": {
+    "reference_corrected_A12": "sha256:b286eefdad76d34c3bf80bc2efbc5dd362eeb6fe5fbcf898b5b092bb17edf916",
+    "final_packaged_serving": "sha256:94e8d867672d0e1389c254d6cdcce877a798c817925d55946087bf58525ce545"
+  },
+  "final_packaged_CLI_smoke": {
+    "status": "PASS",
+    "rows": 5,
+    "clean": 1,
+    "recovered": 4,
+    "exit_code": 0,
+    "load_count": 1,
+    "fitted_state_unchanged": true,
+    "eof": true
+  },
+  "retained_corruption_subgroup_diagnostics": {
+    "rows": 216,
+    "classifier_fits": 0,
+    "new_scoring_calls": 0,
+    "groups": "Fixed all/dominant six/outside six, no account IDs public"
+  }
+}

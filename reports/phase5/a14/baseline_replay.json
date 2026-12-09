@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "method": "Independent offline production extraction + batch inference, no streaming import",
+  "rows_observed": 4430,
+  "counters_independently_reconciled": {
+    "received": 4430,
+    "accepted": 4430,
+    "scores_computed": 4430,
+    "scored": 4430,
+    "clean": 4422,
+    "recovered": 8,
+    "failed": 0,
+    "finalized": 4430,
+    "unfinalized": 0,
+    "received_not_accepted": 0
+  },
+  "ordered_indices_identity_multiplicity_status_and_issue_codes": "PASS",
+  "finite_range_and_genuine_reference_parity": "PASS",
+  "tolerance": {
+    "rtol": 1e-12,
+    "atol": 1e-12
+  },
+  "max_absolute_score_difference": 9.992007221626409e-16,
+  "source_sha256": "3174f7b50fad612fbb3a52da7bb48f5746154d9fd6e123631cda5b2e6f221483",
+  "artifact_components_sha256": {
+    "feature_schema.json": "4ff7c7690249c08a52f94ca1a05095ddf21a5efe1bcd8ec15056b97061d08061",
+    "manifest.json": "1a17a3e9bbf6267fbf10fc6fc6463c7c441011137868b969a38add9a82dd4091",
+    "model.joblib": "dc26787a1e1a660bf92ebbfddfafdc4f1bd3d3fd33c43b6697009f0a43c1faa1"
+  },
+  "input_and_artifact_unchanged": true,
+  "reference_fitted_state_unchanged": true,
+  "issue_counts": {
+    "unexpected_missing:event_ts": 2,
+    "malformed:sensor_payload": 2,
+    "malformed:handshake_ms": 2,
+    "malformed:retry_count": 2
+  },
+  "observed_runtime": {
+    "timing": {
+      "end_to_end_boundary": "Logical row parsed/received through successful flush; includes enqueue blocking; excludes pacing before read",
+      "inference_boundary": "Observed production extractor duration plus fitted score_outcome duration; validation/identity/sink excluded",
+      "instrumentation": "Temporary worker-local Python extractor profiler adds dispatch overhead; blocked time includes small put/mutex overhead when a full snapshot becomes free",
+      "model_startup_seconds": 0.34428426200611284,
+      "processing_boundary": "Immediately before replay/thread start through drain and output close; excludes model/startup and summary",
+      "queue_boundary": "Successful insertion through dequeue, timestamps recorded under Queue mutex",
+      "throughput_scored_per_second": 12.697711333090881,
+      "total_processing_seconds": 348.8817696190017,
+      "worker_boundary": "Queue dequeue through successful row flush, split scored/failed"
+    },
+    "latency": {
+      "end_to_end_failed": {
+        "count": 0,
+        "max": null,
+        "mean": null,
+        "min": null,
+        "p50": null,
+        "p95": null,
+        "percentiles": "exact",
+        "sample_count": 0,
+        "units": "seconds"
+      },
+      "end_to_end_scored": {
+        "count": 4430,
+        "max": 6.07595181799843,
+        "mean": 5.143910547232528,
+        "min": 0.09576031400501961,
+        "p50": 5.1352234775004035,
+        "p95": 5.602556374849154,
+        "percentiles": "uniform_reservoir_approximation",
+        "sample_count": 1024,
+        "units": "seconds"
+      },
+      "inference": {
+        "count": 4430,
+        "max": 0.21171113300079014,
+        "mean": 0.07672769265559397,
+        "min": 0.054564512000069954,
+        "p50": 0.07522181850072229,
+        "p95": 0.09880020464770496,
+        "percentiles": "uniform_reservoir_approximation",
+        "sample_count": 1024,
+        "units": "seconds"
+      },
+      "queue_wait": {
+        "count": 4430,
+        "max": 5.915796968001814,
+        "mean": 4.988417772103852,
+        "min": 0.0006332740013021976,
+        "p50": 4.9769922670020605,
+        "p95": 5.437203750453772,
+        "percentiles": "uniform_reservoir_approximation",
+        "sample_count": 1024,
+        "units": "seconds"
+      },
+      "worker_failed": {
+        "count": 0,
+        "max": null,
+        "mean": null,
+        "min": null,
+        "p50": null,
+        "p95": null,
+        "percentiles": "exact",
+        "sample_count": 0,
+        "units": "seconds"
+      },
+      "worker_scored": {
+        "count": 4430,
+        "max": 0.22434686099586543,
+        "mean": 0.07868125947970757,
+        "min": 0.05570706899743527,
+        "p50": 0.07703396050055744,
+        "p95": 0.1010693262462155,
+        "percentiles": "uniform_reservoir_approximation",
+        "sample_count": 1024,
+        "units": "seconds"
+      }
+    },
+    "queue": {
+      "peak": 64,
+      "pending": 0,
+      "producer_blocked_seconds": 340.3328708040135,
+      "producer_full_observations": 7640
+    }
+  },
+  "reconciliation_seconds": 1.8825962990013068,
+  "limitation": "Unlabelled stream; no predictive accuracy evidence. One replay, not a benchmark matrix."
+}

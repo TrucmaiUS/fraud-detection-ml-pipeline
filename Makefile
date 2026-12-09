@@ -25,7 +25,8 @@ ANALYSIS_RUN = docker run --rm --platform linux/amd64 \
 
 help:
 	@printf '%s\n' \
-	  'Phase 4 streaming application available; comprehensive reliability/packaging verification remains pending.' \
+	  'A14 targeted Phase 5 package at candidate review; final promotion/comprehensive verification remain gated.' \
+	  'make a14-test / a14-targeted  Bounded candidate/lifecycle checks and explicit training-only experiments; private retained prerequisites required for fits.' \
 	  'make build      Build the Linux amd64 serving dependency environment.' \
 	  'make artifact-check  Validate committed baseline using synthetic inputs; no data or fitting.' \
 	  'make continuation-test  Synthetic A11 tests and Stage A regression tests.' \
@@ -268,3 +269,27 @@ stream-smoke:
 	  --mount "type=bind,source=$(abspath $(STREAM_REPORT_DIR)),target=/reports" \
 	  -e PYTHONPATH=/app/src:/code "$(SERVING_IMAGE)" python -m verification.streaming_smoke \
 	  --model-dir /models --evidence-dir /evidence/cli-smoke --report /reports/smoke.json
+
+# A14 targeted decision-gate work; all fitted candidate outputs stay private.
+A14_PRIVATE_DIR ?= ../internal-evidence/phase5-a14
+A14_REPORT_DIR ?= ../reproduced-phase5-a14
+A14_CANDIDATE_RUN ?= candidates
+.PHONY: a14-test a14-targeted
+a14-test:
+	$(FEATURE_TEST_RUN) python -m pytest -q -p no:cacheprovider tests/test_phase5.py tests/test_targeted.py tests/test_streaming.py tests/test_features.py tests/test_preprocessing.py tests/test_artifacts.py tests/test_experiments.py tests/test_continuation.py
+
+a14-targeted:
+	@mkdir -p "$(A14_PRIVATE_DIR)" "$(A14_REPORT_DIR)"
+	@case "$$(cd "$(A14_PRIVATE_DIR)" && pwd -P)/" in "$$(pwd -P)/"*) printf '%s\n' 'A14_PRIVATE_DIR must be outside the public repository.' >&2; exit 1;; esac
+	docker run --rm --platform linux/amd64 --cpus=1 \
+	  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
+	  --mount "type=bind,source=$(abspath $(INPUT_DIR))/sessions_train.csv,target=/data/sessions_train.csv,readonly" \
+	  --mount "type=bind,source=$(abspath $(PRIVATE_DIR)),target=/frozen,readonly" \
+	  --mount "type=bind,source=$(abspath $(STAGE_A_EVIDENCE_DIR)),target=/stage-a,readonly" \
+	  --mount "type=bind,source=$(abspath $(CONTINUATION_PRIVATE_DIR)),target=/retained-a11,readonly" \
+	  --mount "type=bind,source=$(abspath $(A14_PRIVATE_DIR)),target=/evidence" \
+	  --mount "type=bind,source=$(abspath $(A14_REPORT_DIR)),target=/reports" \
+	  -e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
+	  -e MKL_NUM_THREADS=1 -e NUMEXPR_NUM_THREADS=1 "$(EXPERIMENT_IMAGE)" \
+	  python -m experiments.targeted --train /data/sessions_train.csv --frozen-private-dir /frozen \
+	  --stage-a-evidence /stage-a --evidence-dir /retained-a11 --output-private /evidence/$(A14_CANDIDATE_RUN) --output-report /reports

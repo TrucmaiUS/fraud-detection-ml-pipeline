@@ -1,16 +1,22 @@
 # Fraud Detection ML Streaming Pipeline
 
-**Status: Phase 4 streaming application implemented and smoke-verified; comprehensive reliability and packaging verification remain pending.**
+**Status: A14 targeted Phase 5 work is at model review; comprehensive selected-release verification and packaging remain pending.**
 The application replays CSV records incrementally through a bounded FIFO and one inference
 worker using the unchanged approved LR baseline. It flushes each terminal row, supports
 recoverable/failed records, cancellation/fatal propagation, operational accounting and
-structured logs. See [Phase 4 evidence](reports/phase4/review.md) and [runtime contract](docs/streaming.md).
+structured logs. A deterministic lifecycle race was corrected; full immutable-baseline replay
+produced **4,430 genuine scores (4,422 clean / 8 recovered / 0 failed)** with independent
+output reconciliation. See [A14 candidate/reliability evidence](reports/phase5/a14/review.md),
+[reproduction instructions](docs/targeted_improvement.md), [Phase 4 evidence](reports/phase4/review.md)
+and [runtime contract](docs/streaming.md).
 
 The approved model remains M02 / I00 / F01, with 69 canonical slots and 145 fitted inputs.
 [Baseline evidence](reports/phase3/baseline/review.md) includes the documented serialization
-fingerprint correction and limitations. No model, feature-core or artifact was changed.
-Full supplied-file reliability/controlled benchmarking and clean-checkout packaging remain
-Phase 5/6 gates; this is not a claim of complete submission readiness.
+fingerprint correction and limitations. The default model, feature core and artifact are unchanged.
+Twelve bounded candidate fold fits completed; UA major-only LR is recommended for explicit
+review, with unresolved outside-account low-FPR trade-offs. Experimental artifacts remain private;
+no candidate final refit or promotion occurred. Comprehensive selected-release reliability,
+controlled benchmarking and clean-checkout packaging remain Phase 5/6 gates.
 
 ## How to run
 

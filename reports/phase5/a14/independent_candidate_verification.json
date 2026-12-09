@@ -1,0 +1,158 @@
+{
+  "status": "PASS",
+  "original_prediction_rows_checked": 92208,
+  "fold_checks": [
+    {
+      "candidate": "F01-I00",
+      "fold": 1,
+      "status": "PASS",
+      "validation_rows": 5138,
+      "metric_recomputation": "AP/ROC-AUC sklearn functions; low-FPR independent ROC points/integer FP feasibility",
+      "max_post_optimization_score_difference": 0.0
+    },
+    {
+      "candidate": "F01-I00",
+      "fold": 2,
+      "status": "PASS",
+      "validation_rows": 5074,
+      "metric_recomputation": "AP/ROC-AUC sklearn functions; low-FPR independent ROC points/integer FP feasibility",
+      "max_post_optimization_score_difference": 0.0
+    },
+    {
+      "candidate": "F01-I00",
+      "fold": 3,
+      "status": "PASS",
+      "validation_rows": 5156,
+      "metric_recomputation": "AP/ROC-AUC sklearn functions; low-FPR independent ROC points/integer FP feasibility",
+      "max_post_optimization_score_difference": 0.0
+    },
+    {
+      "candidate": "F05-I00",
+      "fold": 1,
+      "status": "PASS",
+      "validation_rows": 5138,
+      "metric_recomputation": "AP/ROC-AUC sklearn functions; low-FPR independent ROC points/integer FP feasibility",
+      "max_post_optimization_score_difference": 0.0
+    },
+    {
+      "candidate": "F05-I00",
+      "fold": 2,
+      "status": "PASS",
+      "validation_rows": 5074,
+      "metric_recomputation": "AP/ROC-AUC sklearn functions; low-FPR independent ROC points/integer FP feasibility",
+      "max_post_optimization_score_difference": 0.0
+    },
+    {
+      "candidate": "F05-I00",
+      "fold": 3,
+      "status": "PASS",
+      "validation_rows": 5156,
+      "metric_recomputation": "AP/ROC-AUC sklearn functions; low-FPR independent ROC points/integer FP feasibility",
+      "max_post_optimization_score_difference": 0.0
+    },
+    {
+      "candidate": "U01-I00",
+      "fold": 1,
+      "status": "PASS",
+      "validation_rows": 5138,
+      "metric_recomputation": "AP/ROC-AUC sklearn functions; low-FPR independent ROC points/integer FP feasibility",
+      "max_post_optimization_score_difference": 0.0
+    },
+    {
+      "candidate": "U01-I00",
+      "fold": 2,
+      "status": "PASS",
+      "validation_rows": 5074,
+      "metric_recomputation": "AP/ROC-AUC sklearn functions; low-FPR independent ROC points/integer FP feasibility",
+      "max_post_optimization_score_difference": 0.0
+    },
+    {
+      "candidate": "U01-I00",
+      "fold": 3,
+      "status": "PASS",
+      "validation_rows": 5156,
+      "metric_recomputation": "AP/ROC-AUC sklearn functions; low-FPR independent ROC points/integer FP feasibility",
+      "max_post_optimization_score_difference": 0.0
+    },
+    {
+      "candidate": "U02-I00",
+      "fold": 1,
+      "status": "PASS",
+      "validation_rows": 5138,
+      "metric_recomputation": "AP/ROC-AUC sklearn functions; low-FPR independent ROC points/integer FP feasibility",
+      "max_post_optimization_score_difference": 0.0
+    },
+    {
+      "candidate": "U02-I00",
+      "fold": 2,
+      "status": "PASS",
+      "validation_rows": 5074,
+      "metric_recomputation": "AP/ROC-AUC sklearn functions; low-FPR independent ROC points/integer FP feasibility",
+      "max_post_optimization_score_difference": 0.0
+    },
+    {
+      "candidate": "U02-I00",
+      "fold": 3,
+      "status": "PASS",
+      "validation_rows": 5156,
+      "metric_recomputation": "AP/ROC-AUC sklearn functions; low-FPR independent ROC points/integer FP feasibility",
+      "max_post_optimization_score_difference": 0.0
+    },
+    {
+      "candidate": "F01-W05S",
+      "fold": 1,
+      "status": "PASS",
+      "validation_rows": 5138,
+      "metric_recomputation": "AP/ROC-AUC sklearn functions; low-FPR independent ROC points/integer FP feasibility",
+      "max_post_optimization_score_difference": 0.0
+    },
+    {
+      "candidate": "F01-W05S",
+      "fold": 2,
+      "status": "PASS",
+      "validation_rows": 5074,
+      "metric_recomputation": "AP/ROC-AUC sklearn functions; low-FPR independent ROC points/integer FP feasibility",
+      "max_post_optimization_score_difference": 0.0
+    },
+    {
+      "candidate": "F01-W05S",
+      "fold": 3,
+      "status": "PASS",
+      "validation_rows": 5156,
+      "metric_recomputation": "AP/ROC-AUC sklearn functions; low-FPR independent ROC points/integer FP feasibility",
+      "max_post_optimization_score_difference": 0.0
+    },
+    {
+      "candidate": "F01-W05I",
+      "fold": 1,
+      "status": "PASS",
+      "validation_rows": 5138,
+      "metric_recomputation": "AP/ROC-AUC sklearn functions; low-FPR independent ROC points/integer FP feasibility",
+      "max_post_optimization_score_difference": 0.0
+    },
+    {
+      "candidate": "F01-W05I",
+      "fold": 2,
+      "status": "PASS",
+      "validation_rows": 5074,
+      "metric_recomputation": "AP/ROC-AUC sklearn functions; low-FPR independent ROC points/integer FP feasibility",
+      "max_post_optimization_score_difference": 0.0
+    },
+    {
+      "candidate": "F01-W05I",
+      "fold": 3,
+      "status": "PASS",
+      "validation_rows": 5156,
+      "metric_recomputation": "AP/ROC-AUC sklearn functions; low-FPR independent ROC points/integer FP feasibility",
+      "max_post_optimization_score_difference": 0.0
+    }
+  ],
+  "stress_checks": 72,
+  "max_post_optimization_stress_score_difference": 0.0,
+  "training_weights_independently_recomputed": true,
+  "fixed_subgroup_metrics_independently_recomputed": true,
+  "fixed_phase1_account_table_sha256": "f4295fee337d160740e3337b62f1a1bd0d50c26d1aeba8b428d4bdf3f2cdb096",
+  "frozen_indices_identity_labels_account_separation": "PASS",
+  "post_optimization_fitted_state_and_prediction_parity": "PASS",
+  "classifier_fits": 0
+}

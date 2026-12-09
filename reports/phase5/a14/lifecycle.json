@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "method": "Deterministic event gates, no sleep-based scheduling",
+  "pre_correction": {
+    "received": 1,
+    "accepted": 1,
+    "finalized": 0,
+    "pending": 1,
+    "unfinalized": 1,
+    "eof": true,
+    "exit_code": 1,
+    "root_error_phase": "completion"
+  },
+  "correction_commit": "9cc5340",
+  "invariant": "Producer completion guarantees no future puts. Only a new Empty observation AFTER completion establishes terminal drain.",
+  "post_correction": [
+    "normal EOF with last-enqueue gate",
+    "healthy graceful drain with last-enqueue gate",
+    "fatal abort preserving synthetic root and unfinalized accounting",
+    "accepted bounded FIFO/backpressure/root/cleanup regressions",
+    "actual full4430 reference reconciliation"
+  ],
+  "architecture_changed": false,
+  "protected_feature_core_changed": false
+}

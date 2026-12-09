@@ -1,0 +1,196 @@
+{
+  "status": "PASS",
+  "rows": [
+    {
+      "candidate": "U01-I00",
+      "fold": 1,
+      "status": "PASS",
+      "raw_records": 12,
+      "timed_calls_per_path": 24,
+      "blocks": [
+        {
+          "path": "before",
+          "mean_seconds": 0.08831181333334825
+        },
+        {
+          "path": "after",
+          "mean_seconds": 0.06970386166479632
+        },
+        {
+          "path": "after",
+          "mean_seconds": 0.06292182233361625
+        },
+        {
+          "path": "before",
+          "mean_seconds": 0.09055521725046371
+        }
+      ],
+      "before_mean_seconds": 0.08943351529190598,
+      "after_mean_seconds": 0.06631284199920628,
+      "fraction_reduced": 0.2585235883576209,
+      "speedup": 1.3486605700442824,
+      "exact_transformed_values_equal": true,
+      "fitted_state_unchanged": true
+    },
+    {
+      "candidate": "U01-I00",
+      "fold": 2,
+      "status": "PASS",
+      "raw_records": 12,
+      "timed_calls_per_path": 24,
+      "blocks": [
+        {
+          "path": "before",
+          "mean_seconds": 0.0986811663339419
+        },
+        {
+          "path": "after",
+          "mean_seconds": 0.07136390966661565
+        },
+        {
+          "path": "after",
+          "mean_seconds": 0.06768444958227822
+        },
+        {
+          "path": "before",
+          "mean_seconds": 0.08536118991651165
+        }
+      ],
+      "before_mean_seconds": 0.09202117812522677,
+      "after_mean_seconds": 0.06952417962444694,
+      "fraction_reduced": 0.2444763146823098,
+      "speedup": 1.3235852421747836,
+      "exact_transformed_values_equal": true,
+      "fitted_state_unchanged": true
+    },
+    {
+      "candidate": "U01-I00",
+      "fold": 3,
+      "status": "PASS",
+      "raw_records": 12,
+      "timed_calls_per_path": 24,
+      "blocks": [
+        {
+          "path": "before",
+          "mean_seconds": 0.08290436441772424
+        },
+        {
+          "path": "after",
+          "mean_seconds": 0.063510214249618
+        },
+        {
+          "path": "after",
+          "mean_seconds": 0.06280164291577724
+        },
+        {
+          "path": "before",
+          "mean_seconds": 0.09104571475048336
+        }
+      ],
+      "before_mean_seconds": 0.0869750395841038,
+      "after_mean_seconds": 0.06315592858269763,
+      "fraction_reduced": 0.2738614562902657,
+      "speedup": 1.3771476650876402,
+      "exact_transformed_values_equal": true,
+      "fitted_state_unchanged": true
+    },
+    {
+      "candidate": "U02-I00",
+      "fold": 1,
+      "status": "PASS",
+      "raw_records": 12,
+      "timed_calls_per_path": 24,
+      "blocks": [
+        {
+          "path": "before",
+          "mean_seconds": 0.08290837783412523
+        },
+        {
+          "path": "after",
+          "mean_seconds": 0.06820683383314947
+        },
+        {
+          "path": "after",
+          "mean_seconds": 0.058275037166822585
+        },
+        {
+          "path": "before",
+          "mean_seconds": 0.09427663899865972
+        }
+      ],
+      "before_mean_seconds": 0.08859250841639248,
+      "after_mean_seconds": 0.06324093549998604,
+      "fraction_reduced": 0.2861593307331569,
+      "speedup": 1.4008728320663764,
+      "exact_transformed_values_equal": true,
+      "fitted_state_unchanged": true
+    },
+    {
+      "candidate": "U02-I00",
+      "fold": 2,
+      "status": "PASS",
+      "raw_records": 12,
+      "timed_calls_per_path": 24,
+      "blocks": [
+        {
+          "path": "before",
+          "mean_seconds": 0.083694832999754
+        },
+        {
+          "path": "after",
+          "mean_seconds": 0.05981741441731477
+        },
+        {
+          "path": "after",
+          "mean_seconds": 0.058635959916500724
+        },
+        {
+          "path": "before",
+          "mean_seconds": 0.08138792058404458
+        }
+      ],
+      "before_mean_seconds": 0.08254137679189928,
+      "after_mean_seconds": 0.059226687166907745,
+      "fraction_reduced": 0.2824606340620147,
+      "speedup": 1.3936517597090652,
+      "exact_transformed_values_equal": true,
+      "fitted_state_unchanged": true
+    },
+    {
+      "candidate": "U02-I00",
+      "fold": 3,
+      "status": "PASS",
+      "raw_records": 12,
+      "timed_calls_per_path": 24,
+      "blocks": [
+        {
+          "path": "before",
+          "mean_seconds": 0.08734838933317708
+        },
+        {
+          "path": "after",
+          "mean_seconds": 0.0608892150818671
+        },
+        {
+          "path": "after",
+          "mean_seconds": 0.06545108441666041
+        },
+        {
+          "path": "before",
+          "mean_seconds": 0.0840438385833598
+        }
+      ],
+      "before_mean_seconds": 0.08569611395826844,
+      "after_mean_seconds": 0.06317014974926376,
+      "fraction_reduced": 0.2628586428081696,
+      "speedup": 1.3565919077034834,
+      "exact_transformed_values_equal": true,
+      "fitted_state_unchanged": true
+    }
+  ],
+  "reference_module_sha256": "319f071cfe34a7127751b9276019e67ceecae7fe71fe41edefc79cb94f673ac3",
+  "current_module_sha256": "7e5ef4e4ce62fd991f01f779d9c7bc6bbb12a2c93942132f07db90b808174cce",
+  "protocol": "ABBA within-process blocks, one warmup per block, same raw fixtures/bundle/CPU1/threads1; raw extraction through score, no queue/sink",
+  "change": "Candidate validates three UA fields; unchanged A9 base validates all66 non-UA fields once, with original joint constraints",
+  "limits": "Small matched workload, shared host; not full streaming benchmark/SLA. Baseline/default runtime remains unchanged."
+}

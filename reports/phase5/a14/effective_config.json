@@ -1,0 +1,164 @@
+{
+  "approval": "A14",
+  "baseline_preprocessing_sha256": "279d88db96dc1fe467d8148ef4df52a9b09d75fbae06339042f077532c079856",
+  "baseline_schema_sha256": "4ff7c7690249c08a52f94ca1a05095ddf21a5efe1bcd8ec15056b97061d08061",
+  "created_utc_before_fits": "2026-12-09T06:13:25.841171+00:00",
+  "effective_estimator": {
+    "class": "LogisticRegression",
+    "parameters": {
+      "C": 1.0,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 1000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "frozen_sha256": "54cd9ae3f528fb256b9c829183739a9717d5f8e1df1cb960dc04f515e23c57ed",
+  "hardware": {
+    "cgroup_cpu_max": "100000 100000",
+    "cpu_model": "AMD Ryzen 7 8845H w/ Radeon 780M Graphics",
+    "machine": "x86_64",
+    "system": "Linux",
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "threadpools": [
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas",
+        "version": "0.3.34.237.2"
+      },
+      {
+        "architecture": null,
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "user_api": "openmp",
+        "version": null
+      },
+      {
+        "architecture": "SkylakeX",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "user_api": "blas",
+        "version": "0.3.31.dev"
+      }
+    ],
+    "visible_logical_cpus": 16
+  },
+  "implementation_sha256": {
+    "experiments/__init__.py": "83fa14501f6a92281995f57eb94442ddf5492004006eb1bf1fb0e114a0359c2a",
+    "experiments/config.py": "387ce351daf4b2be2e4f93f3c4afffdc6e6c385c179207f0b51d1d47e890aafe",
+    "experiments/continuation.py": "56ad834774aa0264f0656aecfe6e0336ac57d9badc01519fa3c15e1361eae617",
+    "experiments/diagnostics.py": "7b6861ea0cbbd094ea067d49f37a94b9e93419707a3a6b61a9434862a566d9f7",
+    "experiments/final_baseline.py": "e5d9adc406b270d51422687fcf6fa0850689c4b472e3d25313d81d0f0c7f9a33",
+    "experiments/metrics.py": "fff8baf16973ec4cd5cc5f209b18db00c3b48048b07e02da3e54639956ae895a",
+    "experiments/protocols.py": "027bfa9da92328aaf635a0329991ead043653000f476a78f370898e1db9605c7",
+    "experiments/serving_evaluation.py": "f503b770f620c767c5025a85933574516e03db7ba2e7821b085a228e2c9e06ea",
+    "experiments/stage_a.py": "9d02628184d060703c8247d04c1ef1230f3bbb0c0c99b35543b8ad6a8358ebe4",
+    "experiments/targeted.py": "ad394d22a7fb40bb8207c6a4f9bd7e8fec702b8abc464c9cfbdad26ffa7812d0",
+    "experiments/targeted_protocols.py": "0d8e4c4f38e176b873bb41084c805a8f39092e9d1484a5d6195f8041d02bd1f3",
+    "src/fraud_pipeline/__init__.py": "18a36b675e40dafe02c5a138411360cc3e10722601de192e6c4f2bbc5b5598a9",
+    "src/fraud_pipeline/artifacts.py": "cc93d18872d512f4b1aaa82e02b49457c805d3575b0ccb15e041cd370cf6ffb1",
+    "src/fraud_pipeline/candidate_ua.py": "319f071cfe34a7127751b9276019e67ceecae7fe71fe41edefc79cb94f673ac3",
+    "src/fraud_pipeline/features.py": "0d3158fb0700efa8c5b0372ca5814d2ec0347d7c23e78caa2f08a380de7d8870",
+    "src/fraud_pipeline/inference.py": "17e041bdbeca8022de712520ecdfdb91853ec98b72bba36bdaed6352fd397646",
+    "src/fraud_pipeline/preprocessing.py": "1405cf16ef6420697e7e41e5d0c85f791d28b4192467ecba13809919381ad0fb",
+    "src/fraud_pipeline/schema.py": "3e9bcad33d8e1386efe2b5c22f68c7a9c0485c1abd70e7513cede7116975e0fd",
+    "src/fraud_pipeline/stream_metrics.py": "104fe6eab9c404101c62f930822b61c9831e6075436162b8b753901483c0d67a",
+    "src/fraud_pipeline/stream_output.py": "a574a4a049ce7a101c3fd77f5ef4f62bedcf5ac9e12f4ecf1e544c0d6eaac030",
+    "src/fraud_pipeline/streaming.py": "2542139c11928fbb9c0edb22c3f44e5cf6b111d447633aab529f1e343a1dcb6c",
+    "src/fraud_pipeline/validation.py": "7fd214e512b846502999165660430151d1d60aba4d4e15b12a9082856a200808"
+  },
+  "partition_set_sha256": "30223ea2bfa56a651d8223b51b0508893897488ea34849a0108fbb1e96ac4490",
+  "protocol": {
+    "approval": "A14",
+    "baseline_release": "baseline-a12-v1",
+    "corruption_scenarios": [
+      "blank_timestamp",
+      "truncated_sensor",
+      "invalid_handshake",
+      "invalid_retry"
+    ],
+    "diagnostics": "Fixed Phase1 dominant-six retrospective grouping; account distribution with support/NOT_REPORTED, no IDs public; four same-fitted raw corruption scenarios",
+    "estimated_cost_before_runs": "12 LR fold fits, expected seconds to low minutes from accepted A10 timings; extraction/stress/serving verification bounded to tens of minutes, maximum 90-minute targeted ML investigation before reassessment",
+    "estimator": "Exact effective A10 LogisticRegression settings; no tuning or native class_weight",
+    "feature_contract": "candidate_ua.a14.v1.json",
+    "folds": [
+      1,
+      2,
+      3
+    ],
+    "limitations": "Repeated S03 development creates selection/protocol-overfitting risk; no independent untouched/temporal/hidden-stream test; dominant-six grouping is label-aware retrospective evidence, no CI from fold SD",
+    "metrics": "Unchanged evaluation.v1.json AP, ROC-AUC, exact empirical Recall@FPR<=1%; unweighted fold mean/sample SD ddof1; paired differences",
+    "model": "M02",
+    "new_candidates": [
+      {
+        "hypothesis": "Discard account-specific minor/patch detail while retaining meaningful UA major release information",
+        "id": "U01-I00",
+        "representation": "major_numeric",
+        "weighting": "none"
+      },
+      {
+        "hypothesis": "Retain UA major release without imposing a linear ordinal log-odds relationship",
+        "id": "U02-I00",
+        "representation": "major_onehot",
+        "weighting": "none"
+      },
+      {
+        "hypothesis": "Reduce dominant-account objective mass moderately using training-fold account frequency",
+        "id": "F01-W05S",
+        "representation": "F01",
+        "weighting": "inverse_sqrt"
+      },
+      {
+        "hypothesis": "Equalize total objective mass across original training accounts; test stronger diversity emphasis",
+        "id": "F01-W05I",
+        "representation": "F01",
+        "weighting": "inverse"
+      }
+    ],
+    "new_classifier_fits": 12,
+    "preprocessing": "A9 F05 for unchanged non-UA sources, with separately fitted versioned UA component; F01 weighting uses exact A9 F01",
+    "promotion_considerations": [
+      "Assignment meaningful use of all four raw sources; F05 is diagnostic and not recommended as final while omitting UA",
+      "Unseen-account/outside-six ranking and support, fold consistency and low-FPR recall; no arbitrary composite score",
+      "Overall ranking regressions, corruption sensitivity, convergence, serving parity/complexity and runtime compatibility",
+      "No automatic final refit, promotion or default artifact change; explicit user final-model approval required"
+    ],
+    "reuse": [
+      "F01-I00",
+      "F05-I00"
+    ],
+    "stopping": "Abort invariant/frozen/source/config/coverage failure; retain failed/NOT_RUN rows. Stop each direction after declared two variants; no Cartesian combinations. At most one later combination only if individual evidence justifies and exact configuration is recorded before its fits.",
+    "version": "a14.1.0.0",
+    "weights": {
+      "inverse": "u_i = n_train(account_i)^(-1); w_i = u_i / mean_train(u)",
+      "inverse_sqrt": "u_i = n_train(account_i)^(-1/2); w_i = u_i / mean_train(u)",
+      "statistics": "Original training-fold accounts only; no validation account/label statistics; no class renormalization, clipping, resampling or additional native class_weight"
+    }
+  },
+  "protocol_sha256": "f56a6c3d11239ddb9513b774dc2f95635ccf1f58cef3012996be975956c74d92",
+  "runtime": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.18.1"
+  },
+  "source_sha256": "2cb1b464d706010b75d61e134142b4140bd9797a2f221c13231a9257a070d853",
+  "ua_contract_sha256": "b70a233b69e8adb81705d7200b9607c959b033cdb638f80c7ebb2cdee2660a9d"
+}

@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "components": {
+    "queue_put_get_same_thread": {
+      "calls": 512,
+      "mean_seconds": 6.546394700990277e-06,
+      "p95_seconds": 1.0226999802398495e-05
+    },
+    "metrics_observation": {
+      "calls": 512,
+      "mean_seconds": 1.0757206041489553e-06,
+      "p95_seconds": 1.187052112072706e-06
+    },
+    "metrics_snapshot": {
+      "calls": 512,
+      "mean_seconds": 3.6638586081494395e-05,
+      "p95_seconds": 5.1881898980354886e-05
+    },
+    "JSONL_file_write_flush": {
+      "calls": 512,
+      "mean_seconds": 1.1054498131102264e-05,
+      "p95_seconds": 1.3031447087996636e-05
+    },
+    "CSV_terminal_write_flush": {
+      "calls": 512,
+      "mean_seconds": 9.101984417725362e-06,
+      "p95_seconds": 1.0331950397812754e-05
+    }
+  },
+  "scope": "Isolated microdiagnosis, temporary local filesystem. Queue roundtrip excludes thread handoff/backpressure; logger file differs from stderr pipe; not actual replay latency or SLA."
+}
