@@ -2,7 +2,8 @@
 
 A pretrained session-risk classifier served by an incremental, bounded producer–consumer
 pipeline. **Inference needs the supplied unlabeled stream, not training data or retraining.**
-The solution deliberately engineers sensor JSON, UTC timestamps, permissions and client
+The default release is `ua-major-i00-v1`. Target label1 means confirmed suspicious;
+label0 means normal. The solution deliberately engineers sensor JSON, UTC timestamps, permissions and client
 identifiers, with shared training/serving semantics and explicit recovery/accounting.
 
 ## How to run — Quick Start

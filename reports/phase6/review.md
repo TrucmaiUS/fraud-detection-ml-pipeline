@@ -1,8 +1,8 @@
 # Reproducibility and submission-readiness review
 
-**Technical reproducibility and reviewer-readiness checks: PASS.** Exact final anonymous
-public-snapshot execution/publication proof is recorded in the handoff after push; no
-recruiter-facing submission has occurred.
+**Technical reproducibility and reviewer-readiness checks: PASS.** The complete public presentation snapshot was independently checked out anonymously
+and executed as described below. Publication proof for the final evidence-only commit
+is recorded in the handoff; no recruiter-facing submission has occurred.
 The frozen technical release remains `411adf4344b6542e25a0e48eac37b111e9734230`:
 unweighted major-only Logistic Regression, `ua-major-i00-v1`, artifact format 2.0.0.
 No fitted artifact, protected inference/core, feature contract, estimator configuration,
@@ -125,3 +125,41 @@ access to the original supplied stream and the correct recipient/channel remain 
 assumptions to confirm before sending. The required package is the public repository link;
 no raw dataset or individual scores are automatically attached. Stop at the user’s Final
 Submission Review Gate; no submission action is implied.
+
+## Complete-package clean checkout and final execution
+
+After publishing the complete presentation/walkthrough package, a second genuinely new
+anonymous checkout executed exact commit `ae477661778ee49c1fdf8edddb0598dc4e0062c7`.
+It did not copy private evidence or an unpublished model. Serving was built again with
+`--no-cache --pull` (334.657s; network downloads slower than the first run), then
+`make release-check` passed. The original stream was provisioned exactly as in the primary
+Quick Start into ignored `data/`, after the build. `make run EXPECTED_RECORD_COUNT=4430`
+used the default selected release and default `outputs/`; it exited0 after152.460s wall
+for the Make/Docker command. This is reproduction evidence, not a new controlled benchmark.
+
+Independent reconciliation again passed all4,430 original logical rows, identity/order/
+multiplicity/status/issues/finite range, 4,422 clean/eight recovered/zero failed, EOF,
+load once, fitted state and input/artifact integrity; maximum batch/stream difference
+1.1102230246251565e-15. The reference artifact check passed. A pinned experiment image
+was built through the documented optional `make dev-build` target (413.107s, including
+dependency downloads), then the **full421 tests passed in39.42s, zero failures/skips**.
+
+`make walkthrough-notebooks` executed all three English notebooks from fresh kernels
+using only this public checkout and committed aggregates/artifacts:25 code cells,11 figures,
+zero error cells, zero classifier fits. The regenerated notebook files matched their
+committed bytes, and the checkout stayed clean apart from ignored input/output. The private
+Vietnamese editions had separately passed exact code/output equivalence and remain untracked.
+Temporary local-kernel TCP warnings were not error cells; no ports were published and
+no private source records were used by the walkthroughs.
+
+[Final execution evidence](final_checkout.json) records the exact tested commit, image IDs,
+command statuses, durations, regression counts and independent reconciliation. The final
+closure commit adds this safe evidence and a target-label clarification only; runtime,
+artifact, build/run recipes, notebook code and Quick Start commands remain byte-identical
+to the executed snapshot. That identity and final anonymous publication are checked before
+closure, rather than claiming another unexecuted full replay for a report-only change.
+
+T15 (actual clean-checkout reproducibility) and T17 (implementer reviewer walkthrough and
+submission preparation) **PASS in the stated scope**. No mandatory technical blocker remains.
+This does not constitute independent external retraining/usability testing or recruiter
+submission. Stop at Final Submission Review Gate for user/independent review.

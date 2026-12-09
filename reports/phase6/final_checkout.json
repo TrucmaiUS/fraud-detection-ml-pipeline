@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "executed_public_commit": "ae477661778ee49c1fdf8edddb0598dc4e0062c7",
+  "anonymous_fresh_checkout": true,
+  "technical_release_frozen": "411adf4344b6542e25a0e48eac37b111e9734230",
+  "commands": [
+    {
+      "case": "help",
+      "exit_code": 0,
+      "wall_seconds": 0.3073700999993889
+    },
+    {
+      "case": "build",
+      "exit_code": 0,
+      "wall_seconds": 334.65708099999756
+    },
+    {
+      "case": "release-check",
+      "exit_code": 0,
+      "wall_seconds": 7.564270200000465
+    },
+    {
+      "case": "provision",
+      "exit_code": 0,
+      "wall_seconds": 0.4188691999988805
+    },
+    {
+      "case": "run",
+      "exit_code": 0,
+      "wall_seconds": 152.4603547000006
+    },
+    {
+      "case": "reconciliation",
+      "exit_code": 0,
+      "wall_seconds": 5.811381999999867
+    },
+    {
+      "case": "a12-artifact-check",
+      "exit_code": 0,
+      "wall_seconds": 4.675879299997177
+    },
+    {
+      "case": "experiment-build",
+      "exit_code": 0,
+      "wall_seconds": 413.10692199999903
+    },
+    {
+      "case": "regression",
+      "exit_code": 0,
+      "wall_seconds": 46.19207579999784
+    },
+    {
+      "case": "notebooks",
+      "exit_code": 0,
+      "wall_seconds": 21.41310589999921
+    }
+  ],
+  "serving_build_flags": "--no-cache --pull",
+  "serving_image_id": "sha256:300274bfbf95be93a587c48e179fc8b20e5fc69e22a8f9d36cba7d08c29a4414",
+  "experiment_image_id": "sha256:925ee1fdf0a20f82c1066fd5012f0626c6fbcbbe965be8850741d95b6f9be8ff",
+  "provisioning": "README primary path: copy original supplied unlabeled stream into ignored data/ after build, then make run EXPECTED_RECORD_COUNT=4430 with default release and output root",
+  "new_classifier_fits": 0,
+  "private_training_data_frozen_assignments_journal_or_model_cache_copied": false,
+  "regression": {
+    "executed": 421,
+    "passed": 421,
+    "failed": 0,
+    "skipped": 0,
+    "pytest_seconds": 39.42,
+    "environment": "Fresh public checkout/pinned experiment image"
+  },
+  "english_walkthroughs": {
+    "notebooks": 3,
+    "fresh_kernels": 3,
+    "code_cells": 25,
+    "figures": 11,
+    "error_cells": 0,
+    "private_data_required": false,
+    "regenerated_outputs_match_committed_bytes": true
+  },
+  "original_private_editions": "Three VI editions executed separately with identical code/outputs; all five VI notebooks remain ignored/untracked",
+  "reconciliation": {
+    "status": "PASS",
+    "method": "Independent offline production extraction + batch inference, no streaming import",
+    "rows_observed": 4430,
+    "counters_independently_reconciled": {
+      "received": 4430,
+      "accepted": 4430,
+      "scores_computed": 4430,
+      "scored": 4430,
+      "clean": 4422,
+      "recovered": 8,
+      "failed": 0,
+      "finalized": 4430,
+      "unfinalized": 0,
+      "received_not_accepted": 0
+    },
+    "ordered_indices_identity_multiplicity_status_and_issue_codes": "PASS",
+    "finite_range_and_genuine_reference_parity": "PASS",
+    "tolerance": {
+      "rtol": 1e-12,
+      "atol": 1e-12
+    },
+    "max_absolute_score_difference": 1.1102230246251565e-15,
+    "source_sha256": "3174f7b50fad612fbb3a52da7bb48f5746154d9fd6e123631cda5b2e6f221483",
+    "artifact_components_sha256": {
+      "feature_schema.json": "78786aba278e478a67192cd20d30e4702dbd23c1b03c74be21ff7712d3570f64",
+      "manifest.json": "56134ec2eb0a549870fecda2d413d08a72ba8d5a5426ae4eb229c56a23558643",
+      "model.joblib": "f78c88ab8a9dc68c92194b4543964458968668b33a8cd77e5b764706eb8476dd"
+    },
+    "input_and_artifact_unchanged": true,
+    "reference_fitted_state_unchanged": true,
+    "issue_counts": {
+      "unexpected_missing:event_ts": 2,
+      "malformed:sensor_payload": 2,
+      "malformed:handshake_ms": 2,
+      "malformed:retry_count": 2
+    },
+    "limitation": "Unlabelled stream; no predictive accuracy evidence. One replay, not a benchmark matrix."
+  },
+  "raw_output": "Private only: fresh checkout outputs/<generated-run>/scores.csv and summary.json",
+  "limitations": [
+    "Same host Docker engine; immutable base-image store may contain the pinned base",
+    "No second-machine/ARM/macOS execution claim",
+    "No new controlled benchmark or stream predictive accuracy claim",
+    "External reviewer access to supplied CSV remains an assumption"
+  ],
+  "submission_sent": false
+}
