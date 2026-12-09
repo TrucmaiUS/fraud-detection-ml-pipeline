@@ -16,6 +16,7 @@ make build dev-build
 make release-test
 make release-check artifact-check
 make demo
+make extension-smoke
 ```
 
 `demo` calls the real incremental application with nine synthetic sessions, validates EOF,
@@ -39,6 +40,8 @@ validated. Scores average within the six provenance groups, then equally across 
 This limits sensor-feature-count domination, but does not remove within-group correlations
 or guarantee sensitivity to every individual numeric change. Source deviations explain the
 reference comparison; they are not classifier coefficients or causal explanations.
+For Isolation Forest these drivers are input-deviation diagnostics, not an exact
+decomposition of its forest score.
 
 The second method fits a100-tree Isolation Forest on those six group-deviation coordinates,
 with seed42, max_samples256, n_jobs1 and automatic contamination. Negated `score_samples`
@@ -106,6 +109,9 @@ included in the exact transformed ordering. Global mean absolute contributions d
 this fitted classifier and this observed sample; they are neither causal feature effects
 nor novelty-detector attribution. Synthetic examples can be shared; real individual
 explanations remain private. On-demand explanation is available independently of replay.
+The additive reference is zero in the fitted transformed coordinate system, not a typical
+physical device or an independent intervention. See the executed
+[synthetic explanation examples](../reports/phase7/synthetic_explanation.json).
 
 ## NumPy prototype and validated context
 

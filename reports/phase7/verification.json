@@ -1,0 +1,67 @@
+{
+  "local_full_regression": {
+    "passed": 484,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 63.28,
+    "environment": "Pinned experiment runtime, no private dataset mounts"
+  },
+  "extension_regression": {
+    "passed": 63,
+    "failed": 0,
+    "seconds": 15.89
+  },
+  "extension_integration": {
+    "status": "PASS",
+    "source": "Synthetic only, actual pinned serving artifact, no refit",
+    "cases": [
+      {
+        "case": "gated_sidecar_score_flushed_before_producer_EOF",
+        "status": "PASS",
+        "finalized": 9,
+        "exit_code": 3
+      },
+      {
+        "case": "SIGINT_sidecars_healthy_drain",
+        "status": "PASS",
+        "exit_code": 130,
+        "accepted_equals_finalized": true,
+        "fitted_state_unchanged": true
+      },
+      {
+        "case": "SIGTERM_sidecars_healthy_drain",
+        "status": "PASS",
+        "exit_code": 130,
+        "accepted_equals_finalized": true,
+        "fitted_state_unchanged": true
+      }
+    ]
+  },
+  "both_artifact_checks": "PASS",
+  "synthetic_demo": {
+    "status": "PASS",
+    "clean": 1,
+    "recovered": 4,
+    "failed": 4,
+    "replay_exit": 3,
+    "demo_exit": 0
+  },
+  "new_supervised_classifier_fits": 0,
+  "full_replays": 6,
+  "prefix_replays": 12,
+  "context_worker_span_median_reduction": 0.6503029251842578,
+  "context_30pct_gate": true,
+  "standalone_numpy_15pct_gate": false,
+  "novelty_numeric_shift_gate": false,
+  "code_ci": {
+    "id": 48348470270,
+    "head_sha": "0cde80811d150b7fd975550165e0c7b5ebf0edd9",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/TrucmaiUS/fraud-detection-ml-pipeline/actions/runs/48348470270",
+    "created_at": "2026-12-09T16:23:45Z",
+    "updated_at": "2026-12-09T16:25:23Z"
+  },
+  "publication_boundary": "Isolated extension branch only; no merge or promotion. Final head and anonymous blob verification are recorded in the Phase7 handoff.",
+  "workflow_url": "https://github.com/TrucmaiUS/fraud-detection-ml-pipeline/actions/workflows/verification.yml?query=branch%3Aphase7%2Fintelligent-monitoring"
+}

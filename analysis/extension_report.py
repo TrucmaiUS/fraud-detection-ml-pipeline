@@ -15,18 +15,25 @@ def write(path,document):Path(path).write_text(json.dumps(document,indent=2,allo
 def run(args):
     out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
     study=read(Path(args.evidence)/'study01/aggregate.json')
-    diagnostics=read(Path(args.evidence)/'diagnostics01/aggregate.json')
+    diagnostics=read(Path(args.evidence)/'diagnostics02/aggregate.json')
     micro=read(Path(args.evidence)/'micro-final.json')
     benchmark=[]
     for directory in ('bench','context-bench'):
         for path in sorted((Path(args.evidence)/directory).glob('*.json')):
             d=read(path)
             # Explicit allowlist: no CLI arguments, paths, stderr or individual rows.
-            benchmark.append({'case':directory+'/'+path.stem,**{k:d[k] for k in (
+            benchmark.append({'case':directory+'/'+path.stem,
+                'revision':'context_reuse_final' if directory=='context-bench' else 'initial_prototype',
+                'timing_interpretation':('Initial sidecars run after primary flush; worker/E2E values are diagnostic all-work spans, not C6 primary-flush proof'
+                    if directory=='bench' and d['mode'] in ('all','monitor') else 'Worker/E2E end at the actual primary CSV flush; C6 preserved'),
+                **{k:d[k] for k in (
                 'mode','timing','latency','queue','counters','completion','resources','environment')},
                 'advisory_aggregates':d.get('advisory_aggregates'),
                 'extension_failure_counts':d.get('extensions',{}).get('failures'),
+                'novelty_fitted_state_unchanged':d.get('extensions',{}).get('novelty_fitted_state_unchanged'),
+                'monitor_reference_unchanged':d.get('extensions',{}).get('monitor_reference_unchanged'),
                 'extension_seconds':d.get('extensions',{}).get('seconds'),
+                'input_and_artifact_unchanged':d['reconciliation']['input_and_artifact_unchanged'],
                 'reference_parity_max_difference':d['reconciliation']['max_absolute_score_difference'],
                 'reconciliation_status':d['reconciliation']['status']})
     write(out/'study.json',study);write(out/'diagnostics.json',diagnostics)
@@ -39,10 +46,11 @@ def run(args):
         axes[0].bar(x+offset,[100*r['legitimate_alert_rate'] for r in rr],.36,label=label)
         scenarios=['numeric','sensor_missing','unknown_category','ua_rollout']
         rates=[100*np.mean([r['shifts'][s]['alert_rate'] for r in rr]) for s in scenarios]
-        axes[1].plot(np.arange(4),rates,'o-',label=label)
-    axes[0].set(xticks=x,xticklabels=['Fold1','Fold2','Fold3'],ylabel='Flagged legitimate sessions (%)',title='Unseen-account investigation burden')
+        axes[1].bar(np.arange(4)+offset,rates,.36,label=label)
+    axes[0].set(xticks=x,xticklabels=['Fold 1','Fold 2','Fold 3'],ylabel='Flagged legitimate sessions (%)',title='Unseen-account investigation burden')
     axes[1].set(xticks=np.arange(4),xticklabels=['Numeric','Sensor JSON','New category','UA rollout'],ylabel='Flagged shifted sessions (%)',title='Controlled raw-input shifts (three-fold mean)')
     for ax in axes:ax.legend();ax.grid(axis='y',alpha=.2)
+    axes[1].set_ylim(0,122);axes[1].set_yticks([0,20,40,60,80,100])
     fig.suptitle('Reference novelty is not fraud detection — frozen account-disjoint development folds')
     fig.savefig(out/'novelty_diagnostics.png',dpi=160);plt.close(fig)
     cases=['bench/prefix-original','bench/prefix-direct','bench/prefix-all','context-bench/prefix-all']
@@ -50,9 +58,11 @@ def run(args):
     groups=[[r for r in benchmark if r['case'].startswith(c+'-')] for c in cases]
     if all(groups):
         values=[np.mean([r['timing']['throughput_scored_per_second'] for r in rr]) for rr in groups]
-        fig,ax=plt.subplots(figsize=(9,4.2),layout='constrained');ax.barh(names,values,color=['#61758a','#428d9d','#bd7662','#4a9171'])
-        for i,v in enumerate(values):ax.text(v+.15,i,f'{v:.2f}',va='center')
-        ax.set(xlabel='Genuine scored sessions / processing second',title='Same512-session prefix, CPU quota1, three runs per configuration')
+        lower=[mean-min(r['timing']['throughput_scored_per_second'] for r in rr) for mean,rr in zip(values,groups)]
+        upper=[max(r['timing']['throughput_scored_per_second'] for r in rr)-mean for mean,rr in zip(values,groups)]
+        fig,ax=plt.subplots(figsize=(9,4.4),layout='constrained');ax.barh(names,values,xerr=[lower,upper],capsize=4,color=['#61758a','#428d9d','#bd7662','#4a9171'])
+        for i,(v,hi) in enumerate(zip(values,upper)):ax.text(v+hi+.2,i,f'{v:.2f}',va='center')
+        ax.set(xlabel='Genuine scored sessions / processing second',title='Same 512-session prefix, CPU quota = 1\nMeans and min–max ranges of three runs; no confidence interval')
         ax.grid(axis='x',alpha=.2);ax.set_xlim(0,max(values)*1.15)
         fig.savefig(out/'application_cost.png',dpi=160);plt.close(fig)
     print('Aggregate extension evidence and figures rendered')

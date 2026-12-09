@@ -25,3 +25,5 @@ jobs:
         run: make release-check artifact-check
       - name: Synthetic incremental clean, recovered and failed demonstration
         run: make demo
+      - name: Optional sidecar incrementality and real SIGINT/SIGTERM drain
+        run: make extension-smoke

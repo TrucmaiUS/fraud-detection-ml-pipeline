@@ -1,78 +1,101 @@
-# Experimental extensions — review checkpoint
+# Phase 7 extension decision package
 
-Development branch: `phase7/intelligent-monitoring`. The accepted submission checkpoint
-`0eb47de9e190d4ee3ee5b15ffa067416058e2006` remains on main. Both fitted releases and the
-protected production implementation are unchanged. No supervised classifier was refitted,
-no extension is promoted and no recruiter submission is made.
+**Status: implementation and bounded evaluation complete; awaiting independent review and explicit extension integration decisions.** Main remains the accepted submission-ready `0eb47de9e190d4ee3ee5b15ffa067416058e2006`. No merge, default change, classifier refit, artifact overwrite or recruiter submission has occurred. Both A12 and U01 artifacts and protected production source/configuration bytes are preserved.
 
-## Completed account-disjoint novelty comparison
+## Recommendation
 
-All three frozen S03 validation partitions retain their original rows and account separation.
-Each outer training partition supplies separate proper-reference and calibration accounts;
-labels never fit the novelty references or choose thresholds. The preregistered upper-tail
-rank criterion is1%, without stream tuning.
+Integrate CI/synthetic demo and on-demand exact LR explanations first, subject to review. Keep distribution monitoring opt-in with documented warning criteria. Retain robust novelty as an **advisory investigation prototype**, not a validated fraud detector: it misses the preregistered numeric shift and flags benign version rollouts. Do not add Isolation Forest or automatic density-cluster alerts to the default path; the added complexity has not shown sufficient benefit here. Behavioral features remain feasibility work.
 
-| Method | Legitimate alert rate, folds1 /2 /3 | Unweighted mean | Numeric-shift alert rate, folds1 /2 /3 |
+Validated-context reuse makes combined optional extensions practical without changing U01 risk scores. It is an extension-only candidate for review, not automatic approval to replace the verified serving implementation. Stand-alone NumPy inference failed its own15% microbenchmark gate, so maintaining a second transform solely for its small isolated gain is not recommended. No further optimization or modeling search was opened.
+
+## Implemented components and invariants
+
+- Private-data-free GitHub Actions: pinned Docker builds, full regressions, both artifact integrity checks, synthetic9-row demo, plus explicit extension incremental/signal smoke target.
+- Separate robust-reference and Isolation Forest novelty methods, reference-relative ranks, low-reference-risk/high-novelty observations and bounded multi-account source-signature recurrence.
+- Frozen-reference histogram/missingness/unknown-category/quality/risk/novelty monitoring with minimum support, repeated-evidence and cooldown rules.
+- Exact additive classifier logit contributions, provenance groups and executed public synthetic examples.
+- A separate NumPy U01 transform and one-record validated-context reuse; all69 canonical slots, joint constraints, public validation,141-coordinate order and positive-class score adapter remain enforced.
+- Bounded prior-only behavioral history prototype and actual ordering/completeness audit, without stateful classifier training.
+
+Mandatory `scores.csv` columns, original identity reservations, eligibility and core fatal/recovery policies are unchanged. Optional observations do not assert terminal delivery. Final advisory work is isolated before terminal CSV flush so the original C6 timestamps remain correct. Optional dispatch, component, diagnostic and close failures cannot mask a primary sink/root failure. SIGINT/SIGTERM use the same flag-based graceful-drain contract. No stream-derived learning or fitting occurs during serving.
+
+## Account-disjoint novelty results
+
+All15,368 original validation sessions retain their exact frozen S03 indices, labels and account separation. Each outer training partition supplies80% proper-reference and20% calibration accounts, seed42; calibration is capped2048 rows. The two fixed methods and1% upper-tail rank criterion were recorded before execution. Labels enter only retrospective diagnostics. Accepted U01 fold bundles are checksum-bound to the retained registry and frozen index fingerprints; no supervised fit is performed.
+
+| Method | Legitimate alerts, folds1 /2 /3 | Unweighted mean | Numeric-shift alert rate, folds1 /2 /3 |
 |---|---|---:|---|
-| Robust group distance |1.0355% /0.8855% /0.7691%|0.8967%|1.77% /1.50% /1.26%|
-| Isolation Forest |2.3350% /1.1120% /0.9310%|1.4593%|5.80% /5.01% /4.03%|
+|Robust group distance|1.0355% /0.8855% /0.7691%|0.8967%|1.77% /1.50% /1.26%|
+|Isolation Forest|2.3350% /1.1120% /0.9310%|1.4593%|5.80% /5.01% /4.03%|
 
-Both methods pass the fixed legitimate-burden screen, but **both fail the predefined
-numeric-shift sensitivity objective**. There is no post-result threshold search. Robust
-distance flags100% of the separate sensor-truncation, unseen-category and hypothetical UA
-rollout shifts. The last result is a warning about a potentially benign software change,
-not evidence of fraud. Isolation Forest is less sensitive to these extrapolations.
-The two methods flag24/23/19 and43/21/18 low-reference-risk/high-novelty validation sessions,
-respectively. These are investigation candidates, not discovered fraud.
+Both pass the fixed legitimate-burden screen; **both fail the predefined numeric-shift sensitivity objective**. No threshold was adjusted afterward. Robust distance flags100% of separately applied sensor-truncation, unseen-category and hypothetical UA-major rollout shifts. Isolation Forest flags11.45–16.99%,30.31–41.07% and2.48–2.88%, respectively. The numeric shift changes handshake×3 and retry+5; averaging deviations across many coordinates can dilute such changes. Windowed per-feature drift checks complement that limitation.
 
-DBSCAN and HDBSCAN each recover four deliberately separated synthetic patterns (ARI1.0).
-On actual held-out alert coordinates, fixed DBSCAN instead produces one broad cluster in
-each fold, providing no convincing emerging-pattern separation. Runtime therefore uses
-bounded, interpretable source signatures with multi-account support, without claiming
-that clusters establish new fraud behavior. One HDBSCAN default-copy FutureWarning was
-observed; the existing pinned runtime was retained.
+Robust and forest references identify24/23/19 and43/21/18 low-reference-risk/high-novelty validation sessions. These are investigation candidates, not confirmed suspicious sessions. A benign application rollout can be highly unfamiliar. Positive-label novelty coverage is only1.86–6.10% for robust and10.23–15.02% for forest, confirming that unfamiliarity is not a substitute for the supervised objective.
 
-## Monitoring, explanations and behavioral feasibility
+![Novelty diagnostics](novelty_diagnostics.png)
 
-Fixed monitoring criteria detect controlled numeric, missingness and unknown-category
-shifts after256 observations; reference-resampling produces no warning in16 checks.
-Legitimate unseen-account windows nevertheless produce3/38,4/37 and2/38 warning checks.
-Distribution change is neither concept drift nor predictive degradation. Monitor state is
-bounded512, recurrence256 and behavioral history256 accounts. A10,000-observation synthetic
-allocation check grows from1,554,941 bytes at2,000 observations to1,560,341 at10,000 while
-those bounds remain fixed; this excludes pre-existing/native allocations and does not make
-the core unique-session-ID identity store constant-memory.
+Source: actual account-disjoint development folds and executed controlled raw-input shifts. Rank thresholds are training/calibration-only. Shift-membership AUC in [study.json](study.json) measures identification of modified inputs, not fraud detection. Legitimate account-support/rate distributions are reported per fold; sparse account observations and dependent sessions prevent nominal false-alert or conformal-coverage guarantees.
 
-Exact141-coordinate LR logit contributions and provenance groups reconstruct all15,368
-frozen validation risk scores within1e-12. NumPy transform parity is exact across those
-rows and all4,430 supplied stream rows, including eight recovered records. Real individual
-explanations and reference profiles remain private; synthetic examples are suitable for
-public demonstration. Contributions are not causal effects or novelty attribution.
+DBSCAN and HDBSCAN each recover four deliberately separated synthetic patterns (ARI1.0). Fixed DBSCAN on actual held-out alert coordinates instead finds a single broad cluster in each fold (64/49/42 alerts), giving no convincing emerging-pattern separation. Runtime therefore uses simple top-source signatures with at least3 sessions and2 distinct account keys in a256-alert buffer. These signatures are coarse and can merge unrelated changes; repeated sessions are not independent fraud evidence. One pinned-runtime HDBSCAN default-copy FutureWarning was retained, without a result-driven settings change.
 
-Training has7,678 adjacent timestamp backsteps and14,641 arrivals older than the account's
-previous maximum timestamp. The stream has4,428 valid timestamps, two missing and no
-timestamp backsteps. A prior-only bounded prototype is implemented, but reliable temporal
-model evaluation requires a reviewed history/order/cold-start protocol. No stateful model
-was trained.
+## Monitoring, explanations and behavior
 
-## Performance investigation and remaining review evidence
+Controlled numeric, missingness and unknown-category shifts first warn after256 observations; the reference-resample baseline has zero warnings in16 checks. Legitimate unseen-account windows still warn in3/38,4/37 and2/38 checks. These are distribution-change investigation warnings, not concept drift, causality or predictive degradation. Fixed missing-category representation is distinct from unseen values even when the reference contains no missing categories; no inference vocabulary learning occurs.
 
-Two matched microbenchmarks of the stand-alone NumPy prototype show8.4% and13.1% median
-raw-to-score reductions, below the predefined15% gate. Full validation remains the main
-measured cost; classifier execution is comparatively small. Fused manual classifier math
-was not introduced.
+The final10,000-observation synthetic allocation check stores at most512 monitor rows,256 recurrence events and256 behavioral accounts. Python allocations rise from1,554,074 bytes at2,000 observations to1,559,525 at10,000; peak1,603,306. This excludes pre-existing/native allocations. Fixed buffers do not make the entire application constant-memory: core identity tracking still grows with unique session IDs and output files grow with records.
 
-The first sidecar implementation repeats validation and transformation, giving only about
-10.4 scored sessions/s on the512-row comparison versus about27 for unchanged core. Its
-post-flush auxiliary timing is profiling evidence, not retained C6 verification. The final
-experimental wrapper reuses the same successfully validated record context, keeps public
-schema validation, and completes isolated optional work before primary terminal flush so
-the original C6 timestamps remain correct. Advisory observations explicitly do not assert
-terminal delivery. Unexpected optional dispatch/close/diagnostic errors are isolated;
-primary sink/model/schema failures keep their original fatal behavior.
+Exact141-coordinate LR logit contributions reconstruct all15,368 frozen validation scores within1e-12, with six canonical provenance groups. The additive reference is zero in transformed coordinates, not a typical physical device or an independent intervention. Global contributions are sample/model dependent and noncausal; novelty source deviations are separate diagnostics and are not exact forest attributions. [Synthetic explanations](synthetic_explanation.json) use five public toy inputs only, not representative labeled examples or calibrated probabilities. Real individual explanations remain private.
 
-At this code-publication checkpoint,63 extension tests pass. Repeated context benchmarks,
-the final complete regression, synthetic Docker demo, remote CI and final recommendations
-are still being completed. This is an implementation checkpoint, not the Extension
-Decision Gate or a production-integration recommendation. See the
-[methodology and commands](../../docs/phase7_extensions.md) and versioned configurations.
+Training has7,678 adjacent timestamp backsteps and14,641 arrivals older than that account's previous maximum event time. The stream has4,428 valid timestamps, two missing and no timestamp backsteps. Median usable prior intervals are about260,263s in the unsorted training replay and14,255s in the stream; observed history is not guaranteed complete. The prototype reuses production timestamp acceptance, emits prior-only statistics, flags lower-bound counts, treats late/missing time explicitly and bounds state. A future evaluation must sort within each frozen partition, keep held-out histories separate/initially empty, restore original indices and review arrival/event-time differences. No stateful model fit or promotion is authorized.
+
+## Performance: retain both positive and negative evidence
+
+Pinned Linux x86-64/Python3.12.16 serving runtime; CPU quota1; BLAS/OpenMP/NumExpr threads1; one producer/one worker; queue64; unthrottled; per-record CSV and sidecar flushes. Microbenchmarks warm the same32 actual inputs (24 original sessions plus all eight recovered examples) and use3 ABBA rounds,192 observations per path. The first and final stand-alone NumPy measurements show8.4% and13.1% median raw-to-score reductions, both below the fixed15% gate. The final micro medians are33.441→29.059ms. Schema validation alone has22.118ms median, typed allocation0.913ms and classifier0.149ms. Fused manual classifier math was not justified.
+
+The initial sidecar repeats full validation and fitted transformation. One preregistered follow-up reuses the identical already-validated immutable outcome's frame/matrix; public APIs still validate, stale/ineligible witnesses cannot be reused, and original fitted state is untouched. This also corrects the initial prototype's post-flush timing ordering. The following repeated workload includes all inline advisory work:
+
+|512-row prefix, three runs per configuration|Mean scored/s|Sample SD|Observed range|Mean worker-span P50 ms|Mean worker-span P95 ms|
+|---|---:|---:|---:|---:|---:|
+|Unchanged U01 core|27.283|0.366|26.922–27.654|34.736|51.769|
+|NumPy prototype, no sidecars|30.980|2.208|28.762–33.178|30.564|44.078|
+|Initial sidecars (diagnostic)|10.371|0.062|10.322–10.441|92.435|127.308|
+|Final context-reuse sidecars|29.705|2.621|26.711–31.584|32.324|44.948|
+
+Mean diagnostic worker-span P50 falls by65.03%, passing the fixed30% context-reuse gate. Both spans cover dequeue through completion of all inline work; initial prototype values are **not C6 primary-flush proof**, while final timings end at the actual CSV flush. The revision includes context reuse and the required ordering correction, so the entire change is reported together rather than attributing every microsecond to one operation.
+
+![Application cost](application_cost.png)
+
+Source: matched512-session prefix, three measured runs/mode, fixed configuration. Whiskers are min–max ranges, not confidence intervals. Measurements are sequential on a shared host; source/image revisions and execution order are retained privately. Do not add historical optimization percentages or treat these numbers as hardware-independent capacity.
+
+|Full original4,430-row workload, one run per revision/configuration|Observed scored/s|
+|---|---:|
+|bench/full-all|10.839|
+|bench/full-direct|35.821|
+|bench/full-monitor|16.077|
+|bench/full-original|33.044|
+|context-bench/full-all|27.162|
+|context-bench/full-direct|32.141|
+
+The final full sidecar run is27.162/s versus32.141/s for the final direct core-only path: an observed15.49% throughput cost, based on one full run each. This supports optional operation, not free observability or a production SLA. Final sidecar child peak RSS is155.77MiB versus154.30MiB direct-only. Cgroup peaks and CPU times in [application.json](application.json) include the fresh supervisor plus child and are captured before reconciliation.
+
+All18 application measurements (12×512 plus6×4,430) independently reconcile output order, identities/multiplicity, statuses/issues, genuine finite score range, source/artifact integrity and offline batch scores. Each full replay observes4,430 accepted/scored/finalized,4,422 clean,8 recovered,0 failed/unfinalized/pending, EOFtrue, exit0, one artifact load and unchanged fitted classifier state. Maximum score difference is1.1102230246251565e-15 at rtol=atol1e-12. Final detector state and monitor reference remain unchanged, and no optional failures are observed.
+
+The final stream sidecar flags49 high-novelty sessions,10 also below the training-reference risk median,43 recurring-signature observations and9 warning checks out of34. Drivers are45 categorical-surprise,2 timestamp and2 sensor observations; the categorical flags are not necessarily unseen categories. Fixed-reference thresholds were not learned from these results. [Recovery novelty accounting](recovery_novelty.json) reports all eight actual damaged inputs in aggregate. The stream has no labels: none of these counts establishes fraud accuracy or warning precision.
+
+Core inference timing includes production extraction plus fitted preprocessing/classifier, excluding validation/identity/sink as in the accepted C6 instrumentation. Final worker/E2E timing ends at primary flush and includes optional work; queue/E2E also reflects unthrottled backpressure. Reservoir8192 retains all observed latency samples, so these quantiles are exact for these finite runs. The existing extractor profiler remains present equally in application measurements; component microbenchmarks use lightweight timing without intrusive profiling. Core model-startup timing is distinct from full process wall time, which includes imports/reference loading. CPU/memory and sampled Python-allocation boundaries are deliberately separate.
+
+## Verification and reproduction
+
+- **PASS:**484 complete regression tests in63.28s;63 extension tests separately in15.89s. No failed/skipped tests. This extends, rather than replaces, the accepted421-test suite.
+- **PASS:** actual `make demo extension-smoke release-check artifact-check` in the serving image. Synthetic statuses1clean/4recovered/4failed, genuine flushed score before gated producer EOF, real SIGINT and SIGTERM with exit130/healthy accepted drain, both immutable trusted artifact checks, no fitting.
+- **PASS:** exact canonical/transform parity, score1e-12 parity, metadata/schema/joint-rule rejection, missing/unseen/all-missing behavior, state invariance, component-failure isolation and first-root preservation.
+- **FAIL (research objectives):** both novelty numeric-shift sensitivity gates; stand-alone NumPy15% micro gate. These do not constitute core correctness failures and were not tuned away.
+- **NOT IMPLEMENTED / NOT AUTHORIZED:** stateful classifier, supervised refit, new risk-model selection, automatic blocking/retraining, default release replacement, main merge or recruiter submission. Exact forest attribution, online label feedback and causal/concept-drift claims are absent.
+
+Use [extension methodology/commands](../../docs/phase7_extensions.md), [fixed initial protocol](../../configs/extensions.a17.v1.json), [context-reuse protocol](../../configs/extensions.context.a17.v1.json), [study aggregates](study.json), [monitor/memory diagnostics](diagnostics.json), [microbenchmark](microbenchmark.json) and [all application measurements](application.json). `make build dev-build release-test release-check artifact-check demo extension-smoke` uses no private data or production retraining. Actual novelty research reproduction requires the original private sources, frozen assignments and accepted fold bundles; those assets are intentionally not distributed. GitHub workflow execution is recorded separately in [verification.json](verification.json).
+
+## Limits and integration decision
+
+Repeated S03 development/selection bias and sparse account support remain. There is no untouched labeled test, independent temporal test or stream-label evaluation. Reference novelty detects some unfamiliar input patterns while missing others; benign unseen accounts/releases can trigger alerts. Static source signatures are coarse, and synthetic separated clusters do not validate emerging fraud discovery. Monitor thresholds are fixed engineering choices without a multiple-testing guarantee. Sidecars add CPU/latency/output volume and retain trusted private reference state; joblib checksums provide integrity relative to a trusted hash, not authenticity or safe untrusted deserialization.
+
+Public content contains synthetic row examples and reviewed aggregates only. Actual rows/IDs/predictions/explanations, reference profiles, retained bundles and detailed logs stay private; all five Vietnamese notebooks and the report translation remain exact-ignored/untracked and byte-preserved. Review this package before choosing extensions to integrate. The submission-ready release remains the executable fallback; no automatic promotion follows this report.

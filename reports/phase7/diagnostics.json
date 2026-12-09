@@ -1,0 +1,236 @@
+{
+  "status": "PASS",
+  "heldout_monitoring": [
+    {
+      "fold": 1,
+      "legitimate_rows": 4925,
+      "checks": 38,
+      "checks_with_warnings": 3,
+      "per_feature_warning_checks": {
+        "process_count": 3
+      },
+      "source_group_correlation": [
+        [
+          1.0,
+          0.0037272363023135506,
+          0.06192749785738349,
+          0.021222954347583006,
+          0.04456647872326613,
+          0.08967633494930508
+        ],
+        [
+          0.0037272363023135506,
+          1.0,
+          -0.011301235613800345,
+          0.020874837303139264,
+          0.019111728463383455,
+          0.0007594331527006243
+        ],
+        [
+          0.06192749785738349,
+          -0.011301235613800345,
+          0.9999999999999999,
+          -0.00590301790249607,
+          0.023066136610290004,
+          0.035978026845959465
+        ],
+        [
+          0.02122295434758301,
+          0.02087483730313926,
+          -0.005903017902496071,
+          1.0,
+          0.0041827488749404266,
+          0.009456955643543614
+        ],
+        [
+          0.04456647872326613,
+          0.019111728463383455,
+          0.023066136610290004,
+          0.004182748874940427,
+          0.9999999999999999,
+          0.03025922730627278
+        ],
+        [
+          0.08967633494930509,
+          0.0007594331527006242,
+          0.03597802684595947,
+          0.009456955643543614,
+          0.03025922730627278,
+          1.0
+        ]
+      ],
+      "source_group_order": [
+        "structured_numeric",
+        "structured_categorical",
+        "sensor",
+        "timestamp",
+        "permissions",
+        "ua_version"
+      ],
+      "interpretation": "Legitimate unseen-account variation can trigger drift warnings; not evidence of fraud or predictive failure"
+    },
+    {
+      "fold": 2,
+      "legitimate_rows": 4856,
+      "checks": 37,
+      "checks_with_warnings": 4,
+      "per_feature_warning_checks": {
+        "noise_a": 4
+      },
+      "source_group_correlation": [
+        [
+          1.0,
+          0.027320185201804917,
+          0.05340744793228274,
+          0.038982727687089734,
+          0.04644438617123091,
+          -0.04372912400338102
+        ],
+        [
+          0.027320185201804917,
+          1.0,
+          -0.008625671459461762,
+          -0.013830381938543008,
+          0.011945273969476712,
+          0.01943839801667946
+        ],
+        [
+          0.05340744793228274,
+          -0.008625671459461763,
+          1.0,
+          0.023179106083319898,
+          -0.020197769900063604,
+          -0.0021692041208431897
+        ],
+        [
+          0.038982727687089734,
+          -0.013830381938543008,
+          0.023179106083319898,
+          0.9999999999999999,
+          -0.017235754625310705,
+          0.01111660674480793
+        ],
+        [
+          0.04644438617123091,
+          0.011945273969476712,
+          -0.020197769900063608,
+          -0.017235754625310705,
+          1.0,
+          -0.02341923692245463
+        ],
+        [
+          -0.04372912400338102,
+          0.01943839801667946,
+          -0.0021692041208431897,
+          0.011116606744807928,
+          -0.02341923692245463,
+          1.0
+        ]
+      ],
+      "source_group_order": [
+        "structured_numeric",
+        "structured_categorical",
+        "sensor",
+        "timestamp",
+        "permissions",
+        "ua_version"
+      ],
+      "interpretation": "Legitimate unseen-account variation can trigger drift warnings; not evidence of fraud or predictive failure"
+    },
+    {
+      "fold": 3,
+      "legitimate_rows": 4941,
+      "checks": 38,
+      "checks_with_warnings": 2,
+      "per_feature_warning_checks": {
+        "ua_major": 2
+      },
+      "source_group_correlation": [
+        [
+          1.0,
+          -0.020722883713048427,
+          0.030597041512024893,
+          -0.019386649844223426,
+          0.04916442442260947,
+          -0.05259317751526251
+        ],
+        [
+          -0.020722883713048427,
+          0.9999999999999999,
+          -0.009444457172453881,
+          0.03056561298258099,
+          0.017537954364170633,
+          -0.030847226360846018
+        ],
+        [
+          0.030597041512024893,
+          -0.009444457172453881,
+          1.0,
+          0.02276340410393952,
+          0.019400067943686185,
+          0.0027209906583120637
+        ],
+        [
+          -0.019386649844223426,
+          0.03056561298258099,
+          0.02276340410393952,
+          0.9999999999999999,
+          -0.00946412026984245,
+          -0.11858782836557885
+        ],
+        [
+          0.04916442442260948,
+          0.017537954364170633,
+          0.019400067943686185,
+          -0.00946412026984245,
+          1.0,
+          -0.005219456122277253
+        ],
+        [
+          -0.05259317751526251,
+          -0.030847226360846018,
+          0.0027209906583120637,
+          -0.11858782836557885,
+          -0.005219456122277253,
+          1.0
+        ]
+      ],
+      "source_group_order": [
+        "structured_numeric",
+        "structured_categorical",
+        "sensor",
+        "timestamp",
+        "permissions",
+        "ua_version"
+      ],
+      "interpretation": "Legitimate unseen-account variation can trigger drift warnings; not evidence of fraud or predictive failure"
+    }
+  ],
+  "bounded_state": [
+    {
+      "events": 2000,
+      "python_current_bytes": 1554074,
+      "python_peak_bytes": 1589397,
+      "monitor_rows": 512,
+      "recurrence_rows": 256,
+      "history_accounts": 256
+    },
+    {
+      "events": 10000,
+      "python_current_bytes": 1559525,
+      "python_peak_bytes": 1603306,
+      "monitor_rows": 512,
+      "recurrence_rows": 256,
+      "history_accounts": 256
+    }
+  ],
+  "profile_sha256": "121f53bd0dabc1c11a6be9d6784b964eb8e8219183157d9622695acc4efba4c0",
+  "profile_revision": "Quality counter added; detector/calibration unchanged; no new classifier or novelty fits",
+  "risk_reference": "Training-reference classifier scores are in-sample; not an independent risk calibration",
+  "memory_boundary": "Python allocations during 10,000 synthetic observations only; excludes pre-existing models/reference and native arrays. Core unique-ID state remains unbounded.",
+  "limitations": [
+    "No formal false-alert guarantee across correlated features",
+    "Broad source signatures may merge unrelated patterns",
+    "Group balancing reduces feature-count domination but does not remove within-group correlations or numeric-shift dilution"
+  ]
+}

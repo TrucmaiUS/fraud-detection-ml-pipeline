@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-09T16:37:36.180507+00:00",
+  "images": {
+    "fraud-pipeline-serving:a17-dev": "sha256:46c2dcbe32f5ee933e27669ece0b44e1f2b9032328dd36be90452a82c1d8d813",
+    "fraud-pipeline-serving:a17-context": "sha256:bcaa6d3f60501d81e0381162cec530e2bde4487559590d8612bd6b47f00eacec",
+    "fraud-pipeline-experiment:a16-final": "sha256:925ee1fdf0a20f82c1066fd5012f0626c6fbcbbe965be8850741d95b6f9be8ff"
+  },
+  "extension_source_sha256": {
+    "extension_behavior.py": "3c4f7cafefea31724a98a13e1a76322847493cc2ebb4bd2e64cdb3b326276612",
+    "extension_direct.py": "22a6b3f6a7226bb233176d445ffe40e2b544e1847b3827d634150fa9563c9c8f",
+    "extension_explain.py": "46e80071d37e9c8080767fa6c56dce42d7c7301e1b419daf7e67e9a82d16d529",
+    "extension_monitor.py": "774f080587204007da847cda20442de2243c4f36d7c46a29e74a2a92df131759",
+    "extension_novelty.py": "5116df036a5dd06087398e9ab674ba855f324a3e23748f0905f556ca9a0d0bdf",
+    "extension_replay.py": "869aad813a347df19f262954ae2651a87ae3267d5da370791627e4893b29dabd"
+  }
+}

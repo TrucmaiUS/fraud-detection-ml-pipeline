@@ -1,0 +1,703 @@
+{
+  "status": "EXECUTED",
+  "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "dependencies": {
+      "cloudpickle": "3.1.3",
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "python-dateutil": "4.0.0",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "tzdata": "2026.6"
+    }
+  },
+  "protocol_sha256": "e8fa52a69c3758c03b5de0d7cde664beaaadcaa3def5cb0f083210e7c98452b0",
+  "frozen_proof": {
+    "row_disjointness": true,
+    "account_disjointness": true,
+    "both_classes_each_partition": true,
+    "complete_partition_each_fold": true,
+    "validation_exactly_once": true,
+    "covered_validation_rows": 15368
+  },
+  "new_supervised_fits": 0,
+  "fold_results": [
+    {
+      "fold": 1,
+      "method": "robust_group_distance",
+      "proper_rows": 8168,
+      "proper_accounts": 74,
+      "calibration_rows": 2048,
+      "calibration_accounts": 19,
+      "validation_rows": 5138,
+      "validation_accounts": 47,
+      "legitimate_support": 4925,
+      "positive_support": 213,
+      "legitimate_alert_rate": 0.010355329949238578,
+      "positive_alert_rate": 0.06103286384976526,
+      "legitimate_account_burden": {
+        "accounts": 47,
+        "alerted_accounts": 25,
+        "rate_p50": 0.00847457627118644,
+        "rate_p95": 0.045214521452145176,
+        "rate_max": 0.07142857142857142
+      },
+      "low_risk_high_novelty": 24,
+      "fit_seconds": 0.2082451399983256,
+      "batch_eval_seconds": 0.11129758500101161,
+      "shifts": {
+        "numeric": {
+          "alert_rate": 0.017711171662125342,
+          "shift_membership_auc": 0.5634659345997529,
+          "mean_score_difference": 0.018689252637406343,
+          "eligibility_preserved": true
+        },
+        "sensor_missing": {
+          "alert_rate": 1.0,
+          "shift_membership_auc": 0.9996044932536193,
+          "mean_score_difference": 0.4387762972650116,
+          "eligibility_preserved": true
+        },
+        "unknown_category": {
+          "alert_rate": 1.0,
+          "shift_membership_auc": 0.9997858634577829,
+          "mean_score_difference": 0.44647041416437416,
+          "eligibility_preserved": true
+        },
+        "ua_rollout": {
+          "alert_rate": 1.0,
+          "shift_membership_auc": 1.0,
+          "mean_score_difference": 0.5958617674658462,
+          "eligibility_preserved": true
+        }
+      },
+      "actual_alert_cluster_diagnostic": {
+        "bounded_rows": 64,
+        "clusters": 1,
+        "noise": 0,
+        "meaning": "Density structure, not confirmed emerging fraud"
+      }
+    },
+    {
+      "fold": 1,
+      "method": "isolation_forest",
+      "proper_rows": 8168,
+      "proper_accounts": 74,
+      "calibration_rows": 2048,
+      "calibration_accounts": 19,
+      "validation_rows": 5138,
+      "validation_accounts": 47,
+      "legitimate_support": 4925,
+      "positive_support": 213,
+      "legitimate_alert_rate": 0.023350253807106598,
+      "positive_alert_rate": 0.15023474178403756,
+      "legitimate_account_burden": {
+        "accounts": 47,
+        "alerted_accounts": 32,
+        "rate_p50": 0.012195121951219513,
+        "rate_p95": 0.0708695652173913,
+        "rate_max": 0.14285714285714285
+      },
+      "low_risk_high_novelty": 43,
+      "fit_seconds": 0.38354256299862755,
+      "batch_eval_seconds": 0.10568649299966637,
+      "shifts": {
+        "numeric": {
+          "alert_rate": 0.05799922148695991,
+          "shift_membership_auc": 0.5834849549854911,
+          "mean_score_difference": 0.01654806518572272,
+          "eligibility_preserved": true
+        },
+        "sensor_missing": {
+          "alert_rate": 0.16991047100038925,
+          "shift_membership_auc": 0.8091845295609948,
+          "mean_score_difference": 0.0634643105154086,
+          "eligibility_preserved": true
+        },
+        "unknown_category": {
+          "alert_rate": 0.41066562864927986,
+          "shift_membership_auc": 0.9348895740315444,
+          "mean_score_difference": 0.10086037850741031,
+          "eligibility_preserved": true
+        },
+        "ua_rollout": {
+          "alert_rate": 0.028804982483456597,
+          "shift_membership_auc": 0.5899773302396859,
+          "mean_score_difference": 0.016521584638762146,
+          "eligibility_preserved": true
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "method": "robust_group_distance",
+      "proper_rows": 8200,
+      "proper_accounts": 75,
+      "calibration_rows": 2048,
+      "calibration_accounts": 19,
+      "validation_rows": 5074,
+      "validation_accounts": 46,
+      "legitimate_support": 4856,
+      "positive_support": 218,
+      "legitimate_alert_rate": 0.00885502471169687,
+      "positive_alert_rate": 0.027522935779816515,
+      "legitimate_account_burden": {
+        "accounts": 46,
+        "alerted_accounts": 24,
+        "rate_p50": 0.007435046987285794,
+        "rate_p95": 0.039354801343681224,
+        "rate_max": 0.0625
+      },
+      "low_risk_high_novelty": 23,
+      "fit_seconds": 0.18074595099824364,
+      "batch_eval_seconds": 0.09363802100051544,
+      "shifts": {
+        "numeric": {
+          "alert_rate": 0.014978320851399291,
+          "shift_membership_auc": 0.5727757373761511,
+          "mean_score_difference": 0.018975581518482647,
+          "eligibility_preserved": true
+        },
+        "sensor_missing": {
+          "alert_rate": 1.0,
+          "shift_membership_auc": 0.9997700566887946,
+          "mean_score_difference": 0.43947923806699224,
+          "eligibility_preserved": true
+        },
+        "unknown_category": {
+          "alert_rate": 1.0,
+          "shift_membership_auc": 0.9998653744059733,
+          "mean_score_difference": 0.44992521961334314,
+          "eligibility_preserved": true
+        },
+        "ua_rollout": {
+          "alert_rate": 1.0,
+          "shift_membership_auc": 1.0,
+          "mean_score_difference": 0.5881804031287559,
+          "eligibility_preserved": true
+        }
+      },
+      "actual_alert_cluster_diagnostic": {
+        "bounded_rows": 49,
+        "clusters": 1,
+        "noise": 0,
+        "meaning": "Density structure, not confirmed emerging fraud"
+      }
+    },
+    {
+      "fold": 2,
+      "method": "isolation_forest",
+      "proper_rows": 8200,
+      "proper_accounts": 75,
+      "calibration_rows": 2048,
+      "calibration_accounts": 19,
+      "validation_rows": 5074,
+      "validation_accounts": 46,
+      "legitimate_support": 4856,
+      "positive_support": 218,
+      "legitimate_alert_rate": 0.011120263591433279,
+      "positive_alert_rate": 0.13761467889908258,
+      "legitimate_account_burden": {
+        "accounts": 46,
+        "alerted_accounts": 28,
+        "rate_p50": 0.008504504504504504,
+        "rate_p95": 0.04738053336943279,
+        "rate_max": 0.1111111111111111
+      },
+      "low_risk_high_novelty": 21,
+      "fit_seconds": 0.40656451800168725,
+      "batch_eval_seconds": 0.10183291399880545,
+      "shifts": {
+        "numeric": {
+          "alert_rate": 0.05005912495072921,
+          "shift_membership_auc": 0.5957519488084042,
+          "mean_score_difference": 0.018850457340719873,
+          "eligibility_preserved": true
+        },
+        "sensor_missing": {
+          "alert_rate": 0.11450532124556563,
+          "shift_membership_auc": 0.8708343166776172,
+          "mean_score_difference": 0.07179459526080254,
+          "eligibility_preserved": true
+        },
+        "unknown_category": {
+          "alert_rate": 0.30311391407173827,
+          "shift_membership_auc": 0.952158740432688,
+          "mean_score_difference": 0.10369928873286931,
+          "eligibility_preserved": true
+        },
+        "ua_rollout": {
+          "alert_rate": 0.025423728813559324,
+          "shift_membership_auc": 0.6990077013918873,
+          "mean_score_difference": 0.03302931222641493,
+          "eligibility_preserved": true
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "method": "robust_group_distance",
+      "proper_rows": 8161,
+      "proper_accounts": 74,
+      "calibration_rows": 2048,
+      "calibration_accounts": 19,
+      "validation_rows": 5156,
+      "validation_accounts": 47,
+      "legitimate_support": 4941,
+      "positive_support": 215,
+      "legitimate_alert_rate": 0.007690750860149767,
+      "positive_alert_rate": 0.018604651162790697,
+      "legitimate_account_burden": {
+        "accounts": 47,
+        "alerted_accounts": 23,
+        "rate_p50": 0.0,
+        "rate_p95": 0.02535612535612535,
+        "rate_max": 0.03614457831325301
+      },
+      "low_risk_high_novelty": 19,
+      "fit_seconds": 0.18353092600227683,
+      "batch_eval_seconds": 0.09920008599874564,
+      "shifts": {
+        "numeric": {
+          "alert_rate": 0.0126066718386346,
+          "shift_membership_auc": 0.5712276206560134,
+          "mean_score_difference": 0.01793539825891266,
+          "eligibility_preserved": true
+        },
+        "sensor_missing": {
+          "alert_rate": 1.0,
+          "shift_membership_auc": 0.9997476709593198,
+          "mean_score_difference": 0.4391995206963325,
+          "eligibility_preserved": true
+        },
+        "unknown_category": {
+          "alert_rate": 1.0,
+          "shift_membership_auc": 0.9998580367025154,
+          "mean_score_difference": 0.44715722668411306,
+          "eligibility_preserved": true
+        },
+        "ua_rollout": {
+          "alert_rate": 1.0,
+          "shift_membership_auc": 1.0,
+          "mean_score_difference": 0.5885800476787396,
+          "eligibility_preserved": true
+        }
+      },
+      "actual_alert_cluster_diagnostic": {
+        "bounded_rows": 42,
+        "clusters": 1,
+        "noise": 0,
+        "meaning": "Density structure, not confirmed emerging fraud"
+      }
+    },
+    {
+      "fold": 3,
+      "method": "isolation_forest",
+      "proper_rows": 8161,
+      "proper_accounts": 74,
+      "calibration_rows": 2048,
+      "calibration_accounts": 19,
+      "validation_rows": 5156,
+      "validation_accounts": 47,
+      "legitimate_support": 4941,
+      "positive_support": 215,
+      "legitimate_alert_rate": 0.009309856304391824,
+      "positive_alert_rate": 0.10232558139534884,
+      "legitimate_account_burden": {
+        "accounts": 47,
+        "alerted_accounts": 26,
+        "rate_p50": 0.007518796992481203,
+        "rate_p95": 0.03664021164021163,
+        "rate_max": 0.09090909090909091
+      },
+      "low_risk_high_novelty": 18,
+      "fit_seconds": 0.36348199200074305,
+      "batch_eval_seconds": 0.1003092690007179,
+      "shifts": {
+        "numeric": {
+          "alert_rate": 0.04034134988363072,
+          "shift_membership_auc": 0.5919599045091817,
+          "mean_score_difference": 0.017289214117941307,
+          "eligibility_preserved": true
+        },
+        "sensor_missing": {
+          "alert_rate": 0.12063615205585726,
+          "shift_membership_auc": 0.8864541510459393,
+          "mean_score_difference": 0.07457427285316232,
+          "eligibility_preserved": true
+        },
+        "unknown_category": {
+          "alert_rate": 0.39798293250581845,
+          "shift_membership_auc": 0.9737787883812483,
+          "mean_score_difference": 0.11635374885968719,
+          "eligibility_preserved": true
+        },
+        "ua_rollout": {
+          "alert_rate": 0.02482544608223429,
+          "shift_membership_auc": 0.6716451183885126,
+          "mean_score_difference": 0.02730251804530486,
+          "eligibility_preserved": true
+        }
+      }
+    }
+  ],
+  "recommendations": {
+    "robust_group_distance": {
+      "legitimate_alert_mean": 0.008967035173695072,
+      "legitimate_alert_max": 0.010355329949238578,
+      "legitimate_burden_gate": true,
+      "strong_numeric_shift_gate": false,
+      "promotion": "NOT_AUTHORIZED; requires review, including missingness/rollout trade-offs"
+    },
+    "isolation_forest": {
+      "legitimate_alert_mean": 0.014593457900977233,
+      "legitimate_alert_max": 0.023350253807106598,
+      "legitimate_burden_gate": true,
+      "strong_numeric_shift_gate": false,
+      "promotion": "NOT_AUTHORIZED; requires review, including missingness/rollout trade-offs"
+    }
+  },
+  "global_explanations": [
+    {
+      "fold": 1,
+      "rows": 5138,
+      "mean_absolute_group_logit": {
+        "structured_numeric": 2.13754145632893,
+        "sensor": 1.4695479815926682,
+        "timestamp": 0.23324760657968263,
+        "permissions": 0.5375809208931087,
+        "structured_categorical": 0.18161070305687074,
+        "ua_version": 0.1253273797823998
+      },
+      "largest_mean_absolute_transformed_contributions": [
+        {
+          "feature": "value__sensor_consistency",
+          "mean_absolute_logit": 1.3030128270517691
+        },
+        {
+          "feature": "value__retry_count",
+          "mean_absolute_logit": 0.9491993875465077
+        },
+        {
+          "feature": "value__handshake_ms",
+          "mean_absolute_logit": 0.8825881666488289
+        },
+        {
+          "feature": "value__sensor_mag_var",
+          "mean_absolute_logit": 0.3759080939545646
+        },
+        {
+          "feature": "value__storage_free_ratio",
+          "mean_absolute_logit": 0.3712786391104736
+        },
+        {
+          "feature": "value__sensor_rot_var",
+          "mean_absolute_logit": 0.35011429208704026
+        },
+        {
+          "feature": "value__sensor_light_var",
+          "mean_absolute_logit": 0.3451973902569678
+        },
+        {
+          "feature": "value__sensor_prox_var",
+          "mean_absolute_logit": 0.3394418871223195
+        },
+        {
+          "feature": "value__sensor_accel_var",
+          "mean_absolute_logit": 0.30987491489611263
+        },
+        {
+          "feature": "value__sensor_baro_var",
+          "mean_absolute_logit": 0.30934135411807717
+        },
+        {
+          "feature": "value__sensor_grav_var",
+          "mean_absolute_logit": 0.2931672386388013
+        },
+        {
+          "feature": "value__sensor_gyro_var",
+          "mean_absolute_logit": 0.28977901733441574
+        }
+      ],
+      "max_additive_score_difference": 8.881784197001252e-16
+    },
+    {
+      "fold": 2,
+      "rows": 5074,
+      "mean_absolute_group_logit": {
+        "structured_numeric": 2.2520887554955995,
+        "sensor": 1.5885859752030738,
+        "timestamp": 0.2874764658979105,
+        "permissions": 0.4517691316343037,
+        "structured_categorical": 0.23216532817548,
+        "ua_version": 0.012269052330721177
+      },
+      "largest_mean_absolute_transformed_contributions": [
+        {
+          "feature": "value__sensor_consistency",
+          "mean_absolute_logit": 1.502429559170992
+        },
+        {
+          "feature": "value__retry_count",
+          "mean_absolute_logit": 0.9430067686512802
+        },
+        {
+          "feature": "value__handshake_ms",
+          "mean_absolute_logit": 0.7218194453646366
+        },
+        {
+          "feature": "value__sensor_mag_var",
+          "mean_absolute_logit": 0.5167516851018639
+        },
+        {
+          "feature": "value__sensor_accel_var",
+          "mean_absolute_logit": 0.4255627012981333
+        },
+        {
+          "feature": "value__process_count",
+          "mean_absolute_logit": 0.3797521761723767
+        },
+        {
+          "feature": "value__sensor_rot_var",
+          "mean_absolute_logit": 0.3780167581453804
+        },
+        {
+          "feature": "value__sensor_baro_var",
+          "mean_absolute_logit": 0.34562700688658415
+        },
+        {
+          "feature": "value__sensor_gyro_var",
+          "mean_absolute_logit": 0.33530534588542327
+        },
+        {
+          "feature": "value__sensor_light_var",
+          "mean_absolute_logit": 0.3296249248680678
+        },
+        {
+          "feature": "value__sensor_prox_var",
+          "mean_absolute_logit": 0.32855853612802366
+        },
+        {
+          "feature": "value__noise_a",
+          "mean_absolute_logit": 0.3079288040149136
+        }
+      ],
+      "max_additive_score_difference": 1.3322676295501878e-15
+    },
+    {
+      "fold": 3,
+      "rows": 5156,
+      "mean_absolute_group_logit": {
+        "structured_numeric": 2.0165177178874254,
+        "sensor": 1.3399820532453564,
+        "timestamp": 0.35800136462517573,
+        "permissions": 0.4393934089497005,
+        "structured_categorical": 0.14755088881999048,
+        "ua_version": 0.052388027403636656
+      },
+      "largest_mean_absolute_transformed_contributions": [
+        {
+          "feature": "value__sensor_consistency",
+          "mean_absolute_logit": 1.3388202786709735
+        },
+        {
+          "feature": "value__retry_count",
+          "mean_absolute_logit": 0.9184359160872616
+        },
+        {
+          "feature": "value__handshake_ms",
+          "mean_absolute_logit": 0.7778500790106555
+        },
+        {
+          "feature": "value__sensor_light_var",
+          "mean_absolute_logit": 0.3652971773985181
+        },
+        {
+          "feature": "value__sensor_mag_var",
+          "mean_absolute_logit": 0.3349348860795266
+        },
+        {
+          "feature": "value__storage_free_ratio",
+          "mean_absolute_logit": 0.3316679756067733
+        },
+        {
+          "feature": "value__sensor_rot_var",
+          "mean_absolute_logit": 0.3257826607399223
+        },
+        {
+          "feature": "value__event_utc_hour_cos",
+          "mean_absolute_logit": 0.3193445844375898
+        },
+        {
+          "feature": "value__sensor_count",
+          "mean_absolute_logit": 0.31280723279868744
+        },
+        {
+          "feature": "value__sensor_prox_var",
+          "mean_absolute_logit": 0.3022012267132479
+        },
+        {
+          "feature": "value__sensor_accel_var",
+          "mean_absolute_logit": 0.2981700122449543
+        },
+        {
+          "feature": "value__sensor_baro_var",
+          "mean_absolute_logit": 0.29241597506671957
+        }
+      ],
+      "max_additive_score_difference": 7.771561172376096e-16
+    }
+  ],
+  "parity": [
+    {
+      "fold": 1,
+      "rows": 5138,
+      "transform": "EXACT",
+      "prediction_max_difference": 0.0,
+      "fitted_state_unchanged": true,
+      "account_disjointness": true
+    },
+    {
+      "fold": 2,
+      "rows": 5074,
+      "transform": "EXACT",
+      "prediction_max_difference": 0.0,
+      "fitted_state_unchanged": true,
+      "account_disjointness": true
+    },
+    {
+      "fold": 3,
+      "rows": 5156,
+      "transform": "EXACT",
+      "prediction_max_difference": 0.0,
+      "fitted_state_unchanged": true,
+      "account_disjointness": true
+    },
+    {
+      "stream_rows": 4430,
+      "recovered": 8,
+      "transform": "EXACT",
+      "prediction": "PASS"
+    }
+  ],
+  "monitoring": {
+    "reference_resample": {
+      "checks": 16,
+      "checks_with_warnings": 0,
+      "alert_features": [],
+      "first_warning_record": null,
+      "suppressed_alerts": 0,
+      "stored_rows": 512
+    },
+    "numeric_shift": {
+      "checks": 16,
+      "checks_with_warnings": 4,
+      "alert_features": [
+        "handshake_ms"
+      ],
+      "first_warning_record": 256,
+      "suppressed_alerts": 11,
+      "stored_rows": 512
+    },
+    "missing_shift": {
+      "checks": 16,
+      "checks_with_warnings": 4,
+      "alert_features": [
+        "handshake_ms"
+      ],
+      "first_warning_record": 256,
+      "suppressed_alerts": 11,
+      "stored_rows": 512
+    },
+    "unknown_category": {
+      "checks": 16,
+      "checks_with_warnings": 4,
+      "alert_features": [
+        "connection_type"
+      ],
+      "first_warning_record": 256,
+      "suppressed_alerts": 11,
+      "stored_rows": 512
+    },
+    "exact_KS_numeric_shift": {
+      "statistic": 0.93603515625,
+      "meaning": "Dependent-session descriptive diagnostic; p-value deliberately not interpreted"
+    }
+  },
+  "clustering": {
+    "controlled_four_patterns_64_sessions": {
+      "DBSCAN": {
+        "adjusted_rand_index": 1.0,
+        "clusters": 4,
+        "noise": 0,
+        "seconds": 0.00328370100032771
+      },
+      "HDBSCAN": {
+        "adjusted_rand_index": 1.0,
+        "clusters": 4,
+        "noise": 0,
+        "seconds": 0.009302744001615793
+      }
+    },
+    "runtime_choice": "bounded top-source-group signatures, not dynamic density-model refitting",
+    "limitation": "Synthetic separated clusters are easy; they do not establish real emerging fraud patterns"
+  },
+  "behavioral_feasibility": {
+    "training": {
+      "records": 15368,
+      "valid_timestamps": 15368,
+      "global_backsteps": 7678,
+      "arrival_order_behavior": {
+        "cold_start": 140,
+        "missing_timestamp": 0,
+        "out_of_order": 14641,
+        "count_is_lower_bound": 0
+      },
+      "evictions": 0,
+      "retained_accounts": 140,
+      "prior_retry_support_p50": 16.0,
+      "nonnegative_prior_interval_s_p50": 260263.14503121376,
+      "limitations": [
+        "Observed sessions are not guaranteed complete account history",
+        "LRU eviction causes renewed cold starts; count truncation yields lower bounds",
+        "Late/missing event time emits no time features; retry history uses arrival order",
+        "Known permission mask does not describe unknown permission identity changes"
+      ],
+      "model_training": "NOT_AUTHORIZED; feasibility only"
+    },
+    "stream": {
+      "records": 4430,
+      "valid_timestamps": 4428,
+      "global_backsteps": 0,
+      "arrival_order_behavior": {
+        "cold_start": 40,
+        "missing_timestamp": 2,
+        "out_of_order": 0,
+        "count_is_lower_bound": 0
+      },
+      "evictions": 0,
+      "retained_accounts": 40,
+      "prior_retry_support_p50": 16.0,
+      "nonnegative_prior_interval_s_p50": 14255.233358502388,
+      "limitations": [
+        "Observed sessions are not guaranteed complete account history",
+        "LRU eviction causes renewed cold starts; count truncation yields lower bounds",
+        "Late/missing event time emits no time features; retry history uses arrival order",
+        "Known permission mask does not describe unknown permission identity changes"
+      ],
+      "model_training": "NOT_AUTHORIZED; feasibility only"
+    }
+  },
+  "elapsed_seconds": 33.05432456900235,
+  "limitations": [
+    "Repeated S03 development is not untouched test evidence",
+    "Retrospective label-based diagnostics do not establish novelty as fraud",
+    "Stream has no labels and must not select thresholds",
+    "Core identity state still grows with unique sessions"
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "source": "Five public synthetic sessions only; strict existing release, zero fits",
+  "status": "PASS",
+  "meaning": "Exact fitted classifier attribution, not causality or novelty attribution",
+  "examples": [
+    {
+      "synthetic_case": 1,
+      "status": "clean",
+      "risk_score": 3.931154092236825e-30,
+      "intercept": -2.2239387467608647,
+      "logit": -67.7086197449037,
+      "group_logit_contributions": {
+        "structured_numeric": -59.68404401098351,
+        "sensor": -3.8175703501516205,
+        "timestamp": 0.04628428180159571,
+        "permissions": -0.5934125391071078,
+        "structured_categorical": -1.4668936570211168,
+        "ua_version": 0.030955277318913545
+      },
+      "largest_absolute_terms": [
+        {
+          "name": "value__step_ratio",
+          "logit_contribution": -57.683887771029646
+        },
+        {
+          "name": "value__sensor_count",
+          "logit_contribution": 4.307082943133069
+        },
+        {
+          "name": "missing__sensor_consistency",
+          "logit_contribution": 1.7696316373143508
+        },
+        {
+          "name": "value__sensor_accel_var",
+          "logit_contribution": -1.6243761478341194
+        },
+        {
+          "name": "value__handshake_ms",
+          "logit_contribution": -1.3559275073032138
+        },
+        {
+          "name": "value__retry_count",
+          "logit_contribution": -1.2454246095410713
+        }
+      ]
+    },
+    {
+      "synthetic_case": 2,
+      "status": "recovered",
+      "risk_score": 3.7795418943058715e-30,
+      "intercept": -2.2239387467608647,
+      "logit": -67.74794997951679,
+      "group_logit_contributions": {
+        "structured_numeric": -59.68404401098351,
+        "sensor": -3.8175703501516205,
+        "timestamp": 0.0069540471885133626,
+        "permissions": -0.5934125391071078,
+        "structured_categorical": -1.4668936570211168,
+        "ua_version": 0.030955277318913545
+      },
+      "largest_absolute_terms": [
+        {
+          "name": "value__step_ratio",
+          "logit_contribution": -57.683887771029646
+        },
+        {
+          "name": "value__sensor_count",
+          "logit_contribution": 4.307082943133069
+        },
+        {
+          "name": "missing__sensor_consistency",
+          "logit_contribution": 1.7696316373143508
+        },
+        {
+          "name": "value__sensor_accel_var",
+          "logit_contribution": -1.6243761478341194
+        },
+        {
+          "name": "value__handshake_ms",
+          "logit_contribution": -1.3559275073032138
+        },
+        {
+          "name": "value__retry_count",
+          "logit_contribution": -1.2454246095410713
+        }
+      ]
+    },
+    {
+      "synthetic_case": 3,
+      "status": "recovered",
+      "risk_score": 2.5628398762745985e-34,
+      "intercept": -2.2239387467608647,
+      "logit": -77.34677719148448,
+      "group_logit_contributions": {
+        "structured_numeric": -59.68404401098351,
+        "sensor": -13.455727796732395,
+        "timestamp": 0.04628428180159571,
+        "permissions": -0.5934125391071078,
+        "structured_categorical": -1.4668936570211168,
+        "ua_version": 0.030955277318913545
+      },
+      "largest_absolute_terms": [
+        {
+          "name": "value__step_ratio",
+          "logit_contribution": -57.683887771029646
+        },
+        {
+          "name": "missing__sensor_consistency",
+          "logit_contribution": 1.7696316373143508
+        },
+        {
+          "name": "value__handshake_ms",
+          "logit_contribution": -1.3559275073032138
+        },
+        {
+          "name": "value__retry_count",
+          "logit_contribution": -1.2454246095410713
+        },
+        {
+          "name": "value__process_count",
+          "logit_contribution": -1.219169912073459
+        },
+        {
+          "name": "category__app_build_channel__stable",
+          "logit_contribution": -0.539744543379252
+        }
+      ]
+    },
+    {
+      "synthetic_case": 4,
+      "status": "recovered",
+      "risk_score": 1.1093866273938924e-29,
+      "intercept": -2.2239387467608647,
+      "logit": -66.67116042216949,
+      "group_logit_contributions": {
+        "structured_numeric": -58.6465846882493,
+        "sensor": -3.8175703501516205,
+        "timestamp": 0.04628428180159571,
+        "permissions": -0.5934125391071078,
+        "structured_categorical": -1.4668936570211168,
+        "ua_version": 0.030955277318913545
+      },
+      "largest_absolute_terms": [
+        {
+          "name": "value__step_ratio",
+          "logit_contribution": -57.683887771029646
+        },
+        {
+          "name": "value__sensor_count",
+          "logit_contribution": 4.307082943133069
+        },
+        {
+          "name": "missing__sensor_consistency",
+          "logit_contribution": 1.7696316373143508
+        },
+        {
+          "name": "value__sensor_accel_var",
+          "logit_contribution": -1.6243761478341194
+        },
+        {
+          "name": "value__retry_count",
+          "logit_contribution": -1.2454246095410713
+        },
+        {
+          "name": "value__process_count",
+          "logit_contribution": -1.219169912073459
+        }
+      ]
+    },
+    {
+      "synthetic_case": 5,
+      "status": "recovered",
+      "risk_score": 1.0338521143058491e-29,
+      "intercept": -2.2239387467608647,
+      "logit": -66.74167595388485,
+      "group_logit_contributions": {
+        "structured_numeric": -58.71710021996466,
+        "sensor": -3.8175703501516205,
+        "timestamp": 0.04628428180159571,
+        "permissions": -0.5934125391071078,
+        "structured_categorical": -1.4668936570211168,
+        "ua_version": 0.030955277318913545
+      },
+      "largest_absolute_terms": [
+        {
+          "name": "value__step_ratio",
+          "logit_contribution": -57.683887771029646
+        },
+        {
+          "name": "value__sensor_count",
+          "logit_contribution": 4.307082943133069
+        },
+        {
+          "name": "missing__sensor_consistency",
+          "logit_contribution": 1.7696316373143508
+        },
+        {
+          "name": "value__sensor_accel_var",
+          "logit_contribution": -1.6243761478341194
+        },
+        {
+          "name": "value__handshake_ms",
+          "logit_contribution": -1.3559275073032138
+        },
+        {
+          "name": "value__process_count",
+          "logit_contribution": -1.219169912073459
+        }
+      ]
+    }
+  ]
+}

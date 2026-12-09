@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "workload": "24 original stream sessions plus all eight actual recovered sessions, deduplicated",
+  "rows": 32,
+  "order": "3 ABBA rounds; no intrusive profiler; CPU quota1/threads1",
+  "boundary": "RawRecord validation/extraction/identity + canonical allocation + validating transform + classifier; process-local monotonic clock",
+  "components": {
+    "raw_original": {
+      "samples": 192,
+      "mean_ms": 34.64463298966317,
+      "p50_ms": 33.44105100040906,
+      "p95_ms": 48.93112675072188,
+      "max_ms": 87.6083799994376
+    },
+    "raw_direct": {
+      "samples": 192,
+      "mean_ms": 30.198316473994662,
+      "p50_ms": 29.059334499834222,
+      "p95_ms": 42.266243899575784,
+      "max_ms": 114.72909500298556
+    },
+    "typed_frame": {
+      "samples": 96,
+      "mean_ms": 1.0026748124876879,
+      "p50_ms": 0.9129164991463767,
+      "p95_ms": 1.5126410016819136,
+      "max_ms": 2.3381850005534943
+    },
+    "schema_validation": {
+      "samples": 96,
+      "mean_ms": 24.00539333374733,
+      "p50_ms": 22.11758550038212,
+      "p95_ms": 33.97845675226563,
+      "max_ms": 64.69441700028256
+    },
+    "original_transform": {
+      "samples": 96,
+      "mean_ms": 30.20720518766969,
+      "p50_ms": 28.53898300054425,
+      "p95_ms": 47.70335750072263,
+      "max_ms": 84.68914599870914
+    },
+    "direct_transform": {
+      "samples": 96,
+      "mean_ms": 26.079602500165795,
+      "p50_ms": 24.654782999277813,
+      "p95_ms": 37.199021247943165,
+      "max_ms": 80.96254400152247
+    },
+    "classifier_only": {
+      "samples": 96,
+      "mean_ms": 0.17670709356328493,
+      "p50_ms": 0.14860199917166028,
+      "p95_ms": 0.35132199991494417,
+      "max_ms": 0.5030570027884096
+    },
+    "extraction_validation_identity": {
+      "samples": 96,
+      "mean_ms": 0.2676995000001625,
+      "p50_ms": 0.2532794987928355,
+      "p95_ms": 0.4449852503967122,
+      "max_ms": 0.5703920032829046
+    }
+  },
+  "fitted_state_unchanged": true,
+  "prediction_parity": "rtol=atol=1e-12",
+  "source_sha256": "3174f7b50fad612fbb3a52da7bb48f5746154d9fd6e123631cda5b2e6f221483",
+  "environment": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "cpu_quota": "100000 100000",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    }
+  },
+  "matched_median_reduction_fraction": 0.1310280738641032,
+  "predeclared_15pct_gate": false
+}

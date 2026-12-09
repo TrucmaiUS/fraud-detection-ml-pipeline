@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
 
 # Experimental branch: synthetic input only, no private data or classifier fitting.
-.PHONY: demo extension-test
+.PHONY: demo extension-test extension-smoke
 demo:
 	docker run --rm --platform linux/amd64 --cpus=1 \
 	  --mount "type=bind,source=$(CURDIR),target=/code,readonly" \
@@ -11,6 +11,13 @@ demo:
 
 extension-test:
 	$(FEATURE_TEST_RUN) python -m pytest -q -p no:cacheprovider tests/test_extensions.py
+
+extension-smoke:
+	docker run --rm --init --platform linux/amd64 --cpus=1 \
+	  --mount "type=bind,source=$(CURDIR),target=/code,readonly" \
+	  --mount "type=bind,source=$(abspath $(MODEL_DIR)),target=/models,readonly" \
+	  -e PYTHONPATH=/app/src:/code "$(SERVING_IMAGE)" \
+	  python -m verification.extension_integration --model-dir /models --report /tmp/extension-integration.json
 
 SERVING_IMAGE ?= fraud-pipeline-serving:dev
 EXPERIMENT_IMAGE ?= fraud-pipeline-experiment:dev
@@ -42,6 +49,8 @@ help:
 	  'Inference (no training data or refit required):' \
 	  '  make build              Build pinned Linux amd64 serving image.' \
 	  '  make release-check      Validate the pretrained default release with synthetic inputs.' \
+	  '  make demo               Show synthetic clean, recovered and failed terminal records.' \
+	  '  make extension-smoke    Check optional-sidecar incrementality and signal drain.' \
 	  '  make run                Incrementally replay INPUT_FILE; default data/stream_sessions.csv.' \
 	  '  make run MODEL_DIR=artifacts   Use the preserved full-version reference explicitly.' \
 	  '  make artifact-check     Check the preserved reference artifact.' \

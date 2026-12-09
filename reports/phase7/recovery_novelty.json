@@ -1,0 +1,22 @@
+{
+  "source": "All actual eight recovered stream records, fixed training-only reference, post-hoc descriptive accounting",
+  "by_issue": {
+    "unexpected_missing:event_ts": {
+      "recovered_records": 2,
+      "high_novelty": 2
+    },
+    "malformed:sensor_payload": {
+      "recovered_records": 2,
+      "high_novelty": 2
+    },
+    "malformed:handshake_ms": {
+      "recovered_records": 2,
+      "high_novelty": 0
+    },
+    "malformed:retry_count": {
+      "recovered_records": 2,
+      "high_novelty": 0
+    }
+  },
+  "meaning": "Input unfamiliarity, not predictive accuracy; no stream labels or tuning"
+}
