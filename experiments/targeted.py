@@ -52,7 +52,7 @@ def run(args):
         bundles[('F01-I00',fold)]=CandidateInference(full.preprocessor,full.estimator,'F01')
         scores[('F01-I00',fold)]=ctx.scores[('M02','I00',fold)]
         row=ctx.refs[('M02','I00',fold)]
-        rows.append({'candidate':'F01-I00','fold':fold,'status':'REUSED','metrics':row['metrics'],'encoded_dimension':row['encoded_dimension'],'new_classifier_fit':False})
+        rows.append({'candidate':'F01-I00','fold':fold,'status':'REUSED','metrics':row['metrics'],'encoded_dimension':len(full.preprocessor.get_feature_names_out()),'new_classifier_fit':False})
         row=next(r for r in accepted['rows'] if r['model_id']=='M02' and r['variant']=='F05' and r['fold']==fold)
         folder=retained/row['experiment_id'];bundle=joblib.load(folder/'fold_inference.joblib')
         require(fingerprint(bundle.preprocessor.manifest())==row['preprocessing_manifest_sha256'],'F05 preprocessing identity changed')
