@@ -385,4 +385,9 @@ walkthrough-notebooks:
 	  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
 	  --mount "type=bind,source=$(CURDIR)/notebooks,target=/app/notebooks" \
 	  -e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
+	  -e MPLCONFIGDIR=/tmp/mpl "$(EXPERIMENT_IMAGE)" python -m analysis.learning_notebooks
+	docker run --rm --platform linux/amd64 \
+	  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
+	  --mount "type=bind,source=$(CURDIR)/notebooks,target=/app/notebooks" \
+	  -e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
 	  -e MPLCONFIGDIR=/tmp/mpl "$(EXPERIMENT_IMAGE)" python -m analysis.walkthrough_notebooks

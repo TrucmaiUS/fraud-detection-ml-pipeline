@@ -1,17 +1,18 @@
 # Fraud Detection ML Streaming Pipeline
 
-The core assignment solution uses the unchanged verified U01 fast path. CI, synthetic demos
-and optional exact LR explanations are included. Novelty, recurring source signatures,
-distribution monitoring and the separate NumPy/context-reuse path are **experimental and
-disabled by default**. Behavioral features remain a feasibility prototype. The preserved
-[Phase 6 checkpoint](https://github.com/TrucmaiUS/fraud-detection-ml-pipeline/tree/0eb47de9e190d4ee3ee5b15ffa067416058e2006)
-and both pretrained artifacts remain available. [Integration report](reports/final_integration/review.md).
-
-A pretrained session-risk classifier served by an incremental, bounded producer–consumer
-pipeline. **Inference needs the supplied unlabeled stream, not training data or retraining.**
+Sessions arrive continuously, including damaged telemetry. This project extracts meaningful
+features, scores each eligible session with a pretrained Logistic Regression, and writes
+an inspectable outcome without letting one malformed session stop the stream.
+The verified core uses an incremental producer–consumer pipeline and the selected fast path.
+**Inference needs the supplied unlabeled stream, not training data or retraining.**
 The default release is `ua-major-i00-v1`. Target label1 means confirmed suspicious;
 label0 means normal. The solution deliberately engineers sensor JSON, UTC timestamps, permissions and client
 identifiers, with shared training/serving semantics and explicit recovery/accounting.
+
+**Verified core:** scoring, recovery, artifact integrity, incremental output and CI.
+**Optional:** exact model explanations on demand. **Experimental, disabled by default:**
+novelty, recurring signatures, distribution monitoring and separate NumPy/context reuse.
+Behavioral features are feasibility work only. [Integration evidence](reports/final_integration/review.md).
 
 ## How to run — Quick Start
 
@@ -120,14 +121,17 @@ Quantiles use all observations; run SD is descriptive, not a CI. See the
 [benchmark](reports/phase5/release/benchmark.md) for CPU/memory, distributions and sensitivity.
 These are host-specific instrumented results, not a production SLA.
 
-**421 full applicable regression tests** and **13 actual-serving fault/signal cases** passed
-for the frozen technical release, plus actual Make/container checks.
-[Verification matrix](reports/phase5/release/review.md) · [Assignment traceability](docs/requirements.md).
-
-The selective integration additionally passes **520 complete regression tests** and fresh
+The integrated release passes **520 complete regression tests** and fresh
 default/optional 4,430-session correctness replays. See the
 [final integration report](reports/final_integration/review.md); the historical benchmark
 above was reused, not repeated or reinterpreted as a new integration benchmark.
+The earlier core release also passed 13 actual-serving fault/signal cases.
+[Verification matrix](reports/phase5/release/review.md) · [Assignment traceability](docs/requirements.md).
+
+![Retained controlled throughput and queueing latency](reports/presentation/figures/serving_tradeoffs.png)
+
+The reference and selected releases differ in both representation and implementation;
+the 2.540× result measures their complete applications, not one isolated optimization.
 
 ## Architecture and inference lifecycle
 
@@ -174,6 +178,8 @@ precede the final enqueue. Separate done/stop/abort signals avoid full-queue sen
 The labeled source has 15,368 sessions/140 accounts/646 positives (~4.2%); stream accounts are
 disjoint. Six training accounts contain 583 positives, so account dependence matters beyond
 ordinary class imbalance. IDs, labels and operational/parser metadata are excluded from predictors.
+
+![Observed class imbalance and positive-account concentration](reports/presentation/figures/data_concentration.png)
 
 | Source | Representation and rationale |
 |---|---|
@@ -263,6 +269,7 @@ make artifact-check
 | [03 Training/evaluation](notebooks/03_model_training_and_evaluation.ipynb) | Retained comparisons, selection and limitations |
 | [04 Streaming](notebooks/04_streaming_pipeline.ipynb) | Synthetic producer/worker, lifecycle and accounting |
 | [05 Reliability/performance](notebooks/05_reliability_and_performance.ipynb) | Reconciliation, faults, profiling and matched measurements |
+| [06 Intelligent monitoring](notebooks/06_intelligent_monitoring_and_extensions.ipynb) | Novelty, drift, exact explanations, failed hypotheses and integration boundaries |
 | `src/fraud_pipeline/` | Shared extraction/inference, strict loaders and streaming |
 | `verification/`, `tests/` | Independent reference checks and synthetic regression |
 | `configs/`, `artifacts/` | Versioned contracts and pretrained releases |
@@ -282,5 +289,9 @@ make walkthrough-notebooks
 submission is the public repository link containing code, pretrained artifact, Makefile and
 README. Individual scores remain local unless explicitly requested through a private channel.
 
-Notebooks01–02 are retained historical research snapshots; statements about deferred work
-reflect that stage. Notebooks03–05 explain the completed selected release and retained evidence.
+Read notebooks 01 → 06 for a guided technical walkthrough. Notebooks 01–02 preserve historical
+research findings with current reading notes; 03–06 explain the completed release and retained
+evidence. All use public aggregates or clearly marked synthetic examples, with classifier fits
+blocked. [Visualization sources and scope](reports/presentation/review.md).
+The [verified core checkpoint](https://github.com/TrucmaiUS/fraud-detection-ml-pipeline/tree/0eb47de9e190d4ee3ee5b15ffa067416058e2006)
+and both pretrained artifacts remain available.

@@ -1,0 +1,40 @@
+{
+  "time_utc": "2026-12-09T19:00:11.810503+00:00",
+  "accepted_release": "84070b8125b624f610523fb78af66a61364a9cd8",
+  "local_regression": {
+    "passed": 192,
+    "failed": 0,
+    "seconds": 21.66
+  },
+  "both_artifact_checks": "PASS",
+  "historical_report_figures_unchanged": 22,
+  "protected_preexisting_files_checked": 246,
+  "runtime_config_artifact_dependency_ci_changes": [],
+  "privacy": {
+    "public_text_files_scanned": 232,
+    "known_private_identifier_matches": 0,
+    "secret_pattern_matches": 0,
+    "local_path_matches": 0,
+    "private_translations_exact_ignored_untracked": 6
+  },
+  "local_links": {
+    "checked": 311,
+    "broken": 0
+  },
+  "readme_mermaid_bodies": "Identical to accepted verified release",
+  "rerun_actual_replays": 0,
+  "classifier_fits": 0,
+  "new_actual_novelty_fits": 0,
+  "historical_benchmarks_rerun": 0,
+  "notebooks": {
+    "pairs": 6,
+    "fresh_kernels": 12,
+    "executed_code_cells": 156,
+    "english_embedded_figures": 25,
+    "error_outputs": 0,
+    "identical_code_and_outputs": true,
+    "normalization": "Ephemeral temporary-directory paths only"
+  },
+  "publication_note": "Local pre-publication evidence; the unchanged Actions workflow verifies the published revision separately.",
+  "ci_workflow": "https://github.com/TrucmaiUS/fraud-detection-ml-pipeline/actions/workflows/verification.yml"
+}

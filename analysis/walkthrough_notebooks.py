@@ -42,8 +42,8 @@ for cls in (LogisticRegression,RandomForestClassifier,HistGradientBoostingClassi
 pd.set_option('display.max_columns',12)
 pd.set_option('display.max_colwidth',90)
 pd.set_option('display.float_format',lambda v:f'{v:.6g}')
-plt.rcParams.update({'figure.dpi':110,'font.size':10,'axes.spines.top':False,'axes.spines.right':False})
-COLORS=['#237f87','#66758b','#d38e39','#8663a0']
+from analysis.presentation import style, COLORS
+style()
 display(pd.DataFrame([{'Python':platform.python_version(),'evidence':'Committed aggregates + synthetic demonstrations',
     'new_classifier_fits':0,'private_data_required':False}]))
 '''
@@ -82,7 +82,7 @@ composition=pd.DataFrame([{'fold':r['fold'],'train_sessions':r['train']['session
 assert composition.account_overlap.eq(0).all()
 display(composition)
 fig,ax=plt.subplots(figsize=(7,3));composition.set_index('fold')[['train_accounts','validation_accounts']].plot.bar(ax=ax,color=COLORS[:2])
-ax.set(title='Retained account-disjoint fold composition',xlabel='Frozen fold',ylabel='Accounts');plt.xticks(rotation=0);plt.tight_layout();plt.show()
+ax.set(title='Retained account-disjoint fold composition',xlabel='Frozen fold',ylabel='Accounts');ax.legend(['Training accounts','Validation accounts'],loc='upper left',bbox_to_anchor=(1,1));plt.xticks(rotation=0);plt.tight_layout();plt.show()
 ''')
 md(B,'03.cv_read',r'''
 Zero overlap prevents direct account sharing, not all proxy shortcuts or future drift.
@@ -109,7 +109,7 @@ family=pd.DataFrame([{'model':names[k],'AP':v['average_precision']['mean'],
     'AP_SD':v['average_precision']['sample_sd_ddof1'],'ROC_AUC':v['roc_auc']['mean'],
     'Recall_at_FPR_1pct':v['recall_at_fpr_le_0.01']['mean']} for k,v in stage['aggregate'].items()])
 display(family)
-fig,ax=plt.subplots(figsize=(8,3));ax.barh(family.model,family.AP,xerr=family.AP_SD,color=COLORS[1],capsize=3)
+fig,ax=plt.subplots(figsize=(8,3));ax.barh(family.model,family.AP,xerr=family.AP_SD,color=[COLORS[0] if n=='Logistic Regression' else COLORS[4] for n in family.model],capsize=3)
 ax.set(xlabel='Average Precision (fold mean ± descriptive SD)',title='Retained fixed-configuration family screening');plt.tight_layout();plt.show()
 ''')
 md(B,'03.models_read',r'''
@@ -156,7 +156,7 @@ variants=pd.DataFrame([{'candidate':k,'AP':v['overall']['average_precision']['me
     'outside_six_AP':v['subgroups']['outside_dominant_six']['average_precision']['mean']} for k,v in target['summary'].items()])
 display(variants)
 fig,ax=plt.subplots(figsize=(8,3));selected=variants[variants.candidate.isin(['F01-I00','F05-I00','U01-I00','U02-I00'])]
-ax.errorbar(selected.candidate,selected.AP,yerr=selected.AP_SD,fmt='o',capsize=4,color=COLORS[0]);ax.set(title='UA alternatives: retained grouped CV',ylabel='AP mean ± descriptive fold SD');plt.tight_layout();plt.show()
+ax.errorbar(selected.candidate,selected.AP,yerr=selected.AP_SD,fmt='o',capsize=4,color=COLORS[4]);chosen=selected[selected.candidate=='U01-I00'];ax.scatter(chosen.candidate,chosen.AP,color=COLORS[0],marker='*',s=130,label='Selected: major-only, unweighted',zorder=3);ax.set(title='UA alternatives: retained grouped CV',ylabel='AP mean ± descriptive fold SD');ax.legend(loc='lower right');plt.tight_layout();plt.show()
 ''')
 md(B,'03.ua_read',r'''
 U01 retains numeric major version, removes minor/patch from predictors and preserves
@@ -181,6 +181,9 @@ weighted=pd.DataFrame([{'candidate':k,'AP':v['overall']['average_precision']['me
     'ROC_AUC':v['overall']['roc_auc']['mean'],'Recall_at_FPR_1pct':v['overall']['recall_at_fpr_le_0.01']['mean'],
     'outside_six_AP':v['subgroups']['outside_dominant_six']['average_precision']['mean']} for k,v in delta['summary'].items()])
 display(weighted)
+fig,ax=plt.subplots(figsize=(8,3.5));ax.bar(weighted.candidate,weighted.AP,color=[COLORS[0] if n=='U01-I00' else COLORS[1] if n=='U01-W15T' else COLORS[4] for n in weighted.candidate])
+for i,v in enumerate(weighted.AP):ax.text(i,v+.015,f'{v:.4f}',ha='center')
+ax.set(ylim=(0,1.04),ylabel='Mean fold Average Precision',xlabel='Retained grouped-development candidate',title='Tempered weights reduced concentration but worsened ranking');plt.tight_layout();plt.show()
 display(pd.DataFrame([{'fold':r['fold'],'dominant_positive_share_before':r['objective_before']['dominant_six_positive_weight_share'],
     'dominant_positive_share_after':r['objective_after']['dominant_six_positive_weight_share'],
     'positive_mass_before':r['objective_masses']['positive_unweighted'],'positive_mass_after':r['objective_masses']['positive_weighted'],
@@ -217,7 +220,7 @@ stress=pd.DataFrame([{'candidate':c,'scenario':s,'AP':m['average_precision']['me
     for s,m in target['summary'][c]['corruption'].items()])
 display(stress.pivot(index='scenario',columns='candidate',values='AP'))
 fig,ax=plt.subplots(figsize=(8,3));stress.pivot(index='scenario',columns='candidate',values='AP').plot.bar(ax=ax,color=COLORS[:2])
-ax.set(title='Retained same-fitted raw-corruption ranking',ylabel='Mean fold AP',xlabel='One corruption at a time');plt.xticks(rotation=15);plt.tight_layout();plt.show()
+ax.set(title='Retained same-fitted raw-corruption ranking',ylabel='Mean fold AP',xlabel='One corruption at a time');ax.legend(['Full-version reference','Selected major-only'],loc='upper left',bbox_to_anchor=(1,1));plt.xticks(rotation=15);plt.tight_layout();plt.show()
 ''')
 md(B,'03.final',r'''
 ## 7. From selection to the final artifact
@@ -634,6 +637,10 @@ Sources: [full verification](../reports/phase5/release/review.md),
 Reproduce: `make dev-build && make walkthrough-notebooks`. Retained experiments, full
 replays and benchmarks are not rerun to execute this walkthrough.
 ''')
+
+
+from analysis.monitoring_notebook import register
+register(md, code, SETUP)
 
 
 def build(name,narrative=None):
