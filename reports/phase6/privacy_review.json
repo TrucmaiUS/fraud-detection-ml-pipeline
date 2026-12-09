@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "historical_review": {
+    "status": "PASS",
+    "reachable_commits": 30,
+    "text_and_fitted_model_blobs_scanned": 262,
+    "private_identity_secret_path_matches": 0,
+    "history_rewritten": false,
+    "note": "Exact known source identity matching and token/path patterns; not a universal secret-detection guarantee. PNG/notebook visual/metadata review is separate."
+  },
+  "new_notebooks": {
+    "public_EN": 3,
+    "private_VI": 3,
+    "code_cells_per_edition": 25,
+    "figures_per_edition": 11,
+    "metadata_clean": true,
+    "code_and_outputs_EN_VI_identical": true
+  },
+  "private_file_policy": "Five VI learning notebooks plus retained VI report exact-ignored/untracked; original private files preserved.",
+  "scope": "Known source identity/token/path matching and metadata/visual review, not a universal secret/security guarantee. Final public snapshot is checked after push.",
+  "history_rewritten": false
+}

@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "books": [
+    {
+      "book": "03_model_training_and_evaluation",
+      "cells": 21,
+      "code_cells_per_edition": 8,
+      "figures_per_edition": 5,
+      "fresh_kernel_EN_and_VI": true,
+      "code_and_outputs_identical": true,
+      "error_cells": 0
+    },
+    {
+      "book": "04_streaming_pipeline",
+      "cells": 18,
+      "code_cells_per_edition": 9,
+      "figures_per_edition": 2,
+      "fresh_kernel_EN_and_VI": true,
+      "code_and_outputs_identical": true,
+      "error_cells": 0
+    },
+    {
+      "book": "05_reliability_and_performance",
+      "cells": 19,
+      "code_cells_per_edition": 8,
+      "figures_per_edition": 4,
+      "fresh_kernel_EN_and_VI": true,
+      "code_and_outputs_identical": true,
+      "error_cells": 0
+    }
+  ],
+  "new_classifier_fits": 0,
+  "private_data_required": false,
+  "metadata_clean": true,
+  "VI_exact_ignored_untracked": true,
+  "warning": "Temporary local kernels reported TCP without encryption; no ports were published and no private source records used. An initial transient Make clock-skew warning did not skip PHONY execution. Neither warning was an error cell."
+}

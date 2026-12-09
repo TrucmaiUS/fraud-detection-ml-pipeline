@@ -333,3 +333,11 @@ release-train:
 	  -e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
 	  -e MKL_NUM_THREADS=1 -e NUMEXPR_NUM_THREADS=1 "$(EXPERIMENT_IMAGE)" \
 	  python -m experiments.final_release --train /data/train.csv --frozen-private-dir /frozen --evidence-dir /evidence --model-dir /release --report-dir /reports
+
+.PHONY: walkthrough-notebooks
+walkthrough-notebooks:
+	docker run --rm --platform linux/amd64 \
+	  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
+	  --mount "type=bind,source=$(CURDIR)/notebooks,target=/app/notebooks" \
+	  -e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
+	  -e MPLCONFIGDIR=/tmp/mpl "$(EXPERIMENT_IMAGE)" python -m analysis.walkthrough_notebooks

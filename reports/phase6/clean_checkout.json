@@ -1,0 +1,123 @@
+{
+  "status": "PASS",
+  "tested_runtime_checkout": "9d815ae956b0e8bf7d381edb64b6b0e5d5cf5de1",
+  "technical_release": "411adf4344b6542e25a0e48eac37b111e9734230",
+  "method": "Anonymous public clone into a new directory; no development files, private evidence, datasets, model caches or journals copied into checkout. Original stream separately read-only mounted.",
+  "commands": [
+    {
+      "case": "help",
+      "exit_code": 0,
+      "wall_seconds": 0.36830369999916
+    },
+    {
+      "case": "fresh-build",
+      "exit_code": 0,
+      "wall_seconds": 65.69759380000141
+    },
+    {
+      "case": "release-check",
+      "exit_code": 0,
+      "wall_seconds": 6.738135400000829
+    },
+    {
+      "case": "full-run",
+      "exit_code": 0,
+      "wall_seconds": 150.9244861999996
+    },
+    {
+      "case": "a12-check",
+      "exit_code": 0,
+      "wall_seconds": 4.810325300000841
+    }
+  ],
+  "fresh_build": {
+    "flags": "--no-cache --pull",
+    "all_serving_build_steps_executed": true,
+    "nine_pinned_dependencies_downloaded_and_installed": true,
+    "image_id": "sha256:fbfd9e5c2c5b910d4ee7525efe65782b2db3ab9fa87cdeb89c8cf1330c888f00",
+    "architecture": "amd64",
+    "os": "linux",
+    "limitation": "Same host Docker engine and content-addressed immutable base-image store; not a different machine or an empty global Docker store. No prior serving/dependency instruction cache was used."
+  },
+  "private_training_or_frozen_inputs_required": false,
+  "new_classifier_fits": 0,
+  "paths_with_spaces": true,
+  "input_model_mounts": "read-only",
+  "output_mount": "separate writable private directory",
+  "default_release": "ua-major-i00-v1",
+  "counters": {
+    "accepted": 4430,
+    "clean": 4422,
+    "failed": 0,
+    "finalized": 4430,
+    "received": 4430,
+    "received_not_accepted": 0,
+    "recovered": 8,
+    "scored": 4430,
+    "scores_computed": 4430,
+    "unfinalized": 0
+  },
+  "EOF": true,
+  "exit_code": 0,
+  "model_load_calls": 1,
+  "fitted_state_unchanged": true,
+  "reconciliation": {
+    "status": "PASS",
+    "method": "Independent offline production extraction + batch inference, no streaming import",
+    "rows_observed": 4430,
+    "counters_independently_reconciled": {
+      "received": 4430,
+      "accepted": 4430,
+      "scores_computed": 4430,
+      "scored": 4430,
+      "clean": 4422,
+      "recovered": 8,
+      "failed": 0,
+      "finalized": 4430,
+      "unfinalized": 0,
+      "received_not_accepted": 0
+    },
+    "ordered_indices_identity_multiplicity_status_and_issue_codes": "PASS",
+    "finite_range_and_genuine_reference_parity": "PASS",
+    "tolerance": {
+      "rtol": 1e-12,
+      "atol": 1e-12
+    },
+    "max_absolute_score_difference": 1.1102230246251565e-15,
+    "source_sha256": "3174f7b50fad612fbb3a52da7bb48f5746154d9fd6e123631cda5b2e6f221483",
+    "artifact_components_sha256": {
+      "feature_schema.json": "78786aba278e478a67192cd20d30e4702dbd23c1b03c74be21ff7712d3570f64",
+      "manifest.json": "56134ec2eb0a549870fecda2d413d08a72ba8d5a5426ae4eb229c56a23558643",
+      "model.joblib": "f78c88ab8a9dc68c92194b4543964458968668b33a8cd77e5b764706eb8476dd"
+    },
+    "input_and_artifact_unchanged": true,
+    "reference_fitted_state_unchanged": true,
+    "issue_counts": {
+      "unexpected_missing:event_ts": 2,
+      "malformed:sensor_payload": 2,
+      "malformed:handshake_ms": 2,
+      "malformed:retry_count": 2
+    }
+  },
+  "explicit_reference_fallback": {
+    "release": "baseline-a12-v1",
+    "source": "Five public synthetic cases",
+    "counters": {
+      "accepted": 5,
+      "clean": 1,
+      "failed": 0,
+      "finalized": 5,
+      "received": 5,
+      "received_not_accepted": 0,
+      "recovered": 4,
+      "scored": 5,
+      "scores_computed": 5,
+      "unfinalized": 0
+    },
+    "exit_code": 0,
+    "EOF": true,
+    "fitted_state_unchanged": true
+  },
+  "reviewer_source_access": "ASSUMPTION: reviewer has the originally supplied stream; external access not independently verified",
+  "submission_sent": false
+}
