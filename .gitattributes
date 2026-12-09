@@ -1,2 +1,6 @@
 * text=auto eol=lf
 *.joblib binary
+
+# Preserve exact bytes of v2 manifest-bound files across platforms.
+configs/release.ua-major.v2.json -text
+src/fraud_pipeline/release_artifacts.py -text
