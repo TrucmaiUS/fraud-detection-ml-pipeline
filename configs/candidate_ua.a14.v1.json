@@ -1,0 +1,16 @@
+{
+  "version": "a14.ua.1.0.0",
+  "status": "EXPERIMENTAL_NOT_PROMOTED",
+  "reference_schema": "1.0.0 / immutable 69 slots",
+  "source": "Existing shared extractor canonical ua_major, sourced exclusively from client_ua; no additional parser, browser/device inference or cross-source fill",
+  "dataset_semantics": "One gcapp application family, four observed major releases and 120 full versions; browser/device family not supplied. Raw UA OS/channel duplicate structured predictors and remain validation metadata.",
+  "unchanged_base": "F05 / 66 canonical features / A9 LR preprocessing",
+  "variants": {
+    "major_numeric": {"base_features": 67, "ua_features": ["ua_major"], "numeric": "Train-only median/fallback0, StandardScaler on values, fixed unscaled pre-imputation missing mask", "extra_encoded_columns": 2},
+    "major_onehot": {"base_features": 67, "ua_features": ["ua_major_category"], "encoding": "Train-only sorted major-release vocabulary plus fixed __MISSING__; dense float64 one-hot, unseen all-zero block; no refit", "extra_encoded_columns": "Distinct training major releases + fixed missing category"}
+  },
+  "removed": ["ua_minor", "ua_patch", "all dependent values/missing masks"],
+  "provenance": {"ua_major": {"source": ["client_ua"], "ablation_dependencies": ["ua_version"], "meaning": "Major application release component, not browser/device family or calibrated risk"}},
+  "eligibility": "Original substantive source-state policy, before imputation; original source identity retained. F05-only diagnostic excludes client_ua as substantive retained source.",
+  "compatibility": "Separate candidate fitted interface; existing baseline loader/manifest/artifact/schema remain unchanged. Candidate is not accepted by baseline load_artifact and requires explicit approval/versioned final contract before promotion."
+}

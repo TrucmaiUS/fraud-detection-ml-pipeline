@@ -1,0 +1,35 @@
+{
+  "version": "a14.1.0.0",
+  "approval": "A14",
+  "baseline_release": "baseline-a12-v1",
+  "model": "M02",
+  "estimator": "Exact effective A10 LogisticRegression settings; no tuning or native class_weight",
+  "folds": [1, 2, 3],
+  "reuse": ["F01-I00", "F05-I00"],
+  "new_candidates": [
+    {"id": "U01-I00", "representation": "major_numeric", "weighting": "none", "hypothesis": "Discard account-specific minor/patch detail while retaining meaningful UA major release information"},
+    {"id": "U02-I00", "representation": "major_onehot", "weighting": "none", "hypothesis": "Retain UA major release without imposing a linear ordinal log-odds relationship"},
+    {"id": "F01-W05S", "representation": "F01", "weighting": "inverse_sqrt", "hypothesis": "Reduce dominant-account objective mass moderately using training-fold account frequency"},
+    {"id": "F01-W05I", "representation": "F01", "weighting": "inverse", "hypothesis": "Equalize total objective mass across original training accounts; test stronger diversity emphasis"}
+  ],
+  "new_classifier_fits": 12,
+  "weights": {
+    "inverse_sqrt": "u_i = n_train(account_i)^(-1/2); w_i = u_i / mean_train(u)",
+    "inverse": "u_i = n_train(account_i)^(-1); w_i = u_i / mean_train(u)",
+    "statistics": "Original training-fold accounts only; no validation account/label statistics; no class renormalization, clipping, resampling or additional native class_weight"
+  },
+  "feature_contract": "candidate_ua.a14.v1.json",
+  "preprocessing": "A9 F05 for unchanged non-UA sources, with separately fitted versioned UA component; F01 weighting uses exact A9 F01",
+  "metrics": "Unchanged evaluation.v1.json AP, ROC-AUC, exact empirical Recall@FPR<=1%; unweighted fold mean/sample SD ddof1; paired differences",
+  "diagnostics": "Fixed Phase1 dominant-six retrospective grouping; account distribution with support/NOT_REPORTED, no IDs public; four same-fitted raw corruption scenarios",
+  "corruption_scenarios": ["blank_timestamp", "truncated_sensor", "invalid_handshake", "invalid_retry"],
+  "promotion_considerations": [
+    "Assignment meaningful use of all four raw sources; F05 is diagnostic and not recommended as final while omitting UA",
+    "Unseen-account/outside-six ranking and support, fold consistency and low-FPR recall; no arbitrary composite score",
+    "Overall ranking regressions, corruption sensitivity, convergence, serving parity/complexity and runtime compatibility",
+    "No automatic final refit, promotion or default artifact change; explicit user final-model approval required"
+  ],
+  "stopping": "Abort invariant/frozen/source/config/coverage failure; retain failed/NOT_RUN rows. Stop each direction after declared two variants; no Cartesian combinations. At most one later combination only if individual evidence justifies and exact configuration is recorded before its fits.",
+  "estimated_cost_before_runs": "12 LR fold fits, expected seconds to low minutes from accepted A10 timings; extraction/stress/serving verification bounded to tens of minutes, maximum 90-minute targeted ML investigation before reassessment",
+  "limitations": "Repeated S03 development creates selection/protocol-overfitting risk; no independent untouched/temporal/hidden-stream test; dominant-six grouping is label-aware retrospective evidence, no CI from fold SD"
+}
