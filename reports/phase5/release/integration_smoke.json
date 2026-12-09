@@ -1,0 +1,160 @@
+{
+  "status": "PASS",
+  "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "dependencies": {
+      "cloudpickle": "3.1.3",
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "python-dateutil": "4.0.0",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "tzdata": "2026.6"
+    }
+  },
+  "cases": [
+    {
+      "case": "normal",
+      "status": "PASS",
+      "exit_code": 0,
+      "records": 5,
+      "recovered": 4,
+      "failed": 0,
+      "model_load_calls": 1,
+      "fitted_state_unchanged": true,
+      "eof": true,
+      "reference_batch_max_absolute_difference": 1.471363387541058e-43
+    },
+    {
+      "case": "record_failures",
+      "status": "PASS",
+      "exit_code": 3,
+      "scored": 5,
+      "failed": 4,
+      "eof": true
+    },
+    {
+      "case": "invalid_configuration",
+      "status": "PASS",
+      "exit_code": 2
+    },
+    {
+      "case": "missing_artifact",
+      "status": "PASS",
+      "exit_code": 1
+    },
+    {
+      "case": "SIGINT_before_EOF",
+      "status": "PASS",
+      "exit_code": 130,
+      "eof": false,
+      "accepted": 1,
+      "finalized": 1
+    }
+  ],
+  "fitting_APIs_blocked": true,
+  "experiment_dependencies_absent": true,
+  "artifact_model_sha256": "f78c88ab8a9dc68c92194b4543964458968668b33a8cd77e5b764706eb8476dd",
+  "normal_counters": {
+    "accepted": 5,
+    "clean": 1,
+    "failed": 0,
+    "finalized": 5,
+    "received": 5,
+    "received_not_accepted": 0,
+    "recovered": 4,
+    "scored": 5,
+    "scores_computed": 5,
+    "unfinalized": 0
+  },
+  "normal_timing": {
+    "end_to_end_boundary": "Logical row parsed/received through successful flush; includes enqueue blocking; excludes pacing before read",
+    "inference_boundary": "Observed production extractor duration plus fitted score_outcome duration; validation/identity/sink excluded",
+    "instrumentation": "Temporary worker-local Python extractor profiler adds dispatch overhead; blocked time includes small put/mutex overhead when a full snapshot becomes free",
+    "model_startup_seconds": 0.14892470299992056,
+    "processing_boundary": "Immediately before replay/thread start through drain and output close; excludes model/startup and summary",
+    "queue_boundary": "Successful insertion through dequeue, timestamps recorded under Queue mutex",
+    "throughput_scored_per_second": 21.238010527139995,
+    "total_processing_seconds": 0.2354269480001676,
+    "worker_boundary": "Queue dequeue through successful row flush, split scored/failed"
+  },
+  "normal_queue": {
+    "peak": 2,
+    "pending": 0,
+    "producer_blocked_seconds": 0.09513566499981607,
+    "producer_full_observations": 3
+  },
+  "normal_latency": {
+    "end_to_end_failed": {
+      "count": 0,
+      "max": null,
+      "mean": null,
+      "min": null,
+      "p50": null,
+      "p95": null,
+      "percentiles": "exact",
+      "sample_count": 0,
+      "units": "seconds"
+    },
+    "end_to_end_scored": {
+      "count": 5,
+      "max": 0.13556714000014836,
+      "mean": 0.10008529520009687,
+      "min": 0.038198981000277854,
+      "p50": 0.12114317100031258,
+      "p95": 0.13375665220009977,
+      "percentiles": "exact",
+      "sample_count": 5,
+      "units": "seconds"
+    },
+    "inference": {
+      "count": 5,
+      "max": 0.039816139999857114,
+      "mean": 0.033617147599761664,
+      "min": 0.026012350999735645,
+      "p50": 0.03648868299978858,
+      "p95": 0.03973519979981575,
+      "percentiles": "exact",
+      "sample_count": 5,
+      "units": "seconds"
+    },
+    "queue_wait": {
+      "count": 5,
+      "max": 0.0708036460000585,
+      "mean": 0.046094101199923895,
+      "min": 0.00022415600005842862,
+      "p50": 0.056850311999824044,
+      "p95": 0.06953949360004116,
+      "percentiles": "exact",
+      "sample_count": 5,
+      "units": "seconds"
+    },
+    "worker_failed": {
+      "count": 0,
+      "max": null,
+      "mean": null,
+      "min": null,
+      "p50": null,
+      "p95": null,
+      "percentiles": "exact",
+      "sample_count": 0,
+      "units": "seconds"
+    },
+    "worker_scored": {
+      "count": 5,
+      "max": 0.041070647000196914,
+      "mean": 0.03496235420006997,
+      "min": 0.0273660849998123,
+      "p50": 0.037946659000226646,
+      "p95": 0.041028535600162286,
+      "percentiles": "exact",
+      "sample_count": 5,
+      "units": "seconds"
+    }
+  },
+  "limits": "One bounded integration smoke, not a controlled benchmark, full4430 replay or comprehensive Phase5 verification"
+}

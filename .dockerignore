@@ -10,3 +10,4 @@
 !configs/
 !configs/feature_schema.v1.json
 !configs/preprocessing.v1.json
+!configs/release.ua-major.v2.json

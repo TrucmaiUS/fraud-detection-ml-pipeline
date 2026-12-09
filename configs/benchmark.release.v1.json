@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "approval": "A15B",
+  "workload": "original stream_sessions.csv, full 4430 logical records",
+  "runtime": "pinned Linux amd64 serving image, CPU quota 1, all BLAS/OpenMP threads 1",
+  "queue_capacity": 64,
+  "replay_rate": null,
+  "metric_sample_capacity": 8192,
+  "warmup": "128 original stream records per release, separate unmeasured run",
+  "measured_order": ["U01-1", "A12-1", "A12-2", "U01-2", "U01-3", "A12-3"],
+  "output_verification": "Independent original-row reconciliation and offline batch parity for every run, outside measured processing duration",
+  "quantiles": "Exact full observation linear quantiles when observation count <=8192; otherwise uniform-reservoir sampled estimates",
+  "sensitivity": [
+    {"records": 128, "queue_capacity": 1, "replay_rate": null},
+    {"records": 128, "queue_capacity": 256, "replay_rate": null},
+    {"records": 128, "queue_capacity": 64, "replay_rate": 20}
+  ],
+  "limits": "Finite host-specific instrumented application measurement, not production SLA or unlabelled-stream accuracy"
+}

@@ -2,7 +2,8 @@
 
 SERVING_IMAGE ?= fraud-pipeline-serving:dev
 EXPERIMENT_IMAGE ?= fraud-pipeline-experiment:dev
-MODEL_DIR ?= artifacts
+MODEL_DIR ?= artifacts/releases/ua-major-i00-v1
+A12_MODEL_DIR ?= artifacts
 INPUT_DIR ?= data
 PRIVATE_DIR ?= ../internal-evidence/phase1
 FEATURE_PRIVATE_DIR ?= ../internal-evidence/phase2
@@ -25,7 +26,7 @@ ANALYSIS_RUN = docker run --rm --platform linux/amd64 \
 
 help:
 	@printf '%s\n' \
-	  'A14 targeted Phase 5 package at candidate review; final promotion/comprehensive verification remain gated.' \
+	  'U01 approved release; Phase 5 comprehensive verification commands below.' \
 	  'make a14-test / a14-targeted  Bounded candidate/lifecycle checks and explicit training-only experiments; private retained prerequisites required for fits.' \
 	  'make a15a-test / a15a-targeted  Final one-configuration, three-fit delta and candidate-only prototype checks; no final refit/promotion.' \
 	  'make build      Build the Linux amd64 serving dependency environment.' \
@@ -47,7 +48,7 @@ help:
 	  'make experiment-test  Independent Stage A score/metric/fitting-boundary tests; no private data.' \
 	  'make stage-a    Authorized A10 I00/F01 screening only; existing private S03 required.' \
 	  'make stage-a-report  Render existing Stage A aggregates without fitting.' \
-	  'make run        Replay supplied input incrementally using the committed baseline artifact.' \
+	  'make run        Replay supplied input incrementally using the approved U01 release (MODEL_DIR=artifacts for A12).' \
 	  'make stream-test  Independent streaming/lifecycle and shared feature/artifact regression checks.' \
 	  'Overrides: SERVING_IMAGE, EXPERIMENT_IMAGE, MODEL_DIR, INPUT_DIR, PRIVATE_DIR, FEATURE_PRIVATE_DIR, EXPERIMENT_PRIVATE_DIR, STAGE_A_REPORT_DIR.'
 
@@ -218,14 +219,15 @@ artifact-test:
 	$(FEATURE_TEST_RUN) python -m pytest -q -p no:cacheprovider tests/test_experiments.py tests/test_continuation.py tests/test_artifacts.py
 
 final-train:
-	@mkdir -p "$(BASELINE_PRIVATE_DIR)" "$(BASELINE_REPORT_DIR)" "$(MODEL_DIR)"
+	@test ! -e "$(A12_MODEL_DIR)/model.joblib" || { printf '%s\n' 'Refusing to overwrite frozen A12 artifact.' >&2; exit 2; }
+	@mkdir -p "$(BASELINE_PRIVATE_DIR)" "$(BASELINE_REPORT_DIR)" "$(A12_MODEL_DIR)"
 	docker run --rm --platform linux/amd64 --cpus=1 \
 	  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
 	  --mount "type=bind,source=$(abspath $(INPUT_DIR))/sessions_train.csv,target=/data/sessions_train.csv,readonly" \
 	  --mount "type=bind,source=$(abspath $(PRIVATE_DIR)),target=/frozen-private,readonly" \
 	  --mount "type=bind,source=$(abspath $(BASELINE_PRIVATE_DIR)),target=/evidence" \
 	  --mount "type=bind,source=$(abspath $(BASELINE_REPORT_DIR)),target=/app/reports/phase3/baseline" \
-	  --mount "type=bind,source=$(abspath $(MODEL_DIR)),target=/app/artifacts" \
+	  --mount "type=bind,source=$(abspath $(A12_MODEL_DIR)),target=/app/artifacts" \
 	  -e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
 	  -e MKL_NUM_THREADS=1 -e NUMEXPR_NUM_THREADS=1 "$(EXPERIMENT_IMAGE)" \
 	  python -m experiments.final_baseline --train /data/sessions_train.csv --frozen-private-dir /frozen-private --evidence-dir /evidence
@@ -242,7 +244,7 @@ baseline-prepare:
 baseline-verify:
 	docker run --rm --platform linux/amd64 --cpus=1 \
 	  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
-	  --mount "type=bind,source=$(abspath $(MODEL_DIR)),target=/app/artifacts,readonly" \
+	  --mount "type=bind,source=$(abspath $(A12_MODEL_DIR)),target=/app/artifacts,readonly" \
 	  --mount "type=bind,source=$(abspath $(BASELINE_PRIVATE_DIR)),target=/evidence,readonly" \
 	  --mount "type=bind,source=$(abspath $(BASELINE_REPORT_DIR)),target=/reports" \
 	  -e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
@@ -252,7 +254,7 @@ baseline-verify:
 artifact-check:
 	docker run --rm --platform linux/amd64 --cpus=1 \
 	  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
-	  --mount "type=bind,source=$(abspath $(MODEL_DIR)),target=/app/artifacts,readonly" \
+	  --mount "type=bind,source=$(abspath $(A12_MODEL_DIR)),target=/app/artifacts,readonly" \
 	  -e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
 	  "$(SERVING_IMAGE)" python -m verification.baseline_artifact --synthetic-only
 
@@ -315,3 +317,32 @@ a15a-targeted:
 	  -e MKL_NUM_THREADS=1 -e NUMEXPR_NUM_THREADS=1 "$(EXPERIMENT_IMAGE)" \
 	  python -m experiments.final_delta --train /data/train.csv --frozen-dir /frozen \
 	  --a14-registry /evidence/$(A14_CANDIDATE_RUN)/serving_registry.json --output /delta/weighted --report /reports
+
+# The historical A12 targets always use A12_MODEL_DIR, independently of runtime MODEL_DIR.
+RELEASE_PRIVATE_DIR ?= ../internal-evidence/phase5-release
+RELEASE_REPORT_DIR ?= reports/phase5/release
+RELEASE_DIR ?= artifacts/releases/ua-major-i00-v1
+.PHONY: release-test release-check release-train
+release-test:
+	$(FEATURE_TEST_RUN) python -m pytest -q -p no:cacheprovider tests
+
+release-check:
+	docker run --rm --platform linux/amd64 --cpus=1 \
+	  --mount "type=bind,source=$(CURDIR),target=/code,readonly" \
+	  --mount "type=bind,source=$(abspath $(MODEL_DIR)),target=/models,readonly" \
+	  -e PYTHONPATH=/app/src:/code "$(SERVING_IMAGE)" python -m verification.release_artifact --model-dir /models --synthetic-only
+
+release-train:
+	@test ! -e "$(RELEASE_DIR)/model.joblib" && test ! -e "$(RELEASE_PRIVATE_DIR)/fit_attempt.json" || { printf '%s\n' 'Refusing an existing release or fit journal.' >&2; exit 2; }
+	@mkdir -p "$(RELEASE_PRIVATE_DIR)" "$(RELEASE_REPORT_DIR)" "$(RELEASE_DIR)"
+	@case "$$(cd "$(RELEASE_PRIVATE_DIR)" && pwd -P)/" in "$$(pwd -P)/"*) printf '%s\n' 'Private evidence must be outside repository.' >&2; exit 2;; esac
+	docker run --rm --platform linux/amd64 --cpus=1 \
+	  --mount "type=bind,source=$(CURDIR),target=/app,readonly" \
+	  --mount "type=bind,source=$(abspath $(INPUT_DIR))/sessions_train.csv,target=/data/train.csv,readonly" \
+	  --mount "type=bind,source=$(abspath $(PRIVATE_DIR)),target=/frozen,readonly" \
+	  --mount "type=bind,source=$(abspath $(RELEASE_PRIVATE_DIR)),target=/evidence" \
+	  --mount "type=bind,source=$(abspath $(RELEASE_REPORT_DIR)),target=/reports" \
+	  --mount "type=bind,source=$(abspath $(RELEASE_DIR)),target=/release" \
+	  -e PYTHONPATH=/app/src:/app -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 \
+	  -e MKL_NUM_THREADS=1 -e NUMEXPR_NUM_THREADS=1 "$(EXPERIMENT_IMAGE)" \
+	  python -m experiments.final_release --train /data/train.csv --frozen-private-dir /frozen --evidence-dir /evidence --model-dir /release --report-dir /reports

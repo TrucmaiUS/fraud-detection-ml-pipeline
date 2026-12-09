@@ -9,7 +9,8 @@ import time
 import joblib
 import numpy as np
 from threadpoolctl import threadpool_limits
-from fraud_pipeline.artifacts import load_artifact, file_sha
+from fraud_pipeline.artifacts import file_sha
+from fraud_pipeline.release_artifacts import load_release
 from fraud_pipeline.validation import extract_dataset
 
 
@@ -18,7 +19,7 @@ def reconcile(input_path, model_dir, run_dir):
     components={p.name:file_sha(p) for p in Path(model_dir).iterdir() if p.is_file()}
     started=time.perf_counter()
     frame,outcomes=extract_dataset(input_path)
-    loaded=load_artifact(model_dir);state=joblib.hash(loaded.inference)
+    loaded=load_release(model_dir);state=joblib.hash(loaded.inference)
     assert all(o.eligible for o in outcomes),'Reference input has ineligible rows; coverage needs explicit review'
     expected=loaded.predict_canonical(frame)
     with (Path(run_dir)/'scores.csv').open(newline='') as handle:

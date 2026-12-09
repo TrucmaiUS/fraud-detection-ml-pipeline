@@ -103,7 +103,7 @@ def test_expected_missing_recovery_failures_identity_and_output(config):
     ('replay_rate',0),('replay_rate',-1),('replay_rate',float('nan')),('replay_rate',float('inf')),('replay_rate',True),
     ('metric_sample_capacity',0),('expected_record_count',-1)])
 def test_invalid_config_before_load_or_acceptance(config,field,value):
-    with patch('fraud_pipeline.streaming.load_artifact',side_effect=AssertionError('Must not load')) as spy:
+    with patch('fraud_pipeline.streaming.load_release',side_effect=AssertionError('Must not load')) as spy:
         result=execute(replace(config,**{field:value}))
         assert result.exit_code==2 and result.summary['counters']['accepted']==0;spy.assert_not_called()
     assert not config.output_root.exists()

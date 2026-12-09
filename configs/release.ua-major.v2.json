@@ -1,0 +1,87 @@
+{
+  "version": "1.0.0",
+  "approval": "A15B",
+  "release_id": "ua-major-i00-v1",
+  "accepted_review_commit": "ee0334cf43590dcd4bcea985787e57a01c7aeddb",
+  "model_id": "M02",
+  "imbalance": "I00",
+  "features": "U01",
+  "classifier_fits": 1,
+  "training_source_sha256": "2cb1b464d706010b75d61e134142b4140bd9797a2f221c13231a9257a070d853",
+  "expected_rows": 15368,
+  "expected_labels": {
+    "0": 14722,
+    "1": 646
+  },
+  "frozen_document_sha256": "54cd9ae3f528fb256b9c829183739a9717d5f8e1df1cb960dc04f515e23c57ed",
+  "partition_set_sha256": "30223ea2bfa56a651d8223b51b0508893897488ea34849a0108fbb1e96ac4490",
+  "effective_estimator": {
+    "class": "LogisticRegression",
+    "parameters": {
+      "C": 1.0,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 1000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "approved_runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "dependencies": {
+      "cloudpickle": "3.1.3",
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "pandas": "3.1.2",
+      "python-dateutil": "4.0.0",
+      "tzdata": "2026.6"
+    }
+  },
+  "parity": {
+    "rtol": 1e-12,
+    "atol": 1e-12
+  },
+  "cpu": {
+    "quota": 1,
+    "numeric_threads": 1,
+    "execution": "sequential"
+  },
+  "no_metrics": "Full-training scores validate invariants only; no in-sample generalization metrics",
+  "not_authorized": [
+    "additional predictive experiments",
+    "alternative refit",
+    "calibration",
+    "threshold selection",
+    "Phase4",
+    "improvement experiments"
+  ],
+  "verification_stream_source_sha256": "3174f7b50fad612fbb3a52da7bb48f5746154d9fd6e123631cda5b2e6f221483",
+  "representation": "major_numeric",
+  "artifact_format_version": "2.0.0",
+  "accepted_bindings": {
+    "src/fraud_pipeline/schema.py": "3e9bcad33d8e1386efe2b5c22f68c7a9c0485c1abd70e7513cede7116975e0fd",
+    "src/fraud_pipeline/features.py": "0d3158fb0700efa8c5b0372ca5814d2ec0347d7c23e78caa2f08a380de7d8870",
+    "src/fraud_pipeline/validation.py": "7fd214e512b846502999165660430151d1d60aba4d4e15b12a9082856a200808",
+    "src/fraud_pipeline/preprocessing.py": "1405cf16ef6420697e7e41e5d0c85f791d28b4192467ecba13809919381ad0fb",
+    "src/fraud_pipeline/inference.py": "17e041bdbeca8022de712520ecdfdb91853ec98b72bba36bdaed6352fd397646",
+    "src/fraud_pipeline/artifacts.py": "cc93d18872d512f4b1aaa82e02b49457c805d3575b0ccb15e041cd370cf6ffb1",
+    "src/fraud_pipeline/candidate_ua.py": "7e5ef4e4ce62fd991f01f779d9c7bc6bbb12a2c93942132f07db90b808174cce",
+    "src/fraud_pipeline/candidate_fast.py": "8b06a2331f5faf06d139071ad50547a6e0ba2cda8d68624877495026a68b8a59",
+    "configs/feature_schema.v1.json": "4ff7c7690249c08a52f94ca1a05095ddf21a5efe1bcd8ec15056b97061d08061",
+    "configs/preprocessing.v1.json": "279d88db96dc1fe467d8148ef4df52a9b09d75fbae06339042f077532c079856",
+    "configs/experiments.stage_a.v1.json": "67fd7f8cee26a7add6f45b625a3765c95099440cc231cb2f87a240229996a886"
+  }
+}

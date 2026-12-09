@@ -56,3 +56,4 @@ secrets*
 
 # User-authored internal report translation.
 /reports/phase3/stage_a/review_VI.md
+!/artifacts/releases/ua-major-i00-v1/model.joblib

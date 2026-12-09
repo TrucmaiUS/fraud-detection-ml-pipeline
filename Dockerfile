@@ -8,7 +8,7 @@ FROM base AS serving
 COPY requirements/serving.txt /tmp/requirements.txt
 RUN python -m pip install --no-cache-dir -r /tmp/requirements.txt
 COPY src/fraud_pipeline/ /app/src/fraud_pipeline/
-COPY configs/feature_schema.v1.json configs/preprocessing.v1.json /app/configs/
+COPY configs/feature_schema.v1.json configs/preprocessing.v1.json configs/release.ua-major.v2.json /app/configs/
 ENV PYTHONPATH=/app/src \
     OMP_NUM_THREADS=1 \
     OPENBLAS_NUM_THREADS=1 \

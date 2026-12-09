@@ -1,3 +1,5 @@
+> Current A15B runtime default: `artifacts/releases/ua-major-i00-v1`, loaded through the strict versioned dispatcher. `--model-dir artifacts` selects unchanged A12 explicitly. See [release contract](release_artifact.md).
+
 # Streaming application and Phase 4 boundaries
 
 A14 update: the last-enqueue completion race is corrected and the immutable-baseline
@@ -5,7 +7,7 @@ full4,430-row replay has independent reconciliation. [Targeted Phase 5 evidence]
 does not close comprehensive selected-release reliability/benchmarking or packaging.
 
 The application uses one main coordinator, one CSV producer, one inference worker and
-a bounded standard-library FIFO queue. It loads the approved baseline once before
+a bounded standard-library FIFO queue. It loads the selected approved release once before
 ingestion. No training, calibration, threshold, feature redesign or model-specific
 business logic occurs in the streaming layer.
 
@@ -67,7 +69,7 @@ model and writable output paths as demonstrated by the Make recipe.
 | Option | Default / behavior |
 |---|---|
 | `--input` / Make `INPUT_FILE` | `data/stream_sessions.csv`; incremental original logical order |
-| `--model-dir` / `MODEL_DIR` | `artifacts`; trusted `baseline-a12-v1` components |
+| `--model-dir` / `MODEL_DIR` | `artifacts/releases/ua-major-i00-v1`; `artifacts` selects A12 explicitly |
 | `--output-root` / `OUTPUT_ROOT` | `outputs`; unique UTC/UUID child directory |
 | `--run-dir` / `RUN_DIR` | unset; explicit destination must be new, no append/overwrite |
 | `--queue-capacity` / `QUEUE_CAPACITY` | 64, positive integer; modest bounded burst buffer, not benchmark-tuned |

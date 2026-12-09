@@ -1,27 +1,30 @@
 # Fraud Detection ML Streaming Pipeline
 
-**Status: A14 targeted Phase 5 work is at model review; comprehensive selected-release verification and packaging remain pending.**
+**Status: approved U01 release integrated; comprehensive Phase 5 verification in progress.**
 The application replays CSV records incrementally through a bounded FIFO and one inference
-worker using the unchanged approved LR baseline. It flushes each terminal row, supports
-recoverable/failed records, cancellation/fatal propagation, operational accounting and
-structured logs. A deterministic lifecycle race was corrected; full immutable-baseline replay
-produced **4,430 genuine scores (4,422 clean / 8 recovered / 0 failed)** with independent
-output reconciliation. See [A14 candidate/reliability evidence](reports/phase5/a14/review.md),
-[reproduction instructions](docs/targeted_improvement.md), [Phase 4 evidence](reports/phase4/review.md)
-and [runtime contract](docs/streaming.md).
+worker, flushes every terminal row, and handles recoverable/failed inputs, cancellation,
+fatal propagation and operational accounting. The default release is **ua-major-i00-v1**:
+M02 Logistic Regression / I00 / U01 major-only UA representation, with 69 validated
+canonical slots, 67 predictive slots and 141 fitted inputs. The [versioned artifact
+contract](docs/release_artifact.md) describes strict loading and explicit A12 fallback.
 
-The approved model remains M02 / I00 / F01, with 69 canonical slots and 145 fitted inputs.
-[Baseline evidence](reports/phase3/baseline/review.md) includes the documented serialization
-fingerprint correction and limitations. The default model, feature core and artifact are unchanged.
-Twelve bounded candidate fold fits completed; UA major-only LR is recommended for explicit
-review, with unresolved outside-account low-FPR trade-offs. Experimental artifacts remain private;
-no candidate final refit or promotion occurred. Comprehensive selected-release reliability,
-controlled benchmarking and clean-checkout packaging remain Phase 5/6 gates.
+The final refit used all 15,368 eligible training rows, exactly one classifier fit and
+unchanged effective A10 settings; it converged in 23 iterations without warnings.
+Pinned-serving artifact verification, all eight known stream anomalies, packaged CLI/Make
+smoke and 421 full-suite regression tests passed. Full selected-release replay, matched
+benchmarks and remaining reliability checks are recorded in the [Phase 5 report](reports/phase5/release/review.md).
 
-The [final bounded A15A delta](reports/phase5/a15a/review.md) retains unweighted U01 after
-three tempered positive-account fits regressed ranking/robustness. A candidate-only allocation
-prototype passed parity/validation checks and reduced matched raw-to-score latency by 62.2%.
-Its exact versioned artifact/loader integration is proposed for approval; the default is unchanged.
+U01 retained grouped development CV AP 0.913267, ROC-AUC 0.986007 and diagnostic
+Recall@FPR<=1% 0.873567, versus A12 AP 0.894352. These repeatedly used grouped
+**development** folds are not untouched test performance. Sparse outside-dominant-account
+support and corruption sensitivity remain limitations. No calibrated probability,
+production accuracy or unlabelled-stream accuracy claim is made. See [A14 evidence](reports/phase5/a14/review.md)
+and [A15A comparison](reports/phase5/a15a/review.md), which rejected positive-account
+weighting. Modeling research is closed for this assignment.
+
+The original [A12 baseline](reports/phase3/baseline/review.md) remains byte-identical and
+executable with `make run MODEL_DIR=artifacts`; no automatic fallback occurs.
+Phase 6 clean-checkout packaging and final submission review remain separate gates.
 
 ## How to run
 
@@ -50,8 +53,8 @@ make run EXPECTED_RECORD_COUNT=4430
 ```
 
 Inspect `outputs/<new-run-id>/scores.csv` and `summary.json`; the JSON startup log gives
-the run path. The expected supplied-file target is 4,430 genuine scores, but the Phase 4
-authoring evidence is a 72-row private excerpt, **not** that full replay. The application
+the run path. The supplied-file expectation is 4,430 genuine scores (4,422 clean and
+8 recovered); actual full-run observations are recorded in the Phase 5 report. The application
 accepts generic strict 24-column inputs and reports actual counters/EOF/reference matching.
 No training CSV, frozen assignments, experiment packages or retraining is required.
 
@@ -74,7 +77,8 @@ Application/Docker exits are 0 complete/all-scored, 1 fatal, 2 invalid configura
 recipe result as2; use the summary or direct CLI/Docker for the exact application code.
 [Streaming documentation](docs/streaming.md) records lifecycle, accounting, timing/memory
 boundaries and cooperative-cancellation/flush limitations. `make artifact-check` remains
-a private-data-free artifact smoke; [artifact lifecycle](docs/baseline_artifact.md)
+the historical A12 private-data-free smoke; `make release-check` verifies the selected U01
+release. The [release lifecycle](docs/release_artifact.md)
 separates developer refitting from inference. The application never trains as a fallback.
 
 ### Supplied data
@@ -298,21 +302,21 @@ feature-group ablations and raw-input recovery robustness. No hyperparameter sea
 The main evaluation target is unseen accounts. A8 approves S03 SGKF3/shuffle=True/seed42
 under scikit-learn 1.8.0; exact assignments are frozen and verified. Average Precision is primary and
 ROC-AUC secondary; validation samples stay unchanged and learned transforms/resampling
-are confined to training partitions. The approved baseline is LR I00/F01; stronger alternatives and selection limitations are documented in the baseline report.
+are confined to training partitions. The immutable A12 baseline is LR I00/F01; the approved default release is U01/I00 with major-only UA. Comparative results and limitations are documented in the Phase 5 report.
 Stages A–E provide development grouped-CV evidence, with label-aware EDA, repeated model
 comparisons and sparse positive-account support. Outside the dominant six accounts,
 LR I00 mean fold AP is 0.168850; successful recovery does not establish prediction reliability. There is no measured hidden-stream performance or future-time guarantee.
 
 ## Artifact and reproducibility
 
-The release is an inference-only `artifacts/model.joblib`, accompanied by
+The historical A12 release is an inference-only `artifacts/model.joblib`, accompanied by
 `artifacts/manifest.json` and `artifacts/feature_schema.json`. It contains fitted A9
 preprocessing and the final LR estimator, with no raw records, identifiers, training
 label vectors, predictions, samplers or training orchestration. Startup validates
 format/runtime/schema/code/checksums, fitted state/layout/provenance, positive mapping
 and estimator compatibility; inference never trains on failure.
 
-`fraud_pipeline.artifacts.load_artifact` loads once at startup. The returned
+`fraud_pipeline.release_artifacts.load_release` dispatches once at startup; version 1 uses unchanged `fraud_pipeline.artifacts.load_artifact`. The returned
 `LoadedArtifact.score_outcome` refuses ineligible records before classifier inference;
 `predict_canonical` accepts a typed canonical frame. Output is the continuous original
 label-1 score, finite in [0,1], with no calibration or serving decision threshold.
@@ -345,7 +349,7 @@ reports/phase1/             Aggregate JSON, figures and review proposals
 reports/phase2/             Safe aggregate feature/preprocessing verification evidence
 reports/phase3/stage_a/     Aggregate Stage A results, effective defaults and review report
 reports/phase3/continuation/ Aggregate B–E comparisons and serving evidence
-artifacts/                  Approved fitted baseline, manifest and canonical schema
+artifacts/                  Immutable A12 fallback plus releases/ua-major-i00-v1
 reports/phase3/baseline/     Final refit, artifact verification and baseline rationale
 reports/phase4/              Safe aggregate streaming implementation evidence
 requirements/serving.txt     Verified final baseline inference dependency closure

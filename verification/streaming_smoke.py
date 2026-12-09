@@ -10,7 +10,8 @@ import sys
 import time
 
 import numpy as np
-from fraud_pipeline.artifacts import load_artifact,file_sha,runtime
+from fraud_pipeline.artifacts import file_sha,runtime
+from fraud_pipeline.release_artifacts import load_release
 from fraud_pipeline.features import extract_record
 from fraud_pipeline.schema import STREAM_COLUMNS,canonical_frame
 from verification.baseline_artifact import synthetic_cases
@@ -70,7 +71,7 @@ def run(args):
     assert summary['artifact']['fitted_state_unchanged']
     assert [r['session_id'] for r in rows]==[r['session_id'] for r in originals]
     assert [int(r['record_index']) for r in rows]==list(range(1,len(rows)+1))
-    reference=load_artifact(model).predict_canonical(canonical_frame([extract_record(r) for r in originals]))
+    reference=load_release(model).predict_canonical(canonical_frame([extract_record(r) for r in originals]))
     scores=np.array([float(r['risk_score']) for r in rows]);np.testing.assert_allclose(scores,reference,rtol=1e-12,atol=1e-12)
     assert all(summary['invariants'].values())
     results.append({'case':'normal','status':'PASS','exit_code':0,'records':len(rows),'recovered':c['recovered'],'failed':0,

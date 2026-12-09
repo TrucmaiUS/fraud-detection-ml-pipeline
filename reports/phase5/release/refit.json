@@ -1,0 +1,77 @@
+{
+  "all_training_scores_finite_in_unit_interval": true,
+  "approval": "A15B",
+  "canonical_shape": [
+    15368,
+    69
+  ],
+  "classes": [
+    0,
+    1
+  ],
+  "classifier_fits": 1,
+  "component_bytes": {
+    "feature_schema.json": 55890,
+    "manifest.json": 115744,
+    "model.joblib": 10513
+  },
+  "component_sha256": {
+    "feature_schema.json": "78786aba278e478a67192cd20d30e4702dbd23c1b03c74be21ff7712d3570f64",
+    "manifest.json": "56134ec2eb0a549870fecda2d413d08a72ba8d5a5426ae4eb229c56a23558643",
+    "model.joblib": "f78c88ab8a9dc68c92194b4543964458968668b33a8cd77e5b764706eb8476dd"
+  },
+  "eligible_training_rows": 15368,
+  "fitted_state_unchanged": true,
+  "in_sample_predictive_metrics": "NOT REPORTED; scores verify invariants/parity only",
+  "n_iter": [
+    23
+  ],
+  "phase4": "NOT RUN",
+  "positive_class_index": 1,
+  "pre_post_load_max_absolute_score_difference": 0.0,
+  "status": "PASS",
+  "timings": {
+    "full_training_preprocessing_fit": {
+      "process_cpu_seconds": 0.15715546099999944,
+      "wall_seconds": 0.15915465699981723
+    },
+    "full_training_score_invariants_only": {
+      "process_cpu_seconds": 0.002432153999999187,
+      "wall_seconds": 0.00230912199958766
+    },
+    "full_training_transform": {
+      "process_cpu_seconds": 0.1159504189999998,
+      "wall_seconds": 0.11108690600030968
+    },
+    "post_load_full_training_parity": {
+      "process_cpu_seconds": 0.2043972020000009,
+      "wall_seconds": 0.19913395200001105
+    },
+    "preflight": {
+      "process_cpu_seconds": 0.6063884549999998,
+      "wall_seconds": 1.0083531649997894
+    },
+    "production_extraction": {
+      "process_cpu_seconds": 4.303597241,
+      "wall_seconds": 4.415466328000093
+    },
+    "serialize_final_model": {
+      "process_cpu_seconds": 0.010433294999998566,
+      "wall_seconds": 0.014397856999949
+    },
+    "single_classifier_fit": {
+      "process_cpu_seconds": 0.08903587999999907,
+      "wall_seconds": 0.08549181599983058
+    },
+    "startup_load_validation": {
+      "process_cpu_seconds": 0.07246242400000114,
+      "wall_seconds": 0.14275813899985224
+    }
+  },
+  "total_wall_seconds": 6.50581953100027,
+  "transformed_shape": [
+    15368,
+    141
+  ],
+  "warnings": []
+}

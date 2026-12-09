@@ -14,7 +14,8 @@ import joblib
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-from fraud_pipeline.artifacts import load_artifact,file_sha
+from fraud_pipeline.artifacts import file_sha
+from fraud_pipeline.release_artifacts import load_release,DEFAULT_MODEL_DIR
 from fraud_pipeline.features import extract_record
 from fraud_pipeline.inference import validate_scores
 from fraud_pipeline.validation import IdentityPolicy,InputSystemError,process_record,read_csv,validate_header
@@ -27,7 +28,7 @@ POLL_SECONDS=.05
 @dataclass(frozen=True)
 class Config:
     input_path: Path=Path('data/stream_sessions.csv')
-    model_dir: Path=Path('artifacts')
+    model_dir: Path=Path(DEFAULT_MODEL_DIR)
     output_root: Path=Path('outputs')
     run_dir: Path | None=None
     queue_capacity: int=64
@@ -109,7 +110,7 @@ def run_pipeline(config,*,loader=None,source_factory=None,sink_factory=None,proc
     Production CLI always uses the approved loader, read_csv, process_record and
     flushed CsvSink. There is no plugin registry or model-specific orchestration.
     """
-    loader=load_artifact if loader is None else loader;source_factory=read_csv if source_factory is None else source_factory
+    loader=load_release if loader is None else loader;source_factory=read_csv if source_factory is None else source_factory
     sink_factory=CsvSink if sink_factory is None else sink_factory;processor=process_record if processor is None else processor
     logger=JsonLogger(sys.stderr if stderr is None else stderr)
     metrics=Metrics(config.metric_sample_capacity if type(config.metric_sample_capacity) is int and config.metric_sample_capacity>0 else 1)
@@ -305,7 +306,7 @@ class Parser(argparse.ArgumentParser):
 def main(argv=None):
     parser=Parser(description=__doc__)
     parser.add_argument('--input',type=Path,default=Path('data/stream_sessions.csv'))
-    parser.add_argument('--model-dir',type=Path,default=Path('artifacts'));parser.add_argument('--output-root',type=Path,default=Path('outputs'))
+    parser.add_argument('--model-dir',type=Path,default=Path(DEFAULT_MODEL_DIR));parser.add_argument('--output-root',type=Path,default=Path('outputs'))
     parser.add_argument('--run-dir',type=Path);parser.add_argument('--queue-capacity',type=int,default=64)
     parser.add_argument('--replay-rate',type=float);parser.add_argument('--expected-record-count',type=int)
     parser.add_argument('--metric-sample-capacity',type=int,default=1024)
