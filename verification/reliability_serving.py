@@ -55,7 +55,7 @@ def run(args):
         for cls in (MajorPreprocessor,ModelPreprocessor,LogisticRegression,StandardScaler,OneHotEncoder):
             for name in ('fit','fit_transform','partial_fit'):
                 if hasattr(cls,name):stack.enter_context(patch.object(cls,name,forbidden))
-        for fault in ('producer','validation','write','flush','close','summary'):
+        for fault in ('producer','validation','inference','invalid_score','write','flush','close','summary'):
             config=streaming.Config(source,model,root/'outputs',run_dir=root/fault,queue_capacity=1,expected_record_count=40)
             def broken_source(path):
                 yield next(read_csv(path));raise OSError('Synthetic producer failure')
@@ -75,11 +75,17 @@ def run(args):
                 def close(self):
                     super().close()
                     if fault=='close':raise OSError('Synthetic filesystem close failure')
-            with patch.object(streaming,'write_summary',side_effect=OSError('Synthetic summary failure')) if fault=='summary' else ExitStack():
+            with ExitStack() as faults:
+                if fault=='summary':faults.enter_context(patch.object(streaming,'write_summary',side_effect=OSError('Synthetic summary failure')))
+                if fault in ('inference','invalid_score'):
+                    from fraud_pipeline.artifacts import LoadedArtifact
+                    injected={'side_effect':RuntimeError('Synthetic model failure')} if fault=='inference' else {'return_value':float('nan')}
+                    faults.enter_context(patch.object(LoadedArtifact,'score_outcome',**injected))
                 value=streaming.run_pipeline(config,stderr=io.StringIO(),
                     source_factory=broken_source if fault=='producer' else None,
                     processor=broken_processor if fault=='validation' else None,sink_factory=Sink)
-            record(fault,value,1,{'producer':'input','validation':'validation','write':'output','flush':'output','close':'output_close','summary':'summary'}[fault])
+            record(fault,value,1,{'producer':'input','validation':'validation','inference':'inference','invalid_score':'inference',
+                'write':'output','flush':'output','close':'output_close','summary':'summary'}[fault])
         for fault in ('missing','corrupt','unsupported'):
             target=root/('artifact-'+fault);target.mkdir()
             if fault!='missing':

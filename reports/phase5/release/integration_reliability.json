@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "actual-serving-reliability",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "case": "make-build",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "case": "make-release-check",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "case": "make-a12-check",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "case": "make-a12-fallback",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "case": "historical-training-overwrite-rejected",
+      "status": "PASS",
+      "exit_code": 2
+    },
+    {
+      "case": "release-training-overwrite-rejected",
+      "status": "PASS",
+      "exit_code": 2
+    },
+    {
+      "case": "make-owned-new-run",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "case": "make-collision-rejected",
+      "status": "PASS",
+      "exit_code": 2
+    },
+    {
+      "case": "start-container-stop-fixture",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "case": "docker-stop",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "case": "container_SIGTERM_cleanup",
+      "status": "PASS",
+      "application_exit_code": 130,
+      "container_running": false,
+      "counters": {
+        "accepted": 1,
+        "clean": 1,
+        "failed": 0,
+        "finalized": 1,
+        "received": 1,
+        "received_not_accepted": 0,
+        "recovered": 0,
+        "scored": 1,
+        "scores_computed": 1,
+        "unfinalized": 0
+      }
+    }
+  ],
+  "runtime": "approved pinned serving image",
+  "limits": "Existing workspace integration, not Phase6 clean-checkout reproduction. Make wraps nonzero application exits as2.",
+  "packaged_image_id": "sha256:c1613259b76f15971eeea613969be8d762f03e245273d8fea340d3b0c212e728"
+}

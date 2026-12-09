@@ -26,7 +26,6 @@
   "n_iter": [
     23
   ],
-  "phase4": "NOT RUN",
   "positive_class_index": 1,
   "pre_post_load_max_absolute_score_difference": 0.0,
   "status": "PASS",
@@ -73,5 +72,6 @@
     15368,
     141
   ],
-  "warnings": []
+  "warnings": [],
+  "scope": "Final training/artifact entrypoint only; streaming checks recorded separately"
 }

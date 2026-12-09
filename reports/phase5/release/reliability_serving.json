@@ -1,0 +1,238 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "producer",
+      "status": "PASS",
+      "exit_code": 1,
+      "counters": {
+        "received": 1,
+        "accepted": 1,
+        "scores_computed": 0,
+        "scored": 0,
+        "clean": 0,
+        "recovered": 0,
+        "failed": 0,
+        "finalized": 0,
+        "received_not_accepted": 0,
+        "unfinalized": 1
+      },
+      "root_error": {
+        "phase": "input",
+        "error_type": "OSError"
+      },
+      "thread_cleanup": true
+    },
+    {
+      "case": "validation",
+      "status": "PASS",
+      "exit_code": 1,
+      "counters": {
+        "received": 2,
+        "accepted": 2,
+        "scores_computed": 0,
+        "scored": 0,
+        "clean": 0,
+        "recovered": 0,
+        "failed": 0,
+        "finalized": 0,
+        "received_not_accepted": 0,
+        "unfinalized": 2
+      },
+      "root_error": {
+        "phase": "validation",
+        "error_type": "RuntimeError"
+      },
+      "thread_cleanup": true
+    },
+    {
+      "case": "inference",
+      "status": "PASS",
+      "exit_code": 1,
+      "counters": {
+        "received": 2,
+        "accepted": 2,
+        "scores_computed": 0,
+        "scored": 0,
+        "clean": 0,
+        "recovered": 0,
+        "failed": 0,
+        "finalized": 0,
+        "received_not_accepted": 0,
+        "unfinalized": 2
+      },
+      "root_error": {
+        "phase": "inference",
+        "error_type": "RuntimeError"
+      },
+      "thread_cleanup": true
+    },
+    {
+      "case": "invalid_score",
+      "status": "PASS",
+      "exit_code": 1,
+      "counters": {
+        "received": 2,
+        "accepted": 2,
+        "scores_computed": 0,
+        "scored": 0,
+        "clean": 0,
+        "recovered": 0,
+        "failed": 0,
+        "finalized": 0,
+        "received_not_accepted": 0,
+        "unfinalized": 2
+      },
+      "root_error": {
+        "phase": "inference",
+        "error_type": "ScoreInvariantError"
+      },
+      "thread_cleanup": true
+    },
+    {
+      "case": "write",
+      "status": "PASS",
+      "exit_code": 1,
+      "counters": {
+        "received": 3,
+        "accepted": 2,
+        "scores_computed": 1,
+        "scored": 0,
+        "clean": 0,
+        "recovered": 0,
+        "failed": 0,
+        "finalized": 0,
+        "received_not_accepted": 1,
+        "unfinalized": 2
+      },
+      "root_error": {
+        "phase": "output",
+        "error_type": "OSError"
+      },
+      "thread_cleanup": true
+    },
+    {
+      "case": "flush",
+      "status": "PASS",
+      "exit_code": 1,
+      "counters": {
+        "received": 3,
+        "accepted": 2,
+        "scores_computed": 1,
+        "scored": 0,
+        "clean": 0,
+        "recovered": 0,
+        "failed": 0,
+        "finalized": 0,
+        "received_not_accepted": 1,
+        "unfinalized": 2
+      },
+      "root_error": {
+        "phase": "output",
+        "error_type": "OSError"
+      },
+      "thread_cleanup": true
+    },
+    {
+      "case": "close",
+      "status": "PASS",
+      "exit_code": 1,
+      "counters": {
+        "received": 40,
+        "accepted": 40,
+        "scores_computed": 40,
+        "scored": 40,
+        "clean": 40,
+        "recovered": 0,
+        "failed": 0,
+        "finalized": 40,
+        "received_not_accepted": 0,
+        "unfinalized": 0
+      },
+      "root_error": {
+        "phase": "output_close",
+        "error_type": "OSError"
+      },
+      "thread_cleanup": true
+    },
+    {
+      "case": "summary",
+      "status": "PASS",
+      "exit_code": 1,
+      "counters": {
+        "received": 40,
+        "accepted": 40,
+        "scores_computed": 40,
+        "scored": 40,
+        "clean": 40,
+        "recovered": 0,
+        "failed": 0,
+        "finalized": 40,
+        "received_not_accepted": 0,
+        "unfinalized": 0
+      },
+      "root_error": {
+        "phase": "summary",
+        "error_type": "OSError"
+      },
+      "thread_cleanup": true
+    },
+    {
+      "case": "startup_missing",
+      "status": "PASS",
+      "exit_code": 1,
+      "accepted": 0
+    },
+    {
+      "case": "startup_corrupt",
+      "status": "PASS",
+      "exit_code": 1,
+      "accepted": 0
+    },
+    {
+      "case": "startup_unsupported",
+      "status": "PASS",
+      "exit_code": 1,
+      "accepted": 0
+    },
+    {
+      "case": "SIGINT",
+      "status": "PASS",
+      "exit_code": 130,
+      "healthy_drain": true,
+      "counters": {
+        "accepted": 1,
+        "clean": 1,
+        "failed": 0,
+        "finalized": 1,
+        "received": 1,
+        "received_not_accepted": 0,
+        "recovered": 0,
+        "scored": 1,
+        "scores_computed": 1,
+        "unfinalized": 0
+      }
+    },
+    {
+      "case": "SIGTERM",
+      "status": "PASS",
+      "exit_code": 130,
+      "healthy_drain": true,
+      "counters": {
+        "accepted": 1,
+        "clean": 1,
+        "failed": 0,
+        "finalized": 1,
+        "received": 1,
+        "received_not_accepted": 0,
+        "recovered": 0,
+        "scored": 1,
+        "scores_computed": 1,
+        "unfinalized": 0
+      }
+    }
+  ],
+  "fit_apis_blocked": true,
+  "input_artifact_unchanged": true,
+  "limits": "Filesystem faults injected at real sink interfaces; no claim of destructive disk-full testing. Native calls/external IO remain cooperatively cancellable only."
+}

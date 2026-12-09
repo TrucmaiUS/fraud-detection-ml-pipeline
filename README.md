@@ -1,6 +1,6 @@
 # Fraud Detection ML Streaming Pipeline
 
-**Status: approved U01 release integrated; comprehensive Phase 5 verification in progress.**
+**Status: selected U01 release and mandatory Phase 5 technical verification complete; Phase 6 packaging remains pending.**
 The application replays CSV records incrementally through a bounded FIFO and one inference
 worker, flushes every terminal row, and handles recoverable/failed inputs, cancellation,
 fatal propagation and operational accounting. The default release is **ua-major-i00-v1**:
@@ -12,7 +12,7 @@ The final refit used all 15,368 eligible training rows, exactly one classifier f
 unchanged effective A10 settings; it converged in 23 iterations without warnings.
 Pinned-serving artifact verification, all eight known stream anomalies, packaged CLI/Make
 smoke and 421 full-suite regression tests passed. Full selected-release replay, matched
-benchmarks and remaining reliability checks are recorded in the [Phase 5 report](reports/phase5/release/review.md).
+benchmarks and comprehensive reliability checks are recorded in the [Phase 5 report](reports/phase5/release/review.md).
 
 U01 retained grouped development CV AP 0.913267, ROC-AUC 0.986007 and diagnostic
 Recall@FPR<=1% 0.873567, versus A12 AP 0.894352. These repeatedly used grouped
@@ -170,7 +170,8 @@ CSV and pinned runtime; the historical S01-S08 study is not rerun by these freez
 source states, normalization/recovery, pre-imputation eligibility and provenance. They
 are implemented in the importable `src/fraud_pipeline` package. The full baseline retains
 all 69 slots. A9 additionally approves fixed numeric missing masks in transformed LR/RF/MLP
-inputs. F06 and subgroup diagnostics remain proposals, not authorized experiments.
+inputs. F06 remains unexecuted. Bounded retrospective account diagnostics were later
+executed and are explicitly labeled exploratory, label-aware development evidence.
 
 `analysis-check` publication scanning explicitly covers the public English notebook and
 aggregate reports/charts. Internal Vietnamese learning notes remain local. Review every
@@ -250,7 +251,8 @@ Recoverable malformed fields should retain genuine inference when enough usable 
 remains. Record failures must be accounted for; model/worker/output system failures
 must propagate explicitly. Arbitrary replacement scores and silent record drops are
 not permitted. Basic behavior has independent Phase 4 tests and actual serving-runtime
-smoke evidence; the comprehensive reliability matrix remains Phase 5.
+smoke evidence; the completed Phase 5 reliability matrix adds full replay, injected faults,
+real signals/container cleanup and controlled matched performance evidence.
 
 ## Model and evaluation plan
 
@@ -279,7 +281,7 @@ Aggregate reports go to `reports/phase3/stage_a`; intermediate fitted fold inter
 full private logs and held-out predictions stay in the external experiment directory.
 Existing reports are never overwritten. To explicitly reproduce a published run, choose
 a new report location, for example `STAGE_A_REPORT_DIR=../reproduced-stage-a-results`.
-Stage B–E, the approved full-training baseline artifact and first streaming implementation are complete in their declared scopes; comprehensive reliability/packaging remain separate gates.
+Stage B–E and Phase 5 selected-release reliability/benchmark verification are complete in their declared scopes; clean-checkout packaging remains a separate Phase 6 gate.
 
 The accepted run produced 15/15 PASS fits and 41/41 new synthetic experiment tests.
 LR had the highest AP on all three folds (mean 0.894352, descriptive sample SD 0.062468).
@@ -305,7 +307,7 @@ ROC-AUC secondary; validation samples stay unchanged and learned transforms/resa
 are confined to training partitions. The immutable A12 baseline is LR I00/F01; the approved default release is U01/I00 with major-only UA. Comparative results and limitations are documented in the Phase 5 report.
 Stages A–E provide development grouped-CV evidence, with label-aware EDA, repeated model
 comparisons and sparse positive-account support. Outside the dominant six accounts,
-LR I00 mean fold AP is 0.168850; successful recovery does not establish prediction reliability. There is no measured hidden-stream performance or future-time guarantee.
+A12 LR I00 mean fold AP is 0.168850, versus U01 0.187654; successful recovery does not establish prediction reliability. There is no measured hidden-stream performance or future-time guarantee.
 
 ## Artifact and reproducibility
 
@@ -323,8 +325,9 @@ label-1 score, finite in [0,1], with no calibration or serving decision threshol
 
 Only trusted joblib artifacts may be loaded: deserialization can execute arbitrary code,
 and checksums establish integrity relative to a manifest, not authenticity or safety.
-The final model is 10,553 bytes; batch/single and pre/post-load parity passed at 1e-12.
-The first training command exposed a representation-sensitive state-hash error after
+The preserved A12 model is 10,553 bytes; the selected U01 model is 10,513 bytes.
+Batch/single and pre/post-load parity passed at 1e-12 for both releases.
+The historical A12 training command exposed a representation-sensitive state-hash error after
 its sole fit. The correction and successful verification retained identical model bytes;
 no second fit was run and the missing fit-only timer is disclosed in the report.
 
@@ -341,7 +344,7 @@ Makefile                    Explicit run, synthetic checks, environment builds a
 analysis/                   Shared descriptive audit, EDA, split and notebook tools
 experiments/                Bounded A–E training, metrics and private evidence orchestration
 src/fraud_pipeline/          Shared features/artifacts plus streaming, output and metrics
-verification/               Actual-data feature and intermediate serving verification
+verification/               Artifact, independent replay, reliability and benchmark verification
 configs/                    Versioned evaluation, feature and preprocessing contracts
 tests/                      Independent synthetic analytical and production feature checks
 notebooks/                  Executed aggregate-only research narrative
@@ -352,18 +355,22 @@ reports/phase3/continuation/ Aggregate B–E comparisons and serving evidence
 artifacts/                  Immutable A12 fallback plus releases/ua-major-i00-v1
 reports/phase3/baseline/     Final refit, artifact verification and baseline rationale
 reports/phase4/              Safe aggregate streaming implementation evidence
+reports/phase5/release/      Selected release, reliability and matched benchmark evidence
 requirements/serving.txt     Verified final baseline inference dependency closure
 requirements/experiment.txt Tested exact experiment dependency freeze
 requirements/analysis.txt   Experiment-only notebook and plotting pins
 ```
 
-The baseline artifact and first functioning streaming application are implemented and verified
-in their declared scopes. Comprehensive reliability/benchmarking and full packaging/reproducibility
-remain behind their authorization gates. Raw records, private identifiers, raw predictions, internal
+The selected U01 artifact, streaming application and mandatory Phase 5 reliability/benchmark
+checks passed in their declared scopes. Three matched full runs per release measured mean
+31.05 scored/s for U01 versus12.22 for A12 (2.54x), CPU quota1, one BLAS/OpenMP thread.
+Inference P95 averaged41.96ms; unthrottled end-to-end P95 averaged2.484s because the bounded
+queue deliberately backpressures the producer. See the [controlled benchmark](reports/phase5/release/benchmark.md)
+for exact boundaries, full observations and host-specific limitations. Fresh-checkout
+packaging/reproducibility remains Phase6. Raw records, private identifiers, raw predictions, internal
 logs and intermediate models remain outside the public repository.
 
-Before completion, this README will include verified run commands, measured evaluation
-results and limitations, failure behavior, artifact lifecycle, latency/throughput evidence,
-and what would need to change for production or 100x workloads. Dataset size, arrival rate
-and concurrent workload will be distinguished. No production SLA, calibrated real-world
-fraud probability, exactly-once guarantee or production readiness is claimed.
+Phase 6 must verify these instructions from a fresh checkout with supplied input, without
+retraining or private local state. Final documentation/submission review remains separately
+gated. No production SLA, calibrated real-world fraud probability, exactly-once guarantee
+or production readiness is claimed.

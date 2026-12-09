@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "benchmark_image_id": "sha256:616c7f4205a9774bb6f6c73068a54dad7f053c0b7d2b1b8694e3dd1ffc31e984",
+  "benchmark_platform_manifest": "sha256:6e31682180ce051738f96e7dbe08c9b3c798af28663ee0ba0e92e958a97a22fd",
+  "benchmark_oci_config": "sha256:cd670af2d7af48411ce559c757d204d0bdb4b884544e4101a52d865f58ea648f",
+  "make_image_id": "sha256:c1613259b76f15971eeea613969be8d762f03e245273d8fea340d3b0c212e728",
+  "make_platform_manifest": "sha256:994614fd3dd45cfb2ab5bbb8351bcb58d622ee59a1afc8403e222e3447e9e83c",
+  "make_oci_config": "sha256:7a525b41794fb20ebfae7880fc3191294b932fb92516f838d6da4a0b4861df9a",
+  "runtime_equal": true,
+  "all_production_source_and_config_bytes_equal": true,
+  "observation": "Native Docker context stores copied files as0755; WSL Make context stores them as0777. Build image IDs differ; no bit-identical build claim. Both releases were benchmarked in the SAME native image. Reconstructed native build has exact original platform manifest/config; actual WSL Make release/A12 checks and CLI runs passed. No model/code/runtime pin or artifact changes.",
+  "native": {
+    "files": {
+      "configs/feature_schema.v1.json": "4ff7c7690249c08a52f94ca1a05095ddf21a5efe1bcd8ec15056b97061d08061",
+      "configs/preprocessing.v1.json": "279d88db96dc1fe467d8148ef4df52a9b09d75fbae06339042f077532c079856",
+      "configs/release.ua-major.v2.json": "9c7ff83517657a8e0c160a4c0053f1ea77bc5fcb45228e63dbe8e0ec9ad6af8e",
+      "src/fraud_pipeline/__init__.py": "18a36b675e40dafe02c5a138411360cc3e10722601de192e6c4f2bbc5b5598a9",
+      "src/fraud_pipeline/artifacts.py": "cc93d18872d512f4b1aaa82e02b49457c805d3575b0ccb15e041cd370cf6ffb1",
+      "src/fraud_pipeline/candidate_fast.py": "8b06a2331f5faf06d139071ad50547a6e0ba2cda8d68624877495026a68b8a59",
+      "src/fraud_pipeline/candidate_ua.py": "7e5ef4e4ce62fd991f01f779d9c7bc6bbb12a2c93942132f07db90b808174cce",
+      "src/fraud_pipeline/features.py": "0d3158fb0700efa8c5b0372ca5814d2ec0347d7c23e78caa2f08a380de7d8870",
+      "src/fraud_pipeline/inference.py": "17e041bdbeca8022de712520ecdfdb91853ec98b72bba36bdaed6352fd397646",
+      "src/fraud_pipeline/preprocessing.py": "1405cf16ef6420697e7e41e5d0c85f791d28b4192467ecba13809919381ad0fb",
+      "src/fraud_pipeline/release_artifacts.py": "bb4f7eacc21db9f5eacfc5ce05fceb0372f07cf09f5a42f3b1eff40314380b53",
+      "src/fraud_pipeline/schema.py": "3e9bcad33d8e1386efe2b5c22f68c7a9c0485c1abd70e7513cede7116975e0fd",
+      "src/fraud_pipeline/stream_metrics.py": "104fe6eab9c404101c62f930822b61c9831e6075436162b8b753901483c0d67a",
+      "src/fraud_pipeline/stream_output.py": "a574a4a049ce7a101c3fd77f5ef4f62bedcf5ac9e12f4ecf1e544c0d6eaac030",
+      "src/fraud_pipeline/streaming.py": "221f97873dd4d8df048e426ed9b1456af8b88da317f90ff95552cba36201bd15",
+      "src/fraud_pipeline/validation.py": "7fd214e512b846502999165660430151d1d60aba4d4e15b12a9082856a200808"
+    },
+    "modes": {
+      "configs/feature_schema.v1.json": "0o755",
+      "configs/preprocessing.v1.json": "0o755",
+      "configs/release.ua-major.v2.json": "0o755",
+      "src/fraud_pipeline/__init__.py": "0o755",
+      "src/fraud_pipeline/artifacts.py": "0o755",
+      "src/fraud_pipeline/candidate_fast.py": "0o755",
+      "src/fraud_pipeline/candidate_ua.py": "0o755",
+      "src/fraud_pipeline/features.py": "0o755",
+      "src/fraud_pipeline/inference.py": "0o755",
+      "src/fraud_pipeline/preprocessing.py": "0o755",
+      "src/fraud_pipeline/release_artifacts.py": "0o755",
+      "src/fraud_pipeline/schema.py": "0o755",
+      "src/fraud_pipeline/stream_metrics.py": "0o755",
+      "src/fraud_pipeline/stream_output.py": "0o755",
+      "src/fraud_pipeline/streaming.py": "0o755",
+      "src/fraud_pipeline/validation.py": "0o755"
+    },
+    "runtime": {
+      "dependencies": {
+        "cloudpickle": "3.1.3",
+        "joblib": "1.6.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "python-dateutil": "4.0.0",
+        "scikit-learn": "1.8.0",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0",
+        "tzdata": "2026.6"
+      },
+      "machine": "x86_64",
+      "python": "3.12.16",
+      "system": "Linux"
+    }
+  },
+  "make": {
+    "files": {
+      "configs/feature_schema.v1.json": "4ff7c7690249c08a52f94ca1a05095ddf21a5efe1bcd8ec15056b97061d08061",
+      "configs/preprocessing.v1.json": "279d88db96dc1fe467d8148ef4df52a9b09d75fbae06339042f077532c079856",
+      "configs/release.ua-major.v2.json": "9c7ff83517657a8e0c160a4c0053f1ea77bc5fcb45228e63dbe8e0ec9ad6af8e",
+      "src/fraud_pipeline/__init__.py": "18a36b675e40dafe02c5a138411360cc3e10722601de192e6c4f2bbc5b5598a9",
+      "src/fraud_pipeline/artifacts.py": "cc93d18872d512f4b1aaa82e02b49457c805d3575b0ccb15e041cd370cf6ffb1",
+      "src/fraud_pipeline/candidate_fast.py": "8b06a2331f5faf06d139071ad50547a6e0ba2cda8d68624877495026a68b8a59",
+      "src/fraud_pipeline/candidate_ua.py": "7e5ef4e4ce62fd991f01f779d9c7bc6bbb12a2c93942132f07db90b808174cce",
+      "src/fraud_pipeline/features.py": "0d3158fb0700efa8c5b0372ca5814d2ec0347d7c23e78caa2f08a380de7d8870",
+      "src/fraud_pipeline/inference.py": "17e041bdbeca8022de712520ecdfdb91853ec98b72bba36bdaed6352fd397646",
+      "src/fraud_pipeline/preprocessing.py": "1405cf16ef6420697e7e41e5d0c85f791d28b4192467ecba13809919381ad0fb",
+      "src/fraud_pipeline/release_artifacts.py": "bb4f7eacc21db9f5eacfc5ce05fceb0372f07cf09f5a42f3b1eff40314380b53",
+      "src/fraud_pipeline/schema.py": "3e9bcad33d8e1386efe2b5c22f68c7a9c0485c1abd70e7513cede7116975e0fd",
+      "src/fraud_pipeline/stream_metrics.py": "104fe6eab9c404101c62f930822b61c9831e6075436162b8b753901483c0d67a",
+      "src/fraud_pipeline/stream_output.py": "a574a4a049ce7a101c3fd77f5ef4f62bedcf5ac9e12f4ecf1e544c0d6eaac030",
+      "src/fraud_pipeline/streaming.py": "221f97873dd4d8df048e426ed9b1456af8b88da317f90ff95552cba36201bd15",
+      "src/fraud_pipeline/validation.py": "7fd214e512b846502999165660430151d1d60aba4d4e15b12a9082856a200808"
+    },
+    "modes": {
+      "configs/feature_schema.v1.json": "0o777",
+      "configs/preprocessing.v1.json": "0o777",
+      "configs/release.ua-major.v2.json": "0o777",
+      "src/fraud_pipeline/__init__.py": "0o777",
+      "src/fraud_pipeline/artifacts.py": "0o777",
+      "src/fraud_pipeline/candidate_fast.py": "0o777",
+      "src/fraud_pipeline/candidate_ua.py": "0o777",
+      "src/fraud_pipeline/features.py": "0o777",
+      "src/fraud_pipeline/inference.py": "0o777",
+      "src/fraud_pipeline/preprocessing.py": "0o777",
+      "src/fraud_pipeline/release_artifacts.py": "0o777",
+      "src/fraud_pipeline/schema.py": "0o777",
+      "src/fraud_pipeline/stream_metrics.py": "0o777",
+      "src/fraud_pipeline/stream_output.py": "0o777",
+      "src/fraud_pipeline/streaming.py": "0o777",
+      "src/fraud_pipeline/validation.py": "0o777"
+    },
+    "runtime": {
+      "dependencies": {
+        "cloudpickle": "3.1.3",
+        "joblib": "1.6.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "python-dateutil": "4.0.0",
+        "scikit-learn": "1.8.0",
+        "scipy": "1.18.1",
+        "threadpoolctl": "3.8.0",
+        "tzdata": "2026.6"
+      },
+      "machine": "x86_64",
+      "python": "3.12.16",
+      "system": "Linux"
+    }
+  }
+}

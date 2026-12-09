@@ -2,5 +2,6 @@
 *.joblib binary
 
 # Preserve exact bytes of v2 manifest-bound files across platforms.
-configs/release.ua-major.v2.json -text
-src/fraud_pipeline/release_artifacts.py -text
+configs/release.ua-major.v2.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+src/fraud_pipeline/release_artifacts.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+experiments/final_release.py -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

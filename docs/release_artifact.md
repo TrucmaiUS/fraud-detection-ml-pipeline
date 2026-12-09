@@ -78,3 +78,10 @@ Successful malformed-input recovery establishes score coverage, not reliable ran
 The [Phase 5 report](../reports/phase5/release/review.md) records actual verification,
 benchmark conditions and remaining gates. Clean-checkout packaging and final submission
 review are separate subsequent work.
+
+The two new manifest-bound files and the recorded training entrypoint retain their
+verified CRLF bytes using exact `-text`
+Git attributes. The general repository policy remains LF. Before publication, Git
+blob SHA-256 values are compared directly with every manifest implementation/config
+binding and physical artifact component. This prevents newline normalization from
+creating a workspace-only release; no integrity check is relaxed.

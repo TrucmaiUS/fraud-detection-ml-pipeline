@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "reason": "Two CRLF-bound v2 files would be LF-normalized under global eol policy. Exact -text entries preserve the already-verified bytes; no fitted artifact/code/configuration changes.",
+  "bindings": {
+    "configs/feature_schema.v1.json": "4ff7c7690249c08a52f94ca1a05095ddf21a5efe1bcd8ec15056b97061d08061",
+    "configs/preprocessing.v1.json": "279d88db96dc1fe467d8148ef4df52a9b09d75fbae06339042f077532c079856",
+    "configs/release.ua-major.v2.json": "9c7ff83517657a8e0c160a4c0053f1ea77bc5fcb45228e63dbe8e0ec9ad6af8e",
+    "src/fraud_pipeline/candidate_fast.py": "8b06a2331f5faf06d139071ad50547a6e0ba2cda8d68624877495026a68b8a59",
+    "src/fraud_pipeline/candidate_ua.py": "7e5ef4e4ce62fd991f01f779d9c7bc6bbb12a2c93942132f07db90b808174cce",
+    "src/fraud_pipeline/features.py": "0d3158fb0700efa8c5b0372ca5814d2ec0347d7c23e78caa2f08a380de7d8870",
+    "src/fraud_pipeline/inference.py": "17e041bdbeca8022de712520ecdfdb91853ec98b72bba36bdaed6352fd397646",
+    "src/fraud_pipeline/preprocessing.py": "1405cf16ef6420697e7e41e5d0c85f791d28b4192467ecba13809919381ad0fb",
+    "src/fraud_pipeline/release_artifacts.py": "bb4f7eacc21db9f5eacfc5ce05fceb0372f07cf09f5a42f3b1eff40314380b53",
+    "src/fraud_pipeline/schema.py": "3e9bcad33d8e1386efe2b5c22f68c7a9c0485c1abd70e7513cede7116975e0fd",
+    "src/fraud_pipeline/validation.py": "7fd214e512b846502999165660430151d1d60aba4d4e15b12a9082856a200808"
+  },
+  "classifier_refits": 0,
+  "repository_fix_commit": "24d4f24e41a7b1fb44b53c010ab3c63882315fe6",
+  "new_fit_required": false,
+  "runtime_bytes_changed": false,
+  "training_entrypoint_git_sha256": "8b1aa8d8ecc40f3ba253dc6d81d4e1d036eafe09aa2a12cf3c2a42a06f04dea6",
+  "training_entrypoint_provenance_match": true
+}

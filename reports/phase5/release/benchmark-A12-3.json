@@ -1,0 +1,271 @@
+{
+  "status": "PASS",
+  "case": "A12-3",
+  "records": 4430,
+  "configuration": {
+    "queue_capacity": 64,
+    "replay_rate": null,
+    "metric_sample_capacity": 8192
+  },
+  "timing": {
+    "end_to_end_boundary": "Logical row parsed/received through successful flush; includes enqueue blocking; excludes pacing before read",
+    "inference_boundary": "Observed production extractor duration plus fitted score_outcome duration; validation/identity/sink excluded",
+    "instrumentation": "Temporary worker-local Python extractor profiler adds dispatch overhead; blocked time includes small put/mutex overhead when a full snapshot becomes free",
+    "model_startup_seconds": 0.13922029999957886,
+    "processing_boundary": "Immediately before replay/thread start through drain and output close; excludes model/startup and summary",
+    "queue_boundary": "Successful insertion through dequeue, timestamps recorded under Queue mutex",
+    "throughput_scored_per_second": 11.854417117222198,
+    "total_processing_seconds": 373.7003646989997,
+    "worker_boundary": "Queue dequeue through successful row flush, split scored/failed"
+  },
+  "latency": {
+    "end_to_end_failed": {
+      "count": 0,
+      "max": null,
+      "mean": null,
+      "min": null,
+      "p50": null,
+      "p95": null,
+      "percentiles": "exact",
+      "sample_count": 0,
+      "units": "seconds"
+    },
+    "end_to_end_scored": {
+      "count": 4430,
+      "max": 6.60882222500004,
+      "mean": 5.502626350829339,
+      "min": 0.12000227400039876,
+      "p50": 5.436621752000065,
+      "p95": 6.35190276724984,
+      "percentiles": "exact",
+      "sample_count": 4430,
+      "units": "seconds"
+    },
+    "inference": {
+      "count": 4430,
+      "max": 0.2325548759990852,
+      "mean": 0.08260577295757368,
+      "min": 0.044885430001158966,
+      "p50": 0.08058926250078002,
+      "p95": 0.10790355555022871,
+      "percentiles": "exact",
+      "sample_count": 4430,
+      "units": "seconds"
+    },
+    "queue_wait": {
+      "count": 4430,
+      "max": 6.42347641699962,
+      "mean": 5.336041239449679,
+      "min": 0.0003775019995373441,
+      "p50": 5.273554267999771,
+      "p95": 6.158370502450043,
+      "percentiles": "exact",
+      "sample_count": 4430,
+      "units": "seconds"
+    },
+    "worker_failed": {
+      "count": 0,
+      "max": null,
+      "mean": null,
+      "min": null,
+      "p50": null,
+      "p95": null,
+      "percentiles": "exact",
+      "sample_count": 0,
+      "units": "seconds"
+    },
+    "worker_scored": {
+      "count": 4430,
+      "max": 0.25137667800026975,
+      "mean": 0.08425555367223836,
+      "min": 0.04567278800004715,
+      "p50": 0.08212573950004298,
+      "p95": 0.11011269834989434,
+      "percentiles": "exact",
+      "sample_count": 4430,
+      "units": "seconds"
+    }
+  },
+  "queue": {
+    "peak": 64,
+    "pending": 0,
+    "producer_blocked_seconds": 364.7516390660239,
+    "producer_full_observations": 7640
+  },
+  "producer": {
+    "input_io_seconds": 3.324444762024541,
+    "pacing_seconds": 0.0
+  },
+  "counters": {
+    "accepted": 4430,
+    "clean": 4422,
+    "failed": 0,
+    "finalized": 4430,
+    "received": 4430,
+    "received_not_accepted": 0,
+    "recovered": 8,
+    "scored": 4430,
+    "scores_computed": 4430,
+    "unfinalized": 0
+  },
+  "completion": {
+    "complete": true,
+    "eof": true,
+    "expected_record_count_matches": true,
+    "graceful_stop_requested": false,
+    "producer_completed": true
+  },
+  "resources": {
+    "cli_subprocess_wall_seconds_including_imports_startup_summary": 376.91416069499974,
+    "child_user_cpu_seconds": 350.75642,
+    "child_system_cpu_seconds": 24.942678,
+    "child_max_rss_kib": 151564,
+    "container_memory_peak_bytes": 118587392,
+    "container_cpu_seconds": 376.364016,
+    "memory_boundary": "Fresh container cgroup peak before reconciliation; includes stdlib supervisor plus CLI child; child RSS is separate",
+    "cpu_boundary": "cgroup usage delta during CLI subprocess including supervisor wait; child CPU reported separately"
+  },
+  "environment": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "cpu_quota": "100000 100000",
+    "cpu_model": "AMD Ryzen 7 8845H w/ Radeon 780M Graphics",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    }
+  },
+  "artifact": {
+    "release_id": "baseline-a12-v1",
+    "load_calls": 1,
+    "fitted_state_unchanged": true
+  },
+  "reconciliation": {
+    "status": "PASS",
+    "method": "Independent offline production extraction + batch inference, no streaming import",
+    "rows_observed": 4430,
+    "counters_independently_reconciled": {
+      "received": 4430,
+      "accepted": 4430,
+      "scores_computed": 4430,
+      "scored": 4430,
+      "clean": 4422,
+      "recovered": 8,
+      "failed": 0,
+      "finalized": 4430,
+      "unfinalized": 0,
+      "received_not_accepted": 0
+    },
+    "ordered_indices_identity_multiplicity_status_and_issue_codes": "PASS",
+    "finite_range_and_genuine_reference_parity": "PASS",
+    "tolerance": {
+      "rtol": 1e-12,
+      "atol": 1e-12
+    },
+    "max_absolute_score_difference": 9.992007221626409e-16,
+    "source_sha256": "3174f7b50fad612fbb3a52da7bb48f5746154d9fd6e123631cda5b2e6f221483",
+    "artifact_components_sha256": {
+      "feature_schema.json": "4ff7c7690249c08a52f94ca1a05095ddf21a5efe1bcd8ec15056b97061d08061",
+      "manifest.json": "1a17a3e9bbf6267fbf10fc6fc6463c7c441011137868b969a38add9a82dd4091",
+      "model.joblib": "dc26787a1e1a660bf92ebbfddfafdc4f1bd3d3fd33c43b6697009f0a43c1faa1"
+    },
+    "input_and_artifact_unchanged": true,
+    "reference_fitted_state_unchanged": true,
+    "issue_counts": {
+      "unexpected_missing:event_ts": 2,
+      "malformed:sensor_payload": 2,
+      "malformed:handshake_ms": 2,
+      "malformed:retry_count": 2
+    },
+    "observed_runtime": {
+      "timing": {
+        "end_to_end_boundary": "Logical row parsed/received through successful flush; includes enqueue blocking; excludes pacing before read",
+        "inference_boundary": "Observed production extractor duration plus fitted score_outcome duration; validation/identity/sink excluded",
+        "instrumentation": "Temporary worker-local Python extractor profiler adds dispatch overhead; blocked time includes small put/mutex overhead when a full snapshot becomes free",
+        "model_startup_seconds": 0.13922029999957886,
+        "processing_boundary": "Immediately before replay/thread start through drain and output close; excludes model/startup and summary",
+        "queue_boundary": "Successful insertion through dequeue, timestamps recorded under Queue mutex",
+        "throughput_scored_per_second": 11.854417117222198,
+        "total_processing_seconds": 373.7003646989997,
+        "worker_boundary": "Queue dequeue through successful row flush, split scored/failed"
+      },
+      "latency": {
+        "end_to_end_failed": {
+          "count": 0,
+          "max": null,
+          "mean": null,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "percentiles": "exact",
+          "sample_count": 0,
+          "units": "seconds"
+        },
+        "end_to_end_scored": {
+          "count": 4430,
+          "max": 6.60882222500004,
+          "mean": 5.502626350829339,
+          "min": 0.12000227400039876,
+          "p50": 5.436621752000065,
+          "p95": 6.35190276724984,
+          "percentiles": "exact",
+          "sample_count": 4430,
+          "units": "seconds"
+        },
+        "inference": {
+          "count": 4430,
+          "max": 0.2325548759990852,
+          "mean": 0.08260577295757368,
+          "min": 0.044885430001158966,
+          "p50": 0.08058926250078002,
+          "p95": 0.10790355555022871,
+          "percentiles": "exact",
+          "sample_count": 4430,
+          "units": "seconds"
+        },
+        "queue_wait": {
+          "count": 4430,
+          "max": 6.42347641699962,
+          "mean": 5.336041239449679,
+          "min": 0.0003775019995373441,
+          "p50": 5.273554267999771,
+          "p95": 6.158370502450043,
+          "percentiles": "exact",
+          "sample_count": 4430,
+          "units": "seconds"
+        },
+        "worker_failed": {
+          "count": 0,
+          "max": null,
+          "mean": null,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "percentiles": "exact",
+          "sample_count": 0,
+          "units": "seconds"
+        },
+        "worker_scored": {
+          "count": 4430,
+          "max": 0.25137667800026975,
+          "mean": 0.08425555367223836,
+          "min": 0.04567278800004715,
+          "p50": 0.08212573950004298,
+          "p95": 0.11011269834989434,
+          "percentiles": "exact",
+          "sample_count": 4430,
+          "units": "seconds"
+        }
+      },
+      "queue": {
+        "peak": 64,
+        "pending": 0,
+        "producer_blocked_seconds": 364.7516390660239,
+        "producer_full_observations": 7640
+      }
+    },
+    "reconciliation_seconds": 1.9352460190002603,
+    "limitation": "Unlabelled stream; no predictive accuracy evidence. One replay, not a benchmark matrix."
+  }
+}

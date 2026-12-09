@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "scope": "Phase5 mandatory technical gates; public push/anonymous verification recorded separately after publication",
+  "classifier_fits": 1,
+  "fresh_full_training_preprocessor_fits": 1,
+  "regression": {
+    "executed": 421,
+    "passed": 421,
+    "failed": 0,
+    "skipped": 0
+  },
+  "actual_serving_fault_signal_cases": 13,
+  "make_container_integration_cases": 12,
+  "full_measured_runs": 6,
+  "full_rows_per_run": 4430,
+  "all_full_runs_clean": 4422,
+  "all_full_runs_recovered": 8,
+  "failed": 0,
+  "sensitivity_cases": 3,
+  "warmup_runs": 2,
+  "matched_throughput": {
+    "A12": {
+      "mean": 12.221333805007642,
+      "sample_sd": 0.32916564679316956,
+      "min": 11.854417117222198,
+      "max": 12.490694018479465,
+      "runs": 3
+    },
+    "U01": {
+      "mean": 31.048206819107293,
+      "sample_sd": 1.229595093557649,
+      "min": 30.099109165388743,
+      "max": 32.43725787498545,
+      "runs": 3
+    }
+  },
+  "matched_throughput_ratio": 2.5404924957033264,
+  "baseline_source_frozen_VI_preservation": "PASS",
+  "git_blob_implementation_bindings_both_versions": "PASS",
+  "visual_qa": "PASS",
+  "not_run": {
+    "T15": "Phase6 clean-checkout reproduction separately authorized",
+    "T17": "Final submission/walkthrough separately gated",
+    "uncooperative_native_IO_forced_cancellation": "Outside cooperative cancellation contract; limitation retained",
+    "destructive_physical_disk_exhaustion_or_power_loss": "Interface fault injection used; no durability/exactly-once claim"
+  },
+  "limitations": [
+    "Repeated S03 development, no untouched labeled test",
+    "Sparse label-aware retrospective outside-six support",
+    "No unlabelled-stream accuracy/calibration/SLA/constant-memory claim"
+  ]
+}
