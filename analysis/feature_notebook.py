@@ -82,7 +82,13 @@ plt.rcParams.update({'figure.dpi': 110, 'font.size': 10, 'axes.spines.top': Fals
 COLORS = ['#247B8E', '#E7A33E', '#6E64A5', '#4E9D74', '#CC6B55', '#718092']
 assert platform.python_version() == policy['runtime']['python']
 assert schema['schema_version'] == evidence['schema_version'] == '1.0.0'
+rebinding = json.loads((root / 'artifacts/compatibility_rebinding.a20.json').read_text())['binding_change']
 for name, expected in evidence['implementation_sha256'].items():
+    # The retained feature report predates the parser fix; verify its exact old
+    # binding and the documented current binding without rewriting that report.
+    if name == 'features.py':
+        assert expected == rebinding['before_sha256']
+        expected = rebinding['after_sha256']
     assert hashlib.sha256((root / 'src/fraud_pipeline' / name).read_bytes()).hexdigest() == expected
 display(pd.DataFrame({'version': {'Python': platform.python_version(),
     'scikit-learn': version('scikit-learn'), 'pandas': version('pandas'),

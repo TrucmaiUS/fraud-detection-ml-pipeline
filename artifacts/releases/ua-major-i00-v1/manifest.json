@@ -23,7 +23,7 @@
     "configs/release.ua-major.v2.json": "9c7ff83517657a8e0c160a4c0053f1ea77bc5fcb45228e63dbe8e0ec9ad6af8e",
     "src/fraud_pipeline/candidate_fast.py": "8b06a2331f5faf06d139071ad50547a6e0ba2cda8d68624877495026a68b8a59",
     "src/fraud_pipeline/candidate_ua.py": "7e5ef4e4ce62fd991f01f779d9c7bc6bbb12a2c93942132f07db90b808174cce",
-    "src/fraud_pipeline/features.py": "0d3158fb0700efa8c5b0372ca5814d2ec0347d7c23e78caa2f08a380de7d8870",
+    "src/fraud_pipeline/features.py": "4afe72eab910cffc006db6d96d13494514eb92077c8fac8bc1c468de4d95c086",
     "src/fraud_pipeline/inference.py": "17e041bdbeca8022de712520ecdfdb91853ec98b72bba36bdaed6352fd397646",
     "src/fraud_pipeline/preprocessing.py": "1405cf16ef6420697e7e41e5d0c85f791d28b4192467ecba13809919381ad0fb",
     "src/fraud_pipeline/release_artifacts.py": "bb4f7eacc21db9f5eacfc5ce05fceb0372f07cf09f5a42f3b1eff40314380b53",

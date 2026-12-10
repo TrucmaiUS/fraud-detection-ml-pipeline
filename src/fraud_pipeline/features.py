@@ -77,7 +77,7 @@ def numeric_value(raw, *, integer=False, nonnegative=False, hour=False, json_num
         return math.nan, "MALFORMED"
     if nonnegative and number < 0:
         return math.nan, "MALFORMED"
-    if integer and (number != number.to_integral_value() or abs(number) > SAFE_INTEGER):
+    if integer and (number != number.to_integral_value() or number.copy_abs() > SAFE_INTEGER):
         return math.nan, "MALFORMED"
     if hour and not 0 <= number <= 23:
         return math.nan, "MALFORMED"
@@ -108,6 +108,19 @@ def reject_constant(value):
     raise NonstandardJSON("Nonstandard JSON numeric constant")
 
 
+def json_decimal(token):
+    """Keep an unrepresentable JSON number local to its measurement.
+
+    The JSON decoder already checked numeric syntax. Decimal can still reject an
+    exponent outside its representation range; a nonnumeric sentinel lets the
+    existing measurement validator reject that value without losing siblings.
+    """
+    try:
+        return Decimal(token)
+    except InvalidOperation:
+        return None
+
+
 class Extraction:
     def __init__(self):
         self.values = {n: None if n in CATEGORICAL else math.nan for n in FEATURE_NAMES}
@@ -131,9 +144,9 @@ class Extraction:
             self.sensor_missing_states("MISSING")
             return
         try:
-            obj = json.loads(raw, object_pairs_hook=JSONObject, parse_int=Decimal,
-                             parse_float=Decimal, parse_constant=reject_constant)
-        except (json.JSONDecodeError, NonstandardJSON):
+            obj = json.loads(raw, object_pairs_hook=JSONObject, parse_int=json_decimal,
+                             parse_float=json_decimal, parse_constant=reject_constant)
+        except (json.JSONDecodeError, NonstandardJSON, RecursionError):
             self.invalid_sensor()
             return
         if not isinstance(obj, JSONObject):

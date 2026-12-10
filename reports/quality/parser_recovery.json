@@ -1,0 +1,209 @@
+{
+  "status": "PASS",
+  "scope": "Parser correctness and compatibility rebinding, not new model research or a performance benchmark",
+  "source_checkpoint": "e873b605b093bedc83323ffef363e2d2677ec55b",
+  "runtime": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "dependencies": {
+      "cloudpickle": "3.1.3",
+      "joblib": "1.6.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "python-dateutil": "4.0.0",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0",
+      "tzdata": "2026.6"
+    }
+  },
+  "original_vs_corrected_probes": {
+    "decimal_exponent": {
+      "before": {
+        "handled": false,
+        "exception": "InvalidOperation"
+      },
+      "after": {
+        "handled": true,
+        "sensor_state": "OBSERVED_VALID",
+        "sensor_issues": [
+          "malformed:sensor_payload.accel.mean"
+        ]
+      }
+    },
+    "nested_json": {
+      "before": {
+        "handled": false,
+        "exception": "RecursionError"
+      },
+      "after": {
+        "handled": true,
+        "sensor_state": "INVALID",
+        "sensor_issues": [
+          "malformed:sensor_payload"
+        ]
+      }
+    },
+    "count_exponent": {
+      "before": {
+        "handled": false,
+        "exception": "Overflow"
+      },
+      "after": {
+        "handled": true,
+        "sensor_state": "OBSERVED_VALID",
+        "sensor_issues": [
+          "malformed:sensor_payload.accel.n"
+        ]
+      }
+    }
+  },
+  "targeted_regression": {
+    "status": "PASS",
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_parser_recovery.py tests/test_features.py tests/test_artifacts.py tests/test_release_artifacts.py",
+    "runtime_image": "fraud-pipeline-experiment:dev",
+    "python": "3.12.16",
+    "passed": 204,
+    "seconds": 23.5,
+    "new_recovery_cases": 18,
+    "source_checkpoint": "e873b605b093bedc83323ffef363e2d2677ec55b",
+    "scope": "A20 parser/manifest working tree before Batch 1 commit"
+  },
+  "batch_score_parity": {
+    "A12-train": {
+      "rows": 15368,
+      "max_absolute_difference": 0.0
+    },
+    "U01-train": {
+      "rows": 15368,
+      "max_absolute_difference": 0.0
+    },
+    "A12-stream": {
+      "rows": 4430,
+      "max_absolute_difference": 0.0
+    },
+    "U01-stream": {
+      "rows": 4430,
+      "max_absolute_difference": 0.0
+    }
+  },
+  "canonical_values_and_source_states_unchanged_on_supplied_data": true,
+  "learned_states_before": {
+    "A12": {
+      "fitted_state": "0e320cd72c499769ee5a022d56748923",
+      "preprocessing_state": "16d920bd4716c607883efc1ea6d92f67",
+      "estimator_state": "bb432e0d4dd89f708df75ebb0f367a20",
+      "model_sha256": "dc26787a1e1a660bf92ebbfddfafdc4f1bd3d3fd33c43b6697009f0a43c1faa1"
+    },
+    "U01": {
+      "fitted_state": "5f55bddda69078c9acf7f4183ae8c975",
+      "preprocessing_state": "cd7f32e0f9192f3ac0215c2c387a0292",
+      "estimator_state": "01eb1ff056af08b060e6ec4665921df7",
+      "model_sha256": "f78c88ab8a9dc68c92194b4543964458968668b33a8cd77e5b764706eb8476dd"
+    }
+  },
+  "learned_states_after": {
+    "A12": {
+      "fitted_state": "0e320cd72c499769ee5a022d56748923",
+      "preprocessing_state": "16d920bd4716c607883efc1ea6d92f67",
+      "estimator_state": "bb432e0d4dd89f708df75ebb0f367a20",
+      "model_sha256": "dc26787a1e1a660bf92ebbfddfafdc4f1bd3d3fd33c43b6697009f0a43c1faa1"
+    },
+    "U01": {
+      "fitted_state": "5f55bddda69078c9acf7f4183ae8c975",
+      "preprocessing_state": "cd7f32e0f9192f3ac0215c2c387a0292",
+      "estimator_state": "01eb1ff056af08b060e6ec4665921df7",
+      "model_sha256": "f78c88ab8a9dc68c92194b4543964458968668b33a8cd77e5b764706eb8476dd"
+    }
+  },
+  "full_replays": {
+    "A12": {
+      "status": "PASS",
+      "method": "Independent offline production extraction + batch inference, no streaming import",
+      "rows_observed": 4430,
+      "counters_independently_reconciled": {
+        "received": 4430,
+        "accepted": 4430,
+        "scores_computed": 4430,
+        "scored": 4430,
+        "clean": 4422,
+        "recovered": 8,
+        "failed": 0,
+        "finalized": 4430,
+        "unfinalized": 0,
+        "received_not_accepted": 0
+      },
+      "ordered_indices_identity_multiplicity_status_and_issue_codes": "PASS",
+      "finite_range_and_genuine_reference_parity": "PASS",
+      "tolerance": {
+        "rtol": 1e-12,
+        "atol": 1e-12
+      },
+      "max_absolute_score_difference": 9.992007221626409e-16,
+      "source_sha256": "3174f7b50fad612fbb3a52da7bb48f5746154d9fd6e123631cda5b2e6f221483",
+      "artifact_components_sha256": {
+        "compatibility_rebinding.a20.json": "bf46764d0b2e0fab926131fb1e80122197a3af6ce352e5711d3f5a2c30803852",
+        "feature_schema.json": "4ff7c7690249c08a52f94ca1a05095ddf21a5efe1bcd8ec15056b97061d08061",
+        "manifest.json": "795964e45b3150dfc4f5feda2270b6a9128b12d715a95cd8b0bc6218d0a39d9b",
+        "model.joblib": "dc26787a1e1a660bf92ebbfddfafdc4f1bd3d3fd33c43b6697009f0a43c1faa1"
+      },
+      "input_and_artifact_unchanged": true,
+      "reference_fitted_state_unchanged": true,
+      "issue_counts": {
+        "unexpected_missing:event_ts": 2,
+        "malformed:sensor_payload": 2,
+        "malformed:handshake_ms": 2,
+        "malformed:retry_count": 2
+      },
+      "limitation": "Unlabelled stream; no predictive accuracy evidence. One replay, not a benchmark matrix.",
+      "all_fit_APIs_blocked": true,
+      "release": "A12"
+    },
+    "U01": {
+      "status": "PASS",
+      "method": "Independent offline production extraction + batch inference, no streaming import",
+      "rows_observed": 4430,
+      "counters_independently_reconciled": {
+        "received": 4430,
+        "accepted": 4430,
+        "scores_computed": 4430,
+        "scored": 4430,
+        "clean": 4422,
+        "recovered": 8,
+        "failed": 0,
+        "finalized": 4430,
+        "unfinalized": 0,
+        "received_not_accepted": 0
+      },
+      "ordered_indices_identity_multiplicity_status_and_issue_codes": "PASS",
+      "finite_range_and_genuine_reference_parity": "PASS",
+      "tolerance": {
+        "rtol": 1e-12,
+        "atol": 1e-12
+      },
+      "max_absolute_score_difference": 1.1102230246251565e-15,
+      "source_sha256": "3174f7b50fad612fbb3a52da7bb48f5746154d9fd6e123631cda5b2e6f221483",
+      "artifact_components_sha256": {
+        "feature_schema.json": "78786aba278e478a67192cd20d30e4702dbd23c1b03c74be21ff7712d3570f64",
+        "manifest.json": "2395cb88e9fd0abf67f2fef8b8ea5321e5c23fe6a697181a525cf5e033e0c261",
+        "model.joblib": "f78c88ab8a9dc68c92194b4543964458968668b33a8cd77e5b764706eb8476dd"
+      },
+      "input_and_artifact_unchanged": true,
+      "reference_fitted_state_unchanged": true,
+      "issue_counts": {
+        "unexpected_missing:event_ts": 2,
+        "malformed:sensor_payload": 2,
+        "malformed:handshake_ms": 2,
+        "malformed:retry_count": 2
+      },
+      "limitation": "Unlabelled stream; no predictive accuracy evidence. One replay, not a benchmark matrix.",
+      "all_fit_APIs_blocked": true,
+      "release": "U01"
+    }
+  },
+  "manifest_provenance": "../../artifacts/compatibility_rebinding.a20.json",
+  "historical_claims": "Supplied-data extraction, model selection and historical experiment/benchmark values remain valid: canonical states and every batch score are unchanged. Historical manifests and runtime implementation are not relabeled. The parser fix extends recovery for additional input failures.",
+  "new_classifier_fits": 0,
+  "new_actual_novelty_fits": 0
+}

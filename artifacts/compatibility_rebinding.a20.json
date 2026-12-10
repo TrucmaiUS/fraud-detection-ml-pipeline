@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0",
+  "authorization": "A20",
+  "source_checkpoint": "e873b605b093bedc83323ffef363e2d2677ec55b",
+  "updated_utc": "2026-12-10T13:12:23.748997+00:00",
+  "reason": "Recover input-origin Decimal conversion and JSON nesting failures without changing learned state or ordinary input semantics.",
+  "binding_change": {
+    "path": "src/fraud_pipeline/features.py",
+    "before_sha256": "0d3158fb0700efa8c5b0372ca5814d2ec0347d7c23e78caa2f08a380de7d8870",
+    "after_sha256": "4afe72eab910cffc006db6d96d13494514eb92077c8fac8bc1c468de4d95c086"
+  },
+  "releases": {
+    "baseline-a12-v1": {
+      "manifest_path": "artifacts/manifest.json",
+      "before_manifest_sha256": "1a17a3e9bbf6267fbf10fc6fc6463c7c441011137868b969a38add9a82dd4091",
+      "after_manifest_sha256": "795964e45b3150dfc4f5feda2270b6a9128b12d715a95cd8b0bc6218d0a39d9b",
+      "model_sha256": "dc26787a1e1a660bf92ebbfddfafdc4f1bd3d3fd33c43b6697009f0a43c1faa1",
+      "model_bytes_unchanged": true,
+      "schema_sha256": "4ff7c7690249c08a52f94ca1a05095ddf21a5efe1bcd8ec15056b97061d08061",
+      "original_created_utc": "2026-12-08T16:00:35.854846+00:00",
+      "changed_manifest_fields": [
+        "implementation_sha256.src/fraud_pipeline/features.py"
+      ]
+    },
+    "ua-major-i00-v1": {
+      "manifest_path": "artifacts/releases/ua-major-i00-v1/manifest.json",
+      "before_manifest_sha256": "56134ec2eb0a549870fecda2d413d08a72ba8d5a5426ae4eb229c56a23558643",
+      "after_manifest_sha256": "2395cb88e9fd0abf67f2fef8b8ea5321e5c23fe6a697181a525cf5e033e0c261",
+      "model_sha256": "f78c88ab8a9dc68c92194b4543964458968668b33a8cd77e5b764706eb8476dd",
+      "model_bytes_unchanged": true,
+      "schema_sha256": "78786aba278e478a67192cd20d30e4702dbd23c1b03c74be21ff7712d3570f64",
+      "original_created_utc": "2026-12-09T09:36:50.415387+00:00",
+      "changed_manifest_fields": [
+        "implementation_sha256.src/fraud_pipeline/features.py"
+      ]
+    }
+  },
+  "preserved": [
+    "model.joblib bytes",
+    "feature_schema.json bytes",
+    "learned preprocessing and estimator state",
+    "training metadata and original creation timestamps",
+    "historical experimental reports"
+  ],
+  "scope": "Compatibility metadata update after the original fit; original checkpoints used the earlier parser. No model retraining, calibration, feature-layout or threshold change."
+}
