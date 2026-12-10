@@ -285,13 +285,16 @@ make release-test
 make walkthrough-notebooks
 ```
 
-[Developer guide](docs/development.md) separates optional research from inference. The required
+<a id="reproduce-the-data-research"></a>
+
+[Developer guide](docs/development.md) contains the data-research reproduction commands and
+separates optional research from inference. The required
 submission is the public repository link containing code, pretrained artifact, Makefile and
 README. Individual scores remain local unless explicitly requested through a private channel.
 
-Read notebooks 01 → 06 for a guided technical walkthrough. Notebooks 01–02 preserve historical
-research findings with current reading notes; 03–06 explain the completed release and retained
-evidence. All use public aggregates or clearly marked synthetic examples, with classifier fits
-blocked. [Visualization sources and scope](reports/presentation/review.md).
+Read notebooks 01 → 06 for a guided technical story from data to delivery and monitoring.
+Direct numerical labels, readable configuration names and accompanying analysis connect the
+retained evidence to engineering choices. All use public aggregates or clearly marked synthetic
+examples, with classifier fits blocked. [Readability review and figure sources](reports/readability/review.md).
 The [verified core checkpoint](https://github.com/TrucmaiUS/fraud-detection-ml-pipeline/tree/0eb47de9e190d4ee3ee5b15ffa067416058e2006)
 and both pretrained artifacts remain available.

@@ -1,0 +1,106 @@
+{
+  "verified_utc": "2026-12-10T07:07:37.845249+00:00",
+  "presentation_baseline": "068f93596fcb820b3761e0c529edc4cb756ae76b",
+  "notebooks": [
+    {
+      "notebook": "01_data_audit_and_eda.ipynb",
+      "fresh_kernels": 2,
+      "code_cells_per_language": 25,
+      "markdown_cells_per_language": 24,
+      "figures_per_language": 13,
+      "code_identical": true,
+      "outputs_identical_after_temp_path_normalization": true,
+      "schema_valid": true,
+      "errors": 0
+    },
+    {
+      "notebook": "02_feature_engineering_and_preprocessing.ipynb",
+      "fresh_kernels": 2,
+      "code_cells_per_language": 28,
+      "markdown_cells_per_language": 44,
+      "figures_per_language": 9,
+      "code_identical": true,
+      "outputs_identical_after_temp_path_normalization": true,
+      "schema_valid": true,
+      "errors": 0
+    },
+    {
+      "notebook": "03_model_training_and_evaluation.ipynb",
+      "fresh_kernels": 2,
+      "code_cells_per_language": 8,
+      "markdown_cells_per_language": 15,
+      "figures_per_language": 6,
+      "code_identical": true,
+      "outputs_identical_after_temp_path_normalization": true,
+      "schema_valid": true,
+      "errors": 0
+    },
+    {
+      "notebook": "04_streaming_pipeline.ipynb",
+      "fresh_kernels": 2,
+      "code_cells_per_language": 9,
+      "markdown_cells_per_language": 9,
+      "figures_per_language": 2,
+      "code_identical": true,
+      "outputs_identical_after_temp_path_normalization": true,
+      "schema_valid": true,
+      "errors": 0
+    },
+    {
+      "notebook": "05_reliability_and_performance.ipynb",
+      "fresh_kernels": 2,
+      "code_cells_per_language": 8,
+      "markdown_cells_per_language": 15,
+      "figures_per_language": 5,
+      "code_identical": true,
+      "outputs_identical_after_temp_path_normalization": true,
+      "schema_valid": true,
+      "errors": 0
+    },
+    {
+      "notebook": "06_intelligent_monitoring_and_extensions.ipynb",
+      "fresh_kernels": 2,
+      "code_cells_per_language": 9,
+      "markdown_cells_per_language": 14,
+      "figures_per_language": 5,
+      "code_identical": true,
+      "outputs_identical_after_temp_path_normalization": true,
+      "schema_valid": true,
+      "errors": 0
+    }
+  ],
+  "original_figure_views_reviewed": 34,
+  "current_unique_figure_views_inspected": 40,
+  "paired_language_figure_views": 80,
+  "numerical_labels_independently_reconstructed": 245,
+  "local_regression": {
+    "passed": 192,
+    "failed": 0,
+    "seconds": 23.77
+  },
+  "both_artifact_checks": "PASS",
+  "preexisting_files_preserved": 257,
+  "historical_report_pngs_preserved": 24,
+  "runtime_config_artifact_dependency_ci_changes": [],
+  "privacy": {
+    "public_text_files_scanned": 238,
+    "known_private_identifier_matches": 0,
+    "secret_pattern_matches": 0,
+    "local_path_matches": 0,
+    "private_translations_exact_ignored_untracked": 6
+  },
+  "documentation": {
+    "local_links_checked": 267,
+    "local_anchors_checked": 2,
+    "broken": 0,
+    "distinct_external_urls_http_200": 7,
+    "readme_mermaid_bodies_unchanged": true
+  },
+  "classifier_fits": 0,
+  "new_actual_novelty_fits": 0,
+  "actual_replays_repeated": 0,
+  "historical_benchmarks_repeated": 0,
+  "unchanged_runtime_evidence": "Retained verified integration/release evidence; targeted checks and unchanged CI cover this presentation revision",
+  "publication_note": "Local pre-publication checks; the existing Actions workflow verifies the published revision separately.",
+  "ci_workflow": "https://github.com/TrucmaiUS/fraud-detection-ml-pipeline/actions/workflows/verification.yml"
+}
