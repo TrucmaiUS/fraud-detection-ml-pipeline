@@ -102,6 +102,9 @@ performance on unfamiliar accounts uncertain. The detailed evaluation below pres
 
 ## Quick Start
 
+Choose one terminal workflow below and run each step in order. Wait for each command to
+finish successfully before continuing; if it reports an error, resolve it first.
+
 ### Step 1 — Environment Setup
 
 The application runs inside a **Linux x86-64 / Python 3.12.16** container with a digest-pinned
@@ -130,6 +133,9 @@ docker version
 docker info
 ```
 
+`git --version` should print a version. `docker version` must show both Client and Server,
+and `docker info` must report `OSType: linux` without a connection error.
+
 <a id="linux-host"></a>
 
 #### Linux / WSL — Docker + Make
@@ -155,11 +161,17 @@ docker version
 docker info
 ```
 
+The version commands should identify Git and GNU Make. Docker must show both Client and
+Server, and `docker info` must report `OSType: linux` without a connection error.
+
 ### Step 2 — Clone and Build
 
 Both workflows build the unchanged serving target and validate the provided model without
-private data. Internet access is needed for the first build. Keep the same terminal session
-for the later commands so the PowerShell variables remain available.
+private data. Internet access is needed for the first build. Start in the directory where
+you want to keep the project, then use the commands for your selected terminal below.
+After `Set-Location` or `cd`, the working directory is the repository root, containing
+`README.md` and `Makefile`. Run all later commands there, in the same terminal session
+so the PowerShell variables remain available.
 
 #### Windows PowerShell
 
@@ -188,10 +200,18 @@ make build
 make release-check
 ```
 
+The build creates the `fraud-pipeline-serving:dev` image. The final validation command
+should print JSON containing `"status": "PASS"` and finish with exit code 0. It requires
+neither dataset nor retraining. In PowerShell, inspect `$LASTEXITCODE` immediately after
+the command; in Linux/WSL, use `echo $?`.
+
 To rebuild without cached layers, add `--no-cache --pull` to `docker build`, or use
 `make build BUILD_FLAGS="--no-cache --pull"` with the Make workflow.
 
 ### Step 3 — Choose an Execution Mode
+
+Choose either option from the repository root. Option A requires no input files;
+Option B requires the supplied stream CSV. Neither requires the training dataset.
 
 #### Option A — Public Synthetic Demo
 
@@ -217,13 +237,72 @@ make demo
 #### Option B — Full Stream Replay
 
 This mode requires the original supplied `stream_sessions.csv`; the synthetic source CSVs
-are not redistributed. Replace the example source path with the file's actual location.
-PowerShell can mount the original Windows file directly, without copying it into the repository.
+are not redistributed. The training file, `sessions_train.csv`, is **not required** because
+the pretrained model is already included.
+
+**1. Create the input directory.** A fresh clone has no `data/` directory: it is ignored
+by Git. From the repository root, run the command for your terminal:
 
 **Windows PowerShell:**
 
 ```powershell
-$inputPath = (Resolve-Path -LiteralPath 'C:\path with spaces\stream_sessions.csv' -ErrorAction Stop).Path
+New-Item -ItemType Directory -Force -Path '.\data' -ErrorAction Stop | Out-Null
+```
+
+**Linux / WSL:**
+
+```sh
+mkdir -p data
+```
+
+**2. Copy the input manually.** Open the cloned repository's `data` folder in File Explorer
+or your Linux file manager. Copy the supplied `stream_sessions.csv` from its current
+location and paste it into this folder, keeping that filename. Copy the file itself,
+not a folder containing it. The original file is left unchanged. If using WSL, running
+`explorer.exe .` from the repository root opens that folder in Windows File Explorer;
+then open `data`.
+
+**3. Check the placement.** Your local folders should now look like this:
+
+```text
+fraud-detection-ml-pipeline/
+├── README.md
+├── Makefile
+├── artifacts/releases/ua-major-i00-v1/
+│   ├── model.joblib
+│   ├── manifest.json
+│   └── feature_schema.json
+└── data/
+    └── stream_sessions.csv
+```
+
+**4. Verify the file.** Return to the same terminal at the repository root and run the
+check for your platform:
+
+**Windows PowerShell:**
+
+```powershell
+Test-Path -LiteralPath '.\data\stream_sessions.csv' -PathType Leaf
+```
+
+Expected output: `True`.
+
+**Linux / WSL:**
+
+```sh
+test -f data/stream_sessions.csv && printf '%s\n' 'Input file ready'
+```
+
+Expected output: `Input file ready`. If the check does not show the expected output,
+check the filename and folder placement before proceeding.
+
+**5. Run the replay.** Use the commands for your terminal below. Both read the file you
+just placed at `data/stream_sessions.csv`.
+
+**Windows PowerShell:**
+
+```powershell
+$inputPath = (Resolve-Path -LiteralPath '.\data\stream_sessions.csv' -ErrorAction Stop).Path
 $outputPath = [IO.Path]::GetFullPath((Join-Path $projectRoot 'outputs'))
 if ($outputPath -eq $modelPath -or
     $outputPath.StartsWith($modelPath.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)) {
@@ -247,23 +326,49 @@ to the Docker command. Inspect `$LASTEXITCODE` immediately after `docker run` fo
 
 **Linux / WSL:**
 
-Copy the original file into the ignored `data/` directory. Within WSL, a Windows file such
-as `C:\data\stream_sessions.csv` is accessed as `/mnt/c/data/stream_sessions.csv`:
-
 ```sh
-mkdir -p data
-cp "/path/to/supplied/stream_sessions.csv" data/stream_sessions.csv
-make run EXPECTED_RECORD_COUNT=4430
+make run INPUT_FILE=data/stream_sessions.csv EXPECTED_RECORD_COUNT=4430
 ```
 
-The Make workflow also supports external input paths with spaces and separate output roots:
+`INPUT_FILE` defaults to this path in Make, so it can also be omitted.
+
+<details>
+<summary>Advanced alternatives: command-line copying, external input and pacing</summary>
+
+The examples in this section require editing. Replace every `REPLACE_WITH_ACTUAL_SOURCE`
+path with the real source directory before running it; these are not ready-to-run paths.
+
+**Command-line copying.** After creating `data/`, you may use one of these instead of
+the file manager, then return to the placement and existence checks above:
+
+```powershell
+Copy-Item -LiteralPath 'C:\REPLACE_WITH_ACTUAL_SOURCE\stream_sessions.csv' -Destination '.\data\stream_sessions.csv' -ErrorAction Stop
+```
 
 ```sh
-make run INPUT_FILE="/path with spaces/stream_sessions.csv" \
+cp "/REPLACE_WITH_ACTUAL_SOURCE/stream_sessions.csv" data/stream_sessions.csv
+```
+
+For a Windows source accessed through WSL, use its `/mnt/c/...` path instead of `C:\...`.
+
+**External input.** To keep the CSV outside the repository, skip directory creation and
+copying. In the Windows replay block, replace only its first `$inputPath` assignment with
+the following line, then run the rest of that block unchanged:
+
+```powershell
+$inputPath = (Resolve-Path -LiteralPath 'C:\REPLACE_WITH_ACTUAL_SOURCE\stream_sessions.csv' -ErrorAction Stop).Path
+```
+
+For Linux/WSL, use an absolute input path; a separate output root is also supported:
+
+```sh
+make run INPUT_FILE="/REPLACE_WITH_ACTUAL_SOURCE/stream_sessions.csv" \
   OUTPUT_ROOT="../private output" EXPECTED_RECORD_COUNT=4430
 # Optional pacing and a new explicit destination:
 make run REPLAY_RATE=20 QUEUE_CAPACITY=64 RUN_DIR=new-run EXPECTED_RECORD_COUNT=4430
 ```
+
+</details>
 
 ### Step 4 — Expected Output
 
@@ -271,12 +376,31 @@ make run REPLAY_RATE=20 QUEUE_CAPACITY=64 RUN_DIR=new-run EXPECTED_RECORD_COUNT=
 recovered scores and four intentionally failed records with empty scores. Those failures
 exercise an empty session, a missing session ID, unknown-only telemetry and a duplicate ID.
 The reported `"exit_code": 3` belongs to the inner streaming run, which completed with failed
-records; the demo wrapper itself succeeds. It uses temporary output storage that is deleted
-when the demo finishes. These fictional cases test handling and delivery, not predictive accuracy.
+records; the demo wrapper itself exits 0. These four rejections are expected, not a failed
+setup. Results are printed in the terminal; temporary output storage is deleted when the
+demo finishes, so no persistent `outputs/` files are produced. These fictional cases test
+handling and delivery, not predictive accuracy.
 
 **Full replay.** The stderr startup event identifies the persistent run directory containing
-`scores.csv` and `summary.json`. The recorded supplied-file replay completed with EOF true,
-exit 0 and **4,430 scores: 4,422 clean, 8 recovered, 0 failed**. Each CSV row uses this schema:
+`scores.csv` and `summary.json`. With the default commands, its container path
+`/outputs/run-<generated-id>/` corresponds to `outputs/run-<generated-id>/` in your local
+repository. Output files remain there after the container exits. List them from the
+repository root:
+
+```powershell
+Get-ChildItem -Path '.\outputs\run-*\scores.csv', '.\outputs\run-*\summary.json'
+```
+
+```sh
+ls outputs/run-*/scores.csv outputs/run-*/summary.json
+```
+
+Use the command for your terminal; it should list both files for each completed run.
+Open the latest run's `summary.json` to inspect the outcome. For the original supplied
+file, the recorded result is `exit_code: 0`, `status: "complete_all_scored"`,
+`completion.eof: true` and counters showing **4,430 scores: 4,422 clean, 8 recovered, 0 failed**.
+The terminal also emits a completion event; scores are written to CSV, not printed as a table.
+Each CSV row uses this schema:
 
 ```text
 record_index,session_id,risk_score,status,issue_codes
