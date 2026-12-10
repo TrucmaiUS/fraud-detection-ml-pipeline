@@ -102,7 +102,7 @@ These are host-specific instrumented results, not a production SLA.
 The [integration checkpoint](reports/final_integration/review.md) records 520 regression
 tests and default/optional full-stream correctness replays. The later
 [parser correction](reports/quality/parser_recovery.json) adds input-error recovery and
-rechecks both retained releases without retraining. Historical benchmark measurements
+rechecks both retained releases without retraining. [Current checks](reports/quality/review.md). Historical benchmark measurements
 were preserved, not repeated or relabeled as new performance results.
 The earlier core release also passed 13 actual-serving fault/signal cases.
 [Verification matrix](reports/phase5/release/review.md) · [Assignment traceability](docs/requirements.md).
