@@ -150,17 +150,26 @@ def highlights(audit):
 
 
 def split_composition(audit,splits):
-    records=splits['candidates'];names={'S01':'Row-stratified holdout','S02':'Account holdout','S03':'3-fold grouped CV (selected)',
-        'S04':'4-fold grouped CV','S05':'5-fold grouped CV','S06':'6-fold grouped CV','S07':'Time holdout','S08':'Account + time split'}
-    fig,ax=plt.subplots(figsize=(11.6,9.8));y=np.arange(len(records));values=[r['validation']['prevalence'] for r in records]
-    c=ax.barh(y,values,color=[BLUE if r['split']=='S03' else ORANGE if r['account_overlap'] else GRAY for r in records],height=.65)
-    bars(ax,c,'percent',horizontal=True,size=9,texts=[f'{v:.2%}' for v in values])
-    for rect,r in zip(c,records):
-        if r['account_overlap']:rect.set_hatch('//')
-    ax.set(yticks=y,yticklabels=[f"{names[r['split']]} · {r['fold']}" for r in records],xlim=(0,max(values)*1.26),xlabel='Validation positive-session share');ax.invert_yaxis();ax.xaxis.set_major_formatter(PercentFormatter(1))
-    prevalence=audit['integrity']['train']['labels']['1']/audit['integrity']['train']['logical_records'];ax.axvline(prevalence,color=GRAY,ls='--',label=f'Training prevalence {prevalence:.2%}');ax.legend(loc='lower right')
-    finish(fig,'Several split designs were feasible; similar prevalence did not ensure unseen accounts',
-           'Blue = selected account-disjoint 3-fold CV; hatched orange = account overlap. All figures are retained split diagnostics, not predictive scores.')
+    from matplotlib.patches import FancyBboxPatch
+    records=splits['candidates']
+    fig,axes=plt.subplots(1,2,figsize=(11.8,5.3))
+    for ax,title,allocation in [
+        (axes[0],'Split sessions independently',[['A','B','C','D'],['A','B','C','D']]),
+        (axes[1],'Keep each account together',[['A','A','B','B'],['C','C','D','D']])]:
+        ax.set(xlim=(-.3,4.2),ylim=(-.7,2.9));ax.axis('off');ax.set_title(title,fontsize=12)
+        for y,name,tiles in [(1.7,'Training',allocation[0]),(.5,'Validation',allocation[1])]:
+            ax.text(-.15,y+.48,name,fontsize=10,fontweight='bold')
+            for i,account in enumerate(tiles):
+                # Letters denote invented accounts, not labels or private IDs.
+                ax.add_patch(FancyBboxPatch((i,y-.23),.75,.46,boxstyle='round,pad=.03',
+                                           facecolor='#EDF5FA',edgecolor=BLUE))
+                ax.text(i+.375,y,account,ha='center',va='center',fontsize=12)
+        overlap=bool(set(allocation[0]) & set(allocation[1]))
+        ax.text(1.8,-.35,'Same accounts on both sides' if overlap else 'Validation accounts are unfamiliar',
+                ha='center',color=ORANGE if overlap else BLUE,fontsize=10)
+    total=audit['integrity']['train']['labels']['1'];dominant=audit['accounts']['top6_positives']
+    finish(fig,f'{dominant} of {total} positives come from six accounts: test transfer across accounts',
+           'Count is observed. Tiles are conceptual sessions from invented accounts A–D, not measured split results. Grouping does not remove every proxy or development bias.')
     chosen=[r for r in records if r['split']=='S03'];fig,ax=plt.subplots(figsize=(9,4.4));y=np.arange(3)
     for shift,key,name,color in [(-.18,'positive_containing_accounts','Any positive session',GRAY),(.18,'positive_heavy_accounts_present','One of the six dominant accounts',BLUE)]:
         c=ax.bar(y+shift,[r['validation'][key] for r in chosen],width=.32,label=name,color=color);bars(ax,c,'count')

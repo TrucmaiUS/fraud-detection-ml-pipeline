@@ -5,10 +5,10 @@ processed. This prototype replays the supplied CSV continuously, recovers usable
 and scores each eligible session with a pretrained Logistic Regression. **Running it needs
 the unlabeled stream, not training data or retraining.**
 
-One producer feeds a bounded FIFO and one inference worker writes and flushes each terminal
-CSV row. This keeps backpressure and failure handling explicit without an external broker.
-Training and serving share the sensor, UTC, permission and client-version interpretation;
-account-disjoint development folds test transfer beyond the training accounts.
+One producer reads sessions into a limited-size queue; one worker scores them and flushes
+each result to CSV. When scoring falls behind, reading waits instead of dropping records.
+Training and serving use the same feature code, and validation keeps accounts separate to
+test transfer beyond the training accounts.
 
 | Main evidence | Result | What it establishes |
 |---|---|---|
@@ -87,9 +87,10 @@ beginning into a new directory. [Clean-checkout execution evidence](reports/phas
 
 ## Performance and verification evidence
 
-The offline batch checker reconciles identity, order, status and genuine scores with the
-incremental output. The largest retained score difference is **1.11e-15** against rtol=atol=1e-12.
-That checks delivery of the fitted function; it does not measure stream fraud accuracy.
+An offline checker computes batch scores and compares every delivered row with its source:
+identity, order, status and score. The largest recorded score difference is **1.11e-15**,
+within rtol=atol=1e-12. This checks that streaming delivers the same fitted function;
+the stream has no labels with which to measure fraud accuracy.
 
 Benchmark: original 4,430 rows, three measured runs/release, 128-row warm-up each, same pinned
 image, CPU quota 1, single BLAS/OpenMP threads, AMD Ryzen7 8845H, queue 64/unthrottled. Mean per-run
@@ -99,13 +100,11 @@ Quantiles use all observations; run SD is descriptive, not a CI. See the
 [benchmark](reports/phase5/release/benchmark.md) for CPU/memory, distributions and sensitivity.
 These are host-specific instrumented results, not a production SLA.
 
-The [integration checkpoint](reports/final_integration/review.md) records 520 regression
-tests and default/optional full-stream correctness replays. The later
-[parser correction](reports/quality/parser_recovery.json) adds input-error recovery and
-rechecks both retained releases without retraining. [Current checks](reports/quality/review.md). Historical benchmark measurements
-were preserved, not repeated or relabeled as new performance results.
-The earlier core release also passed 13 actual-serving fault/signal cases.
-[Verification matrix](reports/phase5/release/review.md) · [Assignment traceability](docs/requirements.md).
+The [quality checks](reports/quality/review.md) cover parser recovery, both pretrained releases
+and the 538-test suite. [Failure/signal checks](reports/phase5/release/review.md) exercise
+13 actual-serving cases; [integration evidence](reports/final_integration/review.md) covers
+default and optional full-stream replay. These correctness checks do not replace the original
+benchmark. [Assignment mapping](docs/requirements.md).
 
 ![Retained controlled throughput and queueing latency](reports/presentation/figures/serving_tradeoffs.png)
 
@@ -130,27 +129,18 @@ flowchart TD
   C -.-> W
 ```
 
-```mermaid
-flowchart TD
-  Start[Validate config, header, output ownership and artifact] --> Ready{Valid?}
-  Ready -->|no| Reject[Fail before accepting records]
-  Ready -->|yes| Replay[Incremental replay]
-  Replay --> EOF[EOF: no future enqueues]
-  EOF --> Drain[Drain accepted FIFO, flush, join, reconcile]
-  Drain --> Done[Exit0 all scored, or exit3 with failed records]
-  Replay --> Stop[Interrupt: stop ingestion, drain healthy accepted work]
-  Stop --> Interrupted[Exit130 when incomplete]
-  Replay --> Fatal[Unexpected input/model/sink/system error]
-  Fatal --> Abort[Preserve first root error, abort, partial accounting, exit1]
-```
+The queue absorbs bursts with little infrastructure, at the cost of shutdown coordination
+and no durable storage. It does not make the classifier faster. Startup validates the artifact
+before accepting records; normal completion drains the queue and flushes output. Interruption
+stops reading and drains healthy accepted work; a fatal model or output error aborts with
+partial counts and the first root cause.
 
-A bounded in-process queue makes backpressure explicit with little infrastructure. It absorbs
-bursts but adds shutdown complexity, is not durable and does not increase classifier capacity.
-A slow worker blocks ingestion rather than dropping rows. Pacing uses a monotonic clock,
-preserves logical order and does not schedule from `event_ts` or create catch-up bursts.
-The worker rechecks the queue **after** producer completion: an earlier empty timeout could
-precede the final enqueue. Separate done/stop/abort signals avoid full-queue sentinel deadlock.
-[Streaming contract](docs/streaming.md) records precise accounting and metric boundaries.
+An empty queue alone is not a safe shutdown signal: the producer might still enqueue its
+last record. The worker checks again after producer completion. Pacing uses a monotonic clock,
+preserves source order and avoids catch-up bursts after queue blocking; `event_ts` stays a feature.
+[Notebook 04](notebooks/04_streaming_pipeline.ipynb) demonstrates these behaviors, including a
+score read while the producer is blocked before EOF. The [streaming reference](docs/streaming.md)
+defines the counters and measurement boundaries.
 
 ## Data understanding and feature engineering
 
@@ -168,22 +158,27 @@ ordinary class imbalance. IDs, labels and operational/parser metadata are exclud
 | Permissions | Deduplicated/order-invariant multi-hot tokens plus distinct valid-token count; distinguish unknown and malformed |
 | Client identifier | Normalize three formats, validate OS/channel consistency and predict from major version; all canonical UA components remain validated |
 
-The source contract is **69 typed slots**; the selected projection retains 67 predictive slots.
-Its **141 fitted inputs** are ordered 63 non-UA values, 63 fixed unscaled missing masks, 13
-structured one-hot columns, scaled UA major and its mask. Medians/scaling/vocabulary learn
-from training only; unseen categories never refit. Eligibility uses identity and substantive
-observed information **before imputation**. Recovery preserves siblings and does not reconstruct
-truncated telemetry. [Feature contract](docs/feature_contract.md) and
-[executed feature dictionary](notebooks/02_feature_engineering_and_preprocessing.ipynb).
+Missing and damaged values can both become NaN, but the parser keeps their source states
+separate. A session needs a usable identity and real observed information **before imputation**;
+filling gaps cannot make an empty session eligible. Valid fields survive damage elsewhere.
+Medians, scaling and category vocabulary are learned only from training rows and reused at runtime.
+
+The shared extractor defines **69 typed values**; the selected model uses 67 of them, expanded
+to **141 inputs** through missing-value indicators, scaling and category encoding. The exact
+order and complete dictionary are in the [feature reference](docs/feature_contract.md) and
+[worked examples](notebooks/02_feature_engineering_and_preprocessing.ipynb).
 
 ## Evaluation and model choice
 
-Three frozen StratifiedGroupKFold folds (shuffle/seed42) keep accounts disjoint. Each fold fits
-preprocessing only on original training rows; validation retains its natural distribution and
-exact rows. AP is primary for rare positives; it uses `sklearn.metrics.average_precision_score`,
-not trapezoidal integration of the precision–recall curve. ROC-AUC is secondary. Empirical Recall@FPR≤1%
-uses integer false-positive feasibility and tie rules. It is label-aware diagnostic evidence,
-not a deployment threshold. Fold means are unweighted; sample SD is not a confidence interval.
+Because the stream contains unfamiliar accounts, validation holds out whole accounts rather
+than individual sessions. Three fixed StratifiedGroupKFold folds (shuffle, seed 42) fit
+preprocessing on training rows only and leave validation rows at their natural prevalence.
+
+With rare positives, the useful question is how many suspicious sessions rise toward the top
+of the ranking. AP is primary (`sklearn.metrics.average_precision_score`, not trapezoidal
+PR-curve integration); ROC-AUC is secondary. Recall@FPR≤1% describes a label-aware diagnostic
+operating point with whole-tie and integer false-positive rules, not a deployment threshold.
+Fold means are unweighted; sample SD describes variation rather than a confidence interval.
 
 Dummy, Logistic Regression, Random Forest, HistGradientBoosting and MLP used fixed configurations.
 Controlled imbalance treatments, source ablations, UA representations, account-aware weights
@@ -203,12 +198,12 @@ genuine recovered score; unrecoverable identity/substantive-information failures
 score. Unexpected model/system errors stay fatal. All eight supplied anomalies (two each:
 missing timestamp, truncated JSON, malformed handshake and retry) genuinely scored.
 
-Profiling found typed-frame construction and fitted preprocessing dominated classifier cost.
-Localized changes removed redundant validation and allocated numeric columns as one block.
-The authoritative transform still validates every slot and joint sensor/permission constraints.
-Canonical/transform/prediction/rejection parity and fitted-state immutability passed.
-Candidate-only microbenchmarks and application measurements have different boundaries;
-their reduction percentages are not added.
+Profiling found that preparing the inputs cost much more than calling Logistic Regression.
+Optimization therefore removed repeated validation and built numeric columns together,
+keeping all value and joint sensor/permission checks. Values, transforms, predictions,
+rejections and fitted state stayed consistent. Component timings helped choose the work;
+the complete-application benchmark measured its operational effect. Their speedup percentages
+have different boundaries and cannot be added.
 
 Application exits: 0 complete/all-scored, 1 fatal, 2 invalid config, 3 complete with failed records,
 130 interrupted/incomplete. GNU Make wraps nonzero recipe exits as2; inspect the summary or
@@ -228,7 +223,7 @@ A constant score has AP equal to positive prevalence in that evaluated subset. A
 on prevalence, so the overall-to-subgroup difference is not a pure estimate of generalization
 loss. Performance above that reference does not establish reliable transfer: support is
 small, fold variation is large, and the subgroup was identified retrospectively using labels. Repeated
-S03 development adds selection bias. There is no untouched labeled test, temporal test or
+use of the same development folds adds selection bias. There is no untouched labeled test, temporal test or
 measured hidden-stream accuracy. Truly new-account performance may be materially lower;
 UA major may still contain account-specific associations. Recovery does not guarantee ranking.
 
@@ -257,12 +252,6 @@ make artifact-check
 
 | Read / directory | Purpose |
 |---|---|
-| [01 Data research](notebooks/01_data_audit_and_eda.ipynb) | Raw audit and descriptive understanding |
-| [02 Features](notebooks/02_feature_engineering_and_preprocessing.ipynb) | Dictionary and executed preprocessing |
-| [03 Training/evaluation](notebooks/03_model_training_and_evaluation.ipynb) | Retained comparisons, selection and limitations |
-| [04 Streaming](notebooks/04_streaming_pipeline.ipynb) | Synthetic producer/worker, lifecycle and accounting |
-| [05 Reliability/performance](notebooks/05_reliability_and_performance.ipynb) | Reconciliation, faults, profiling and matched measurements |
-| [06 Intelligent monitoring](notebooks/06_intelligent_monitoring_and_extensions.ipynb) | Novelty, drift, exact explanations, failed hypotheses and integration boundaries |
 | `src/fraud_pipeline/` | Shared extraction/inference, strict loaders and streaming |
 | `verification/`, `tests/` | Independent reference checks and synthetic regression |
 | `configs/`, `artifacts/` | Versioned contracts and pretrained releases |
@@ -285,10 +274,6 @@ separates optional research from inference. The required
 submission is the public repository link containing code, pretrained artifact, Makefile and
 README. Individual scores remain local unless explicitly requested through a private channel.
 
-Use the review paths above rather than reading every notebook in order. The full feature
-dictionary and canonical-vector reference remain available at the end of notebook 02.
-Historical reports retain their original checkpoint results and terminology.
-
 ## Optional investigation tools
 
 Exact Logistic Regression explanations are available on demand after provisioning the stream:
@@ -308,6 +293,4 @@ gate. Behavioral history is feasibility work only.
 See the [extension guide](docs/phase7_extensions.md) for trusted private-profile packaging
 and commands, and [notebook 06](notebooks/06_intelligent_monitoring_and_extensions.ipynb)
 for the positive and negative results. Unfamiliarity, distribution change and recurrence
-are investigation signals; none confirms fraud. The original
-[verified core checkpoint](https://github.com/TrucmaiUS/fraud-detection-ml-pipeline/tree/0eb47de9e190d4ee3ee5b15ffa067416058e2006)
-remains available in history.
+are investigation signals; none confirms fraud.

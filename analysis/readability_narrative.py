@@ -24,11 +24,10 @@ summaries, not private CSV rows. **Observed** results refer to the supplied file
 is fitted here.''',
 '01.1':'''## 1. Establish what the inputs contain
 
-The labeled file supports model development; the unlabeled stream tests whether the service
-can consume sessions and emit inspectable scores. The original audit counted logical CSV
-records, checked column names and preserved literal blanks, `N/A` and `-` before automatic
-numeric conversion could hide their differences. The fingerprints below bind those findings
-to the source bytes; they do not certify every possible business rule.''',
+Before converting strings into numbers, the audit kept blanks, `N/A` and `-` distinct.
+Otherwise an automatic conversion could make ordinary missingness and damaged text look
+identical. It also counted logical CSV records and checked the columns and identities.
+The hashes below identify the files behind these observations.''',
 '01.2':'''The audit found 15,368 labeled training sessions and 4,430 unlabeled stream sessions.
 There were no duplicate session IDs, duplicate records or accounts shared between the two
 files. The stream therefore represents different accounts, although its dates overlap the
@@ -206,14 +205,17 @@ the dominant six accounts, so this retrospective sensitivity analysis is neither
 test set nor a feature-removal rule.''',
 '01.20':'''## 12. Choose validation to match the unseen-account question
 
-Row-stratified splits can balance labels while sharing the same accounts across both sides.
-Grouped holdouts and grouped cross-validation instead test account transfer; a strict
-account-and-time split trades away more usable training coverage. The retained feasibility
-study compares those choices before any classifier score is used.
+If sessions from one account appear in both training and validation, the model can benefit
+from patterns specific to that account. That is a poor test of the supplied stream, whose
+accounts are different. With 583 of 646 positives coming from just six accounts, this risk
+matters more than a balanced count of positive sessions on each side.
 
-The selected protocol uses three frozen StratifiedGroupKFold partitions, shuffled with
-seed 42. The first figure highlights those folds among the alternatives; the second makes
-their unequal positive-account support visible.''',
+The table compares the split designs studied before classifier evaluation. The first diagram
+uses invented account tiles to explain row splitting versus grouping; it is not a measured
+random-split result. The selected three-fold StratifiedGroupKFold split (shuffle, seed 42)
+keeps each account on one side within a fold. The second figure shows the actual positive-account
+support in those folds. Grouping tests account transfer; it does not create an untouched test,
+remove every proxy or establish future-time performance.''',
 '01.21':'''{{chart:split_composition}}
 
 Three grouped folds preserve all original validation rows, keep account overlap at zero and
@@ -263,11 +265,11 @@ The summary below connects retained findings to those design choices.
 
 The diagram is conceptual; the cells execute the actual feature and preprocessing functions,
 while the classifier interface itself is not run in this notebook.''',
-'02.overview_after':'''Extraction and preprocessing have different responsibilities. Extraction is deterministic:
-the same raw session yields the same canonical values and source states. Preprocessing learns
-medians, scales and category vocabulary from training data only, then reuses them during
-serving. Keeping that boundary shared avoids a notebook parser that behaves differently from
-the deployed code. Operational metadata travels beside the predictor vector, not inside it.''',
+'02.overview_after':'''Training and inference call the same feature extraction code, so a session is interpreted
+the same way in both places. That code reads values and records whether each source was
+valid, missing or damaged; it learns nothing from the dataset. A separate preprocessing step
+learns medians, scales and category vocabulary from training rows, then reuses them at inference.
+IDs and parser diagnostics remain metadata alongside the model inputs.''',
 '02.raw':'''## 2. Inspect a synthetic session at the real input boundary
 
 The fixture includes valid zeros, repeated permissions and expected missing measurements.
@@ -278,17 +280,20 @@ canonical slots. Session/account IDs support output accounting and grouping; nei
 predictor. Strict header validation permits reordering but rejects missing, duplicate or
 unexpected columns. That prevents a wrong dataset from being silently interpreted as a
 correct schema with many missing measurements.''',
-'02.dictionary':'''## 3. Keep a typed, ordered dictionary for every source
+'02.dictionary':'''## 3. Read values together with their source states
 
-The schema has 69 canonical slots, including 33 from the single sensor JSON source.
-Slot counts describe representation, not predictive importance. The complete named dictionary
-is at the end of this notebook; the main path first exercises the distinctions that matter
-for recovery, eligibility and training-only transforms.''',
-'02.focus':'''### Three examples to keep in mind
+The worked view below follows the four examples through the record-level decision.
+Missing values are filled only after a session has enough real information to be scored.
+Imputation can complete a vector; it cannot make an empty or invalid session trustworthy.
 
-A measured zero, damaged text and an unknown-only payload need different handling. These
-small fixtures show the extracted value, source state and eligibility together. The later
-parser tables expose the complete issue codes and the full dictionary remains in the reference.''',
+The complete dictionary of 69 named values, including 33 from sensor JSON, remains at the
+end of the notebook. Those counts describe the representation, not feature importance.''',
+'02.focus':'''### Four examples to keep in mind
+
+A measured zero stays zero. An expected blank and damaged text both become NaN, but their
+source states explain why the value is unavailable. Other valid information keeps these
+sessions eligible. In contrast, an unknown-only payload can yield a finite sensor count
+without making an otherwise empty session usable. Read the value and the source state together.''',
 '02.reference':'''## Reference: complete feature dictionary and canonical vector
 
 These tables retain all 69 named slots, source paths, types, constraints and ablation
@@ -429,16 +434,17 @@ cannot be attributed to model family alone while ignoring its preprocessing.''',
 13 one-hot columns without consulting stream vocabulary. Battery level and barometer mean
 are all missing in this fixture's training rows, which lets held-out observed values test
 the fallback policy. Every fit in this section is preprocessing-only; none trains a classifier.''',
-'02.impute':'''### 7.1 Preserve missingness while changing numeric scale
+'02.impute':'''### 7.1 Fill a gap without pretending it was observed
 
-Median substitution changes only missing positions. A fixed binary mask records which values
-were missing before substitution, including in an all-missing training column. If no training
-median exists, the fallback is zero at missing positions, not an assertion that zero was measured.
+An observed handshake of 6 ms and a missing handshake filled with the training median can
+both become 6. A binary missing-value indicator keeps them distinguishable: zero for an
+observation, one for a gap. These fixed masks also preserve columns that were entirely
+missing in training. If no training median exists, missing positions use zero as a fallback,
+not as a recovered measurement.
 
-For Logistic Regression and MLP, StandardScaler subtracts the training mean and divides by
-the training population standard deviation (ddof=0); constant columns use scale one. The masks
-remain unscaled. The numeric labels below are read from the actual synthetic RF/LR transforms,
-not calculated by a second notebook implementation.''',
+Logistic Regression and MLP then use StandardScaler: subtract the fitted training mean and
+divide by the training population standard deviation (ddof=0); constant columns use scale one.
+Masks remain unscaled. The figure reads the actual synthetic RF/LR transforms.''',
 '02.impute_after':'''Observed handshake values 2, 6 and 10 ms give median 6. The missing training value becomes
 6 with mask one; the imputed four-value mean is 6 and scale is √8 ≈ 2.8284. The two middle
 standardized zeros have different source states, so the mask preserves information that the
@@ -478,13 +484,15 @@ The counterfactual transformer call below shows that imputation can construct nu
 an otherwise empty input. Production refuses that record earlier, before the classifier can
 consume it. A syntactically compatible matrix is therefore not evidence of a usable session,
 and preprocessing does not change its identity or source-state metadata.''',
-'02.folds':'''## 9. Keep validation distributions out of fitted state
+'02.folds':'''## 9. Let validation remain unfamiliar to preprocessing
 
-Account-disjoint splitting prevents the same account appearing on both sides, but fitting
-an imputer, scaler or category vocabulary on all rows before splitting would still leak
-validation information. Even without using labels, a median or vocabulary can reveal the
-held-out distribution. Frozen indices preserve the same original rows and natural class
-distribution for every comparison.''',
+Suppose validation contains an unseen category or unusually large values. If its rows help
+choose the vocabulary or median before the split, preprocessing has already seen part of
+the population it is meant to face for the first time. No label is needed for that leakage.
+
+Each fold therefore fits its imputer, scaler and encoder on training rows alone. Account
+grouping addresses a different problem: which sessions may share a partition. Both rules
+are needed, and every comparison uses the same validation rows and original class distribution.''',
 '02.fold_check':'''The two-row diagram contrasts training-only fit with a leaky fit-before-split workflow.
 The next negative control changes only held-out numeric/category values, then checks that
 the fitted training state is unchanged. This is a small executable illustration of leakage
@@ -494,12 +502,13 @@ The retained actual checks cover three folds and five preprocessing approaches, 
 independent training-only repeat for each. Validation positive-containing-account counts are
 11, 19 and 24 despite fairly similar positive-session totals, reinforcing why fold variability
 needs a support-aware interpretation. These remain development partitions, not an untouched test.''',
-'02.parity':'''## 10. Use the same implementation and preserve provenance
+'02.parity':'''## 10. Keep training and serving interpretations aligned
 
-The serving-compatible record and training record call the same extractor after metadata is
-kept outside predictors. A typed canonical frame fixes order and types, while fitted transform
-reuses learned state. The synthetic batch/single comparison below checks that the two routes
-agree before reading the retained aggregate feature-verification result.''',
+A correct notebook transform is not enough if serving constructs its inputs differently.
+Here both routes call the same extractor, keep metadata outside the predictors and build
+the same ordered, typed feature frame. The fitted transform is reused without learning
+anything from the new session. The example compares a batch with separate single-session
+calls, then reads the recorded checks on the supplied datasets.''',
 '02.parity_after':'''Provenance tells a controlled ablation what to remove. Dropping sensor means while keeping
 sensor presence or missing masks would leave sensor information behind; dependent encodings
 must go as well. Structured consistency, structured hour and OS/channel remain independent
@@ -558,16 +567,20 @@ temporal test. We therefore report descriptive variation and inspect difficult f
 than translate three fold values into a claim of statistical confidence.''',
 '03.models':'''## 2. Compare fixed approaches before increasing complexity
 
-Dummy prior checks whether the evaluation behaves sensibly for a constant score. Logistic
-Regression, Random Forest, histogram gradient boosting and MLP then compare linear and
-nonlinear approaches using fixed configurations. Their preprocessing is appropriate to each
-approach: LR/MLP use scaled values and masks, RF omits scaling and HGB retains numeric NaN.
+Only about 4.2% of sessions are positive, so a model that always says normal would look
+accurate while finding none of the suspicious sessions. The more useful question is whether
+positives move toward the top of the score ranking. Average Precision (AP) summarizes precision
+as recall increases, giving the main comparison a direct connection to rare-positive retrieval.
 
-AP uses `sklearn.metrics.average_precision_score`: precision is weighted by increases in
-recall, rather than trapezoidal integration of the precision–recall curve. ROC-AUC measures
-ranking across operating points. Empirical recall at FPR≤1% uses validation labels, whole-tie
-rules and integer false-positive feasibility; it is a diagnostic, not a deployed threshold.
-The chart shows mean AP with descriptive fold SD, explicitly not a confidence interval.''',
+Dummy prior supplies a constant-score reference. Logistic Regression, Random Forest,
+histogram gradient boosting and MLP use fixed settings. LR/MLP scale values and add missing
+masks, RF omits scaling and HGB keeps numeric NaN, so this compares complete approaches.
+
+AP uses `sklearn.metrics.average_precision_score`, weighting precision by increases in recall
+rather than trapezoidal PR-curve integration. ROC-AUC gives another view of ranking. Empirical
+recall at FPR≤1% uses validation labels, whole-tie rules and integer false-positive feasibility;
+it is a diagnostic operating point, not a deployment threshold. Error bars show descriptive
+fold SD, not confidence intervals.''',
 '03.models_read':f'''The full-version Logistic Regression reference reached mean AP
 {F['M02']['average_precision']['mean']:.4f}, while Dummy prior stayed near the positive
 prevalence and had ROC-AUC 0.5. A linear model was therefore competitive enough to focus the
@@ -704,17 +717,18 @@ coordinator and committed artifact, including damaged and ineligible records.
 The small fictional replay exercises delivery and accounting; its score magnitudes are
 boundary-test outputs, not an example of the real score distribution. Notebook 05 examines
 the full-stream correctness and performance evidence. No classifier is fitted here.''',
-'04.architecture':'''## 1. Give every lifecycle responsibility an owner
+'04.architecture':'''## 1. Separate arrival from scoring, and make the waiting explicit
 
-The producer reads logical CSV records into a bounded FIFO; one worker validates, extracts
-and scores each accepted record; the sink writes and flushes its terminal row. The main
-coordinator validates startup, loads the trusted model once, preserves the first root error,
-joins workers and writes summary accounting.
+Reading a session and scoring it take different amounts of time. A bounded FIFO lets the
+producer read ahead by a limited amount while one worker scores in order. When that buffer
+fills, the producer waits rather than dropping a record. It absorbs bursts; it neither makes
+the worker faster nor stores work durably.
 
-This design makes backpressure and failure ownership visible with little infrastructure.
-It does not make the queue durable or increase classifier capacity. Feature semantics and
-positive-class mapping stay in the shared implementation rather than being duplicated in
-a second streaming parser.''',
+The worker validates and extracts each record, then writes and flushes its result. The main
+coordinator loads the trusted artifact once, starts and joins the threads, preserves the first
+root error and writes the summary. Training and serving use the same feature code. The
+[README architecture](../README.md#architecture-and-inference-lifecycle) shows these components;
+section 5 tests the behavior that the diagram alone cannot prove.''',
 '04.logical':'''## 2. Preserve logical record boundaries and source order
 
 A quoted JSON field can contain newlines, so one physical line is not necessarily one session.
@@ -733,23 +747,27 @@ field corruptions and four ineligible cases, including a duplicate of an earlier
 
 Read quality separately from risk: clean/recovered/failed describe handling, not whether the
 session is fraud. A failed row has an empty risk field and never enters the classifier.''',
-'04.accounting':'''## 4. Count what was delivered, not merely what was computed
+'04.accounting':'''## 4. A computed score is not yet a delivered score
 
-The executed replay produces one clean score, four recovered scores and four failed terminal
-rows: five genuine scores across nine finalized records. Direct labels prevent the small
-clean category from being overlooked. The mixed replay exits 3 by design because it completed
-with failed records; this is different from a fatal application error.
+The worker can finish prediction and then fail while writing the CSV. Counting only model
+calls would hide that lost result. `scores_computed` therefore counts predictions, while
+`scored` advances only after a score row is written and flushed. `finalized` includes both
+scored and failed rows; `unfinalized` exposes accepted records that have no completed output.
 
-`scores_computed` increments before the sink, whereas `scored` counts successfully flushed
-score rows. A sink failure can separate them. `finalized` includes scored and failed outcomes;
-`unfinalized` exposes accepted work without a terminal row. Equal counters alone cannot prove
-completion: EOF and root-error state must agree as well.''',
-'04.incremental':'''## 5. Prove that output is visible while EOF is still impossible
+The replay above delivered one clean and four recovered scores, plus four failed rows:
+five genuine scores across nine finalized records. Exit 3 means it finished with failed records,
+not a fatal application error. Completion also requires EOF and no root error; matching totals
+alone do not prove that all input was read.''',
+'04.incremental':'''## 5. Can a score be read before the producer is allowed to finish?
 
-The next example gates the producer after its first record. A controller observes a genuine
-flushed score while the producer is still blocked, then releases it to finish. This evidence
-would be impossible for an implementation that waits for the entire file and only emits rows
-after batch prediction. Temporary teaching files remain outside the repository.''',
+A CSV full of scores at the end could still have come from batch prediction. To test
+incremental delivery, the next example closes a gate after the first record: the producer
+cannot reach EOF until the controller releases it. The controller reads a flushed score
+while that gate is still closed, then lets the producer finish.
+
+The diagram follows this dependency, using illustrative event positions rather than measured
+timings. The table contains the executed witness: one visible row and producer EOF false
+at the observation. Temporary fixture files stay outside the repository.''',
 '04.backpressure':'''## 6. Use bounded waiting instead of dropping a full-queue record
 
 A queue-only exercise next fills capacity one, observes the second nonblocking put raise
@@ -757,17 +775,20 @@ A queue-only exercise next fills capacity one, observes the second nonblocking p
 buffer behavior without inventing terminal scores. In the real producer, timed cooperative
 puts wait for space, while pacing restarts after successful enqueue so queue blocking does
 not accumulate a later catch-up burst.''',
-'04.lifecycle':'''## 7. Finish only after a fresh empty observation following producer completion
+'04.lifecycle':'''## 7. An empty queue can still have one more record coming
 
-A consumer timeout can observe an empty queue just before the producer's final enqueue.
-Seeing producer completion afterward does not make that earlier empty observation current.
-The code below therefore retries a nonblocking get after completion; only a new `Empty` proves
-that there are neither pending nor future puts. This avoids terminating with accepted work lost.
+Imagine the worker checks the queue just before the producer puts its final record. The
+queue looks empty; a moment later the producer signals completion. If the worker combines
+those two observations and exits, it leaves accepted work behind.
+
+After learning that the producer is done, the worker therefore tries the queue again. Only
+this fresh `Empty` means there is no pending record and no future enqueue. The code below
+shows that second check. Separate completion, stop and abort signals also avoid trying to
+push a shutdown sentinel into a full queue.
 
 Graceful interruption stops ingestion and drains healthy accepted work. A fatal model or sink
-error instead aborts, retains partial accounting and preserves the first root cause even if
-cleanup also fails. Neither path can forcibly cancel an indefinitely blocked native call or
-external I/O; cancellation is cooperative.''',
+error instead aborts and preserves the first root cause and partial counts. Cancellation is
+cooperative: it cannot force an indefinitely blocked native call or external I/O to return.''',
 '04.end':'''## 8. Make restart and failure observable
 
 New run directories prevent silent overwrite or append. Restart is a new replay from the
@@ -794,16 +815,16 @@ it does not rerun private replays, fault matrices, experiments or benchmarks.
 A useful speedup needs a clear measurement boundary and unchanged predictions. The
 comparison therefore includes both model-call latency and the waiting experienced by a
 session in a full queue.''',
-'05.reconcile':'''## 1. Check the source and output independently of the coordinator's counters
+'05.reconcile':'''## 1. Check the output without relying on the application's own totals
 
-The offline checker rereads original logical rows and uses batch extraction/inference to
-reconcile output order, identity, multiplicity, quality, issue arrays, finite score range and
-numerical values at rtol=atol=1e−12. It also checks input/artifact bytes and fitted-state
-immutability. This is a separate checker built by the same implementer, not an external
-reviewer's private-data reproduction.
+A summary saying “4,430 scored” would not expose a duplicated session or the wrong score
+attached to an ID. The offline checker rereads the source and computes batch scores, then
+compares every output row: order, identity, multiplicity, quality, issue codes and score.
+It uses rtol=atol=1e−12 and checks that the input, artifact and fitted state remain unchanged.
+This separate checker was built within the project, not by an external reviewer.
 
-The table quotes six retained matched-benchmark replays. No hidden stream labels are available,
-so even perfect accounting and parity cannot establish fraud-detection accuracy.''',
+The table summarizes six recorded matched-benchmark replays. Hidden stream labels are
+unavailable: these checks establish correct delivery of the fitted model, not fraud accuracy.''',
 '05.reconcile_read':'''Each run delivered all 4,430 rows: 4,422 clean scores, eight recovered scores and no failed
 records, with EOF true and no pending work. Their largest score differences from offline
 batch inference are around 10⁻¹⁵, far below the 10⁻¹² comparison tolerance.
@@ -837,17 +858,18 @@ The profiled extractor was slower than its unprofiled version, illustrating meas
 These operations have separate, potentially overlapping boundaries. Adding their means would
 not reconstruct an exact application latency, and the diagnostic is not a production capacity
 benchmark. Its role is to justify where a localized optimization was attempted.''',
-'05.optimize':'''## 4. Remove redundant work while preserving authoritative checks
+'05.optimize':'''## 4. Remove repeated preparation, keep the same checks
 
-Candidate preprocessing originally repeated checks already performed by the unchanged base
-transform. The localized change delegates validation of all 66 non-UA slots to that base and
-checks the three remaining UA slots once. It does not bypass names, types, eligibility or
-joint sensor/permission constraints. The paired plot shows the retained warm before/after
-latencies for the same fitted fold bundles.
+At roughly 0.13 ms per call, the classifier adapter was a small part of the measured work.
+Frame construction and preprocessing took tens of milliseconds, making repeated preparation
+the more useful place to look. The candidate transform had been checking values that its
+base transform checked again. It now lets that base validate the 66 non-UA slots and checks
+the three UA slots once, retaining names, types and joint sensor/permission constraints.
 
-A later allocation change constructs the numeric block and nullable strings more efficiently.
-Canonical values/dtypes, transformed values, rejection behavior, scores and fitted-state
-immutability were checked separately. Neither change invents a second feature parser.''',
+A later allocation change built numeric columns together and handled nullable strings more
+efficiently. Neither change introduced a second parser. Checks compared values and dtypes,
+transforms, rejection behavior, scores and fitted state. The paired plot shows the recorded
+warm before/after calls on the same fitted fold models; the complete application is measured next.''',
 '05.optimization_read':'''The before/after endpoints show a reduction in every retained fold. That supports the
 diagnosis that repeated preparation work mattered while the exact transforms stayed equal.
 The later allocation study reported a larger raw-to-score reduction, but it used a different
@@ -873,16 +895,17 @@ single-host operational result, not a production SLA or a new classifier-accurac
 Processing throughput excludes imports, artifact startup and summary writing; child CPU totals
 include them. The table keeps startup and memory separate so those boundaries cannot be
 silently exchanged. Next we ask whether a faster score also means a low-waiting end-to-end result.''',
-'05.latency':'''## 6. Put queueing back into the latency story
+'05.latency':'''## 6. Follow a session through waiting, scoring and delivery
 
-Core inference includes observed shared extraction and fitted preprocessing/classifier work.
-Worker time runs from dequeue to primary CSV flush; end-to-end time starts after logical
-parsing and additionally includes enqueue blocking and queue waiting. P50/P95 are computed
-from every observation in each finite run, then the table/figure average those per-run
-quantiles. They are not pooled percentiles or confidence intervals.
+A session may wait for space in the FIFO, wait behind earlier sessions, and only then be
+scored and written. End-to-end latency starts after logical CSV parsing and includes that
+enqueue blocking and queue wait. Worker time starts at dequeue and ends at primary CSV flush;
+core inference measures extraction plus fitted preprocessing and classifier work inside it.
 
-The two panels print every quantile and label their units. Their y scales intentionally differ:
-millisecond inference and multi-second backlog are different boundaries, not contradictory results.''',
+The panels separate millisecond inference from multi-second waiting. Each P50/P95 uses all
+observations in one finite run; the displayed values average those per-run quantiles rather
+than pooling records. These are different measurement boundaries, and independent P95 values
+cannot be added to reconstruct an exact end-to-end P95.''',
 '05.latency_read':'''The selected release's mean per-run inference P95 is about 41.96 ms, whereas end-to-end P95
 is about 2,483.82 ms. Unthrottled ingestion fills the FIFO, so a session can wait behind many
 others even when its own scoring call is faster. Reading only inference latency would hide
@@ -938,20 +961,24 @@ is compared with a proper unlabeled reference. The conceptual quadrants below co
 measured points, counts or thresholds. Their dividing lines organize interpretation, not
 business actions. Neither the classifier output nor the novelty rank is a calibrated fraud
 probability in this project.''',
-'06.methods':'''## 2. Test fixed novelty methods on accounts outside their reference
+'06.methods':'''## 2. Compare unfamiliarity with a reference, not with a fraud label
 
-Robust group distance learns numeric medians/IQR scales, with standard-deviation then unit
-fallbacks for zero spread. Observed deviation is log(1+|x−median|/scale); missingness and categories
-use smoothed surprise. Deviations are averaged inside six provenance groups and then equally
-across groups, limiting domination by the many sensor coordinates. Isolation Forest uses
-100 fixed trees on those same six group coordinates, max_samples 256 and seed 42; negated
-`score_samples` ranks unfamiliarity without its built-in classification threshold.
+A long handshake may be ordinary in a heavy-tailed population, while an unseen category
+can look unusual without being harmful. The two methods below compare each session with
+an unlabeled reference. They operate on six source groups so the many sensor coordinates
+do not outweigh a smaller source simply by being more numerous.
 
-Each outer training partition separates proper-reference and calibration accounts 80/20,
-with calibration capped at 2,048 rows. The upper-tail rank is
-(1+count(calibration score≥current score))/(n+1), and values ≤0.01 flag high novelty.
-Dependent sessions prevent a conformal coverage guarantee. The next plot measures identification
-of controlled modified inputs, not detection of fraud; labels enter only retrospective diagnostics.''',
+Robust group distance uses medians/IQR scales, falling back to standard deviation then unit
+scale for zero spread. Numeric deviation is log(1+|x−median|/scale); missingness and categories
+use smoothed surprise. Values are averaged within a group, then equally across groups.
+Isolation Forest uses 100 trees on those six coordinates, max_samples 256 and seed 42;
+negated `score_samples` ranks unfamiliarity without its built-in classification threshold.
+
+Each outer training partition separates reference and calibration accounts 80/20, capping
+calibration at 2,048 rows. The upper-tail rank is (1+count(calibration score≥current score))/(n+1);
+values ≤0.01 flag high novelty. Dependent sessions prevent a conformal coverage guarantee.
+The plot tests recognition of controlled input changes, not fraud detection. Labels are used
+only for retrospective diagnostics.''',
 '06.negative':'''## 3. Treat numeric-shift failure as a useful result, not a threshold-tuning prompt
 
 Both methods poorly separated handshake×3/retry+5 shifts: mean shift-membership AUC stayed
@@ -996,21 +1023,19 @@ at least three sessions and two distinct account lookup keys.
 The tiny synthetic recurrence table shows exactly when that support rule becomes true.
 Per-run HMAC keys are not emitted, and a broad source signature can merge unrelated changes
 or recur during a benign rollout. No signature automatically blocks, notifies or retrains.''',
-'06.explain':'''## 6. Explain the fitted logit exactly, including masks and one-hot terms
+'06.explain':'''## 6. Show which fitted terms move one score
 
-For Logistic Regression, z=intercept+Σx_jβ_j and the score is sigmoid(z). All 141 transformed
-coordinates contribute in authoritative order, including missing masks and categorical values;
-source-group sums preserve the same total. `explain_outcome` uses the default loaded scoring
-path and asserts numerical score parity.
+An explanation can answer a narrower question than “why is this fraud?”: which model terms
+moved the score up or down? Logistic Regression makes that arithmetic exact. Each transformed
+value contributes x_jβ_j to the logit z=intercept+Σx_jβ_j, and sigmoid(z) gives the score.
+Missing masks and one-hot categories count as terms too. Grouping all 141 contributions by
+source preserves their sum; `explain_outcome` checks it against the default scoring path.
 
-The example combines numeric and sensor medians from the public audit with invented
-source identities, categories, permissions and time. It was specified from those summaries,
-without selecting a fixture for its model score. This is neither a copied private session
-nor a claim that marginal medians form a jointly representative session. The original
-extreme boundary fixture remains in the tests.
-
-Signed group contributions move the fitted logit up or down; the intercept is separate.
-Zero transformed coordinates define the additive reference, not a typical raw session.''',
+The fictional example combines public numeric/sensor medians with invented source identities,
+categories, permissions and time. It was not selected for its score, copied from a private
+session or assumed to be jointly typical. The original extreme fixture remains in tests.
+The additive reference is zero transformed coordinates, not a typical raw session; the
+intercept is shown separately. Contributions describe the fitted function, not causes of fraud.''',
 '06.explain_read':'''The example uses the public median step ratio, 0.00027, rather than the boundary fixture's
 0.2. Its signed terms illustrate ordinary contribution arithmetic without that extreme
 extrapolation dominating the view. Neither the score nor any contribution supplies a fraud

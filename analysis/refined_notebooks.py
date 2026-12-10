@@ -64,13 +64,7 @@ def feature_code(source):
 '''+source[stop:]
         source=source.replace('figsize=(12, 2.5)','figsize=(10.8, 4.1)')
     if 'ax.barh(composition' in source:
-        source=replace_plot(source, '''fig, ax = plt.subplots(figsize=(9.2, 4.3))
-names=['Structured numeric','Structured categories','Sensor values and presence','UTC cycles','Permission set','UA version components']
-container=ax.barh(names,composition.values,color=BLUE,height=.62)
-bars(ax,container,'count',horizontal=True);ax.invert_yaxis()
-ax.set(xlim=(0,float(composition.max())*1.18),xlabel='Canonical feature slots')
-finish(fig,f"{int(composition.sum())} fixed canonical slots preserve distinct source semantics",
-       'Declared source schema, not fitted feature importance. The selected classifier later projects 67 slots into 141 inputs.')''',marker='fig, ax')
+        source=replace_plot(source, 'source_states(focused)',marker='fig, ax')
     if 'hours = frame_of' in source:
         source=source.replace("color='#247B8E'",'color=BLUE').replace("fontsize=8)","fontsize=10)")
         source=source.replace('Cyclic encoding — executed production extraction on synthetic timestamps',
@@ -153,6 +147,13 @@ def walk_code(book,source):
         elif 'weighted=pd.DataFrame' in source:replacement='tempered_weights(weighted)'
         elif 'stress=pd.DataFrame' in source:replacement='corruption_comparison(stress)'
     elif book.startswith('04'):
+        if "labels=['Producer" in source:
+            # README already draws the architecture. Use that figure budget for
+            # the executed incrementality witness where the reader needs it.
+            start=source.index('fig,ax=');stop=source.index('release=load_release',start)
+            source=source[:start]+source[stop:]
+        if "gate=threading.Event()" in source:
+            source+='\nincremental_delivery(len(early), early_eof, observed[0].summary["counters"]["scored"])\n'
         source=source.replace("ax.set_title('Production responsibilities — coordinator owns lifecycle and first error')",
                               "ax.set_title('A bounded queue separates arrival from genuine score delivery')")
         source=source.replace("ha='center',va='center')", "ha='center',va='center',fontsize=11)")
@@ -231,10 +232,11 @@ def definitions():
             main.extend([('markdown','02.focus',EN['02.focus']),('code',None,'''focused=[]
 for case, raw, field, feature, reason in [
     ('Observed zero', synthetic(retry_count='0'), 'retry_count', 'retry_count', 'A measured zero stays observed'),
+    ('Expected missing', synthetic(battery_level=''), 'battery_level', 'battery_level', 'An expected gap; other usable sources survive'),
     ('Damaged numeric', synthetic(handshake_ms='N/A'), 'handshake_ms', 'handshake_ms', 'Other usable sources survive'),
     ('Unknown-only payload', minimal(sensor_payload='{"future":{}}'), 'sensor_payload', 'sensor_count', 'Finite count alone does not establish eligibility')]:
     outcome=process_record(RawRecord(1,raw),IdentityPolicy())
-    focused.append({'case':case,'raw input':raw[field],
+    focused.append({'case':case,'source field':field,'raw input':raw[field],
         'extracted value':outcome.features.values[FEATURE_NAMES.index(feature)],
         'source state':outcome.features.states[field],'eligible':outcome.eligible,'reason':reason})
 display(pd.DataFrame(focused).set_index('case'))

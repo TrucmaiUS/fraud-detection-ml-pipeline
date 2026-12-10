@@ -166,6 +166,64 @@ def outcomes(counts):
            'Executed fictional nine-record replay. Quality outcomes are not fraud labels.')
 
 
+def source_states(examples):
+    """Read executed extractor outcomes; show why NaN alone cannot decide eligibility."""
+    from matplotlib.patches import FancyBboxPatch
+    assert len(examples) == 4
+    fig, ax = plt.subplots(figsize=(12, 5.3))
+    ax.set(xlim=(0, 12), ylim=(-.7, 5.3)); ax.axis('off')
+    columns=[(.1, 2.1, 'Synthetic input'), (2.45, 2.3, 'Extracted value / state'),
+             (5.0, 2.8, 'Whole-record decision'), (8.1, 3.65, 'Next step')]
+    for x, width, heading in columns:
+        ax.text(x+width/2, 4.85, heading, ha='center', va='center', fontweight='bold', fontsize=11)
+    for i, row in enumerate(examples):
+        y=3.7-i*1.05
+        value=row['extracted value']
+        text='NaN' if np.isnan(value) else f'{value:g}'
+        # Eligibility comes from process_record, never from the displayed number.
+        eligible=row['eligible']; color=BLUE if eligible else ORANGE
+        raw=row['raw input'] if row['raw input'] else '(blank)'
+        entries=[row['case']+'\n'+row['source field']+' = '+raw, text+'\n'+row['source state'],
+                 ('Eligible\nOther valid information' if i in (1, 2) else 'Eligible\nObserved information')
+                 if eligible else 'Ineligible\nNo substantive information',
+                 'Reuse training-fitted preprocessing\nthen score' if eligible else 'Stop before imputation\nNo classifier call']
+        for (x,width,_),entry in zip(columns,entries):
+            ax.add_patch(FancyBboxPatch((x,y-.36),width,.72,boxstyle='round,pad=.03',
+                                       facecolor='#F4F7F9',edgecolor=color,linewidth=1))
+            ax.text(x+width/2,y,entry,ha='center',va='center',fontsize=9.5,linespacing=1.5)
+        for left,right in zip(columns,columns[1:]):
+            ax.annotate('',(right[0]-.04,y),(left[0]+left[1]+.04,y),arrowprops={'arrowstyle':'->','color':GRAY})
+    finish(fig,'The same NaN can mean an expected gap or damage; eligibility uses the whole record',
+           'Executed synthetic extractor/eligibility outcomes. Arrows explain processing order, not measured timings. Imputation never creates eligibility.')
+
+
+def incremental_delivery(visible_rows, producer_eof, final_scored):
+    """Explain the existing gated witness without inventing measured timestamps."""
+    from matplotlib.patches import FancyBboxPatch
+    assert visible_rows == 1 and not producer_eof and final_scored == 2
+    fig, ax = plt.subplots(figsize=(11.5, 4.5))
+    ax.set(xlim=(-1.6, 5.1), ylim=(-.85, 3.2)); ax.axis('off')
+    for y,name in [(2,'Producer'),(1,'Worker'),(0,'CSV / observer')]:
+        ax.hlines(y,-.1,4.9,color='#D6DEE3',lw=1,zorder=0)
+        ax.text(-.62,y,name,ha='right',va='center',fontsize=10)
+    events=[(0,2,'1. First record\naccepted',BLUE),
+            (1,2,'2. Gate closed\nCannot reach EOF',ORANGE),
+            (2,1,'3. Compute\nfirst score',BLUE),
+            (3,0,'4. Read one\nflushed score',BLUE),
+            (4,2,'5. Release gate\nProducer finishes',GRAY)]
+    for x,y,text,color in events:
+        ax.add_patch(FancyBboxPatch((x-.43,y-.32),.86,.64,boxstyle='round,pad=.025',
+                                   facecolor='white',edgecolor=color,linewidth=1.5))
+        ax.text(x,y,text,ha='center',va='center',fontsize=9)
+    for (x,y,_,_),(xx,yy,_,_) in zip(events,events[1:]):
+        ax.annotate('',(xx-.45,yy),(x+.45,y),arrowprops={'arrowstyle':'->','color':GRAY})
+    ax.text(2.35,2.65,'Gate stays closed until the first CSV row is observed',ha='center',fontsize=10,color=ORANGE)
+    ax.text(2.35,-.65,f'Executed witness: {visible_rows} visible row; producer EOF = {producer_eof}; {final_scored} final scores',
+            ha='center',fontsize=11,fontweight='bold')
+    finish(fig,'A visible score before the producer can finish demonstrates incremental output',
+           'Illustrative event positions, not measured durations. The table and assertions come from the executed gated-producer experiment.')
+
+
 def component_diagnosis(components):
     keys=['validation_extraction_no_profile','validation_extraction_with_profile','typed_frame','fitted_preprocessing','classifier_score_adapter']
     names=['Validate + extract (no profiler)','Validate + extract (with profiler)','Build typed frame','Fitted preprocessing','Classifier score adapter']
