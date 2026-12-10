@@ -1,5 +1,10 @@
 # A14 targeted experiments and verification
 
+> Historical guide for the bounded candidate comparison. Its gate/default statements describe that checkpoint.
+> The current default, completed verification and later parser rebinding are documented in the
+> [release guide](release_artifact.md) and [packaging evidence](../reports/phase6/review.md).
+> Reproduce archived experiments from their recorded implementation commit in a separate checkout.
+
 This package stops at model review. The default remains `baseline-a12-v1`, LR I00/F01. No candidate final refit/promotion or comprehensive selected-release stress/benchmark has been executed. Read the [decision report](../reports/phase5/a14/review.md) for observed results and limitations.
 
 ## Prerequisites and test commands

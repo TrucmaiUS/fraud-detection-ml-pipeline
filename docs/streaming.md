@@ -1,10 +1,13 @@
-> Current A15B runtime default: `artifacts/releases/ua-major-i00-v1`, loaded through the strict versioned dispatcher. `--model-dir artifacts` selects unchanged A12 explicitly. See [release contract](release_artifact.md).
+> Current runtime contract. The default is `artifacts/releases/ua-major-i00-v1`;
+> `--model-dir artifacts` selects the preserved full-UA reference explicitly.
+> See the [release contract](release_artifact.md) for parser compatibility metadata.
 
-# Streaming application and Phase 4 boundaries
+# Streaming application and failure contract
 
-A14 update: the last-enqueue completion race is corrected and the immutable-baseline
-full4,430-row replay has independent reconciliation. [Targeted Phase 5 evidence](../reports/phase5/a14/review.md)
-does not close comprehensive selected-release reliability/benchmarking or packaging.
+The last-enqueue race is covered by regression tests. Both releases have full-stream
+reconciliation; clean-checkout execution and the later optional integration have separate
+[packaging](../reports/phase6/review.md) and [integration](../reports/final_integration/review.md)
+evidence. Reports under numbered phase directories describe their original checkpoints.
 
 The application uses one main coordinator, one CSV producer, one inference worker and
 a bounded standard-library FIFO queue. It loads the selected approved release once before
@@ -35,9 +38,9 @@ make build
 make run EXPECTED_RECORD_COUNT=4430
 ```
 
-This is the preliminary run instruction. Full supplied-file reconciliation and a
-fresh-checkout end-to-end packaging run remain Phase 5/6 gates. The authoring Phase 4
-smoke used a private 72-row excerpt, not the entire supplied stream.
+These are current inference commands. The first implementation smoke used a 72-row excerpt;
+the later full replay and fresh-checkout checks are linked above. That early smoke alone
+was never evidence for complete supplied-file coverage.
 
 The image contains serving code, the two authoritative schema/preprocessing configs
 and the unchanged nine dependency pins. Model and input are read-only runtime mounts;
@@ -165,7 +168,7 @@ then approximate with no fixed rank-error bound. Metrics memory is O(6×sample c
 Identity memory remains O(unique session IDs); queue memory depends on capacity and raw
 record sizes. The entire process is not constant-memory merely because its FIFO is bounded.
 
-## Verification and next gate
+## Verification and historical evidence
 
 ```sh
 make dev-build   # If the accepted experiment/test image is not already available.
@@ -180,8 +183,9 @@ Raw CSVs/logs/summaries stay private; only the resulting safe aggregate report i
 The gated real-model test proves a terminal row can be read from disk before producer EOF.
 See [Phase 4 evidence](../reports/phase4/review.md) for actual commands/outcomes.
 
-Full supplied 4,430-session reconciliation, broader faults, slow-consumer/saturation
-stress, Docker-level shutdown/cleanup matrix, controlled benchmarks, T10–T14/T16 closure
-and fresh-checkout packaging remain Phase 5/6 work. Preserve this implementation evidence;
-do not repeat adequate individual checks without a change or unresolved concern. IMP-01–06
-remain deferred/not authorized. No model optimization or refit occurred in Phase 4.
+Full 4,430-session reconciliation, fault/signal checks and controlled benchmarks were
+completed in the [selected-release verification](../reports/phase5/release/review.md),
+followed by the clean-checkout and integration checks linked above. Their reports retain
+the original workloads and limits. The subsequent parser correction rebinds compatibility
+metadata while preserving both model binaries; see the [rebinding ledger](../artifacts/compatibility_rebinding.a20.json).
+It does not make the historical implementation appear to have contained that later fix.

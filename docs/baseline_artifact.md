@@ -1,5 +1,10 @@
 # Baseline artifact lifecycle and reproducibility
 
+> Historical guide for the full-UA reference artifact. Its gate/default statements describe that checkpoint.
+> The current default, completed verification and later parser rebinding are documented in the
+> [release guide](release_artifact.md) and [packaging evidence](../reports/phase6/review.md).
+> Reproduce archived experiments from their recorded implementation commit in a separate checkout.
+
 The approved release is `baseline-a12-v1`: LR M02 / I00 original distribution /
 F01 full canonical schema / exact A9 preprocessing / effective A10 estimator settings.
 See the [baseline report](../reports/phase3/baseline/review.md) for observed evidence,

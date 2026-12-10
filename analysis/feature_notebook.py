@@ -75,7 +75,7 @@ audit = json.loads((root / 'reports/phase1/audit.json').read_text())
 freeze = json.loads((root / 'reports/phase1/evaluation_freeze.json').read_text())
 pd.set_option('display.max_rows', 80)
 pd.set_option('display.max_columns', None)
-pd.set_option('display.max_colwidth', 120)
+pd.set_option('display.max_colwidth', None)
 pd.set_option('display.float_format', lambda value: f'{value:.6g}')
 plt.rcParams.update({'figure.dpi': 110, 'font.size': 10, 'axes.spines.top': False,
                      'axes.spines.right': False, 'axes.titleweight': 'bold'})
@@ -386,7 +386,9 @@ sensor_cases = {
     'nested duplicate': '{"accel":{"mean":1,"mean":9,"var":2,"n":3}}',
     'truncated': '{"accel":{"mean":2',
     'overflow measurement': '{"accel":{"mean":1e999,"var":2,"n":3}}',
-    'nonstandard constant': '{"accel":{"mean":NaN,"var":2,"n":3}}'}
+    'nonstandard constant': '{"accel":{"mean":NaN,"var":2,"n":3}}',
+    'unrepresentable exponent, valid siblings': '{"accel":{"mean":1e9999999999999999999,"var":2,"n":3}}',
+    'excessive nesting': '{"accel":'+'['*10000+'0'+']'*10000+'}'}
 sensor_rows = []
 for case, payload in sensor_cases.items():
     result = extract_record(minimal(sensor_payload=payload))
@@ -396,7 +398,12 @@ for case, payload in sensor_cases.items():
         row[name] = result.values[FEATURE_NAMES.index(name)]
     row['issues'] = list(result.issue_codes)
     sensor_rows.append(row)
-display(pd.DataFrame(sensor_rows).set_index('case'))
+sensor_view = pd.DataFrame(sensor_rows).set_index('case')
+display(sensor_view[['source state','substantive','sensor_count','sensor_present_accel']])
+display(sensor_view[['sensor_accel_mean','sensor_accel_var','sensor_accel_n','sensor_gyro_mean']])
+print('Sensor issue codes (complete, by fixture):')
+for case, issues in sensor_view['issues'].items():
+    print(case + ': ' + (', '.join(issues) if issues else 'none'))
 """)
 md("sensor_after", r"""
 **Interpretation.** Genuine empty and unknown-only containers both have zero count/flags,
@@ -464,7 +471,12 @@ for token in permission_cases:
         'substantive': result.has_substantive_information,
         **{n: result.values[FEATURE_NAMES.index(n)] for n in PERMISSION_FEATURES},
         'issues': list(result.issue_codes)})
-display(pd.DataFrame(permission_rows))
+permission_view = pd.DataFrame(permission_rows)
+display(permission_view[['raw','state','substantive','permission_count']])
+display(permission_view[['raw'] + list(PERMISSION_FEATURES[:-1])].set_index('raw').T)
+print('Permission issue codes (complete, by fixture):')
+for row in permission_rows:
+    print(row['raw'] + ': ' + (', '.join(row['issues']) if row['issues'] else 'none'))
 pd.testing.assert_frame_equal(frame_of([minimal(granted_permissions=permission_cases[0])]),
                               frame_of([minimal(granted_permissions=permission_cases[1])]))
 """)

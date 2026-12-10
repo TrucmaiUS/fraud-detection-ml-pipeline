@@ -20,7 +20,7 @@ not additional requirements attributed to the assignment.
 | Test from a fresh clone before submission | Anonymous public clone into a new directory at recorded commits | T15 report distinguishes actually replayed commit from subsequent documentation-only updates; no private training journal/folds/models copied |
 | Explain model features, evaluation, expected performance and uncertainty | [README](../README.md), feature/model notebooks and retained reports | Development CV is the available proxy; outside-account generalization may be substantially lower, no hidden-stream accuracy claim |
 | Explain architecture, failures, trade-offs, scaling and production gaps | README diagrams, [streaming contract](streaming.md), [reliability walkthrough](../notebooks/05_reliability_and_performance.ipynb) | Bounded cooperative prototype; no durability/exactly-once, infinite-memory or SLA claim; future 100× alternatives are proposals |
-| Submit a public GitHub link containing code, model, Makefile and README | [Public repository](https://github.com/TrucmaiUS/fraud-detection-ml-pipeline) and meaningful incremental history | Anonymous content verification is recorded in the handoff. Submission itself requires explicit user approval and has not been sent |
+| Submit a public GitHub link containing code, model, Makefile and README | [Public repository](https://github.com/TrucmaiUS/fraud-detection-ml-pipeline) and meaningful incremental history | The repository contains the deliverables; individual source/prediction data remain private |
 | State reasonable assumptions | README prerequisites/data access/risk-score/unknown-field semantics; feature/runtime contracts | Reviewer access to the original supplied stream remains an assumption, not an independently checked fact |
 
 ## Submission materials and privacy
@@ -36,5 +36,5 @@ requested, provide it only through a permitted private channel after user approv
 Do not publish original supplied CSVs, original assignment text, private identities,
 individual predictions, internal logs/folds or Vietnamese learning notebooks.
 
-The exact recruiter address/submission portal is not specified in the supplied assignment.
-A private submission draft/checklist is prepared for the user; no message has been sent.
+The repository link is the requested submission material; the pipeline produces inspectable
+scores locally when the supplied stream is provisioned.

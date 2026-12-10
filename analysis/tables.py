@@ -10,6 +10,23 @@ FEATURE_HIGHLIGHT_FIELDS = (
 )
 
 
+def weekday_table(audit):
+    """Align integer/float JSON keys to the production Monday=0 convention."""
+    days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+    table = pd.DataFrame(0, index=days + ['Missing timestamp'], columns=['train', 'stream'])
+    for dataset in table:
+        for key, count in audit[dataset]['temporal']['utc_weekday']['counts'].items():
+            if key == '<missing>':
+                name = 'Missing timestamp'
+            else:
+                day = float(key)
+                if not day.is_integer() or not 0 <= day <= 6:
+                    raise ValueError('Unexpected weekday key in audit aggregates')
+                name = days[int(day)]
+            table.loc[name, dataset] += count
+    return table.astype(int)
+
+
 def feature_highlights(audit):
     """An illustrative descriptive subset, not predictive feature selection."""
     measures = {

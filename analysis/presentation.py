@@ -11,6 +11,26 @@ import numpy as np
 COLORS = ['#0072B2', '#D55E00', '#009E73', '#CC79A7', '#626B73', '#E69F00']
 
 
+def explanation_fixture(audit):
+    """Invent one combination from public marginal summaries, without score-based selection."""
+    from fraud_pipeline.schema import STRUCTURED_NUMERIC
+    numeric = audit['train']['numeric']
+    row = {name: format(numeric[name]['all']['quantiles']['0.5'], '.12g')
+           for name in STRUCTURED_NUMERIC}
+    # These source identities/time/category combinations are teaching choices;
+    # marginal medians do not describe a jointly representative real session.
+    payload = {sensor: {stat: numeric[f'sensor:{sensor}:{stat}']['all']['quantiles']['0.5']
+                        for stat in ('mean', 'var', 'n')}
+               for sensor in ('accel', 'gyro', 'grav', 'rot', 'mag')}
+    major = int(numeric['ua_major']['all']['quantiles']['0.5'])
+    row.update(session_id='synthetic-summary-example', account_id='synthetic-summary-account',
+               event_ts='2026-10-05T12:00:00Z', sensor_payload=json.dumps(payload),
+               granted_permissions='camera;loc.fine;net.state;wifi.state',
+               client_ua=f'GCApp/{major}.0.0 (os_a; build=stable)',
+               connection_type='wifi', os_family='os_a', app_build_channel='stable')
+    return row
+
+
 def style():
     plt.rcParams.update({
         'font.family': 'DejaVu Sans', 'font.size': 10, 'axes.titlesize': 12,

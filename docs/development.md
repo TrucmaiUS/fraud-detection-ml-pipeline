@@ -1,9 +1,27 @@
 # Developer reproduction and historical evidence
 
-Historical developer guide retained from technical release `411adf4`. Past stage/status wording
-is a snapshot. Use the [current README](../README.md) for inference; research/training commands
-are not inference prerequisites. Private data/frozen assignments are not distributed.
-Model research is closed.
+For current inference, use the [README](../README.md). To check the shipped code and read
+its executed walkthroughs without private data:
+
+```sh
+make build dev-build
+make release-test
+make release-check artifact-check
+make demo
+make walkthrough-notebooks
+```
+
+The current notebook composer is `analysis/refined_notebooks.py`; English narrative lives
+in `analysis/readability_narrative.py`. It reuses the source demonstrations and historical
+aggregate reports. Classifier fitting is blocked during these walkthroughs. Notebook 02
+fits only small synthetic preprocessors.
+
+The research instructions below describe earlier checkpoints. To reproduce an archived
+fit, use a separate checkout of the implementation commit recorded in that report and new
+private/report destinations. Those experiments deliberately verify their original source
+bindings; the current parser compatibility update does not rewrite them. Private data and
+frozen assignments are not distributed, but the approved split can be reconstructed as
+explained below. Research and training are not inference prerequisites.
 
 ## Reproduce the data research
 
@@ -181,7 +199,8 @@ Aggregate reports go to `reports/phase3/stage_a`; intermediate fitted fold inter
 full private logs and held-out predictions stay in the external experiment directory.
 Existing reports are never overwritten. To explicitly reproduce a published run, choose
 a new report location, for example `STAGE_A_REPORT_DIR=../reproduced-stage-a-results`.
-Stage B–E and Phase 5 selected-release reliability/benchmark verification are complete in their declared scopes; clean-checkout packaging remains a separate Phase 6 gate.
+The later continuation/release reports contain the completed comparisons and reliability
+checks. Clean-checkout packaging was subsequently completed; see the [packaging report](../reports/phase6/review.md).
 
 The accepted run produced 15/15 PASS fits and 41/41 new synthetic experiment tests.
 LR had the highest AP on all three folds (mean 0.894352, descriptive sample SD 0.062468).
@@ -233,10 +252,12 @@ no second fit was run and the missing fit-only timer is disclosed in the report.
 
 The unchanged pinned Python base and nine exact serving dependencies passed actual
 isolated final-artifact verification. No experiment/sampler/test/plot package is needed
-for inference. Full fresh-checkout streaming reproduction remains a later gate; an
-image build or artifact-only check does not establish end-to-end runnable submission.
+for inference. The subsequent [fresh-checkout report](../reports/phase6/review.md) records
+an actual build and full replay; the artifact-only checks have a narrower boundary.
+Current manifests carry a documented [parser rebinding](release_artifact.md#parser-compatibility-update)
+while both fitted model binaries and schemas retain their original bytes.
 
-## Repository layout and remaining work
+## Repository layout
 
 ```text
 Dockerfile                  Separate serving / experiment environment targets
@@ -252,7 +273,7 @@ reports/phase1/             Aggregate JSON, figures and review proposals
 reports/phase2/             Safe aggregate feature/preprocessing verification evidence
 reports/phase3/stage_a/     Aggregate Stage A results, effective defaults and review report
 reports/phase3/continuation/ Aggregate B–E comparisons and serving evidence
-artifacts/                  Immutable A12 fallback plus releases/ua-major-i00-v1
+artifacts/                  Preserved reference and selected model; manifests bind current parser
 reports/phase3/baseline/     Final refit, artifact verification and baseline rationale
 reports/phase4/              Safe aggregate streaming implementation evidence
 reports/phase5/release/      Selected release, reliability and matched benchmark evidence
@@ -266,20 +287,18 @@ checks passed in their declared scopes. Three matched full runs per release meas
 31.05 scored/s for U01 versus12.22 for A12 (2.54x), CPU quota1, one BLAS/OpenMP thread.
 Inference P95 averaged41.96ms; unthrottled end-to-end P95 averaged2.484s because the bounded
 queue deliberately backpressures the producer. See the [controlled benchmark](../reports/phase5/release/benchmark.md)
-for exact boundaries, full observations and host-specific limitations. Fresh-checkout
-packaging/reproducibility remains Phase6. Raw records, private identifiers, raw predictions, internal
-logs and intermediate models remain outside the public repository.
-
-Phase 6 must verify these instructions from a fresh checkout with supplied input, without
-retraining or private local state. Final documentation/submission review remains separately
-gated. No production SLA, calibrated real-world fraud probability, exactly-once guarantee
-or production readiness is claimed.
+for exact boundaries, full observations and host-specific limitations. Packaging was later
+checked from a fresh public checkout without training or private fitted risk models.
+Raw records, private identifiers, predictions and intermediate models remain outside this
+repository. The finite replay does not establish a production SLA, calibrated fraud
+probability or exactly-once delivery.
 
 ## Supplementary walkthroughs (no private data or new classifier fits)
 
 From the repository root, `make dev-build` then `make walkthrough-notebooks` executes
-English03–05 from fresh kernels using committed aggregates and artifacts only. Narrative
-source: `analysis/walkthrough_notebooks.py`. `--export-narrative` exports English Markdown
+all six English notebooks from fresh kernels using committed aggregates and artifacts.
+Use `python -m analysis.refined_notebooks` inside that environment for individual books.
+`--export-narrative` exports English Markdown
 keys; an external translated JSON with exact keys can render a private edition using
 `--narrative /private/narrative.json --suffix _VI`. All code cells are shared. Keep translated
 JSON outside the public repository and private editions exact-ignored/untracked. Do not

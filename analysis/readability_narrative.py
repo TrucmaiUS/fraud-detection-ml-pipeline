@@ -17,11 +17,11 @@ telemetry, and keep delivering results when a record is damaged. Before choosing
 we need to understand what a row means, which distinctions recovery must preserve and whether
 the evaluation will test genuinely unseen accounts.
 
-This notebook follows those questions using retained, public audit summaries. It reads no
-private CSV and fits no classifier. The supplied data are synthetic, but all results labeled
-**observed** describe the actual supplied files rather than invented teaching fixtures.
-Detailed audit tables remain available for inspection; each figure highlights the comparison
-that matters for the eventual feature contract or evaluation design.''',
+The supplied sessions reveal two important constraints: telemetry needs structured parsing,
+and suspicious labels are concentrated in a few accounts. Those observations guide the
+feature contract and account-disjoint evaluation below. This walkthrough reads public audit
+summaries, not private CSV rows. **Observed** results refer to the supplied files; no classifier
+is fitted here.''',
 '01.1':'''## 1. Establish what the inputs contain
 
 The labeled file supports model development; the unlabeled stream tests whether the service
@@ -280,10 +280,20 @@ unexpected columns. That prevents a wrong dataset from being silently interprete
 correct schema with many missing measurements.''',
 '02.dictionary':'''## 3. Keep a typed, ordered dictionary for every source
 
-The count labels below show where the 69 canonical slots come from. Sensor structure accounts
-for 33 slots, so a source with one raw CSV column can contribute many distinct measurements.
-This count does not imply greater predictive importance. The following dictionary tables give
-names, types, source paths and constraints; they are the contract used by training and serving.''',
+The schema has 69 canonical slots, including 33 from the single sensor JSON source.
+Slot counts describe representation, not predictive importance. The complete named dictionary
+is at the end of this notebook; the main path first exercises the distinctions that matter
+for recovery, eligibility and training-only transforms.''',
+'02.focus':'''### Three examples to keep in mind
+
+A measured zero, damaged text and an unknown-only payload need different handling. These
+small fixtures show the extracted value, source state and eligibility together. The later
+parser tables expose the complete issue codes and the full dictionary remains in the reference.''',
+'02.reference':'''## Reference: complete feature dictionary and canonical vector
+
+These tables retain all 69 named slots, source paths, types, constraints and ablation
+dependencies. The final view is the complete synthetic held-out vector used in section 8.
+They are reference material; the focused examples above carry the main explanation.''',
 '02.dict_numeric':'''### Structured numeric values
 
 Fifteen supplied numeric measurements retain their own units and meanings. Finite zero is
@@ -332,8 +342,10 @@ A genuinely empty JSON object means known empty coverage; a missing or truncated
 does not. Valid JSON with one bad nested statistic can preserve the other statistics and
 sensors. Unknown keys do not expand the predictor dictionary or count as recognized coverage.''',
 '02.sensor_after':'''These examples show why one missingness flag for the entire JSON string would be too coarse.
-Valid zero statistics survive, partial damage affects only the relevant slots, and truncated
-JSON is never reconstructed. Unknown-only and genuine-empty payloads can have identical
+Valid zero statistics survive and partial damage affects only the relevant slots. An
+unrepresentable exponent now leaves valid siblings intact; excessive nesting invalidates
+the sensor payload without reconstructing it. This parser correction is recorded in the
+[compatibility ledger](../artifacts/compatibility_rebinding.a20.json). Unknown-only and genuine-empty payloads can have identical
 numeric count/flag values but different substantive source states, which eligibility must inspect.''',
 '02.time':r'''### 4.2 Encode cyclic time without repairing the structured hour
 
@@ -448,10 +460,10 @@ refitting and dimensional drift. Three categorical source slots expand to 13 col
 demonstrated fixture and retained development folds.''',
 '02.matrices':'''## 8. Compare actual values, not only matrix dimensions
 
-The transposed views below show the entire 69-slot canonical vector for one held-out synthetic
-session, followed by focused value/mask/one-hot blocks. Transposition keeps names readable
-instead of squeezing 145 columns across the screen. The dimension chart refers to the original
-full-UA preprocessing study, not the final major-only classifier.''',
+The focused blocks below show how one synthetic held-out input changes through imputation,
+missing masks, scaling and categorical encoding. The complete 69-slot vector is kept in the
+reference at the end. The dimension chart describes the original full-UA preprocessing study;
+the selected major-only classifier has a separate 141-input layout.''',
 '02.matrices_after':'''The full-UA LR/RF/MLP layout has 145 inputs: 66 values, 66 fixed masks and 13 category columns.
 Histogram gradient boosting has 79: 66 native-NaN numeric values plus 13 categories. Dummy has
 one constant input. A NaN in the cross-model display may therefore mean either retained missing
@@ -551,7 +563,8 @@ Regression, Random Forest, histogram gradient boosting and MLP then compare line
 nonlinear approaches using fixed configurations. Their preprocessing is appropriate to each
 approach: LR/MLP use scaled values and masks, RF omits scaling and HGB retains numeric NaN.
 
-AP summarizes precision as recall increases and is useful with rare positives. ROC-AUC measures
+AP uses `sklearn.metrics.average_precision_score`: precision is weighted by increases in
+recall, rather than trapezoidal integration of the precision–recall curve. ROC-AUC measures
 ranking across operating points. Empirical recall at FPR≤1% uses validation labels, whole-tie
 rules and integer false-positive feasibility; it is a diagnostic, not a deployed threshold.
 The chart shows mean AP with descriptive fold SD, explicitly not a confidence interval.''',
@@ -605,8 +618,16 @@ Major-only UA retains meaningful treatment of the client source with a simple 14
 layout, while avoiding fine version detail. The results are consistent with the hypothesis
 that excessive detail can encourage account-specific associations, but do not causally prove
 that mechanism. The selected model is not best on every retrospective low-FPR subgroup view,
-and UA major itself remains account-dependent. Keeping it was a small, bounded representation
-choice supported by the wider evidence, not a solution to account generalization.''',
+and UA major itself remains account-dependent. The paired table shows a slight AP decline
+in fold 1 and most of the reference improvement in fold 2. Keeping major version was a small
+representation choice, not a solution to account generalization.
+
+The outside-six table gives the selected model's exact evaluated support. Constant-score AP
+equals positive prevalence in each subset: about 0.265%, 0.412% and 0.606%, far below the full
+population's prevalence. AP therefore changes with both ranking and population composition;
+the overall-to-subgroup AP gap is not a pure estimate of generalization loss. AP ranges from
+0.0481 to 0.3700 across these folds with only 13, 20 and 30 positives. Ranking above a constant
+score does not resolve this sparse, retrospective evidence or establish reliable transfer.''',
 '03.weights':'''## 5. Test whether reducing positive-account concentration improves transfer
 
 One further weighting design directly redistributes positive objective mass. Negative sessions
@@ -664,8 +685,8 @@ The selected grouped-development means are AP {AP('U01-I00'):.4f}, ROC-AUC
 {T['U01-I00']['overall']['roc_auc']['mean']:.4f} and recall at FPR≤1%
 {T['U01-I00']['overall']['recall_at_fpr_le_0.01']['mean']:.4f}. They justify a simple,
 reproducible candidate for this prototype, not an accuracy promise on the hidden stream.
-Outside-six AP is only {T['U01-I00']['subgroups']['outside_dominant_six']['average_precision']['mean']:.4f},
-with sparse retrospective support. Repeated development selection, account-dependent UA,
+Outside-six mean AP is {T['U01-I00']['subgroups']['outside_dominant_six']['average_precision']['mean']:.4f};
+its much lower prevalence, large fold variation and sparse retrospective support need to be read together. Repeated development selection, account-dependent UA,
 no untouched/temporal test and uncalibrated scores remain central limitations.
 
 The next notebook asks whether that fitted function is delivered incrementally and honestly
@@ -680,9 +701,9 @@ A correct fitted model is only useful if the application can ingest, score and e
 incrementally. This notebook follows small fictional sessions through the real streaming
 coordinator and committed artifact, including damaged and ineligible records.
 
-The examples prove specific delivery and accounting behavior. They do not replay private data,
-train a model or measure production throughput. Every individual session and displayed score
-here is synthetic; actual full-stream correctness is retained evidence discussed in notebook 05.''',
+The small fictional replay exercises delivery and accounting; its score magnitudes are
+boundary-test outputs, not an example of the real score distribution. Notebook 05 examines
+the full-stream correctness and performance evidence. No classifier is fitted here.''',
 '04.architecture':'''## 1. Give every lifecycle responsibility an owner
 
 The producer reads logical CSV records into a bounded FIFO; one worker validates, extracts
@@ -770,9 +791,9 @@ This notebook first checks what the retained replays delivered, then traces perf
 from component diagnosis to matched application measurements. It reads public aggregates;
 it does not rerun private replays, fault matrices, experiments or benchmarks.
 
-The key engineering question is not simply “is the selected release faster?” It is whether
-the measured gain has a clear boundary, preserves the fitted function and avoids hiding
-queueing or failure behind a favorable average.''',
+A useful speedup needs a clear measurement boundary and unchanged predictions. The
+comparison therefore includes both model-call latency and the waiting experienced by a
+session in a full queue.''',
 '05.reconcile':'''## 1. Check the source and output independently of the coordinator's counters
 
 The offline checker rereads original logical rows and uses batch extraction/inference to
@@ -982,19 +1003,23 @@ coordinates contribute in authoritative order, including missing masks and categ
 source-group sums preserve the same total. `explain_outcome` uses the default loaded scoring
 path and asserts numerical score parity.
 
-The following individual row is a synthetic fixture. Signed group labels explain which
-coordinates move its logit up or down; the intercept is listed separately. Zero transformed
-coordinates define the additive reference, not a typical raw session.''',
-'06.explain_read':'''The structured-numeric group contributes about −59.6840 logit units in this fixture, much
-larger than the other groups. A negative contribution lowers the fitted positive-class logit;
-it is not a percentage-point probability change, causal effect or evidence that the session
-is truly normal. The fixture includes extreme transformed terms and should not be treated as
-a typical real-session explanation.
+The example combines numeric and sensor medians from the public audit with invented
+source identities, categories, permissions and time. It was specified from those summaries,
+without selecting a fixture for its model score. This is neither a copied private session
+nor a claim that marginal medians form a jointly representative session. The original
+extreme boundary fixture remains in the tests.
 
-The smaller positive UTC and UA terms remain visible through signed labels even when their
-bars are tiny on the common scale. Intercept plus all 141 terms reconstructs the logit, and
-sigmoid recovers the genuine default score. This exact linear attribution is separate from
-input-deviation diagnostics for the novelty methods.''',
+Signed group contributions move the fitted logit up or down; the intercept is separate.
+Zero transformed coordinates define the additive reference, not a typical raw session.''',
+'06.explain_read':'''The example uses the public median step ratio, 0.00027, rather than the boundary fixture's
+0.2. Its signed terms illustrate ordinary contribution arithmetic without that extreme
+extrapolation dominating the view. Neither the score nor any contribution supplies a fraud
+label or a causal explanation.
+
+The intercept and all 141 terms reconstruct the logit; the sigmoid matches the default
+model score within the existing tolerance. The grouped chart shows the same sum by source.
+These are additive contributions in logit units, not percentage-point changes in probability
+and not the input-deviation diagnostics used by the novelty methods.''',
 '06.performance':'''## 7. Preserve a failed performance gate even when numerical parity succeeds
 
 Direct NumPy reproduced fitted median/mask/scaler/one-hot operations while keeping authoritative

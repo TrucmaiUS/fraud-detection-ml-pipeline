@@ -212,6 +212,37 @@ def definitions():
             items.append(('code',None,source))
     result[NAMES[0]]=items
     result[NAMES[1]]=[(kind,'02.'+key if key else None,EN['02.'+key] if kind=='markdown' else feature_code(source)) for kind,key,source in CELLS]
+    # Keep the short path readable in a static renderer; full dictionaries and
+    # the complete canonical vector remain executable reference material below.
+    reference_keys={'02.dict_numeric','02.dict_category','02.dict_sensor','02.dict_time',
+                    '02.dict_permission','02.dict_ua'}
+    main=[];reference=[];collect_code=False;canonical_reference=None
+    for kind,key,source in result[NAMES[1]]:
+        if key in reference_keys:
+            reference.append((kind,key,source));collect_code=True;continue
+        if collect_code and kind=='code':
+            reference.append((kind,key,source));collect_code=False;continue
+        if kind=='code' and "'raw value': heldout_raw" in source:
+            boundary=source.index("display(ready['M03']")
+            canonical_reference=source[:boundary]
+            source=source[boundary:]
+        main.append((kind,key,source))
+        if key=='02.raw_after':
+            main.extend([('markdown','02.focus',EN['02.focus']),('code',None,'''focused=[]
+for case, raw, field, feature, reason in [
+    ('Observed zero', synthetic(retry_count='0'), 'retry_count', 'retry_count', 'A measured zero stays observed'),
+    ('Damaged numeric', synthetic(handshake_ms='N/A'), 'handshake_ms', 'handshake_ms', 'Other usable sources survive'),
+    ('Unknown-only payload', minimal(sensor_payload='{"future":{}}'), 'sensor_payload', 'sensor_count', 'Finite count alone does not establish eligibility')]:
+    outcome=process_record(RawRecord(1,raw),IdentityPolicy())
+    focused.append({'case':case,'raw input':raw[field],
+        'extracted value':outcome.features.values[FEATURE_NAMES.index(feature)],
+        'source state':outcome.features.states[field],'eligible':outcome.eligible,'reason':reason})
+display(pd.DataFrame(focused).set_index('case'))
+''')])
+    main.append(('markdown','02.reference',EN['02.reference']))
+    main.extend(reference)
+    if canonical_reference is not None:main.append(('code',None,canonical_reference))
+    result[NAMES[1]]=main
     # The feature demonstration fits only synthetic preprocessors; classifiers remain blocked.
     guard=__import__('analysis.learning_notebooks',fromlist=['GUARD']).GUARD
     for i,(kind,key,source) in enumerate(result[NAMES[1]]):

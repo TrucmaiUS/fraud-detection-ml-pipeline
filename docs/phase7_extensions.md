@@ -3,9 +3,10 @@
 The submission includes CI/demo and optional on-demand exact Logistic Regression explanations.
 Novelty, recurring signatures, drift monitoring and the DirectInference/context-reuse path
 remain experimental, opt-in and disabled by default. Behavioral features remain a feasibility
-prototype. Default U01 scoring, `scores.csv`, both pretrained artifacts, the shared extractor,
-schema, preprocessing, versioned model loader and streaming coordinator remain unchanged.
-No supervised classifier was refitted. The [retained A17 study](../reports/phase7/review.md)
+prototype. These extensions leave the default scoring path and primary output contract
+unchanged. A separate later [parser compatibility update](release_artifact.md#parser-compatibility-update)
+changes only input-error recovery and manifest bindings; both fitted model binaries,
+schemas, preprocessing and streaming coordination are preserved. No supervised model was refitted. The [retained A17 study](../reports/phase7/review.md)
 preserves positive and negative research evidence; the [integration report](../reports/final_integration/review.md)
 records selective integration and current verification. The A17 branch remains available.
 

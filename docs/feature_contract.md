@@ -1,8 +1,8 @@
 # Canonical feature and recovery contract v1.0.0
 
-Authority: A8 source contract and A9 implementation/preprocessing authorization,
-following independent technical review. **Implemented and verified at the Phase 2
-feature/preprocessing boundary.** The ordered machine-readable contract is
+Training and serving share this canonical source contract. The selected major-only
+projection is described in the [release guide](release_artifact.md); it still validates
+all canonical slots. The ordered machine-readable contract is
 [feature_schema.v1.json](../configs/feature_schema.v1.json): 15 structured numeric +
 3 structured categorical + 33 sensor + 4 UTC + 11 permission + 3 UA slots = **69**.
 The encoded model dimension is model-specific. A9 approves fixed pre-imputation missing
@@ -91,7 +91,8 @@ not the training-fitted encoder vocabulary.
 | Invalid token syntax | Missing / MALFORMED, issue | No |
 
 No UA value fills or overwrites a structured category. No stream-fitted vocabulary or
-automatic canonical dimension expansion is allowed. Exact fitted encoding remains deferred.
+automatic canonical dimension expansion is allowed. Fitted encoding is specified in
+`configs/preprocessing.v1.json` and the preprocessing section below.
 
 ## S — Sensor JSON, 33 slots
 
@@ -217,11 +218,14 @@ eligible genuine score after unexpected missing/malformed/unknown/conflicting so
 handling. `failed`: unrecoverable record/identity or no substantive information, empty
 score. Status reflects processing quality, not fraud. Unexpected extractor/model/schema
 bugs and invalid model output remain fatal invariants, not fake record failures. Every
-supplied damaged record has other usable groups, but 4,430 genuine finite scores remain
-a later full-replay target, **not a result of this design**. Eligibility is not predictive
-reliability; masked-input evaluation remains separately required.
+supplied damaged record has other usable groups. Feature eligibility alone does not establish
+that a score was delivered or retained its ranking quality. The later
+[full replay](../reports/phase5/release/review.md) checks delivery, and the
+[model walkthrough](../notebooks/03_model_training_and_evaluation.ipynb) separates coverage
+from ranking under raw-input corruption.
 
-## Provenance, preprocessing and remaining work
+## Provenance and fitted preprocessing
+
 
 F00 keeps structured information; F01 keeps all 69 base slots. F02/F03/F04/F05 remove
 sensor/timestamp/permission/UA-derived groups respectively, including any later approved
@@ -262,15 +266,22 @@ remove complete transformed dependencies; this static check is not a predictive 
 All learned state fits training partitions only; validation distribution stays original.
 No outer-validation early stopping or hidden row-random inner validation is permitted.
 Static estimator-default audit requires HGB `early_stopping=False` and retaining MLP's
-disabled early stopping before Phase 3. Exact predictive estimator settings, imbalance
-ratios/formulas and experiment configurations remain deferred until authorized Phase 3
-readiness, before corresponding runs.
+disabled early stopping. Fixed predictive settings and class treatments were recorded in
+`configs/experiments.stage_a.v1.json` and the later versioned experiment configs before
+those runs. Their results are historical development evidence, not serving thresholds.
 
 `make feature-test` runs independent synthetic T03-T07/E12 production checks without
 private inputs. `make feature-verify` loads/verifies existing frozen assignments, extracts
 both supplied datasets read-only and fits preprocessing only on training partitions.
 Actual outcomes and limitations are in the [Phase 2 review](../reports/phase2/review.md).
-Feature-level parity is verified; full T08 fitted-classifier score parity/artifact
-round-trip and T09-T17 remain deferred. No classifier, scores or streaming runtime exists
-at this gate. Feature-stage `quality` is a data-quality outcome; A2 terminal scored status
-still requires a genuine score. Eligibility is not predictive reliability.
+That report verifies the original feature/preprocessing checkpoint. Fitted-classifier
+parity, artifact round trips and streaming delivery were checked afterward; see the
+[release guide](release_artifact.md) and [streaming contract](streaming.md). Feature-stage
+`quality` describes input handling; terminal scored status also requires successful genuine
+score delivery. Eligibility is not predictive reliability.
+
+The later [parser correction](../reports/quality/parser_recovery.json) retains this policy:
+an unrepresentable JSON number marks only its measurement malformed when parsing can
+continue, while excessive nesting invalidates the sensor payload. Valid siblings or other
+substantive sources can preserve eligibility. Both model manifests explicitly bind this
+correction; the original feature report and learned model state are unchanged.

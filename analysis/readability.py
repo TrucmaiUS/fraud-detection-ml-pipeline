@@ -246,6 +246,8 @@ def exact_groups(groups):
     groups=groups.sort_values();names=[n.replace('_',' ') for n in groups.index]
     fig,ax=plt.subplots(figsize=(10,4.6));container=ax.barh(names,groups,color=[ORANGE if v<0 else BLUE for v in groups],height=.62)
     bars(ax,container,horizontal=True,texts=[f'{v:+.4f}' for v in groups]);ax.axvline(0,color=GRAY,lw=1)
-    ax.set(xlim=(float(groups.min())*1.24,max(8,float(groups.max())*1.25)),xlabel='Signed contribution to positive-class logit')
-    finish(fig,'In this synthetic fixture, structured numeric inputs dominate the fitted logit',
+    lower=min(0.,float(groups.min()));upper=max(0.,float(groups.max()))
+    margin=max((upper-lower)*.2,.2)
+    ax.set(xlim=(lower-margin,upper+margin),xlabel='Signed contribution to positive-class logit')
+    finish(fig,'Signed source contributions explain this synthetic model score',
            'Exact source sums over all 141 transformed terms; intercept is separate. Logit contributions are not percentage-point changes or causes.')

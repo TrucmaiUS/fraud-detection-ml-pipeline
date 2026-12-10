@@ -1,5 +1,10 @@
 # Reproduce bounded Phase 3 B–E experiments
 
+> Historical guide for the fixed class-treatment and source-ablation experiments. Its gate/default statements describe that checkpoint.
+> The current default, completed verification and later parser rebinding are documented in the
+> [release guide](release_artifact.md) and [packaging evidence](../reports/phase6/review.md).
+> Reproduce archived experiments from their recorded implementation commit in a separate checkout.
+
 The [aggregate review](../reports/phase3/continuation/review.md) records completed A11
 experiments. This command set does not authorize additional runs, final refit or streaming
 implementation. It never automatically regenerates frozen assignments or retrains Stage A.

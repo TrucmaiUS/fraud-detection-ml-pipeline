@@ -213,7 +213,11 @@ a targeted temporal ablation only through later review within the approved workl
 keys=['minimum_utc','maximum_utc','valid_count','exact_hour_matches',
       'adjacent_decreases_ignoring_missing','tied_timestamp_excess','accounts_single_offset','maximum_modal_offset_share']
 display(pd.DataFrame({name:{k:audit[name]['temporal'][k] for k in keys} for name in ('train','stream')}))
-display(pd.DataFrame({name:audit[name]['temporal']['utc_weekday']['counts'] for name in ('train','stream')}).fillna(0))
+from analysis.tables import weekday_table
+weekdays = weekday_table(audit)
+display(weekdays)
+assert weekdays.sum().to_dict() == {'train':15368, 'stream':4430}
+assert weekdays.loc['Missing timestamp', 'stream'] == 2
 display(pd.DataFrame(audit['train']['temporal']['hour_offset']['by_class']).T)
 """)
     md("![Separate temporal sources](../reports/phase1/figures/temporal_provenance.png)")

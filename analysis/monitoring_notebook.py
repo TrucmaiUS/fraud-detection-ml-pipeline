@@ -154,12 +154,17 @@ The following row is a public synthetic fixture; no actual individual result is 
     code(b, r'''
 from fraud_pipeline.explanations import explain_outcome
 from fraud_pipeline.validation import IdentityPolicy, RawRecord, process_record
-from verification.baseline_artifact import synthetic_cases
+from analysis.presentation import explanation_fixture
 loaded=load_release(root/'artifacts/releases/ua-major-i00-v1')
-outcome=process_record(RawRecord(1,synthetic_cases()[0]),IdentityPolicy())
+presentation_raw=explanation_fixture(read('reports/phase1/audit.json'))
+outcome=process_record(RawRecord(1,presentation_raw),IdentityPolicy())
 explanation=explain_outcome(loaded,outcome)
 terms=pd.DataFrame(explanation['contributions'])
 np.testing.assert_allclose(explanation['intercept']+terms.logit_contribution.sum(),explanation['logit'],rtol=1e-12,atol=1e-12)
+np.testing.assert_allclose(1/(1+np.exp(-explanation['logit'])),explanation['risk_score'],rtol=1e-12,atol=1e-12)
+display(pd.DataFrame([{'fixture':'Invented combination of public marginal medians',
+    'step_ratio':presentation_raw['step_ratio'], 'label':'not supplied',
+    'score_based_fixture_selection':False}]))
 display(pd.DataFrame([{'synthetic_risk':explanation['risk_score'],'logit':explanation['logit'],
     'intercept':explanation['intercept'],'contribution_coordinates':len(terms)}]))
 groups=pd.Series(explanation['groups']).sort_values()

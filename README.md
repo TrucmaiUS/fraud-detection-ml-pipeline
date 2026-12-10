@@ -1,18 +1,34 @@
 # Fraud Detection ML Streaming Pipeline
 
-Sessions arrive continuously, including damaged telemetry. This project extracts meaningful
-features, scores each eligible session with a pretrained Logistic Regression, and writes
-an inspectable outcome without letting one malformed session stop the stream.
-The verified core uses an incremental producer–consumer pipeline and the selected fast path.
-**Inference needs the supplied unlabeled stream, not training data or retraining.**
-The default release is `ua-major-i00-v1`. Target label1 means confirmed suspicious;
-label0 means normal. The solution deliberately engineers sensor JSON, UTC timestamps, permissions and client
-identifiers, with shared training/serving semantics and explicit recovery/accounting.
+Sessions arrive with imperfect telemetry and need an inspectable risk score as they are
+processed. This prototype replays the supplied CSV continuously, recovers usable fields,
+and scores each eligible session with a pretrained Logistic Regression. **Running it needs
+the unlabeled stream, not training data or retraining.**
 
-**Verified core:** scoring, recovery, artifact integrity, incremental output and CI.
-**Optional:** exact model explanations on demand. **Experimental, disabled by default:**
-novelty, recurring signatures, distribution monitoring and separate NumPy/context reuse.
-Behavioral features are feasibility work only. [Integration evidence](reports/final_integration/review.md).
+One producer feeds a bounded FIFO and one inference worker writes and flushes each terminal
+CSV row. This keeps backpressure and failure handling explicit without an external broker.
+Training and serving share the sensor, UTC, permission and client-version interpretation;
+account-disjoint development folds test transfer beyond the training accounts.
+
+| Main evidence | Result | What it establishes |
+|---|---|---|
+| Supplied stream replay | 4,430 scores: 4,422 clean, 8 recovered, 0 failed | Coverage and recovery; labels are unavailable |
+| Grouped development CV | AP 0.913267; ROC-AUC 0.986007 | Development ranking, after repeated design choices |
+| Matched application benchmark | 31.048 scored/s versus 12.221 for the reference | 2.540× on the recorded single-host workload |
+
+**Main uncertainty:** six accounts contain 583 of the 646 positives. Grouped validation
+prevents shared accounts, but sparse outside-six support and repeated development leave
+unfamiliar-account performance uncertain. Scores are rankings, not calibrated fraud probabilities.
+
+## Choose a review path
+
+| Goal | Shortest path |
+|---|---|
+| Understand the solution | This overview, [architecture](#architecture-and-inference-lifecycle), then [limitations](#reliability-performance-engineering-and-limitations) |
+| Observe it working | [Quick Start](#how-to-run--quick-start); `make demo` needs no private data. Inspect `scores.csv` and `summary.json` after a supplied-file run |
+| Examine the engineering decisions | [Streaming walkthrough](notebooks/04_streaming_pipeline.ipynb), especially the pre-EOF output proof; [reliability/performance](notebooks/05_reliability_and_performance.ipynb) for reconciliation and queueing |
+| Examine the ML decisions | [Feature walkthrough](notebooks/02_feature_engineering_and_preprocessing.ipynb), focused examples first; [model comparison](notebooks/03_model_training_and_evaluation.ipynb) for selection and uncertainty |
+| Follow detailed evidence | [Data audit](notebooks/01_data_audit_and_eda.ipynb), [assignment mapping](docs/requirements.md), and the linked reports below. [Notebook 06](notebooks/06_intelligent_monitoring_and_extensions.ipynb) is supplementary experimental work |
 
 ## How to run — Quick Start
 
@@ -69,49 +85,11 @@ Default replay is unthrottled. Input/model mounts are read-only; output is separ
 run destinations are rejected: no implicit overwrite or append. Restart replays from the
 beginning into a new directory. [Clean-checkout execution evidence](reports/phase6/review.md).
 
-## Optional explanations and experimental monitoring
+## Performance and verification evidence
 
-Core scoring needs none of these extensions. For one exact Logistic Regression explanation,
-using the default fitted inference path and a new private output destination:
-
-```sh
-make explain RECORD_INDEX=1 OUTPUT_ROOT=../private-explanation
-```
-
-Inspect `explanation.json`: intercept plus transformed-feature contributions equals the
-positive-class logit; contributions are also grouped by source provenance. They describe
-the fitted model, not causal effects. Actual-session explanations stay private; output
-files are never overwritten. Ineligible records are not explained or scored.
-
-For an entirely synthetic intelligent-monitoring demonstration:
-
-```sh
-make monitoring-demo
-```
-
-This uses a fictional reference, existing U01 classifier and controlled synthetic inputs;
-it needs no private datasets or risk-model retraining. It verifies default/optional score
-parity, clean/recovered/failed handling, unfamiliarity, distribution warnings, recurring
-source signatures and exact explanations. Synthetic reference fitting happens only during
-demo setup; fit APIs are blocked during replay. The demo does not measure fraud accuracy.
-
-Real monitoring is a separate explicit opt-in command. Private profiles require a trusted,
-versioned compatibility manifest bound to model release, schema, configuration, runtime and
-reference identity. Legacy raw joblib alone is rejected; no reference is fitted from stream
-data. See the [extension guide](docs/phase7_extensions.md) for packaging and CLI commands,
-the [retained study](reports/phase7/review.md) for both positive and negative results, and
-the [integration verification](reports/final_integration/review.md) for current checks.
-Novelty is unfamiliarity; drift is distribution change; recurring signatures are repeated
-source patterns. **None confirms fraud or validates discovery of emerging fraud clusters.**
-
-## Results: distinguish prediction, coverage, parity and performance
-
-| Evidence | Observed result | Interpretation |
-|---|---|---|
-| Three account-disjoint development folds | AP **0.913267**, ROC-AUC **0.986007**, Recall@FPR≤1% **0.873567** | Labeled grouped development evidence; not untouched test performance |
-| Original unlabeled stream | **4,430 scores; 4,422 clean / 8 recovered / 0 failed** | Coverage and recovery, not stream fraud-detection accuracy |
-| Independent batch vs incremental prediction | Maximum absolute difference **1.11e-15**, rtol=atol=1e-12 | Numerical parity plus original order/identity/status reconciliation |
-| Matched application benchmark | **31.048** scored sessions/s vs reference **12.221**, ratio **2.540×** | Finite-workload operational measurement |
+The offline batch checker reconciles identity, order, status and genuine scores with the
+incremental output. The largest retained score difference is **1.11e-15** against rtol=atol=1e-12.
+That checks delivery of the fitted function; it does not measure stream fraud accuracy.
 
 Benchmark: original 4,430 rows, three measured runs/release, 128-row warm-up each, same pinned
 image, CPU quota 1, single BLAS/OpenMP threads, AMD Ryzen7 8845H, queue 64/unthrottled. Mean per-run
@@ -121,10 +99,11 @@ Quantiles use all observations; run SD is descriptive, not a CI. See the
 [benchmark](reports/phase5/release/benchmark.md) for CPU/memory, distributions and sensitivity.
 These are host-specific instrumented results, not a production SLA.
 
-The integrated release passes **520 complete regression tests** and fresh
-default/optional 4,430-session correctness replays. See the
-[final integration report](reports/final_integration/review.md); the historical benchmark
-above was reused, not repeated or reinterpreted as a new integration benchmark.
+The [integration checkpoint](reports/final_integration/review.md) records 520 regression
+tests and default/optional full-stream correctness replays. The later
+[parser correction](reports/quality/parser_recovery.json) adds input-error recovery and
+rechecks both retained releases without retraining. Historical benchmark measurements
+were preserved, not repeated or relabeled as new performance results.
 The earlier core release also passed 13 actual-serving fault/signal cases.
 [Verification matrix](reports/phase5/release/review.md) · [Assignment traceability](docs/requirements.md).
 
@@ -175,7 +154,7 @@ precede the final enqueue. Separate done/stop/abort signals avoid full-queue sen
 
 ## Data understanding and feature engineering
 
-The labeled source has 15,368 sessions/140 accounts/646 positives (~4.2%); stream accounts are
+The supplied synthetic training data has 15,368 sessions/140 accounts/646 positives (~4.2%); stream accounts are
 disjoint. Six training accounts contain 583 positives, so account dependence matters beyond
 ordinary class imbalance. IDs, labels and operational/parser metadata are excluded from predictors.
 
@@ -201,7 +180,8 @@ truncated telemetry. [Feature contract](docs/feature_contract.md) and
 
 Three frozen StratifiedGroupKFold folds (shuffle/seed42) keep accounts disjoint. Each fold fits
 preprocessing only on original training rows; validation retains its natural distribution and
-exact rows. AP is primary for rare positives; ROC-AUC is secondary. Empirical Recall@FPR≤1%
+exact rows. AP is primary for rare positives; it uses `sklearn.metrics.average_precision_score`,
+not trapezoidal integration of the precision–recall curve. ROC-AUC is secondary. Empirical Recall@FPR≤1%
 uses integer false-positive feasibility and tie rules. It is label-aware diagnostic evidence,
 not a deployment threshold. Fold means are unweighted; sample SD is not a confidence interval.
 
@@ -235,8 +215,19 @@ Application exits: 0 complete/all-scored, 1 fatal, 2 invalid config, 3 complete 
 direct CLI for the actual application code. Filesystem faults, queue saturation, concurrent
 failures, first-root preservation, real SIGINT/SIGTERM and container cleanup were checked.
 
-**Least confidence:** transfer beyond dominant positive accounts. Selected-model outside-six
-AP was only 0.187654; support is sparse and this subgroup is retrospective/label-aware. Repeated
+**Least confidence:** transfer beyond dominant positive accounts. The selected model's
+outside-six mean AP is 0.187654, with substantial fold variation and only 63 positives:
+
+| Fold | Evaluated rows | Positives | Prevalence | Model AP | Constant-score AP |
+|---|---:|---:|---:|---:|---:|
+| 1 | 4,912 | 13 | 0.2647% | 0.370025 | 0.002647 |
+| 2 | 4,851 | 20 | 0.4123% | 0.048065 | 0.004123 |
+| 3 | 4,951 | 30 | 0.6059% | 0.144871 | 0.006059 |
+
+A constant score has AP equal to positive prevalence in that evaluated subset. AP depends
+on prevalence, so the overall-to-subgroup difference is not a pure estimate of generalization
+loss. Performance above that reference does not establish reliable transfer: support is
+small, fold variation is large, and the subgroup was identified retrospectively using labels. Repeated
 S03 development adds selection bias. There is no untouched labeled test, temporal test or
 measured hidden-stream accuracy. Truly new-account performance may be materially lower;
 UA major may still contain account-specific associations. Recovery does not guarantee ranking.
@@ -252,8 +243,10 @@ recovery procedures. These are future requirements, not implemented claims.
 ## Artifacts, walkthroughs and repository map
 
 `artifacts/releases/ua-major-i00-v1/` includes model.joblib, manifest.json and feature_schema.json.
-Strict startup checks runtime/source/config/component hashes, full fitted state/layout and
-positive-class mapping. **Trusted joblib only:** integrity relative to a manifest is not
+Strict startup checks runtime/source/config/component hashes, fitted state/layout and
+positive-class mapping. A [compatibility ledger](artifacts/compatibility_rebinding.a20.json)
+records the later parser fix: both model binaries and schemas retain their original bytes,
+while each manifest now binds the corrected parser. **Trusted joblib only:** integrity relative to a manifest is not
 publisher authenticity or safe untrusted deserialization. [Lifecycle](docs/release_artifact.md).
 The preserved full-version reference is explicit, never an automatic fallback:
 
@@ -292,9 +285,29 @@ separates optional research from inference. The required
 submission is the public repository link containing code, pretrained artifact, Makefile and
 README. Individual scores remain local unless explicitly requested through a private channel.
 
-Read notebooks 01 → 06 for a guided technical story from data to delivery and monitoring.
-Direct numerical labels, readable configuration names and accompanying analysis connect the
-retained evidence to engineering choices. All use public aggregates or clearly marked synthetic
-examples, with classifier fits blocked. [Readability review and figure sources](reports/readability/review.md).
-The [verified core checkpoint](https://github.com/TrucmaiUS/fraud-detection-ml-pipeline/tree/0eb47de9e190d4ee3ee5b15ffa067416058e2006)
-and both pretrained artifacts remain available.
+Use the review paths above rather than reading every notebook in order. The full feature
+dictionary and canonical-vector reference remain available at the end of notebook 02.
+Historical reports retain their original checkpoint results and terminology.
+
+## Optional investigation tools
+
+Exact Logistic Regression explanations are available on demand after provisioning the stream:
+
+```sh
+make explain RECORD_INDEX=1 OUTPUT_ROOT=../private-explanation
+# Entirely fictional monitoring demonstration; no supplied data required:
+make monitoring-demo
+```
+
+An explanation reconstructs the fitted logit from transformed-feature contributions; it
+is not causal evidence. Novelty, recurring source signatures, distribution monitoring and
+NumPy/context reuse remain opt-in experiments, disabled in default scoring. Both novelty
+methods missed the numeric-shift objective, and standalone NumPy missed its performance
+gate. Behavioral history is feasibility work only.
+
+See the [extension guide](docs/phase7_extensions.md) for trusted private-profile packaging
+and commands, and [notebook 06](notebooks/06_intelligent_monitoring_and_extensions.ipynb)
+for the positive and negative results. Unfamiliarity, distribution change and recurrence
+are investigation signals; none confirms fraud. The original
+[verified core checkpoint](https://github.com/TrucmaiUS/fraud-detection-ml-pipeline/tree/0eb47de9e190d4ee3ee5b15ffa067416058e2006)
+remains available in history.

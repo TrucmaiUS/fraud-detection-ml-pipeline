@@ -1,9 +1,29 @@
 # Approved U01 release
 
-`artifacts/releases/ua-major-i00-v1/` contains the approved M02 Logistic Regression,
-I00 original distribution and U01 `major_numeric` representation. The three physical
+`artifacts/releases/ua-major-i00-v1/` contains unweighted Logistic Regression with the
+numeric-major UA representation. The three physical
 components are `model.joblib`, `manifest.json` and `feature_schema.json`. The original
-`artifacts/` A12 release remains byte-identical and executable.
+`artifacts/` reference model and schema remain byte-identical and executable. Both current
+manifests bind the corrected parser; the original manifests remain in Git history.
+
+## Parser compatibility update
+
+The later parser correction handles unrepresentable JSON numbers and excessive nesting.
+Numeric damage stays local where valid siblings can be parsed; structurally unparseable
+sensor payloads become invalid, and the existing eligibility gate decides whether other
+sources support scoring. Programming errors and model/schema invariants remain fatal.
+
+Only `implementation_sha256.src/fraud_pipeline/features.py` changed in each model manifest.
+Model binaries, feature schemas, learned preprocessing/estimator state, training provenance
+and original creation timestamps are unchanged. The [compatibility ledger](../artifacts/compatibility_rebinding.a20.json)
+records the original checkpoint, old/new manifest and parser hashes, and the reason for
+rebinding. It identifies a later compatibility update, not a new model fit or revised
+historical experiment. Strict loader checks remain in force.
+
+Private monitoring profiles also bind the model manifest. A profile packaged before this
+update must be repackaged offline with its trusted original reference payload and new pins;
+no reference fitting is needed. Old pins are deliberately rejected. See the
+[profile packaging instructions](phase7_extensions.md).
 
 All 69 typed canonical source slots are validated. The predictive projection retains
 67 slots: the 63 non-UA numeric values, three structured categories and UA major.
@@ -75,9 +95,10 @@ stronger overall than A12, but sparse outside-dominant-account evidence, repeate
 development on S03 and the absence of an untouched labeled test remain limitations.
 Successful malformed-input recovery establishes score coverage, not reliable ranking.
 
-The [Phase 5 report](../reports/phase5/release/review.md) records actual verification,
-benchmark conditions and remaining gates. Clean-checkout packaging and final submission
-review are separate subsequent work.
+The [original release report](../reports/phase5/release/review.md) records its verification
+and benchmark conditions. [Clean-checkout packaging](../reports/phase6/review.md) and
+[selective integration](../reports/final_integration/review.md) were completed afterward;
+those reports retain their checkpoint identities. Current parser compatibility is described above.
 
 The two new manifest-bound files and the recorded training entrypoint retain their
 verified CRLF bytes using exact `-text`

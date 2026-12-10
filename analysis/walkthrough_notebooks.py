@@ -132,7 +132,9 @@ bc=read('reports/phase3/continuation/bc_results.json')
 imbalance=pd.DataFrame([{'configuration':k,'AP':v['aggregate']['average_precision']['mean'],
     'ROC_AUC':v['aggregate']['roc_auc']['mean'],'Recall_at_FPR_1pct':v['aggregate']['recall_at_fpr_le_0.01']['mean'],
     'paired_AP_change':v['paired_vs_I00']['aggregate']['average_precision']['mean']} for k,v in bc['summary']['B'].items()])
-display(imbalance)
+treatment_names={'I00':'Unweighted','I01':'Balanced class weights','I02':'Random oversampling','I03':'Random undersampling'}
+display(imbalance.assign(configuration=imbalance.configuration.map(
+    lambda key:names[key.split('-')[0]]+' / '+treatment_names[key.split('-')[1]])))
 fig,ax=plt.subplots(figsize=(7,3));ax.barh(imbalance.configuration,imbalance.paired_AP_change,color=COLORS[0]);ax.axvline(0,color='black',lw=.8)
 ax.set(title='Class treatments: paired AP change vs original distribution',xlabel='Mean paired fold ΔAP');plt.tight_layout();plt.show()
 ''')
@@ -148,13 +150,33 @@ Dropping UA entirely was promising, but meaningful use of all four raw sources m
 code(B,r'''
 ablation=pd.DataFrame([{'configuration':k,'AP':v['aggregate']['average_precision']['mean'],
     'paired_AP_change':v['paired_vs_F01']['aggregate']['average_precision']['mean']} for k,v in bc['summary']['C'].items()])
-display(ablation)
+source_names={'F00':'Structured only','F01':'Full source information','F02':'No sensors',
+    'F03':'No UTC cycles','F04':'No permissions','F05':'No UA predictors'}
+display(ablation.assign(configuration=ablation.configuration.map(
+    lambda key:names[key.split('-')[0]]+' / '+source_names[key.split('-')[1]])))
 target=read('reports/phase5/a14/results.json')
 variants=pd.DataFrame([{'candidate':k,'AP':v['overall']['average_precision']['mean'],
     'AP_SD':v['overall']['average_precision']['sample_sd_ddof1'],'ROC_AUC':v['overall']['roc_auc']['mean'],
     'Recall_at_FPR_1pct':v['overall']['recall_at_fpr_le_0.01']['mean'],
     'outside_six_AP':v['subgroups']['outside_dominant_six']['average_precision']['mean']} for k,v in target['summary'].items()])
-display(variants)
+candidate_names={'F01-I00':'Full UA / unweighted','F01-W05I':'Full UA / inverse account-frequency weights',
+    'F01-W05S':'Full UA / inverse-square-root weights','F05-I00':'No UA predictors',
+    'U01-I00':'Numeric UA major / selected','U02-I00':'One-hot UA major'}
+display(variants.assign(candidate=variants.candidate.map(candidate_names)))
+outside = pd.DataFrame([{'fold':r['fold'], 'rows':r['composition']['rows'],
+    'positives':r['composition']['positive'], 'prevalence':r['composition']['prevalence'],
+    'model_AP':r['metrics']['average_precision'],
+    'constant_score_AP':r['composition']['prevalence']} for r in target['subgroups']
+    if r['candidate']=='U01-I00' and r['group']=='outside_dominant_six']).set_index('fold')
+display(Markdown('**Selected model outside the six dominant positive accounts**'))
+display(outside.assign(prevalence=outside.prevalence.map(lambda value: f'{value:.4%}')))
+paired = pd.DataFrame({name:target['summary'][candidate]['overall']['average_precision']['fold_values']
+    for name,candidate in [('Full UA reference','F01-I00'),('No UA predictors','F05-I00'),
+                           ('Numeric UA major','U01-I00') ]}, index=[1,2,3])
+paired.index.name='fold'
+paired['Major minus reference']=paired['Numeric UA major']-paired['Full UA reference']
+display(Markdown('**Paired development AP on the same frozen validation rows**'))
+display(paired)
 fig,ax=plt.subplots(figsize=(8,3));selected=variants[variants.candidate.isin(['F01-I00','F05-I00','U01-I00','U02-I00'])]
 ax.errorbar(selected.candidate,selected.AP,yerr=selected.AP_SD,fmt='o',capsize=4,color=COLORS[4]);chosen=selected[selected.candidate=='U01-I00'];ax.scatter(chosen.candidate,chosen.AP,color=COLORS[0],marker='*',s=130,label='Selected: major-only, unweighted',zorder=3);ax.set(title='UA alternatives: retained grouped CV',ylabel='AP mean ± descriptive fold SD');ax.legend(loc='lower right');plt.tight_layout();plt.show()
 ''')
@@ -180,7 +202,9 @@ delta=read('reports/phase5/a15a/results.json')
 weighted=pd.DataFrame([{'candidate':k,'AP':v['overall']['average_precision']['mean'],
     'ROC_AUC':v['overall']['roc_auc']['mean'],'Recall_at_FPR_1pct':v['overall']['recall_at_fpr_le_0.01']['mean'],
     'outside_six_AP':v['subgroups']['outside_dominant_six']['average_precision']['mean']} for k,v in delta['summary'].items()])
-display(weighted)
+weight_names={'F01-I00':'Full UA / unweighted','U01-I00':'Numeric UA major / selected',
+    'U01-W15T':'Numeric UA major / tempered positive-account weights'}
+display(weighted.assign(candidate=weighted.candidate.map(weight_names)))
 fig,ax=plt.subplots(figsize=(8,3.5));ax.bar(weighted.candidate,weighted.AP,color=[COLORS[0] if n=='U01-I00' else COLORS[1] if n=='U01-W15T' else COLORS[4] for n in weighted.candidate])
 for i,v in enumerate(weighted.AP):ax.text(i,v+.015,f'{v:.4f}',ha='center')
 ax.set(ylim=(0,1.04),ylabel='Mean fold Average Precision',xlabel='Retained grouped-development candidate',title='Tempered weights reduced concentration but worsened ranking');plt.tight_layout();plt.show()
@@ -239,12 +263,19 @@ display(pd.DataFrame([{'release':manifest['release_id'],'rows':manifest['trainin
     'canonical':69,'predictive_slots':67,'transformed':loaded.inference.estimator.n_features_in_,
     'classifier_fits':refit['classifier_fits'],'iterations':refit['n_iter'][0],
     'warnings':len(refit['warnings']),'full_training_serialization_max_delta':refit['pre_post_load_max_absolute_score_difference']}]))
-display(pd.DataFrame(list(manifest['model']['effective_parameters'].items()),columns=['LR effective parameter','value']))
+parameters=manifest['model']['effective_parameters']
+display(pd.DataFrame([{'setting':name,'value':parameters[name]} for name in
+    ['solver','C','l1_ratio','fit_intercept','class_weight','max_iter','random_state']]))
+display(Markdown('With `l1_ratio=0` and `C=1`, this is L2-regularized Logistic Regression. '
+    'The full sklearn 1.8 parameter listing below contains `penalty="deprecated"`, an API default marker; '
+    'it is not a convergence failure or a request to disable regularization. The training code does not pass that deprecated argument.'))
 layout=manifest['preprocessing']['layout']['output_feature_names']
 display(pd.DataFrame([{'block':'non-UA values','columns':63,'first':layout[0],'last':layout[62]},
     {'block':'fixed non-UA masks','columns':63,'first':layout[63],'last':layout[125]},
     {'block':'structured one-hot','columns':13,'first':layout[126],'last':layout[138]},
     {'block':'UA major value + mask','columns':2,'first':layout[139],'last':layout[140]}]))
+display(Markdown('**Full effective defaults, retained for reproducibility**'))
+display(pd.DataFrame(list(parameters.items()),columns=['LR effective parameter','value']))
 ''')
 md(B,'03.end',r'''
 ## Takeaways and reproducibility
