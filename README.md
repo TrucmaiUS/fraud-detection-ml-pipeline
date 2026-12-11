@@ -119,10 +119,29 @@ error before continuing. No training data, retraining or host Python is needed.
 
 The application runs inside a **Linux x86-64 / Python 3.12.16** container with a digest-pinned
 base and exact dependencies. Choose either host workflow below; Python and ML dependencies
-remain inside the same image. Direct Windows execution was checked in Windows PowerShell
-5.1 and PowerShell 7, including full replay through Windows paths with spaces. This verifies
-Linux containers hosted on Windows, not native Windows Python. Separate-machine reproduction
-and macOS/ARM deployment remain unverified.
+remain inside the same image.
+
+#### Verified Execution Environments
+
+| Environment / Verification               | Status   |
+| ---------------------------------------- | -------- |
+| Windows PowerShell 5.1 + Docker Desktop  | Verified |
+| PowerShell 7 on Windows + Docker Desktop | Verified |
+| Ubuntu (WSL 2) + Docker + Makefile       | Verified |
+| Linux x86-64 container (Python 3.12.16)  | Verified |
+| Fresh Git checkout into a new directory  | Verified |
+| Docker build without cached layers       | Verified |
+
+The unchanged implementation passed these checks. A serving image built with
+`--no-cache --pull` also passed artifact validation and the public synthetic demo.
+Retained full-replay checks produced **4,430 genuine scores: 4,422 clean, 8 recovered,
+0 rejected and 0 unfinished**. Record identity, order, statuses, issue codes and full-precision
+scores matched the retained verified output exactly; the largest recorded streaming–batch
+score difference was **1.11e-15** (`rtol=atol=1e-12`).
+
+All local execution checks ran on the **same physical Windows host**, including Ubuntu under
+WSL 2. They verify Linux containers hosted on Windows, rather than native Windows Python or
+independent physical-machine full-replay reproduction.
 
 <a id="windows-host"></a>
 
