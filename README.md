@@ -13,6 +13,11 @@ and shared feature extraction to process supplied synthetic session data through
 producer–worker pipeline. It replays CSV input continuously and flushes each eligible session's
 score without requiring training data or retraining to run inference.
 
+![Live scoring dashboard with actual progress, recovered inputs, pipeline counters and output delivery](reports/presentation/figures/terminal_live.png)
+
+*Operational status from a genuine replay, with recovered inputs visible. Its observed
+processing rate does not replace the controlled benchmark.*
+
 <a id="choose-a-review-path"></a>
 
 ## Exploring the Project
@@ -89,7 +94,7 @@ architecture later in this document describes record processing rather than this
 
 | Evidence | Result | Interpretation |
 |---|---|---|
-| Grouped development CV | AP 0.913267; ROC-AUC 0.986007 | Ranking on held-out accounts, after repeated development choices |
+| Selected model: grouped development CV | **AP 0.913267 · ROC-AUC 0.986007 · Recall@FPR≤1% 0.873567** | Held-out development accounts after repeated selection; low-FPR recall is diagnostic, not a deployment threshold |
 | Supplied stream replay | 4,430 scores: 4,422 clean, 8 recovered, 0 failed | Coverage and recovery, not predictive accuracy |
 | Matched application benchmark | 31.048 scored/s versus 12.221 for the reference; 2.540× | Complete applications on the recorded single-host workload |
 | Streaming–batch parity | Largest recorded score difference 1.11e-15; rtol=atol=1e-12 | Delivery agrees with offline inference from the same fitted model |
@@ -102,8 +107,13 @@ performance on unfamiliar accounts uncertain. The detailed evaluation below pres
 
 ## Quick Start
 
-Choose one terminal workflow below and run each step in order. Wait for each command to
-finish successfully before continuing; if it reports an error, resolve it first.
+The human-friendly terminal is the recommended first run. It presents actual verification,
+recovery and output-delivery results from the pretrained model inside Docker. The observer
+remains opt-in: the original CLI, Docker CMD and structured JSON interfaces are unchanged.
+[Developer and automation alternatives](#developer-and-automation-workflows) remain available.
+
+Choose Windows PowerShell or Linux/WSL and follow the steps in order. Stop and resolve an
+error before continuing. No training data, retraining or host Python is needed.
 
 ### Step 1 — Environment Setup
 
@@ -166,79 +176,86 @@ Server, and `docker info` must report `OSType: linux` without a connection error
 
 ### Step 2 — Clone and Build
 
-Both workflows build the unchanged serving target and validate the provided model without
-private data. Internet access is needed for the first build. Start in the directory where
-you want to keep the project, then use the commands for your selected terminal below.
-After `Set-Location` or `cd`, the working directory is the repository root, containing
-`README.md` and `Makefile`. Run all later commands there, in the same terminal session
-so the PowerShell variables remain available.
-
-#### Windows PowerShell
-
-```powershell
-git clone https://github.com/TrucmaiUS/fraud-detection-ml-pipeline.git
-Set-Location fraud-detection-ml-pipeline
-$projectRoot = (Get-Location).Path
-$modelPath = (Resolve-Path -LiteralPath '.\artifacts\releases\ua-major-i00-v1').Path
-$imageName = 'fraud-pipeline-serving:dev'
-
-docker build --platform linux/amd64 --target serving -t $imageName .
-docker run --rm --platform linux/amd64 --cpus=1 `
-  --mount "type=bind,source=$projectRoot,target=/code,readonly" `
-  --mount "type=bind,source=$modelPath,target=/models,readonly" `
-  -e PYTHONPATH=/app/src:/code $imageName `
-  python -m verification.release_artifact --model-dir /models --synthetic-only
-```
-
-#### Linux / WSL
-
-```sh
-git clone https://github.com/TrucmaiUS/fraud-detection-ml-pipeline.git
-cd fraud-detection-ml-pipeline
-make help
-make build
-make release-check
-```
-
-The build creates the `fraud-pipeline-serving:dev` image. The final validation command
-should print JSON containing `"status": "PASS"` and finish with exit code 0. It requires
-neither dataset nor retraining. In PowerShell, inspect `$LASTEXITCODE` immediately after
-the command; in Linux/WSL, use `echo $?`.
-
-To rebuild without cached layers, add `--no-cache --pull` to `docker build`, or use
-`make build BUILD_FLAGS="--no-cache --pull"` with the Make workflow.
-
-### Step 3 — Choose an Execution Mode
-
-Choose either option from the repository root. Option A requires no input files;
-Option B requires the supplied stream CSV. Neither requires the training dataset.
-
-#### Option A — Public Synthetic Demo
-
-This is the recommended first run for visitors without the original datasets. It uses nine
-fictional sessions and the pretrained model:
+Start in the directory where you want to keep the project. After changing directory, run
+all later commands from the repository root. Internet access is needed for the first build.
 
 **Windows PowerShell:**
 
 ```powershell
-docker run --rm --platform linux/amd64 --cpus=1 `
-  --mount "type=bind,source=$projectRoot,target=/code,readonly" `
-  --mount "type=bind,source=$modelPath,target=/models,readonly" `
-  -e PYTHONPATH=/app/src:/code $imageName `
-  python -m verification.synthetic_demo --model-dir /models
+git clone https://github.com/TrucmaiUS/fraud-detection-ml-pipeline.git
+Set-Location fraud-detection-ml-pipeline
+docker build --platform linux/amd64 --target serving -t fraud-pipeline-serving:a22 .
 ```
 
 **Linux / WSL:**
 
 ```sh
-make demo
+git clone https://github.com/TrucmaiUS/fraud-detection-ml-pipeline.git
+cd fraud-detection-ml-pipeline
+docker build --platform linux/amd64 --target serving -t fraud-pipeline-serving:a22 .
 ```
 
-#### Option B — Full Stream Replay
+The separate tag matches the terminal launchers and uses the same serving target and pins.
+A cache-free rebuild can add `--no-cache --pull` to `docker build`.
 
-This mode requires the original supplied `stream_sessions.csv`; the synthetic source CSVs
-are not redistributed. The training file, `sessions_train.csv`, is **not required** because
-the pretrained model is already included.
+<a id="step-3--choose-an-execution-mode"></a>
+
+### Step 3 — Verify the Pretrained Artifact
+
+**Windows PowerShell:**
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/terminal.ps1 check
+```
+
+**Linux / WSL:**
+
+```sh
+sh scripts/terminal.sh check
+```
+
+Expect six established checks and final **PASS / ARTIFACT VERIFIED**, with exit 0: runtime
+compatibility, integrity, feature dimensions, inference parity, fitted-state preservation
+and dependency isolation. Synthetic checks do not replace full replay. `powershell` invokes
+Windows PowerShell 5.1; substitute `pwsh` to use an installed PowerShell 7. Execution-policy
+bypass applies only to that process, not the machine's policy.
+
+<a id="option-a--public-synthetic-demo"></a>
+
+### Step 4 — Run the Public Synthetic Demo
+
+This first demonstration needs no private input. It deliberately exercises **nine fictional
+sessions: one clean, four recovered and four rejected**.
+
+**Windows PowerShell:**
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/terminal.ps1 demo
+```
+
+**Linux / WSL:**
+
+```sh
+sh scripts/terminal.sh demo
+```
+
+![Actual synthetic demonstration with nine named cases, five genuine scores, four intentional rejections and a verified PASS](reports/presentation/figures/terminal_demo.png)
+
+*The rejected cases intentionally exercise unusable data or identities. Their `failed`
+processing status is not a system crash; no fabricated score is assigned.*
+
+The inner pipeline exits **3** because it completed with rejected records. The original demo
+verifier and observer exit **0** after the expected assertions and diagnostic persistence pass.
+Unexpected execution or presentation failure produces a nonzero result and a clear failure
+message. Original JSON retains full score precision and issue codes. These fictional cases
+demonstrate handling and delivery, not predictive accuracy.
+
+<a id="option-b--full-stream-replay"></a>
+
+### Step 5 — Prepare the Input and Run Full Replay
+
+This mode requires the supplied `stream_sessions.csv`, which is not redistributed. The
+training file, `sessions_train.csv`, is **not required**; the pretrained model is included.
 
 **1. Create the input directory.** A fresh clone has no `data/` directory: it is ignored
 by Git. From the repository root, run the command for your terminal:
@@ -296,122 +313,109 @@ test -f data/stream_sessions.csv && printf '%s\n' 'Input file ready'
 Expected output: `Input file ready`. If the check does not show the expected output,
 check the filename and folder placement before proceeding.
 
-**5. Run the replay.** Use the commands for your terminal below. Both read the file you
-just placed at `data/stream_sessions.csv`.
+**5. Run the replay.** Both commands read the file just placed at `data/stream_sessions.csv`.
 
 **Windows PowerShell:**
 
 ```powershell
-$inputPath = (Resolve-Path -LiteralPath '.\data\stream_sessions.csv' -ErrorAction Stop).Path
-$outputPath = [IO.Path]::GetFullPath((Join-Path $projectRoot 'outputs'))
-if ($outputPath -eq $modelPath -or
-    $outputPath.StartsWith($modelPath.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)) {
-    throw 'Output must not be inside the model directory.'
-}
-New-Item -ItemType Directory -Force -Path $outputPath -ErrorAction Stop | Out-Null
-
-docker run --rm --init --platform linux/amd64 --cpus=1 `
-  --mount "type=bind,source=$inputPath,target=/input/stream.csv,readonly" `
-  --mount "type=bind,source=$modelPath,target=/models,readonly" `
-  --mount "type=bind,source=$outputPath,target=/outputs" `
-  $imageName python -m fraud_pipeline.streaming `
-  --input /input/stream.csv --model-dir /models --output-root /outputs `
-  --queue-capacity 64 --metric-sample-capacity 1024 --expected-record-count 4430
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/terminal.ps1 run -ExpectedRecordCount 4430
 ```
-
-The input and model mounts are read-only; output uses a separate writable directory. The
-host guard rejects output inside the model directory, and the application retains its
-startup, output-ownership and collision checks. To pace arrival, append `--replay-rate 20`
-to the Docker command. Inspect `$LASTEXITCODE` immediately after `docker run` for its exit status.
 
 **Linux / WSL:**
 
 ```sh
-make run INPUT_FILE=data/stream_sessions.csv EXPECTED_RECORD_COUNT=4430
+sh scripts/terminal.sh run --expected-record-count 4430
 ```
 
-`INPUT_FILE` defaults to this path in Make, so it can also be omitted.
+`UNFINISHED` means accepted minus finalized, including in-flight work; it is not queue occupancy.
+Ctrl+C requests graceful drain and reports interruption if replay is incomplete. Use at least
+80 columns × 22 rows for the live dashboard; smaller or redirected output uses readable plain
+text. [Terminal controls and definitions](docs/terminal.md) cover snapshot age, observed rate,
+colors and optional overrides.
+
+<a id="step-4--expected-output"></a>
+
+### Step 6 — Expected Results and Output Inspection
+
+Successful full replay reports **4,430 genuine scores, 4,422 clean, 8 recovered, 0 rejected,
+0 unfinished**, child exit 0 and observer exit 0. EOF, the saved summary and observer
+diagnostics must confirm completion; a 100% bar alone is insufficient.
+
+![Actual completed full replay with 4430 scores, 4422 clean, 8 recovered, no rejected or unfinished records and both exits zero](reports/presentation/figures/terminal_complete.png)
+
+*Completed execution with closed scores, saved summary and diagnostics. Paths are neutral
+and relative to the execution directory; individual private predictions are not shown.*
+
+Each command creates `outputs/terminal-.../` by default. Full replay stores:
+
+| File | Contents |
+|---|---|
+| `run/scores.csv` | Original full-precision terminal ledger, written and flushed incrementally |
+| `run/summary.json` | Original counters, EOF/completion, artifact identity, timing and errors |
+| `presentation.json` | Observer/child exit, diagnostic errors and cleanup state |
+| `stdout.log`, `stderr.jsonl` | Unmodified child output; stderr may also include traceback text |
+
+After full replay, list the score and summary files from the repository root:
+
+```powershell
+Get-ChildItem -Path '.\outputs\terminal-*\run\scores.csv', '.\outputs\terminal-*\run\summary.json'
+```
+
+```sh
+ls outputs/terminal-*/run/scores.csv outputs/terminal-*/run/summary.json
+```
+
+Open the latest run's `summary.json` locally. Expect `exit_code: 0`,
+`status: "complete_all_scored"`, `completion.eof: true` and the counts above. The unchanged
+CSV schema is `record_index,session_id,risk_score,status,issue_codes`; failed rows have empty
+scores. Identities and individual predictions must stay private. Files persist after container
+removal. Restart creates a new run; no overwrite, append or checkpoint/resume is implied.
+
+Check/demo retain original JSON and observer diagnostics too. The original synthetic verifier
+deletes its temporary scoring CSV; its genuine scores remain in `stdout.log`. Neither demo
+output nor completed replay establishes stream predictive accuracy.
+
+<a id="standard-makefile-workflow"></a>
+
+### Standard Makefile Workflow — Linux / WSL
+
+The terminal remains the recommended human-friendly experience. For the standard Makefile
+path, complete the [Linux/WSL prerequisites](#linux-host), then clone and enter the repository
+as in [Step 2](#step-2--clone-and-build). Run these commands in order:
+
+```sh
+make build
+make release-check
+make demo
+```
+
+Expect a successful image build, artifact verification `PASS`, and demo `PASS` after its
+intentional four rejections (inner exit 3, demo verifier exit 0). Next, complete the existing
+[input preparation and file checks in Step 5](#option-b--full-stream-replay), then run:
+
+```sh
+make run EXPECTED_RECORD_COUNT=4430
+```
+
+Make uses `fraud-pipeline-serving:dev` and the original structured JSON workflow. Expect
+4,430 scores, 4,422 clean, 8 recovered, 0 failed and application exit 0. Outputs are
+`outputs/run-.../scores.csv` and `summary.json`; [Step 6](#step-4--expected-output) explains
+the same completion fields and privacy precautions. Make wraps nonzero recipe exits as 2;
+the application's summary retains its own exit code.
+
+<a id="developer-and-automation-workflows"></a>
 
 <details>
-<summary>Advanced alternatives: command-line copying, external input and pacing</summary>
+<summary>Developer and automation workflows: original CLI, JSON, Make and advanced input</summary>
 
-The examples in this section require editing. Replace every `REPLACE_WITH_ACTUAL_SOURCE`
-path with the real source directory before running it; these are not ready-to-run paths.
-
-**Command-line copying.** After creating `data/`, you may use one of these instead of
-the file manager, then return to the placement and existence checks above:
-
-```powershell
-Copy-Item -LiteralPath 'C:\REPLACE_WITH_ACTUAL_SOURCE\stream_sessions.csv' -Destination '.\data\stream_sessions.csv' -ErrorAction Stop
-```
-
-```sh
-cp "/REPLACE_WITH_ACTUAL_SOURCE/stream_sessions.csv" data/stream_sessions.csv
-```
-
-For a Windows source accessed through WSL, use its `/mnt/c/...` path instead of `C:\...`.
-
-**External input.** To keep the CSV outside the repository, skip directory creation and
-copying. In the Windows replay block, replace only its first `$inputPath` assignment with
-the following line, then run the rest of that block unchanged:
-
-```powershell
-$inputPath = (Resolve-Path -LiteralPath 'C:\REPLACE_WITH_ACTUAL_SOURCE\stream_sessions.csv' -ErrorAction Stop).Path
-```
-
-For Linux/WSL, use an absolute input path; a separate output root is also supported:
-
-```sh
-make run INPUT_FILE="/REPLACE_WITH_ACTUAL_SOURCE/stream_sessions.csv" \
-  OUTPUT_ROOT="../private output" EXPECTED_RECORD_COUNT=4430
-# Optional pacing and a new explicit destination:
-make run REPLAY_RATE=20 QUEUE_CAPACITY=64 RUN_DIR=new-run EXPECTED_RECORD_COUNT=4430
-```
+The observer is optional. Original verification entrypoints, `fraud_pipeline.streaming`,
+Docker CMD and Make targets remain unchanged. The visible [Makefile workflow](#standard-makefile-workflow)
+above uses the original JSON commands; `make help` lists available targets.
+For direct Windows Docker commands, external input, pacing and clearly marked editable copy
+examples, use the [original JSON workflow reference](docs/terminal.md#original-json-workflow).
+Input/model mounts and output protection remain in place. No UI is needed by automation.
 
 </details>
-
-### Step 4 — Expected Output
-
-**Synthetic demo.** The terminal prints JSON containing `"demo": "PASS"`, one clean score, four
-recovered scores and four intentionally failed records with empty scores. Those failures
-exercise an empty session, a missing session ID, unknown-only telemetry and a duplicate ID.
-The reported `"exit_code": 3` belongs to the inner streaming run, which completed with failed
-records; the demo wrapper itself exits 0. These four rejections are expected, not a failed
-setup. Results are printed in the terminal; temporary output storage is deleted when the
-demo finishes, so no persistent `outputs/` files are produced. These fictional cases test
-handling and delivery, not predictive accuracy.
-
-**Full replay.** The stderr startup event identifies the persistent run directory containing
-`scores.csv` and `summary.json`. With the default commands, its container path
-`/outputs/run-<generated-id>/` corresponds to `outputs/run-<generated-id>/` in your local
-repository. Output files remain there after the container exits. List them from the
-repository root:
-
-```powershell
-Get-ChildItem -Path '.\outputs\run-*\scores.csv', '.\outputs\run-*\summary.json'
-```
-
-```sh
-ls outputs/run-*/scores.csv outputs/run-*/summary.json
-```
-
-Use the command for your terminal; it should list both files for each completed run.
-Open the latest run's `summary.json` to inspect the outcome. For the original supplied
-file, the recorded result is `exit_code: 0`, `status: "complete_all_scored"`,
-`completion.eof: true` and counters showing **4,430 scores: 4,422 clean, 8 recovered, 0 failed**.
-The terminal also emits a completion event; scores are written to CSV, not printed as a table.
-Each CSV row uses this schema:
-
-```text
-record_index,session_id,risk_score,status,issue_codes
-```
-
-Rows are written and flushed incrementally. Issue codes are JSON arrays, and a failed record
-has an empty score. Individual full-replay outputs contain private identities and must stay
-local. Replay is unthrottled by default. Input/model mounts are read-only. Each run creates a
-new child directory under the output root; an existing run destination is rejected rather
-than overwritten or appended. Restart replays from the
-beginning into a new directory, as demonstrated in the [clean-checkout execution record](reports/phase6/review.md).
 
 <a id="data-understanding-and-feature-engineering"></a>
 
@@ -453,25 +457,94 @@ and [worked examples](notebooks/02_feature_engineering_and_preprocessing.ipynb) 
 
 ## Model Selection and Evaluation
 
+### Validation Strategy
+
 Validation holds out whole accounts to match the unfamiliar-account setting. Three fixed
 StratifiedGroupKFold folds (shuffle, seed 42) fit preprocessing on training rows alone and
-preserve validation rows at their natural prevalence. AP measures rare-positive retrieval
-using `sklearn.metrics.average_precision_score`, rather than trapezoidal PR-curve integration;
-ROC-AUC is secondary. Recall@FPR≤1% is a label-aware diagnostic operating point with whole-tie
-and integer false-positive rules, not a deployment threshold. Fold means are unweighted;
-sample SD describes variation, not a confidence interval.
+preserve validation rows at their natural prevalence. These are repeatedly used development
+folds, not an untouched test set. Fold means are unweighted; sample SD describes variation,
+not a confidence interval. The same frozen partitions support the comparisons below.
 
-Dummy, Logistic Regression, Random Forest, HistGradientBoosting and MLP used fixed configurations.
-Comparisons covered imbalance treatments, source ablations, client representations, account-aware
-weights and same-model raw-input corruption. I selected **unweighted major-only UA Logistic
-Regression** because it improved ranking, difficult-fold behavior and tested corruption results
-without adding model complexity. The choice also considered coverage, cost, stability and
-maintainability. Positive-account weighting reduced objective concentration but worsened
-ranking and robustness, so it was rejected.
+### Evaluation Metrics
 
-The artifact is one full-training fit, not a validation-fold model. Serving performs no learning,
-resampling, calibration or threshold selection. Training scores only check invariants;
-the [model walkthrough](notebooks/03_model_training_and_evaluation.ipynb) documents the comparisons.
+| Metric | Why it is used | Interpretation and boundary |
+|---|---|---|
+| **Average Precision (AP), primary** | Positives are rare, so precision across positive retrieval levels matters more than correct classification of abundant negatives. | `sklearn.metrics.average_precision_score` weights precision by recall increments. It is not trapezoidal PR-AUC or precision at one threshold. Constant-score AP equals prevalence. |
+| **ROC-AUC, secondary** | Complements AP with pairwise ranking discrimination over false-positive rates. | Measures whether positives rank above negatives, with half credit for ties. Strong ROC-AUC can coexist with weak rare-positive retrieval; it is not a calibrated fraud probability. |
+| **Recall@FPR≤1%, diagnostic** | Tests positive coverage under a low false-positive constraint. | Empirical maximum recall at FPR≤1%, respecting whole score ties and an integer false-positive budget. Thresholds use held-out labels for diagnosis only; no deployment threshold is selected. |
+
+With approximately **4.2% positives**, always predicting negative would achieve about **95.8%
+accuracy while detecting none of the positives**. Accuracy alone would conceal this failure.
+The 1% constraint is a diagnostic choice, not a claimed production requirement or SLA.
+
+### Model Comparison
+
+The initial fixed **I00/F01** comparison used no weighting/resampling and retained full-version
+UA features (major/minor/patch). Every family used its documented train-only preprocessing;
+these are end-to-end approach comparisons, not each algorithm's best possible result.
+
+| Initial family / configuration | AP | ROC-AUC | Recall@FPR≤1% |
+|---|---:|---:|---:|
+| Dummy prior reference — M01/I00/F01 | 0.042040 | 0.500000 | 0.000000 |
+| Logistic Regression — M02/I00/F01 | **0.894352** | **0.983979** | **0.838307** |
+| Random Forest — M03/I00/F01 | 0.811787 | 0.964480 | 0.741406 |
+| HistGradientBoosting — M04/I00/F01 | 0.837885 | 0.981005 | 0.807547 |
+| MLP — M08/I00/F01 | 0.871397 | 0.978041 | 0.822830 |
+
+![Initial fixed model-family comparison showing three development folds and unweighted AP and ROC-AUC means](reports/phase3/stage_a/comparison.png)
+
+*Each point is a development fold; segments are means, not confidence intervals. This initial
+family screen precedes the later representation and imbalance studies.*
+
+LR led AP on all three initial folds, ahead of the next mean AP, MLP's 0.871397. It also
+had the lowest recorded three-fold classifier-fit time among predictive candidates (0.234s;
+preprocessing is a separate cost). I retained LR for the later controlled comparisons on
+that evidence. The [initial family report](reports/phase3/stage_a/review.md) and
+[Notebook 03](notebooks/03_model_training_and_evaluation.ipynb) retain configurations and fold results.
+
+Later work was separate: [imbalance treatments, source ablations and same-model corruption](reports/phase3/continuation/review.md)
+tested specific hypotheses; [UA representations and account-aware weights](reports/phase5/a14/review.md)
+then refined the LR procedure. Those results are not new family-screening scores.
+
+### Final Model Selection
+
+I selected **unweighted major-only UA Logistic Regression, M02/U01/I00**, released as
+`ua-major-i00-v1`. It retains meaningful client-version information while removing minor/patch
+predictors and their masks; all four raw feature sources remain represented and validated.
+
+Compared with the full-version UA LR reference, U01 improved AP on folds 2 and 3, including
+the difficult second fold, and reduced descriptive AP SD from 0.062468 to 0.040781. It was
+not uniformly better: fold 1 AP and its low-FPR recall declined slightly. Same-fitted
+invalid-handshake stress AP improved from 0.782539 to 0.825239, but remained below U01's
+clean-input AP. Recovery coverage therefore does not establish ranking robustness.
+
+The choice considered those paired results, source coverage, serving cost, parity and fitted-state
+checks rather than generic simplicity or the highest AP alone. The committed artifact is one
+full-training fit of the selected procedure on 15,368 labeled rows, not a retained validation-fold
+model. Serving performs no learning, resampling, calibration or threshold selection.
+
+### Final Evaluation Results
+
+**Selected development-fold means: AP 0.913267 · ROC-AUC 0.986007 · Recall@FPR≤1% 0.873567.**
+
+| Configuration | AP | ROC-AUC | Recall@FPR≤1% |
+|---|---:|---:|---:|
+| Full-version UA LR reference — M02/F01/I00; `baseline-a12-v1` | 0.894352 | 0.983979 | 0.838307 |
+| Selected major-only UA LR — M02/U01/I00; `ua-major-i00-v1` | **0.913267** | **0.986007** | **0.873567** |
+
+The paired mean improvements are **+0.018915 AP**, **+0.002028 ROC-AUC** and **+3.526
+percentage points of low-FPR recall** (83.8307% → 87.3567%). AP indicates stronger rare-positive
+retrieval across recall levels; it does not mean 91.3% precision at a chosen threshold.
+ROC-AUC indicates strong positive-versus-negative ranking. The recall diagnostic means an
+average 87.36% of positives were covered at each fold's label-aware operating point within
+its ≤1% false-positive budget; it is not a deployable threshold or a stream detection rate.
+
+These values match the retained [paired representation results](reports/phase5/a14/results.json)
+and [selected-release report](reports/phase5/release/review.md). They describe **development-fold
+evaluation after repeated selection**, not independent test-set results, training accuracy
+of the final artifact or accuracy on the unlabeled replay stream.
+
+### Generalization Analysis
 
 The selected model's mean AP outside the six dominant positive accounts is **0.187654**.
 Its per-fold support makes the uncertainty more informative than that mean alone:
@@ -484,9 +557,31 @@ Its per-fold support makes the uncertainty more informative than that mean alone
 
 Constant-score AP equals prevalence within each subset. AP therefore depends on population
 composition as well as ranking; the overall-to-subgroup gap is not a pure generalization-loss
-estimate. Performance above that reference does not establish reliable transfer: the analysis
-is retrospective, variation is large and only 63 positives remain. Recovery coverage likewise
-does not guarantee ranking quality.
+estimate. Above-reference AP does not establish reliable transfer: this is retrospective,
+variation is large and only 63 positives remain. Summed fold/subgroup-diagnostic true positives
+were 17/63 for U01 versus 18/63 for the full-version reference, despite higher mean subgroup AP.
+Those subgroup thresholds also use labels and are not deployment thresholds.
+
+Weighting results require a separate distinction. Inverse account-frequency treatments
+redistributed **total training objective mass**, but did **not** reduce dominant-account
+positive-class mass; it increased slightly. A separate tempered positive-account treatment
+did reduce dominant positive-class concentration while preserving class totals, yet overall
+AP fell to 0.862201 and corruption results worsened, so it was rejected. The
+[account-weight evidence](reports/phase5/a14/review.md) and
+[tempered-weight report](reports/phase5/a15a/review.md) preserve those negative findings.
+Lower concentration alone is not evidence of better generalization.
+
+My best available estimate for unseen accounts is the account-disjoint development evaluation,
+read alongside the weaker, unstable outside-six results. I expect some ranking signal, but
+aggregate AP, ROC-AUC and low-FPR recall may be materially lower when new accounts differ in
+prevalence, telemetry or positive-pattern mix. I am least confident about the limited diversity
+of positive accounts: only 63 positives lie outside the dominant six. These results do not
+justify assuming unchanged aggregate performance on new accounts.
+
+There is no untouched labeled test, temporal test or measured hidden-stream accuracy.
+UA major may still carry account-specific associations. Recovery coverage likewise does not
+guarantee ranking quality.
+
 
 <a id="architecture-and-inference-lifecycle"></a>
 
@@ -513,10 +608,22 @@ flowchart TD
   C -.-> W
 ```
 
-The model is loaded once before accepting records. Normal completion drains the queue;
-interruption stops ingestion and drains healthy accepted work. Fatal model/output errors
-abort with partial counts and the first root cause. An empty queue alone cannot prove
-completion, because a final enqueue may still follow; the worker checks again after producer
+The recommended observer launches this unchanged CLI and reads authoritative events/results.
+It is outside the producer–queue–worker data path; original JSON and CSV remain available.
+
+The model is loaded once before accepting records. Existing failure behavior is:
+
+| Condition | System behavior |
+|---|---|
+| Recoverable malformed input | Preserve usable fields, emit a genuine score with `recovered` status and issue codes, then continue. |
+| Unusable records | Emit `failed` with no score and explicit issue codes, then continue; completed replay with such rejections exits 3. |
+| Model loading failure | Reject startup before accepting records; report the error and return nonzero. |
+| Slow consumers and backpressure | A full bounded queue blocks the producer cooperatively; records are not dropped to inflate throughput. |
+| Interruption and graceful drain | Stop ingestion and drain accepted work when healthy; incomplete replay reports interruption (application exit 130). |
+| Fatal inference or output errors | Abort unsafe work, retain partial counts and the first root cause, and return nonzero. Partial output is not successful completion. |
+
+An empty queue alone cannot prove completion, because a final enqueue may still follow;
+the worker checks again after producer
 completion. Pacing uses a monotonic clock, preserves order and avoids catch-up bursts after
 blocking. `event_ts` remains a feature. [Notebook 04](notebooks/04_streaming_pipeline.ipynb)
 demonstrates a score visible while the producer is blocked before EOF; the [streaming reference](docs/streaming.md)
@@ -547,9 +654,11 @@ usable information survives; unrecoverable identity or substantive-information f
 an empty score. Model/system errors remain fatal. All eight supplied anomalies scored:
 two each of missing timestamp, truncated JSON, malformed handshake and malformed retry.
 An offline checker compares output identity, order, status and scores with batch inference.
-[Quality checks](reports/quality/review.md) cover parser recovery, both releases and the
-538-test suite; [13 serving fault/signal cases](reports/phase5/release/review.md) and
+[Retained quality checks](reports/quality/review.md) cover parser recovery, both releases and the
+historical 538-test suite; [13 serving fault/signal cases](reports/phase5/release/review.md) and
 [integration checks](reports/final_integration/review.md) cover failure and optional replay behavior.
+The final applicable regression suite, including terminal presentation tests, passed **569 tests**
+with no failures or skips. This complements actual replay and terminal inspection rather than replacing them.
 
 Profiling showed that preparing inputs cost much more than calling Logistic Regression.
 Removing repeated validation and building numeric columns together preserved all value and
