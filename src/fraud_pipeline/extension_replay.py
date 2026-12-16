@@ -27,8 +27,9 @@ from fraud_pipeline.monitoring_profiles import load_profile, ValidatedProfile, P
 
 
 class Advisory:
-    def __init__(self, loaded, profile=None, explanations=True):
+    def __init__(self, loaded, profile=None, explanations=True, presentation_observer=None):
         self.loaded = loaded; self.profile = profile; self.explanations = explanations
+        self.presentation_observer = presentation_observer
         self.patterns = RecurringPatterns(); self.salt = secrets.token_bytes(32)
         self.failures = {}; self.disabled = set(); self.count = 0; self.seconds = 0.; self.handle = None
         self.novelty_state = joblib.hash(profile["novelty"]) if profile is not None else None
@@ -52,7 +53,7 @@ class Advisory:
         if "sidecar" in self.disabled: return
         started = time.perf_counter(); row = {"record_index": outcome.record_index, "terminal_delivery": "not_asserted"}
         values = dict(zip(FEATURE_NAMES, outcome.features.values)) if outcome.features is not None else None
-        frame = None; novelty_score = None; recurring = False
+        frame = None; novelty_score = None; recurring = False; diagnostic = None
         if score is not None:
             # Success of core score_outcome is the schema-validation witness. Independent
             # public detector/transform APIs still validate; no parallel parser exists.
@@ -64,6 +65,11 @@ class Advisory:
                     result = (self.profile["novelty"]._evaluate_validated(frame) if same_record
                               else self.profile["novelty"].evaluate(frame))
                     novelty_score = float(result["score"][0]); high = bool(result["high_novelty"][0])
+                    if self.presentation_observer is not None:
+                        from fraud_pipeline.extension_novelty import SOURCE_GROUPS
+                        diagnostic = {"score": novelty_score,
+                            "upper_tail_rank": float(result["tail_probability"][0]),
+                            "group_deviations": dict(zip(SOURCE_GROUPS, map(float, result["groups"][0]), strict=True))}
                     row["novelty"] = {"percentile": float(result["percentile"][0]), "high": high,
                         "low_risk_relative_to_training_median": score <= self.profile["risk_median"],
                         "driver": result["drivers"][0], "meaning": "unfamiliarity, not fraud"}
@@ -98,6 +104,13 @@ class Advisory:
             self.handle.write(json.dumps(row, allow_nan=False, separators=(",", ":"))+"\n"); self.handle.flush()
             self.count += 1
         except Exception as error: self.failure("sidecar", error)
+        # Separate opt-in evidence from the unchanged extensions.jsonl contract.
+        # It observes this exact outcome/score/result, never re-scores or pauses inference.
+        if self.presentation_observer is not None and "presentation" not in self.disabled:
+            try:
+                self.presentation_observer({"event": "presentation_observation", **row,
+                    "quality": outcome.quality, "risk_score": score, "novelty_diagnostic": diagnostic})
+            except Exception as error: self.failure("presentation", error)
         self.seconds += time.perf_counter()-started
 
     def close(self):
@@ -127,7 +140,8 @@ class AdvisorySink(CsvSink):
 
 
 def replay(config, direct=False, profile=None, sidecars=False, explanations=True, stop_requested=None,
-           profile_dir=None, profile_manifest_sha256=None, reference_id=None, stderr=None):
+           profile_dir=None, profile_manifest_sha256=None, reference_id=None, stderr=None,
+           presentation_observer=None):
     context = {}
     def loader(path):
         loaded = load_release(path)  # Exactly once; all strict integrity checks retained.
@@ -145,7 +159,7 @@ def replay(config, direct=False, profile=None, sidecars=False, explanations=True
         context["profile"] = selected
         if direct: loaded = DirectInference(loaded)
         context["loaded"] = loaded
-        context["advisory"] = Advisory(loaded, selected, explanations)
+        context["advisory"] = Advisory(loaded, selected, explanations, presentation_observer)
         return loaded
     result = run_pipeline(config, loader=loader,
         sink_factory=(lambda path: AdvisorySink(path, context["advisory"])) if sidecars else None,

@@ -32,6 +32,7 @@ support different interests.
 |---|---|
 | Main findings | [Key Results](#key-results) and [Limitations](#limitations-and-future-work) |
 | Running the pipeline | [Quick Start](#quick-start), with a [public synthetic demo](#option-a--public-synthetic-demo) that needs no private data |
+| Interview demonstration | [Interactive Demo](#interactive-demo): monitoring, multi-session explanations and saved-result inspection |
 | Engineering decisions | [Streaming walkthrough](notebooks/04_streaming_pipeline.ipynb) and [reliability/performance](notebooks/05_reliability_and_performance.ipynb) |
 | ML decisions | [Feature examples](notebooks/02_feature_engineering_and_preprocessing.ipynb) and [model comparison](notebooks/03_model_training_and_evaluation.ipynb) |
 | Supporting analysis | [Data audit](notebooks/01_data_audit_and_eda.ipynb); [Notebook 06](notebooks/06_intelligent_monitoring_and_extensions.ipynb) covers supplementary experiments |
@@ -103,6 +104,56 @@ architecture later in this document describes record processing rather than this
 prevents direct sharing, but sparse support outside those six and repeated development leave
 performance on unfamiliar accounts uncertain. The detailed evaluation below preserves that limitation.
 
+## Interactive Demo
+
+> The interactive dashboards and demo launchers were added after the original submission
+> to support interview demonstrations. The submitted version is preserved under the
+> [`assignment-submission` tag](https://github.com/TrucmaiUS/fraud-detection-ml-pipeline/tree/assignment-submission).
+> Model artifacts, evaluation results, prediction behavior and existing output contracts remain unchanged.
+
+### Monitoring Dashboard
+
+Three complementary views show **group-balanced novelty**, **recurring patterns supported
+by matching sessions and distinct accounts**, and **population-level monitoring warnings**.
+Novelty measures unfamiliarity relative to a reference, separately from fraud risk. Monitoring
+is advisory, remains opt-in and does not modify the classifier's risk scores.
+
+![Synthetic Monitoring Dashboard with novelty, recurring support and population warnings](reports/presentation/figures/a24_monitoring.png)
+
+### Explainability Dashboard
+
+Compare multiple sessions and switch records without restarting Docker. Signed feature-group
+sums show which fitted terms increase or decrease the logit and therefore the risk score.
+The dashboard verifies `intercept + contributions = logit` and `sigmoid(logit) = risk score`.
+This is exact fitted-model attribution, not causal explanation. Clean describes input quality,
+not legitimacy.
+
+![Synthetic multi-session comparison with signed group contributions and exact reconstruction](reports/presentation/figures/a24_explain.png)
+
+*Both images are genuine terminal captures using fictional inputs. They demonstrate the
+interface and arithmetic, not real-world detection accuracy.*
+
+### Demo quick start
+
+With Docker running, use these commands from the repository root. The first invocation
+builds the pinned serving image if needed; subsequent invocations reuse it. No host Python
+or retraining is required.
+
+| Windows PowerShell / Command Prompt | Linux / WSL | Action |
+|---|---|---|
+| `.\demo` | `./demo` | Open the interactive menu |
+| `.\demo synthetic` | `./demo synthetic` | Monitoring with fictional data; no private resources |
+| `.\demo monitoring` | `./demo monitoring` | Supplied stream and a trusted compatible private reference |
+| `.\demo explain` | `./demo explain` | Input-relative low, middle and high score positions |
+| `.\demo explain 1,5,10` | `./demo explain 1,5,10` | Compare selected logical records |
+| `.\demo inspect` | `./demo inspect` | Browse saved results without replaying inference |
+
+The public synthetic workflow works from a clean checkout. For fictional explanations use
+`.\demo explain -Synthetic` or `./demo explain --synthetic`. Actual-data commands require the
+supplied stream; monitoring additionally requires private reference configuration and trusted
+pins. No synthetic data is silently substituted. See [demo setup, controls and walkthroughs](docs/demo.md)
+for these prerequisites. The original verification, streaming and Make workflows remain below.
+
 <a id="how-to-run--quick-start"></a>
 
 ## Quick Start
@@ -132,7 +183,7 @@ remain inside the same image.
 | Fresh Git checkout into a new directory  | Verified |
 | Docker build without cached layers       | Verified |
 
-The unchanged implementation passed these checks. A serving image built with
+The original submitted implementation passed these checks. Its serving image, built with
 `--no-cache --pull` also passed artifact validation and the public synthetic demo.
 Retained full-replay checks produced **4,430 genuine scores: 4,422 clean, 8 recovered,
 0 rejected and 0 unfinished**. Record identity, order, statuses, issue codes and full-precision

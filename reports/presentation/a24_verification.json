@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "date": "2026-12-16",
+  "timezone": "Asia/Bangkok",
+  "accepted_base": "bada16c9bee5ae411a80f7c849c089a63e8323a3",
+  "publication": "Historical A24 local verification snapshot; post-submission integration is documented in a25_verification.json.",
+  "regression": {
+    "passed": 618,
+    "failed": 0,
+    "skipped": 0,
+    "new_presentation_cases": 49,
+    "seconds": 87.75
+  },
+  "synthetic_monitoring": {
+    "records": 265,
+    "genuine_scores": 261,
+    "high_novelty": 260,
+    "recurring": 254,
+    "warning_checks": 1,
+    "inner_exit": 3,
+    "presentation_exit": 0
+  },
+  "checks": {
+    "artifact_integrity_and_runtime": "PASS",
+    "multi_record_reconstruction_rtol_atol_1e_12": "PASS",
+    "all_141_terms_accessible": "PASS",
+    "same_observation_risk_novelty_and_primary_join": "PASS",
+    "default_csv_byte_parity": "PASS",
+    "unchanged_machine_sidecar_json": "PASS",
+    "optional_observer_failure_isolation": "PASS",
+    "inspect_without_replay": "PASS",
+    "real_SIGINT_SIGTERM_cleanup": "PASS",
+    "no_color_ascii_narrow_redirected": "PASS",
+    "Windows_PowerShell_5_1": "PASS",
+    "PowerShell_7": "PASS",
+    "Command_Prompt": "PASS",
+    "WSL_Ubuntu": "PASS",
+    "older_result_catalog_pagination": "PASS",
+    "saved_actual_stream_inspection_without_replay": "PASS"
+  },
+  "actual_stream_aggregate": {
+    "genuine_scores": 4430,
+    "clean": 4422,
+    "recovered": 8,
+    "failed": 0,
+    "high_novelty": 49,
+    "recurring": 43,
+    "warning_checks": 9,
+    "checks": 34,
+    "default_csv_max_score_difference": 0.0
+  },
+  "protected_invariants": "No release refit, actual reference fit, artifact/feature/schema/preprocessing/default serving/threshold/CSV/C6 change; no default promotion",
+  "capture_provenance": "Synthetic-only unmodified native Windows ConPTY VT streams rendered as PNG; not native-window screenshots",
+  "limitations": [
+    "No detection-accuracy or new performance claim",
+    "Actual rows, explanations, profiles, pins and outputs remain private",
+    "No new remote CI or separate-machine/native-Windows-Python validation",
+    "No independent human acceptance implied"
+  ],
+  "implementation_sha256": {
+    "src/fraud_pipeline/extension_replay.py": "dce76c0c4767c84a41cc579487a2d5dc7c0d6677339695f5744b0b7ca7c64206",
+    "src/fraud_pipeline/presentation.py": "e2ea1f76c713a3dffe630b9e380db2daf68a7a6f34ad4cd8e8b2a7f349f79327",
+    "src/fraud_pipeline/presentation_explain.py": "4e5926948ee63f9afa4ea3cd21832590592ad01060e20541d52e0c0e0b1ddc8b",
+    "src/fraud_pipeline/presentation_view.py": "f7a14ea2373f2abe115c0d8d55287c746e21e3a7e5eb80e853c1fac94b892064",
+    "src/fraud_pipeline/presentation_worker.py": "66a79a49cdec1daf707a73b7ab9ee89a376fbff5a3e2b555e692a35008b75d96",
+    "scripts/demo.ps1": "1f6287a6e30887a619893f61177df78a823f8e8c729fc393e3613cce7a741d03",
+    "scripts/demo.sh": "f9ea7a9bdead1dd8a2340a80ada20a70fb3f8d725852edec015f525d30e7c75e",
+    "demo": "4d9e16080a7d0235dfde3df222c6bf818b5a6b0a0079ba8711c4f48d81a11a21",
+    "demo.cmd": "f7980fb12693711fe7656259fbaf225ea8f3621568cbe63718fb026f285227dd",
+    "tests/test_presentation.py": "b1919a57dc3b905daa89b7e60e1944cb8fd243273dd20fdf2eb7e85253655517",
+    "verification/presentation_smoke.py": "2285dfe044f576ed6b999a7bf5223e5e2b43e696b82e7b5cdb09f385eb5436d6"
+  }
+}

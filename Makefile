@@ -1,5 +1,13 @@
 .DEFAULT_GOAL := help
 
+.PHONY: presentation-smoke
+presentation-smoke:
+	docker run --rm --init --platform linux/amd64 --cpus=1 \
+	  --mount "type=bind,source=$(CURDIR),target=/code,readonly" \
+	  --mount "type=bind,source=$(abspath $(MODEL_DIR)),target=/models,readonly" \
+	  -e PYTHONPATH=/code/src:/code "$(SERVING_IMAGE)" \
+	  python -m verification.presentation_smoke --model-dir /models --evidence /tmp/presentation-smoke
+
 # Experimental branch: synthetic input only, no private data or classifier fitting.
 .PHONY: demo extension-test extension-smoke monitoring-demo explain
 demo:

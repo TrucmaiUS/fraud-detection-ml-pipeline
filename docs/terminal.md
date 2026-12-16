@@ -1,5 +1,8 @@
 # Terminal Workflow Reference
 
+For the unified monitoring and multi-session explanation menu, use [the interview demo guide](demo.md).
+The original A22 observer and all low-level commands below remain available.
+
 For environment preparation, cloning, image build, verification, demo and input placement,
 follow the recommended [README Quick Start](../README.md#quick-start). This reference covers
 controls, metric definitions, delivery/error semantics and the original JSON interfaces.

@@ -1,0 +1,96 @@
+{
+  "status": "LOCAL_ACCEPTANCE_PASS",
+  "date": "2026-12-16",
+  "timezone": "Asia/Bangkok",
+  "scope": "Transparent post-submission presentation integration; no new model development",
+  "original_submission": "bada16c9bee5ae411a80f7c849c089a63e8323a3",
+  "original_submission_tag": "assignment-submission",
+  "integration_base": "ad4e6e28c3dfab17d60b814c214f39e3e74e8e4b",
+  "remote_ci_at_commit": "NOT RUN for this integration; local results do not establish remote CI success",
+  "ci_workflow": ".github/workflows/verification.yml",
+  "regression": {
+    "passed": 618,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "presentation_cases": 49,
+    "seconds": 99.987
+  },
+  "local_synthetic_checks": {
+    "existing_nine_record_demo": "PASS",
+    "existing_intelligent_monitoring_demo": "PASS",
+    "existing_extension_incrementality_SIGINT_SIGTERM_drain": "PASS",
+    "presentation_workflow_parity_reconstruction_inspection_SIGINT_cleanup": "PASS",
+    "records": 265,
+    "genuine_scores": 261,
+    "clean": 1,
+    "recovered": 260,
+    "failed": 4,
+    "high_novelty": 260,
+    "recurring": 254,
+    "warning_checks": 1,
+    "inner_exit": 3,
+    "outer_exit": 0,
+    "clean_public_candidate_without_private_inputs_or_profiles": "PASS"
+  },
+  "protected_integrity": {
+    "original_files_unchanged": 271,
+    "original_files": 279,
+    "intentional_existing_changes": [
+      ".github/workflows/verification.yml",
+      ".gitignore",
+      "Makefile",
+      "README.md",
+      "docs/phase7_extensions.md",
+      "docs/terminal.md",
+      "notebooks/06_intelligent_monitoring_and_extensions.ipynb",
+      "src/fraud_pipeline/extension_replay.py"
+    ],
+    "all_six_release_artifact_components_exact_to_submission": true,
+    "runtime_implementation_exact_to_accepted_A24": true,
+    "notebook_code_outputs_and_historical_results_unchanged": true,
+    "default_scoring_CSV_existing_JSONL_contracts_and_C6_boundaries_preserved": true
+  },
+  "actual_stream_aggregate": {
+    "records": 4430,
+    "clean": 4422,
+    "recovered": 8,
+    "failed": 0,
+    "high_novelty": 49,
+    "recurring": 43,
+    "warning_checks": 9,
+    "checks": 34,
+    "score_max_difference_default_to_monitoring": 0.0
+  },
+  "prediction_parity": {
+    "submitted_default_integrated_default_and_opt_in_monitoring_CSV_bytes_identical": true,
+    "CSV_sha256": "0bac3f0de462c90290771514ba2afcf9c0d7bf696b71e0bdad293d0323538816",
+    "independent_full_replay_reconciliation": "PASS for all three runs",
+    "observation_risk_to_same_primary_record_join": "PASS for all 4430 records",
+    "fitted_model_loads_per_replay": 1,
+    "fitted_state_unchanged": true
+  },
+  "platforms": {
+    "Windows_PowerShell_5_1": "PASS: menu, synthetic, narrow no-color multi-record navigation, Ctrl+C",
+    "PowerShell_7": "PASS: synthetic multi-record navigation, Ctrl+C",
+    "Command_Prompt": "PASS: selected synthetic records and saved-result inspection",
+    "Ubuntu_WSL_2": "PASS: synthetic monitoring, selected explanations and saved-result inspection",
+    "interrupt_exit": 130,
+    "workers_reaped": true,
+    "plain_redirected_ASCII_and_NO_COLOR": "PASS"
+  },
+  "documentation": {
+    "README_and_private_Vietnamese_counterpart_consistent": true,
+    "new_public_screenshots": "Synthetic only; accepted A24 captures unchanged",
+    "capture_provenance": "Unmodified native ConPTY VT streams rendered to PNG; not native-window screenshots",
+    "local_README_rendered_images_and_links_reviewed": "PASS",
+    "public_exact_HEAD_rendering": "Must be verified after publication"
+  },
+  "publication_audit": "Reviewed public source, tests, aggregate reports and synthetic captures only; private inputs, profiles, pins, outputs and handoffs excluded",
+  "limitations": [
+    "One physical Windows host with Linux amd64 Docker and Ubuntu WSL 2; no independent native Linux machine or native Windows Python claim",
+    "Synthetic demos demonstrate functionality and arithmetic, not detection accuracy",
+    "Actual input and compatible trusted reference remain private prerequisites",
+    "Remote exact-HEAD CI and anonymous public checkout are post-push gates recorded separately"
+  ]
+}

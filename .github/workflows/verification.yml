@@ -29,3 +29,5 @@ jobs:
         run: make extension-smoke
       - name: Synthetic intelligent monitoring and optional explanations
         run: make monitoring-demo
+      - name: Interactive presentation workflow, parity and cleanup
+        run: make presentation-smoke

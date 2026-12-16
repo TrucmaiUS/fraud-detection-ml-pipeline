@@ -1,5 +1,11 @@
 # Experimental intelligent-monitoring extensions
 
+The opt-in [interview terminal menu](demo.md) presents these existing diagnostics and exact
+model explanations. An optional observer captures novelty group deviations, upper-tail rank
+and the genuine score for the same logical observation in a separate private file. The
+existing CSV, explanation CLI and `extensions.jsonl` contracts remain unchanged. The observer
+does not pause inference; presenter navigation reads captured evidence after completion.
+
 The submission includes CI/demo and optional on-demand exact Logistic Regression explanations.
 Novelty, recurring signatures, drift monitoring and the DirectInference/context-reuse path
 remain experimental, opt-in and disabled by default. Behavioral features remain a feasibility
