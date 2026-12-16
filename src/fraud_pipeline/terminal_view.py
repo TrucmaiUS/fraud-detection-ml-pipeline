@@ -2,9 +2,10 @@
 import re
 import textwrap
 import unicodedata
+from fraud_pipeline import terminal_risk as risk
 
 ANSI = re.compile(r'\x1b\[[0-9;]*m')
-PALETTE = {'accent': '36', 'muted': '90', 'normal': '37', 'good': '32', 'warn': '33', 'bad': '31'}
+PALETTE = {'accent': '36', 'muted': '90', 'normal': '37', 'good': '32', 'warn': '33', 'orange': '38;5;208', 'bad': '31'}
 DIGITS = {
     '0': ('█▀█', '█ █', '█▄█'), '1': (' ▀█', '  █', '  █'),
     '2': ('▀▀█', '█▀▀', '█▄▄'), '3': ('▀▀█', ' ▀█', '▄▄█'),
@@ -20,6 +21,14 @@ CASE_NAMES = ('Normal session', 'Missing timestamp', 'Truncated sensor JSON', 'I
 
 def clean(value):
     return ''.join(c if c.isprintable() and c != '\x1b' else '?' for c in str(value))
+
+
+def ascii_art(value):
+    """Translate terminal artwork; never turn already-rendered bars into question marks."""
+    replacements = dict.fromkeys('╭╮╰╯├┤┬┴┼┌┐└┘', '+')
+    replacements.update({'│':'|', '─':'-', '━':'=', '█':'#', '░':'.',
+                         '▀':'#', '▄':'#', '●':'*', '…':'~'})
+    return value.translate(str.maketrans(replacements)).encode('ascii','replace').decode('ascii')
 
 
 def columns(value):
@@ -79,6 +88,57 @@ class Theme:
 def duration(seconds):
     seconds = int(max(0, seconds))
     return f'{seconds//3600:02}:{seconds//60%60:02}:{seconds%60:02}'
+
+
+def risk_panel(summary, theme, final=False, top=False, large=False):
+    """Shared display for genuine primary scores; processing status stays separate."""
+    lines = [theme.rule('FINAL RISK SUMMARY' if final else 'RISK MONITORING  /  SCORES OUT OF 100')]
+    high_rate = f'{summary.high_rate:.2%}' if summary.high_rate is not None else 'N/A'
+    high_role = 'bad' if summary.high else 'muted'
+    if large and theme.unicode and theme.width >= 96:
+        size = (theme.width-6)//2
+        lines += theme.table(['TOTAL SCORED', 'HIGH-RISK SESSIONS'], [], [size, size])
+        for row in range(3):
+            cells = [theme.ink(fit(' '.join(DIGITS[c][row] for c in str(value)), size), role, True)
+                     for value, role in [(summary.scored, 'accent'), (summary.high, high_role)]]
+            lines += [theme.row('  '.join(cells))]
+        lines += [theme.row(theme.ink('High-risk rate  '+high_rate, high_role, True),
+                            theme.ink('Max risk  '+risk.score(summary.maximum, 4)+'/100', risk.role(summary.maximum), True))]
+    else:
+        lines += [theme.row(theme.ink(f'Total scored {summary.scored:,}', 'accent', True),
+                            theme.ink(f'HIGH RISK {summary.high:,}', high_role, True))]
+        if theme.width >= 52:
+            lines += [theme.row(theme.ink('High-risk rate '+high_rate, high_role),
+                                theme.ink('Max '+risk.score(summary.maximum, 4)+'/100', risk.role(summary.maximum), True))]
+        else:
+            lines += theme.wrapped('High-risk rate '+high_rate, high_role)
+            lines += theme.wrapped('Max risk '+risk.score(summary.maximum, 4)+'/100', risk.role(summary.maximum))
+    span = max(3, theme.width-46)
+    block = '█' if theme.unicode else '#'
+    for band in risk.BANDS:
+        count = summary.counts[band]
+        percent = f'{count/summary.scored:.2%}' if summary.scored else 'N/A'
+        filled = max(1, round(span*count/summary.scored)) if count else 0
+        chart = block*filled+' '*(span-filled)
+        text = (fit(band, 8)+' '+fit(risk.RANGES[band], 8)+' '+chart+
+                f' {count:>6,} {percent:>7}')
+        if theme.width < 54:
+            text = fit(band, 8)+' '+chart+f' {count:>6,} {percent:>7}'
+        lines += [theme.row(theme.ink(text, risk.ROLES[band] if count else 'muted', band=='HIGH' and count>0))]
+    if top:
+        lines += [theme.rule('TOP 5 HIGH-RISK SESSIONS  /  RAW SCORE ORDER')]
+        if not summary.top:
+            lines += theme.wrapped('No HIGH RISK sessions among genuine scores.', 'muted')
+        elif theme.width >= 56 and all(columns(r.session_id)<=theme.width-49 for r in summary.top):
+            widths = [theme.width-49, 7, 8, 9, 9]
+            lines += theme.table(['SESSION ID' if widths[0]>=10 else 'SESSION', 'RECORD', 'RISK/100', 'LEVEL', 'STATUS'],
+                [[r.session_id, str(r.index), risk.score(r.score), theme.ink('HIGH RISK','bad',True), r.status.upper()]
+                 for r in summary.top], widths)
+        else:
+            for r in summary.top:
+                lines += theme.wrapped('Session '+r.session_id)
+                lines += theme.wrapped(f'Row {r.index} | {risk.score(r.score)}/100 | HIGH RISK | {r.status.upper()}', 'bad')
+    return lines
 
 
 def status(state):
@@ -190,7 +250,12 @@ def dashboard(state, elapsed, now, width, height, color=True):
         events = [theme.row(theme.ink(event_text(e), 'bad' if 'fatal' in e or 'rejected' in e.lower() and 'startup' in e else 'warn')) for e in events]
         if not events:
             events = [theme.row(theme.ink('No recovery or rejection events reported.', 'muted'))]
-        result = header+middle+activity+[theme.rule('RECENT EVENTS')]+events+tail
+        risk_lines = risk_panel(state.risk, theme, state.final_code in (0,3), top=state.final_code is not None)
+        if height < 28 and state.final_code is None:
+            counts='/'.join(str(state.risk.counts[band]) for band in risk.BANDS)
+            rate=f'{state.risk.high_rate:.2%}' if state.risk.high_rate is not None else 'N/A'
+            risk_lines=[theme.row(f'Risk /100 L/M/E/H {counts} | High rate {rate} | Max {risk.score(state.risk.maximum,4)}')]
+        result = header+middle+activity+risk_lines+[theme.rule('RECENT EVENTS')]+events+tail
         if len(result) <= height-1 or not large:
             return result
 
@@ -215,7 +280,7 @@ def verdict(theme, title, role, details):
     return lines+[theme.rule(last=True)]
 
 
-def report(action, result, lines, theme, child_code, observer_code, error, host_session, host_scores=None, host_summary=None, location_label='Host'):
+def report(action, result, lines, theme, child_code, observer_code, error, host_session, host_scores=None, host_summary=None, location_label='Host', risk_summary=None):
     """Render already-validated results after the diagnostic persistence attempt."""
     output = []
     if result is not None and action == 'check':
@@ -223,7 +288,7 @@ def report(action, result, lines, theme, child_code, observer_code, error, host_
         rows = [('Runtime compatibility', f"Python {runtime['python']} / {runtime['system']} {runtime['machine']}"),
                 ('Artifact integrity', 'Model, schema and implementation bindings matched'),
                 ('Feature dimensions', f"{result['canonical_dimension']} canonical / {result['predictive_slots']} predictive / {result['transformed_dimension']} transformed"),
-                ('Inference parity', f"Exact transforms; batch/single delta {result['max_batch_single_difference']:.2e}"),
+                ('Inference parity', f"Exact transforms; batch/single delta {risk.decimal(result['max_batch_single_difference'])}"),
                 ('Fitted state', 'Unchanged; fitting APIs blocked'),
                 ('Dependency isolation', f"{len(runtime['dependencies'])} pinned dependencies; training imports absent")]
         output += [theme.rule('FRAUD PIPELINE  /  ARTIFACT VERIFICATION', first=True),
@@ -240,10 +305,11 @@ def report(action, result, lines, theme, child_code, observer_code, error, host_
             rejected = row['status']=='failed'
             label = 'REJECTED*' if rejected else row['status'].upper()
             role = 'warn' if rejected or row['status']=='recovered' else 'good'
-            score = '--' if rejected else f"{float(row['risk_score']):.3e}"
-            rows.append([theme.ink(f'{i+1:02} '+CASE_NAMES[i]), theme.ink(label, role, True), theme.ink(score)])
+            score = risk.score(None if rejected else row['risk_score'])
+            rows.append([theme.ink(f'{i+1:02} '+CASE_NAMES[i]), theme.ink(label, role, True),
+                         theme.ink(score+' '+risk.level(None if rejected else row['risk_score']), risk.role(None if rejected else row['risk_score']))])
         if theme.width >= 72:
-            output += theme.table(['CASE', 'OUTCOME', 'RISK SCORE'], rows, [theme.width-36, 12, 16])
+            output += theme.table(['CASE', 'OUTCOME', 'RISK /100'], rows, [theme.width-36, 12, 16])
         else:
             for row in rows:
                 output += [theme.row(row[0]), theme.row('  '+row[1]+'  |  score '+row[2])]
@@ -258,6 +324,9 @@ def report(action, result, lines, theme, child_code, observer_code, error, host_
             output += theme.wrapped('Scores: '+host_scores)
         if host_summary:
             output += theme.wrapped('Summary: '+host_summary)
+        if risk_summary is not None:
+            output += risk_panel(risk_summary, theme, final=child_code in (0,3) and not error, top=True)
+            output += theme.wrapped('Illustrative risk bands; no calibrated probability or confirmed fraud count. Risk level is separate from input quality.', 'muted')
     else:
         output += [theme.rule('EXECUTION RESULT', first=True)]
         for line in lines:

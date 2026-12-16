@@ -3,6 +3,8 @@ from copy import deepcopy
 import io
 import errno
 import json
+import os
+import re
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -280,7 +282,61 @@ def test_overheight_frame_uses_scrollback_without_cursor_rewind(monkeypatch):
     screen.theme=view.Theme(80,True);screen.theme.unicode=True
     output=io.StringIO();screen.display.write=output.write
     screen.show([screen.theme.row('Synthetic layout fixture')]*30)
-    assert not screen.live and '\x1b' not in output.getvalue()
+    text=output.getvalue()
+    assert not screen.live and screen.theme.color and screen.theme.unicode
+    assert '\x1b[90m' in text and '│' in text and '?' not in text
+    assert not re.search(r'\x1b\[[0-9]+F',text)
+
+
+@pytest.mark.parametrize('height',[28,30,32,34])
+def test_short_explanation_retains_unicode_colors_and_complete_attribution(height,loaded):
+    records=[document(loaded,process_record(RawRecord(i+1,row),IdentityPolicy()))
+             for i,row in enumerate(synthetic_cases()[:3])]
+    records.sort(key=lambda r:r['risk_score'])
+    data={'release_id':'ua-major-i00-v1','selection':'representative','synthetic':True,'records':records}
+    screen=Screen();screen.live=True;screen.height=height;screen.needs_clear=True
+    screen.theme=view.Theme(110,True);screen.theme.unicode=True
+    output=io.StringIO();screen.display.write=output.write
+    lines=view.explain_dashboard(data,0,screen.theme,height)
+    if height>=30:assert len(lines)<=height-2
+    screen.show(lines);text=output.getvalue()
+    assert '?' not in text and '━' in text and '│' in text and '\x1b[32m' in text
+    assert all(view.LABELS[group] in text for group in view.GROUPS)
+    assert 'RECONSTRUCTION' in text and '0.000000000001' in text and '141' in text
+    assert 'not causal' in text and 'Clean indicates input quality' in text
+
+
+def test_ascii_fallback_translates_already_rendered_borders_and_bars(loaded):
+    outcome=process_record(RawRecord(1,synthetic_cases()[0]),IdentityPolicy())
+    data={'release_id':'ua-major-i00-v1','selection':'1','records':[document(loaded,outcome)]}
+    theme=view.Theme(110,True);theme.unicode=True
+    lines=view.explain_dashboard(data,0,theme,42)
+    screen=Screen(ascii=True);screen.live=False;screen.theme=theme;screen.theme.unicode=False
+    output=io.StringIO();screen.display.write=output.write
+    screen.show(lines);text=output.getvalue()
+    assert text.isascii() and '?' not in text and '===' in text and '+-' in text
+    assert 'RECONSTRUCTION' in text and '\x1b[32m' in text
+
+
+def test_refresh_uses_current_tty_geometry_instead_of_stale_launch_environment(monkeypatch):
+    screen=Screen();screen.interactive=True
+    monkeypatch.setenv('TERM','xterm-256color');monkeypatch.delenv('NO_COLOR',raising=False)
+    monkeypatch.setattr('shutil.get_terminal_size',lambda _:os.terminal_size((190,60)))
+    monkeypatch.setattr('os.get_terminal_size',lambda _:os.terminal_size((111,30)))
+    with patch('sys.stdout',SimpleNamespace(fileno=lambda:1,encoding='utf-8')):
+        screen.refresh()
+    assert screen.height==30 and screen.theme.width==110 and screen.live
+
+
+def test_colored_scrollback_session_restores_terminal_without_erasing_summary(monkeypatch):
+    from fraud_pipeline.presentation import main
+    output=io.StringIO()
+    screen=SimpleNamespace(live=False,theme=view.Theme(110,True),display=SimpleNamespace(write=output.write))
+    monkeypatch.setattr('fraud_pipeline.presentation.Screen',lambda *_:screen)
+    monkeypatch.setattr('fraud_pipeline.presentation.validate_runtime',lambda _:None)
+    monkeypatch.setattr('fraud_pipeline.presentation.inspect',lambda *_:0)
+    assert main(['inspect'])==0
+    assert output.getvalue()=='\x1b[0m\x1b[?25h'
 
 
 def test_older_completed_monitoring_results_remain_accessible_after_many_demos(tmp_path):

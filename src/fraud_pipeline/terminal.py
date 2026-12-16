@@ -20,6 +20,7 @@ import time
 import uuid
 
 from fraud_pipeline import terminal_view as view
+from fraud_pipeline.terminal_risk import RiskSummary, ScoreTail, score as risk_score, level as risk_level, decimal
 
 COUNTERS = ('received', 'accepted', 'scored', 'finalized', 'clean', 'recovered', 'failed', 'unfinalized')
 MAX_READ = 65536
@@ -95,6 +96,8 @@ class State:
         self.final_code = None
         self.observer_code = None
         self.presentation_error = None
+        self.risk = RiskSummary()
+        self.risk_error = None
 
     def consume(self, event):
         name = event['event']
@@ -175,7 +178,15 @@ class Display:
             return
         self.last = now
         if self.live:
-            self.paint(view.dashboard(state, elapsed, now, self.width, self.height))
+            lines = view.dashboard(state, elapsed, now, self.width, self.height)
+            if len(lines) >= self.height:
+                # Full final summaries use normal scrollback on short terminals.
+                self.live = False
+                self.theme.color = self.theme.unicode = False
+                lines = view.dashboard(state, elapsed, now, self.width, self.height, color=False)
+                self.write('\n'.join(lines)+'\n')
+            else:
+                self.paint(lines)
         else:
             c = state.counters
             progress, detail = view.progress(state, 40)
@@ -184,6 +195,7 @@ class Display:
             if c is not None:
                 rate = c['finalized']/elapsed if elapsed > 0 else 0
                 self.write(f"  Clean {c['clean']:,} | Recovered {c['recovered']:,} | Rejected {c['failed']:,} | Unfinished {c['unfinalized']:,} | Observed {rate:.2f}/s\n")
+                self.write(f"  Risk /100 | Scored {state.risk.scored:,} | HIGH RISK {state.risk.high:,} | Max {risk_score(state.risk.maximum,4)}\n")
 
     def paint(self, lines):
         prefix = f'\x1b[{self.lines}F' if self.lines else ''
@@ -236,7 +248,7 @@ def check_report(result):
             f"  PASS Runtime compatibility: Python {safe(runtime['python'])}, {safe(runtime['system'])} {safe(runtime['machine'])}; {len(runtime['dependencies'])} pinned dependencies matched",
             '  PASS Model integrity: component sizes/checksums and implementation/schema bindings',
             f"  PASS Feature dimensions: canonical {result['canonical_dimension']}, predictive {result['predictive_slots']}, transformed {result['transformed_dimension']}",
-            f"  PASS Inference parity: canonical values/dtypes and transforms exact; max batch/single delta {result['max_batch_single_difference']:.3g}",
+            f"  PASS Inference parity: canonical values/dtypes and transforms exact; max batch/single delta {decimal(result['max_batch_single_difference'])}",
             '  PASS Fitted-state preservation: unchanged; fitting APIs blocked',
             '  PASS Dependency isolation: experiment/analysis imports and extra dependencies absent',
             'Scope: synthetic verification workload; no full replay or hidden-label accuracy check.']
@@ -257,7 +269,7 @@ def demo_report(result):
         if not rejected and not (math.isfinite(float(score)) and 0 <= float(score) <= 1):
             raise ValueError('Invalid genuine demo score')
         label = 'EXPECTED REJECTION (failed)' if rejected else row['status'].upper()
-        lines.append(f"{row['record_index']}. {safe(row['session_id'] or '(missing ID)')} | {label} | risk score: {score or 'none'}")
+        lines.append(f"{row['record_index']}. {safe(row['session_id'] or '(missing ID)')} | {label} | risk /100: {risk_score(score)} | {risk_level(score)}")
         codes = json.loads(row['issue_codes'])
         # Explain the actual rejection reason once; complete technical issues
         # remain untouched in the original verifier JSON beside this capture.
@@ -270,7 +282,7 @@ def demo_report(result):
     lines += ['Demonstration: PASS (unchanged demo validator passed).',
               '1 clean + 4 recovered genuine scores; 4 intentionally invalid records rejected.',
               'Technical statuses: clean / recovered / failed. Inner pipeline exit: 3 (expected).',
-              'Demo verifier exit: 0. Risk scores are continuous model outputs; no classification threshold.',
+              'Demo verifier exit: 0. Display bands are illustrative; no validated decision threshold.',
               'Demo temporary score files are removed by the original verifier; its JSON is retained here.']
     return lines
 
@@ -370,6 +382,15 @@ def execute(args, stream=None):
     result_code = 1
     lines = []
     verified_result = None
+    risk_tail = ScoreTail(session/'run/scores.csv')
+
+    def observe_risk(final=False):
+        if state.risk_error is None and args.action == 'run':
+            try:
+                risk_tail.drain(state.risk, final=final)
+            except Exception as failure:
+                # A new presentation diagnostic must never interrupt inference.
+                state.risk_error = safe(failure)
 
     def interrupted(number, frame):
         nonlocal observed_signal
@@ -405,6 +426,7 @@ def execute(args, stream=None):
                             if event['event'] == 'startup' and not display.live and args.action == 'run':
                                 display.write('Input: ' + safe(state.source) + ' | Release: ' + safe(state.release) + '\n')
                         if args.action == 'run':
+                            observe_risk()
                             display.update(state, time.monotonic()-started)
                     except Exception as failure:
                         error = f'{type(failure).__name__}: {failure}'
@@ -425,10 +447,15 @@ def execute(args, stream=None):
         result_code = child_code if child_code >= 0 else 128-child_code
         if error is None:
             if args.action == 'run':
+                observe_risk(final=True)
                 path = session / 'run/summary.json'
                 if path.exists():
-                    lines = summary_report(read_object(path), child_code, state)
+                    summary = read_object(path)
+                    lines = summary_report(summary, child_code, state)
                     state.summary_available = True
+                    if state.risk_error:
+                        raise ValueError('Risk capture incomplete: '+state.risk_error)
+                    state.risk.reconcile(summary['counters'])
                 elif child_code in (0, 3, 130):
                     raise ValueError('Child exited without required persisted summary; completion unverified')
                 else:
@@ -490,7 +517,7 @@ def execute(args, stream=None):
         else:
             final = view.report(args.action, verified_result, lines, display.theme, child_code,
                                 result_code, error, host_session, host_scores, host_summary,
-                                location_label=state.output_label)
+                                location_label=state.output_label, risk_summary=state.risk if args.action=='run' else None)
             if args.action == 'check' and display.live:
                 display.paint(final)
             else:

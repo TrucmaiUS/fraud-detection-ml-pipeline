@@ -117,8 +117,11 @@ Three complementary views show **group-balanced novelty**, **recurring patterns 
 by matching sessions and distinct accounts**, and **population-level monitoring warnings**.
 Novelty measures unfamiliarity relative to a reference, separately from fraud risk. Monitoring
 is advisory, remains opt-in and does not modify the classifier's risk scores.
+Live risk monitoring and a persistent final summary show the genuine-score distribution,
+maximum and Top 5 HIGH sessions. Scores display out of 100; color bands are illustrative,
+not validated decision thresholds or calibrated fraud probabilities.
 
-![Synthetic Monitoring Dashboard with novelty, recurring support and population warnings](reports/presentation/figures/a24_monitoring.png)
+![Synthetic Monitoring Dashboard with novelty, recurring support and population warnings](reports/presentation/figures/risk_monitoring_synthetic.png)
 
 ### Explainability Dashboard
 
@@ -127,8 +130,10 @@ sums show which fitted terms increase or decrease the logit and therefore the ri
 The dashboard verifies `intercept + contributions = logit` and `sigmoid(logit) = risk score`.
 This is exact fitted-model attribution, not causal explanation. Clean describes input quality,
 not legitimacy.
+The same display formatter and risk bands are used across the terminal views; raw scores and
+full-precision reconstruction remain unchanged.
 
-![Synthetic multi-session comparison with signed group contributions and exact reconstruction](reports/presentation/figures/a24_explain.png)
+![Synthetic multi-session comparison with signed group contributions and exact reconstruction](reports/presentation/figures/risk_explain_synthetic.png)
 
 *Both images are genuine terminal captures using fictional inputs. They demonstrate the
 interface and arithmetic, not real-world detection accuracy.*
@@ -138,6 +143,17 @@ interface and arithmetic, not real-world detection accuracy.*
 With Docker running, use these commands from the repository root. The first invocation
 builds the pinned serving image if needed; subsequent invocations reuse it. No host Python
 or retraining is required.
+
+Start from a fresh clone (or update an existing clone with `git pull --ff-only`):
+
+```sh
+git clone https://github.com/TrucmaiUS/fraud-detection-ml-pipeline.git
+cd fraud-detection-ml-pipeline
+```
+
+For an immediate run without private files, use `.\demo synthetic` on Windows or
+`./demo synthetic` on Linux/WSL. Open `.\demo` / `./demo` for the menu and choose **3**.
+Fictional explanations use `.\demo explain -Synthetic` / `./demo explain --synthetic`.
 
 | Windows PowerShell / Command Prompt | Linux / WSL | Action |
 |---|---|---|
@@ -152,7 +168,8 @@ The public synthetic workflow works from a clean checkout. For fictional explana
 `.\demo explain -Synthetic` or `./demo explain --synthetic`. Actual-data commands require the
 supplied stream; monitoring additionally requires private reference configuration and trusted
 pins. No synthetic data is silently substituted. See [demo setup, controls and walkthroughs](docs/demo.md)
-for these prerequisites. The original verification, streaming and Make workflows remain below.
+for these prerequisites and the local configuration examples. Inspect Previous Results reads
+only runs created in that checkout. The original verification, streaming and Make workflows remain below.
 
 <a id="how-to-run--quick-start"></a>
 

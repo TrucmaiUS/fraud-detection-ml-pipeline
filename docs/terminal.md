@@ -2,6 +2,10 @@
 
 For the unified monitoring and multi-session explanation menu, use [the interview demo guide](demo.md).
 The original A22 observer and all low-level commands below remain available.
+Its risk values share the [demo formatter, illustrative bands and final summary](demo.md#live-risk-and-final-summary).
+Both terminal launchers prioritize the read-only checkout source when reusing a cached
+compatible image, so the current presentation is used without rebuilding on every invocation.
+Raw inference and original machine-readable outputs keep their existing contracts.
 
 For environment preparation, cloning, image build, verification, demo and input placement,
 follow the recommended [README Quick Start](../README.md#quick-start). This reference covers

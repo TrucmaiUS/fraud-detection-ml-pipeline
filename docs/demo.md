@@ -10,6 +10,42 @@ launcher uses the existing pinned Linux amd64 / Python 3.12.16 serving target an
 `ua-major-i00-v1` model. Host Python, new dependencies, services and retraining are unnecessary.
 Run from this checkout. The accepted default serving path stays separate and unchanged.
 
+## Fresh checkout
+
+With Git and Docker's Linux engine running:
+
+```sh
+git clone https://github.com/TrucmaiUS/fraud-detection-ml-pipeline.git
+cd fraud-detection-ml-pipeline
+```
+
+Windows PowerShell or Command Prompt:
+
+```powershell
+.\demo synthetic
+.\demo explain -Synthetic
+.\demo inspect
+```
+
+Linux/WSL:
+
+```sh
+./demo synthetic
+./demo explain --synthetic
+./demo inspect
+```
+
+The menu (`demo` / `./demo`) offers the synthetic monitoring workflow as option3.
+Actual means the supplied assignment stream, itself generated synthetically; it does not
+mean production telemetry. Option1 additionally needs a trusted private reference. Option2
+uses supplied input by default; the explicit synthetic flag above needs no private input.
+Option4 reads results saved by prior invocations in this checkout and performs no inference.
+An empty checkout has no previous results until its first run completes. Option5 exits.
+
+If `demo` is missing in an older checkout, run `git pull --ff-only` from that repository's
+root. First use builds the pinned image automatically; cached compatible images reuse
+the current read-only checkout source. Review the private setup below for actual modes.
+
 ## Start here
 
 ```powershell
@@ -47,6 +83,12 @@ are private, even though the source dataset was generated synthetically.
 Windows reads ignored `.demo.local.json` in the repository root. Configure the reference
 directory and **trusted** pins from an approved packaging result. This is an editable example;
 replace the uppercase values before using actual monitoring:
+
+Copy [.demo.local.json.example](../.demo.local.json.example) to `.demo.local.json` on Windows,
+or [.demo.local.env.example](../.demo.local.env.example) to `.demo.local.env` on Linux/WSL.
+The examples use ignored `.local/monitoring-reference`; provision the trusted compatible
+profile there or set its private path. Use trusted packaging evidence for both pins.
+The public repository includes neither the supplied input nor private reference payloads.
 
 ```json
 {
@@ -90,9 +132,48 @@ The overview separates **primary delivery counters**, **individual novelty -> re
 and **population distribution checks**. Blue/cyan denotes analysis, amber denotes advisory
 signals, green denotes verified completion and red denotes execution/presentation failures.
 Synthetic intentionally failed records are explicit input outcomes, not model predictions.
+Risk panels additionally use green/yellow/orange/red for the explicitly labelled display bands.
+
+### Live risk and final summary
+
+Risk scores are displayed **out of 100**, with two decimal places. A positive value below
+0.01 display points appears as `<0.01`; a sub-100 value that would round to 100 appears as
+`>99.99`. The maximum uses four decimal places, with corresponding `<0.0001` / `>99.9999`
+endpoint guards. An absent score is `N/A`. The original ledger and full explanation JSON
+retain the unchanged raw 0–1 values and precision.
+
+| Display band | Raw-score comparison | Display range | Color |
+|---|---|---|---|
+| LOW | `0 <= raw < 0.2` | `[0,20)` | Green |
+| MEDIUM | `0.2 <= raw < 0.5` | `[20,50)` | Yellow |
+| ELEVATED | `0.5 <= raw <= 0.8` | `[50,80]` | Orange |
+| HIGH | `0.8 < raw <= 1` | `(80,100]` | Red |
+
+Bands use the **unrounded raw score**, so a displayed 20.00 can still belong to LOW.
+These illustrative visualization bands are not validated production decision thresholds.
+Scores are uncalibrated ranking outputs; HIGH counts do not count confirmed fraud.
+Input quality is independent: a HIGH RISK session can be CLEAN or RECOVERED.
+
+During replay, Risk Monitoring shows genuine scored sessions, HIGH count/rate, running
+maximum and the four-band distribution. The rate denominator excludes failed unscored
+records. Latest complete ledger rows can lead periodic pipeline counter snapshots during
+live replay; both reconcile at completion. Larger terminals also show the most recent HIGH observation. After replay, the
+initial view becomes **Final Risk Summary**, including Top 5 HIGH sessions ordered by raw
+score descending, with lower record index breaking ties. It remains on the normal screen
+after exit. Short terminals retain the full summary in scrollback rather than clipping it.
+
+The presentation process reads newly appended ledger bytes once, independently of inference.
+Aggregation retains four counters, a running maximum, five top rows and three recent HIGH
+rows; display IDs are sanitized and capped at 128 characters. Record reads are bounded to
+64 KiB. Capture errors mark presentation incomplete after the worker finishes, without
+stopping that worker. No raw score, output order, recovery rule or ledger field is changed.
+Saved-result inspection makes one forward pass through the retained ledger and loads no model.
+
+![Synthetic final risk summary; all values derive from its genuine scores](../reports/presentation/figures/risk_summary_synthetic.png)
 
 | Control | What it shows |
 |---|---|
+| `v` | Risk summary with distribution and Top 5 HIGH sessions |
 | `o` | Unified overview |
 | `n` / `p` | Next / previous high-novelty observation, wrapping at the ends |
 | `row 123` | Any captured observation, including non-high novelty and failed inputs |
@@ -111,7 +192,9 @@ logical record; a primary CSV join separately verifies that row's actual deliver
 High-novelty observations enter a bounded 256-observation history. Matching dominant-group
 signatures become recurring only with at least three sessions and two distinct accounts.
 Support is shown at observation time; earlier observations are not retroactively relabeled.
-No account IDs, session IDs or lookup digests are displayed. Coarse repeated signatures
+Novelty/recurrence panels display no account IDs, session IDs or lookup digests. The separate
+risk summary reads session IDs from the primary ledger; actual captures must stay private.
+Coarse repeated signatures
 are investigation support, not validated fraud clusters.
 
 Distribution monitoring is a separate population view: window 512, eligible minimum 128,
@@ -121,7 +204,7 @@ Inspection shows observed metrics and the relevant fixed threshold, distinguishi
 conditions from emitted conditions. A reference distribution change does not establish concept
 drift or predictive degradation. The synthetic demo illustrates functionality, not detection accuracy.
 
-![Synthetic monitoring captured from a genuine PowerShell ConPTY run](../reports/presentation/figures/a24_monitoring.png)
+![Synthetic monitoring captured from a genuine PowerShell ConPTY run](../reports/presentation/figures/risk_monitoring_synthetic.png)
 
 [Support accumulation capture](../reports/presentation/figures/a24_recurrence.png) ·
 [Population warning capture](../reports/presentation/figures/a24_distribution.png)
@@ -137,7 +220,8 @@ Representative selection scores eligible observations in bounded batches of 128,
 model once, and chooses the minimum, lower median and maximum score. Equal scores use the
 lowest record index; duplicate representatives collapse. Failed rows cannot be representatives.
 These are relative positions within this input, with no classification thresholds or confirmed
-fraud labels. Only selected outcomes are revisited for attribution; existing representative
+fraud labels implied by representative selection. Display bands above are a separate illustrative
+view. Only selected outcomes are revisited for attribution; existing representative
 scores are reused, and only those selected vectors are retained. The finite selection pass
 holds O(n) score/index pairs and the unchanged identity policy retains O(unique IDs).
 
@@ -147,12 +231,16 @@ and negative terms distinguish `V:` numeric transformed values, `M:` missing ind
 sigmoid(logit) reconstructs the genuine fitted-model score with `rtol=atol=1e-12`.
 The complete JSON retains all coordinates and full precision. Failed selected inputs display
 no score or reconstruction. Rounded captions are for reading; verification uses full precision.
+The table and selected detail share the same 0–100 formatter and raw-score display bands;
+novelty ranks and group deviations retain their own units. Reconstruction is verified in raw
+logit/score space before the display is scaled and rounded. No scientific notation is needed
+to read the terminal risk values; full-precision machine interfaces remain available.
 
 **Exact fitted-model attribution in logit space, not causal explanation.**
 **Clean indicates input quality, not legitimacy.** Novelty group deviations are different
 quantities from classifier group contributions. Scores are uncalibrated ranking outputs.
 
-![Synthetic multi-session explanations captured from a genuine PowerShell ConPTY run](../reports/presentation/figures/a24_explain.png)
+![Synthetic multi-session explanations captured from a genuine PowerShell ConPTY run](../reports/presentation/figures/risk_explain_synthetic.png)
 
 For an explanation presentation without private input, use `.\demo explain -Synthetic` on Windows
 or `./demo explain --synthetic` on Linux/WSL. These fictional recombinations use published
@@ -178,6 +266,11 @@ Interrupted incomplete runs exit 130; execution/presentation/configuration failu
 
 Prefer approximately **110 columns x 38 rows**. Compact mode omits large digits in shorter
 windows. Narrow terminals use plain output and scrollback, preserving meaningful fields.
+Explainability also condenses its captions in wide windows below36rows. If a frame still
+exceeds the viewport, it uses normal scrollback while preserving supported colors and
+Unicode artwork. ASCII mode translates borders/bars to `+`, `-`, `|`, `#` and `=`.
+The browser refreshes its dimensions from the current terminal after evidence preparation
+and when navigating, so a resized window does not retain stale launch-time dimensions.
 `NO_COLOR`, redirected output, a dumb terminal or `-Plain` (Windows) / `--plain` (Linux)
 disable live ANSI output. `-Ascii` / `--ascii` selects ASCII bars/borders; unsupported Unicode
 also falls back. Noninteractive direct commands print a final dashboard and exit.
@@ -188,6 +281,6 @@ live state uses fixed-size counters and recent-event buffers. Flush is not crash
 
 Synthetic process verification is `make presentation-smoke`; it checks actual subprocesses,
 default CSV byte parity, observation joins, exact reconstruction, saved-result inspection,
-plain output and real SIGINT cleanup. [Retained verification](../reports/presentation/a24_verification.json)
+plain output and real SIGINT cleanup. [Retained local verification](../reports/presentation/risk_visualization_verification.json)
 records executed checks and capture provenance. PNGs render unmodified actual ConPTY VT streams;
 they are terminal execution captures, not native-window screenshots or UI mockups.

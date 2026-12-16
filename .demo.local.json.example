@@ -1,0 +1,6 @@
+{
+  "input_file": "data/stream_sessions.csv",
+  "profile_dir": ".local/monitoring-reference",
+  "profile_manifest_sha256": "REPLACE_WITH_TRUSTED_MANIFEST_SHA256",
+  "reference_id": "REPLACE_WITH_EXPECTED_REFERENCE_ID"
+}

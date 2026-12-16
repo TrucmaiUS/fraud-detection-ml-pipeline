@@ -27,7 +27,7 @@ if (-not $Plain -and -not [Console]::IsOutputRedirected -and -not [Console]::IsI
 }
 $dockerArgs += @('--mount',"type=bind,source=$repoPath,target=/code,readonly",
     '--mount',"type=bind,source=$modelPath,target=/models,readonly",
-    '--mount',"type=bind,source=$outputPath,target=/outputs",'-e','PYTHONPATH=/app/src:/code',
+    '--mount',"type=bind,source=$outputPath,target=/outputs",'-e','PYTHONPATH=/code/src:/code',
     '-e',"TERMINAL_HOST_OUTPUT_ROOT=$outputPath",'-e','NO_COLOR')
 if ($Action -eq 'run') {
     $inputPath = (Resolve-Path -LiteralPath $InputFile).Path

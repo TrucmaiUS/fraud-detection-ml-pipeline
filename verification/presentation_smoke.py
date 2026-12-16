@@ -1,5 +1,6 @@
 """Synthetic A24 process workflow, output parity, reconstruction and signal verification."""
 import argparse
+from collections import Counter
 import csv
 import io
 import json
@@ -11,7 +12,8 @@ import subprocess
 import sys
 import time
 
-from fraud_pipeline.presentation import evidence_rows, finalized_row, high_neighbor, observation, support_rows
+from fraud_pipeline.presentation import evidence_rows, finalized_row, high_neighbor, observation, support_rows, load_monitoring
+from fraud_pipeline.terminal_risk import level, score
 from fraud_pipeline.streaming import Config, run_pipeline
 
 
@@ -34,6 +36,16 @@ def run(model_dir,evidence):
     summary=object_at(monitoring/'run/summary.json')
     assert meta['complete'] and meta['child_reaped'] and meta['child_exit']==3
     assert summary['counters']['finalized']==265 and summary['counters']['scored']==261
+    risk=load_monitoring(monitoring,meta).core.risk
+    with (monitoring/'run/scores.csv').open(newline='') as handle:
+        primary=list(csv.DictReader(handle))
+    genuine=[float(r['risk_score']) for r in primary if r['risk_score']]
+    assert risk.scored==len(genuine)==summary['counters']['scored']
+    observed=Counter(level(value) for value in genuine)
+    assert all(risk.counts[band]==observed[band] for band in risk.counts)
+    assert risk.maximum==max(genuine) and sum(risk.counts.values())==risk.scored
+    assert 'FINAL RISK SUMMARY' in (evidence/'synthetic.stdout').read_text()
+    assert score(risk.maximum,4) in (evidence/'synthetic.stdout').read_text()
     records=list(evidence_rows(monitoring))
     high=[r for r in records if r.get('novelty',{}).get('high')]
     recurring=[r for r in records if r.get('pattern',{}).get('recurring')]
@@ -90,6 +102,8 @@ def run(model_dir,evidence):
         'default_csv_byte_parity':True,'observation_to_primary_join':True,'novelty_group_mean_and_rank':True,
         'one_load_multi_explanation':True,'all_141_terms_and_exact_sum':True,'inspect_without_replay':True,
         'redirected_plain_ascii':True,'real_sigint_exit':130,'worker_reaped':True}
+    result.update(risk_distribution_from_genuine_primary_scores=True,
+                  final_risk_summary_retained=True,raw_primary_contract_and_bytes_unchanged=True)
     (evidence/'verification.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result,indent=2));return result
 

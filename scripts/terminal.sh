@@ -21,7 +21,7 @@ run_docker() {
     exec docker run --rm --init --platform linux/amd64 --cpus=1 \
       --mount "type=bind,source=$repo_path,target=/code,readonly" \
       --mount "type=bind,source=$model_path,target=/models,readonly" \
-      --mount "type=bind,source=$output_path,target=/outputs" -e PYTHONPATH=/app/src:/code \
+      --mount "type=bind,source=$output_path,target=/outputs" -e PYTHONPATH=/code/src:/code \
       -e "TERMINAL_HOST_OUTPUT_ROOT=$output_path" -e NO_COLOR "$@"
 }
 # Build module arguments first; bind-mount switches are added before the image.

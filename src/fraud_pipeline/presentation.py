@@ -18,6 +18,7 @@ import uuid
 
 from fraud_pipeline import presentation_view as view
 from fraud_pipeline.terminal import Display, Events, State, forward, safe, summary_report
+from fraud_pipeline.terminal_risk import ScoreTail
 
 
 class EvidenceEvents(Events):
@@ -52,6 +53,7 @@ class MonitoringState:
         self.recent = deque(maxlen=5); self.warned = deque(maxlen=4)
         self.status = 'PREPARING'; self.role = 'accent'; self.error = None
         self.complete = False
+        self.elapsed = 0.
 
     def observe(self, row):
         if row.get('event') != 'presentation_observation': return
@@ -139,6 +141,12 @@ class Screen:
 
     def refresh(self):
         size = shutil.get_terminal_size((100, 36))
+        if self.interactive:
+            try:
+                current = os.get_terminal_size(sys.stdout.fileno())
+                if current.columns > 0 and current.lines > 0: size = current
+            except (AttributeError, OSError, ValueError):
+                pass
         self.height = size.lines
         width = max(40, min(110, size.columns-1))
         self.live = self.interactive and not self.plain and not os.environ.get('NO_COLOR') and os.environ.get('TERM','dumb') != 'dumb' and width>=76 and size.lines>=28
@@ -150,12 +158,14 @@ class Screen:
     def show(self, lines):
         if self.live and len(lines)>self.height-2:
             # An over-height frame must use scrollback, never cursor-rewind past
-            # the visible terminal. Subsequent live progress becomes one-line plain.
-            from fraud_pipeline.terminal_view import ANSI
-            lines=[ANSI.sub('',line) for line in lines]
-            self.live=False; self.theme.color=False; self.theme.unicode=False
+            # the visible terminal. Color/Unicode capabilities do not disappear
+            # when cursor-rewind becomes unsafe. The frame is already rendered.
+            self.live=False
+            if self.needs_clear or self.display.lines:
+                self.display.write('\x1b[2J\x1b[H')
+                self.display.lines=0; self.needs_clear=False
         if not self.theme.unicode:
-            lines=[line.replace('…','~').encode('ascii','replace').decode('ascii') for line in lines]
+            lines=[view.ascii_art(line) for line in lines]
         if self.live:
             # Stay on the normal screen: the completed dashboard survives exit.
             if self.needs_clear:
@@ -216,9 +226,12 @@ def load_monitoring(session, meta):
         state.core.release = summary['artifact']['release_id']
         if meta['complete'] and state.rows != summary['counters']['finalized']:
             raise ValueError('Saved presentation coverage differs from the finalized ledger.')
+        ScoreTail(session/'run/scores.csv').drain(state.core.risk, final=True)
+        state.core.risk.reconcile(summary['counters'])
     state.complete = meta['complete']; state.error = meta.get('error')
     state.status = 'COMPLETE / SAVED' if state.complete else 'INTERRUPTED / PARTIAL' if meta['child_exit']==130 else 'FAILED / INCOMPLETE'
     state.role = 'good' if state.complete else 'warn' if meta['child_exit']==130 else 'bad'
+    state.elapsed = meta.get('elapsed_observer_seconds', 0.)
     return state
 
 
@@ -236,6 +249,7 @@ def execute(args, action, screen, synthetic=False):
     meta = {'format':'fraud.presentation.session.v1','action':action,'synthetic':synthetic,'expected':expected,
             'complete':False,'child_exit':None,'error':None,'child_reaped':False,'signal_forwarded':False}
     child = None; seen_signal = [None]; previous = {}; readers = {}; started = time.monotonic(); last = -10; error = None
+    risk_tail = ScoreTail(session/'run/scores.csv')
     def drain():
         for filename, consume in [('stderr.jsonl',state.core.consume),('observations.jsonl',state.observe)]:
             if (session/filename).exists():
@@ -245,6 +259,12 @@ def execute(args, action, screen, synthetic=False):
                     for event in batch: consume(event)
                     if not more: break
                 else: raise ValueError('Presentation diagnostics exceed bounded catch-up.')
+        if action=='monitoring' and state.core.risk_error is None:
+            try: risk_tail.drain(state.core.risk)
+            except Exception as failure:
+                # Capture failure is reported after the worker finishes. Do not
+                # stop, pause or change the inference worker for this new view.
+                state.core.risk_error = safe(failure)
     try:
         for number in (signal.SIGINT,signal.SIGTERM):
             previous[number] = signal.signal(number, lambda number,_: seen_signal.__setitem__(0,number))
@@ -259,6 +279,7 @@ def execute(args, action, screen, synthetic=False):
                     forward(child,signal.SIGKILL); raise TimeoutError('Worker exceeded 30s cooperative cleanup grace.')
                 drain()
                 now = time.monotonic()
+                state.elapsed = now-started
                 if now-last >= (.25 if screen.live else 5):
                     last=now
                     if action=='monitoring' and screen.live:
@@ -266,7 +287,10 @@ def execute(args, action, screen, synthetic=False):
                         screen.show(view.monitoring_dashboard(state,screen.theme,screen.height))
                     elif action=='monitoring':
                         c=state.core.counters
-                        screen.display.write(f"Monitoring | {state.rows:,} advisory observations | genuine scores {c['scored'] if c else '--'} | high novelty {state.high:,} | recurring {state.recurring:,} | warning checks {state.warning_checks}\n")
+                        from fraud_pipeline.terminal_risk import score
+                        rate=f'{state.core.risk.high_rate:.2%}' if state.core.risk.high_rate is not None else 'N/A'
+                        screen.display.write(f"Monitoring | {state.rows:,} advisory observations | genuine scores {c['scored'] if c else '--'} | high novelty {state.high:,} | recurring {state.recurring:,} | warning checks {state.warning_checks}\n"
+                            f"Risk /100 | scored {state.core.risk.scored:,} | HIGH RISK {state.core.risk.high:,} ({rate}) | Max {score(state.core.risk.maximum,4)}\n")
                     elif last-started<1:
                         screen.show([screen.theme.rule('PREPARING MULTI-SESSION EXPLANATIONS',first=True),
                             *screen.theme.wrapped('Loading one model; selecting genuine scored observations. Full precision evidence stays private.'),screen.theme.rule(last=True)])
@@ -282,6 +306,10 @@ def execute(args, action, screen, synthetic=False):
                 raise ValueError('Reference-state verification failed.')
             if state.rows != extension['rows'] or state.rows != summary['counters']['finalized']:
                 raise ValueError('Advisory/primary coverage mismatch; terminal delivery is not established.')
+            if state.core.risk_error:
+                raise ValueError('Risk capture incomplete: '+state.core.risk_error)
+            risk_tail.drain(state.core.risk, final=True)
+            state.core.risk.reconcile(summary['counters'])
             meta['complete']=code in (0,3)
         elif action=='explain' and code==0:
             evidence=read_json(session/'explanations.json')
@@ -320,13 +348,15 @@ def execute(args, action, screen, synthetic=False):
 
 
 def browse(session,meta,screen,no_interact=False):
+    screen.refresh()  # A window may have resized while the worker was preparing evidence.
     mode=meta['action']; selected=0; index=0; check=0
     if mode=='explain':
         data=read_json(session/'explanations.json'); data['synthetic']=meta['synthetic']
     else: state=load_monitoring(session,meta)
-    current='overview'
+    current='risk' if mode=='monitoring' else 'overview'
     while True:
         if mode=='explain': lines=view.explain_dashboard(data,selected,screen.theme,screen.height)
+        elif current=='risk': lines=view.risk_dashboard(state,screen.theme,screen.height)
         elif current=='row':
             row=observation(session,index)
             lines=view.observation_detail(row,screen.theme,finalized_row(session,row))
@@ -349,6 +379,7 @@ def browse(session,meta,screen,no_interact=False):
                 if found is not None: index=found; current='row'
             elif command.startswith('row '): index=int(command[4:]); observation(session,index); current='row'
             elif command=='o': current='overview'
+            elif command=='v': current='risk'
             elif command=='r': current='support'
             elif command=='w':
                 check=check%state.checks+1 if state.checks else 0; current='warning'
@@ -427,7 +458,7 @@ def main(argv=None):
         print('Demo: '+safe(failure,500),file=sys.stderr); return 2
     except KeyboardInterrupt: return 130
     finally:
-        if screen.live:
+        if screen.theme.color:
             try: screen.display.write('\x1b[0m\x1b[?25h')
             except OSError: pass
 

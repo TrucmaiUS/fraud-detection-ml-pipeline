@@ -1,0 +1,76 @@
+{
+  "status": "LOCAL_ACCEPTANCE_PASS",
+  "publication_date": "2026-12-17",
+  "timezone": "Asia/Bangkok",
+  "scope": "Post-submission presentation enhancement; original predictions and contracts preserved",
+  "original_submission": "bada16c9bee5ae411a80f7c849c089a63e8323a3",
+  "submission_tag": "assignment-submission",
+  "base": "99a7d981b4b58bb7744fd43298fbe5991cb10dfe",
+  "regression": {
+    "passed": 683,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_risk_cases": 58,
+    "new_fallback_cases": 7,
+    "seconds": 88.059
+  },
+  "clean_checkout": {
+    "source": "Anonymous public base with reviewed candidate files only",
+    "no_private_input_profile_or_config": true,
+    "PowerShell51_menu_synthetic_inspect": "PASS",
+    "PowerShell7_multi_record_explanations": "PASS",
+    "Cmd_plain_selected_records": "PASS",
+    "WSL_synthetic_monitoring": "PASS",
+    "first_use": "Launcher builds pinned serving target when absent; cached images reuse current read-only source"
+  },
+  "local_actual_aggregate": {
+    "genuine_scores": 4430,
+    "clean": 4422,
+    "recovered": 8,
+    "failed": 0,
+    "bands": {
+      "LOW": 4162,
+      "MEDIUM": 57,
+      "ELEVATED": 36,
+      "HIGH": 175
+    },
+    "high_rate": 0.039503386004514675,
+    "maximum_raw": 0.9999983210275961,
+    "risk_default_and_A23_CSV_bytes_identical": true,
+    "CSV_sha256": "0bac3f0de462c90290771514ba2afcf9c0d7bf696b71e0bdad293d0323538816",
+    "independent_default_and_monitoring_batch_reconciliation": "PASS",
+    "same_primary_observation_join": true,
+    "monitoring": {
+      "high_novelty": 49,
+      "recurring": 43,
+      "warning_checks": 9,
+      "checks": 34
+    }
+  },
+  "risk_contract": "Unrounded raw score defines display bands; display scales by100 with endpoint guards; missing remains N/A. Bands are illustrative and scores uncalibrated.",
+  "aggregation": "One forward ledger read, four counters, running maximum, bounded Top5/recent3; no writes to primary outputs or inference feedback",
+  "terminal_checks": {
+    "short_window_Unicode_and_color_preserved": "PASS",
+    "ASCII_NO_COLOR_plain": "PASS",
+    "real_SIGINT130_and_worker_cleanup": "PASS",
+    "native_PS51_PS7_Cmd_WSL": "PASS",
+    "cached_A22_legacy_launchers_use_current_source": "PASS",
+    "exact_raw_141_term_reconstruction": "PASS"
+  },
+  "capture_provenance": "Three synthetic-only unmodified native ConPTY VT streams rendered to PNG; actual captures and outputs remain private",
+  "protected_artifacts": "All7artifact files and all model/schema/preprocessing/training/evaluation/default-stream/threshold/ledger/C6 source preserved",
+  "runtime_source_sha256_normalized_LF": {
+    "src/fraud_pipeline/terminal_risk.py": "e1c68abcd906ce0baec0e0c16b86ba010338f9a81c446d0631f3cdddb5b56d20",
+    "src/fraud_pipeline/terminal.py": "317afe369b57e9b16f41a9ef8d5ffdba75426a963a0a17723d9663f15e1016cc",
+    "src/fraud_pipeline/terminal_view.py": "b71df827ba93288aff737a3d4b73676741aaf6a064e171e3406434fe80087042",
+    "src/fraud_pipeline/presentation.py": "9454c12af49623d5071c086545ae7b8272e131863ea9327017cf6e07c958600b",
+    "src/fraud_pipeline/presentation_view.py": "d2b816b86db06b178eeab6160ce84e7b9ab28cda1010d4d97f4ca629ab96d070"
+  },
+  "remote_CI_at_commit": "NOT RUN for this commit; local passes are not remote CI evidence. Verify exact-HEAD Synthetic release verification after push.",
+  "limitations": [
+    "One Windows host with Linux amd64 Docker and WSL; no separate native Linux or native Windows Python validation",
+    "Actual modes require private supplied input and trusted compatible reference; a public clone uses explicit synthetic workflows",
+    "No new accuracy or performance benchmark claim; original A23 submission preserved"
+  ]
+}

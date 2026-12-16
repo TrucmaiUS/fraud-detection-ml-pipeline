@@ -1,7 +1,8 @@
 """Compact, pure standard-library panels. All values arrive from captured evidence."""
 import math
 import textwrap
-from fraud_pipeline.terminal_view import Theme, columns, fit, DIGITS
+from fraud_pipeline.terminal_view import Theme, columns, fit, DIGITS, risk_panel, duration, ascii_art
+from fraud_pipeline import terminal_risk as risk_display
 
 GROUPS = ('structured_numeric', 'sensor', 'timestamp', 'permissions', 'structured_categorical', 'ua_version')
 LABELS = dict(zip(GROUPS, ('Numeric', 'Sensor', 'Timestamp', 'Permissions', 'Categories', 'UA version')))
@@ -18,7 +19,7 @@ def bar(value, maximum, width, unicode=True):
 
 
 def risk(value):
-    return '--' if value is None else f'{value:.3e}' if 0<value<.0001 else f'{value:.6f}'
+    return risk_display.score(value)
 
 
 def signed(theme, name, value, maximum, span):
@@ -38,17 +39,19 @@ def feature_label(name):
 def explain_dashboard(data, selected, theme, height=40):
     records = data['records']; record = records[selected]
     compact = theme.width < 80 or height < 34
+    dense = height < 36 and theme.width >= 100
     lines = [theme.rule('MULTI-SESSION EXPLAINABILITY', first=True),
              theme.row(theme.ink(data['release_id']+'  /  Logistic Regression', bold=True),
                        theme.ink('SYNTHETIC' if data.get('synthetic') else 'PRIVATE', 'muted'))]
-    lines += [theme.rule('COMPARE PREDICTIONS  /  '+data['selection'].upper())]
+    comparison = 'COMPARE  /  MINIMUM - LOWER MEDIAN - MAXIMUM' if dense and data['selection']=='representative' else 'COMPARE PREDICTIONS  /  '+data['selection'].upper()
+    lines += [theme.rule(comparison)]
     size = 3 if compact else 5
     start = max(0, min(selected-size//2, len(records)-size))
-    widths = [7, 10, 10, max(11, (theme.width-47)//2), max(11, (theme.width-47)//2), 5]
+    widths = [7, 10, 9, 10, max(10, (theme.width-61)//2), max(10, (theme.width-61)//2), 5]
     if theme.width < 80:
-        widths = [6, 9, 10, 5]
-        headings = ['ROW', 'QUALITY', 'RISK', 'EXACT']
-    else: headings = ['ROW', 'QUALITY', 'RISK', 'STRONGEST +', 'STRONGEST -', 'EXACT']
+        widths = [6, 9, 8, 10, 5] if theme.width>=60 else [6, 8, 10, 5]
+        headings = ['ROW', 'QUALITY', 'RISK/100', 'LEVEL', 'EXACT'] if theme.width>=60 else ['ROW', 'RISK/100', 'LEVEL', 'EXACT']
+    else: headings = ['ROW', 'QUALITY', 'RISK/100', 'LEVEL', 'STRONGEST +', 'STRONGEST -', 'EXACT']
     rows = []
     for item in records[start:start+size]:
         groups = item.get('groups', {})
@@ -57,42 +60,47 @@ def explain_dashboard(data, selected, theme, height=40):
         short = dict(zip(GROUPS, ('Numeric','Sensor','Time','Perms','Category','UA')))
         direction = lambda pair: '--' if pair is None else (LABELS if theme.width>=100 else short)[pair[0]]+f' {pair[1]:+.3f}'
         exact = 'OK' if (item.get('reconstruction') or {}).get('verified') else 'N/A'
-        row = [('>' if item is record else ' ')+str(item['record_index']), item['status'], risk(item['risk_score']),
+        band = risk_display.level(item['risk_score'])
+        band = 'HIGH RISK' if band=='HIGH' else band
+        row = [('>' if item is record else ' ')+str(item['record_index']), item['status'],
+               theme.ink(risk(item['risk_score']), risk_display.role(item['risk_score']), band=='HIGH RISK'),
+               theme.ink(band, risk_display.role(item['risk_score']), True),
                direction(positive), direction(negative), theme.ink(exact, 'good' if exact=='OK' else 'muted')]
-        rows.append(row if theme.width >= 80 else row[:3]+row[-1:])
+        rows.append(row if theme.width >= 80 else row[:4]+row[-1:] if theme.width>=60 else [row[0],row[2],row[3],row[-1]])
     lines += theme.table(headings, rows, widths)
     if theme.width < 80:
         for item in records[start:start+size]:
             groups = item.get('groups', {})
             pos=max(((g,v) for g,v in groups.items() if v>0),key=lambda x:x[1],default=None)
             neg=min(((g,v) for g,v in groups.items() if v<0),key=lambda x:x[1],default=None)
-            lines += theme.wrapped(f"row {item['record_index']}: strongest + {direction(pos)} | - {direction(neg)}",'muted')
-    if data['selection'] == 'representative':
-        lines += theme.wrapped('Low / middle / high = input score order: minimum, lower median, maximum; no class thresholds.', 'muted')
+            lines += theme.wrapped(f"row {item['record_index']} {item['status']}: strongest + {direction(pos)} | - {direction(neg)}",'muted')
+    if data['selection'] == 'representative' and not dense:
+        lines += theme.wrapped('Selection: minimum, lower median, maximum genuine score; separate from illustrative risk bands.', 'muted')
     lines += [theme.rule('ROW '+str(record['record_index'])+'  /  SELECTED DETAIL')]
     if record['risk_score'] is None:
         lines += theme.wrapped('FAILED input quality: no genuine score or fitted-model reconstruction.', 'warn')
         lines += theme.wrapped(', '.join(record.get('issue_codes', [])), 'muted')
     else:
-        if theme.width >= 76:
-            lines += [theme.row(theme.ink('RISK  '+risk(record['risk_score']), 'accent', True),
+        if theme.width >= 100:
+            lines += [theme.row(theme.ink('RISK  '+risk(record['risk_score'])+'/100  '+('HIGH RISK' if risk_display.level(record['risk_score'])=='HIGH' else risk_display.level(record['risk_score'])), risk_display.role(record['risk_score']), True),
                                 f"Logit {record['logit']:+.6f}  |  Intercept {record['intercept']:+.6f}")]
         else:
-            lines += [theme.row(theme.ink('RISK  '+risk(record['risk_score']), 'accent', True))]
+            lines += theme.wrapped('RISK '+risk(record['risk_score'])+'/100 | '+('HIGH RISK' if risk_display.level(record['risk_score'])=='HIGH' else risk_display.level(record['risk_score'])), risk_display.role(record['risk_score']))
             lines += theme.wrapped(f"Logit {record['logit']:+.6f} | Intercept {record['intercept']:+.6f}")
         groups = record['groups']; maximum = max(map(abs, groups.values())) or 1
         span = max(4, min(25, (theme.width-33)//2))
         lines += [theme.row(signed(theme, LABELS[g], groups[g], maximum, span)) for g in GROUPS]
         positive = sorted((t for t in record['contributions'] if t['logit_contribution']>0), key=lambda t:-t['logit_contribution'])[:3]
         negative = sorted((t for t in record['contributions'] if t['logit_contribution']<0), key=lambda t:t['logit_contribution'])[:3]
-        lines += [theme.rule('TOP TERMS  /  V numeric   M missing indicator   C one-hot')]
+        lines += [theme.rule('TOP TERMS  /  + increases (left), - decreases (right)  /  V numeric M missing C one-hot' if dense else 'TOP TERMS  /  V numeric   M missing indicator   C one-hot')]
         def term(items, i, width):
             if i >= len(items): return fit('--', width)
             t = items[i]
             return fit(feature_label(t['feature']), max(4,width-11))+f" {t['logit_contribution']:+.5f}"
         half = (theme.width-8)//2
         if theme.width >= 76:
-            lines += [theme.row(theme.ink(fit('POSITIVE / increases logit', half), 'warn')+'  '+theme.ink('NEGATIVE / decreases logit', 'accent'))]
+            if not dense:
+                lines += [theme.row(theme.ink(fit('POSITIVE / increases logit', half), 'warn')+'  '+theme.ink('NEGATIVE / decreases logit', 'accent'))]
             lines += [theme.row(theme.ink(term(positive,i,half), 'warn')+'  '+theme.ink(term(negative,i,half), 'accent')) for i in range(3)]
         else:
             lines += [theme.row(theme.ink('+ '+term(positive,i,theme.width-8), 'warn')) for i in range(3)]
@@ -100,9 +108,14 @@ def explain_dashboard(data, selected, theme, height=40):
         r = record['reconstruction']
         lines += [theme.rule('RECONSTRUCTION  /  '+('VERIFIED' if r['verified'] else 'UNVERIFIED'))]
         lines += theme.wrapped(f"Intercept {record['intercept']:+.9f} + sum {r['contribution_sum']:+.9f} = logit {record['logit']:+.9f}")
-        lines += theme.wrapped(f"Sigmoid(logit) = {r['reconstructed_score']:.11g} | score error {r['score_absolute_error']:.1e} | rtol=atol=1e-12", 'good')
+        if dense:
+            lines += theme.wrapped(f"100 x sigmoid(logit) = {risk(r['reconstructed_score'])} points | raw rtol=atol=0.000000000001", 'good')
+        else:
+            lines += theme.wrapped(f"100 x sigmoid(logit) = {risk(r['reconstructed_score'])} risk points (rounded display)", 'good')
+            lines += theme.wrapped('Full-precision raw reconstruction verified | rtol=atol=0.000000000001', 'good')
     lines += theme.wrapped('Exact fitted-model attribution in logit space, not causal explanation.', 'muted')
     lines += theme.wrapped('Clean indicates input quality, not legitimacy. Groups use SUM; all 141 terms are saved in JSON.', 'muted')
+    lines += theme.wrapped('Risk bands are illustrative, not validated decision thresholds or calibrated probabilities.', 'muted')
     lines += [theme.rule(last=True)] + controls(theme, 'n/p Next/previous | row INDEX | b Back | q Exit')
     return lines
 
@@ -119,68 +132,84 @@ def driver_rows(state, theme):
     return [theme.row(cell(pairs[i])+'  '+cell(pairs[i+3])) for i in range(3)]
 
 
-def monitoring_dashboard(state, theme, height=40):
+def operational_header(state, theme):
     c = state.core.counters
     get = lambda key: f'{c[key]:,}' if c else '--'
-    compact = height < 36
-    status = state.status
-    lines = [theme.rule('INTELLIGENT MONITORING  /  '+state.mode, first=True),
-             theme.row(theme.ink(state.core.release, bold=True), theme.ink(status, state.role, True)),
-             theme.row(theme.ink('REFERENCE  '+state.reference_kind, 'muted'))]
     finalized = c['finalized'] if c else 0
     total = state.core.expected
     progress = f'{finalized:,} / {total:,}' if total is not None else f'{finalized:,} / unknown'
     fraction = min(1,finalized/total) if total else 0
-    lines += [theme.row(theme.ink(bar(fraction,1,max(10,theme.width-37),theme.unicode), 'accent')+'  '+progress+' finalized')]
-    lines += theme.wrapped(f"Received {get('received')}   Finalized {get('finalized')}   Genuine scores {get('scored')}")
-    lines += theme.wrapped(f"Clean {get('clean')}   Recovered {get('recovered')}   Failed {get('failed')}")
-    if not compact and theme.width >= 80 and theme.unicode:
-        size=(theme.width-8)//3
-        lines += [theme.rule('ADVISORY OBSERVATIONS  /  SEPARATE FROM PRIMARY OUTPUT')]
-        lines += theme.table(['HIGH NOVELTY','RECURRING','WARN CHECKS'],[],[size]*3)
-        for digit_row in range(3):
-            cells=[]
-            for value in (state.high,state.recurring,state.warning_checks):
-                text=' '.join(DIGITS[char][digit_row] for char in str(value)) if theme.unicode else str(value)
-                cells.append(theme.ink(fit(text,size),'warn',True))
-            lines += [theme.row('  '.join(cells))]
-    lines += [theme.rule('01  GROUP-BALANCED NOVELTY')]
-    lines += theme.wrapped('Canonical -> deviations -> 6 group MEANS -> score -> calibration rank','accent')
-    rate = state.high/state.evaluated if state.evaluated else 0
-    if theme.width>=76:
-        lines += [theme.row(theme.ink(f'High novelty {state.high:,} / {state.evaluated:,} evaluated ({rate:.2%})', 'warn', True),
-                            theme.ink('upper-tail <= 1%', 'muted'))]
-    else: lines += theme.wrapped(f'High novelty {state.high:,} / {state.evaluated:,} evaluated ({rate:.2%}) | upper-tail <= 1%','warn')
-    lines += driver_rows(state, theme)
-    recent = list(state.recent)[-(1 if compact else 2):]
-    if recent:
-        for row in recent:
-            lines += theme.wrapped(f"row {row['record_index']:<5} risk {risk(row['risk_score'])} | novelty {row['novelty']['percentile']:.2%} | {LABELS[row['novelty']['driver']]}")
-    else: lines += [theme.row(theme.ink('No high-novelty observations captured yet.', 'muted'))]
-    lines += [theme.rule('02  RECURRING PATTERNS  /  NEXT INVESTIGATION STEP')]
-    lines += theme.wrapped('High novelty -> matching dominant group -> >=3 sessions + >=2 accounts; last 256 high-novelty observations.', 'muted')
-    lines += theme.wrapped(f'{state.recurring:,} recurring | {state.high-state.recurring:,} non-recurring high-novelty observations','warn')
-    if state.recent:
-        row = state.recurring_recent[-1] if state.recurring_recent else state.recent[-1]; p = row.get('pattern')
-        if p:
-            lines += theme.wrapped(f"row {row['record_index']}: {LABELS[p['signature']]} | {p['sessions']} sessions / {p['accounts']} accounts | "+('RECURRING' if p['recurring'] else 'BUILDING SUPPORT'))
-    lines += [theme.rule('03  DISTRIBUTION MONITORING  /  POPULATION LEVEL')]
-    lines += theme.wrapped('Window 512 | Eligible min 128 | Stride 128 | Consecutive 2 | Cooldown 4','muted')
-    lines += theme.wrapped(f'{state.checks:,} checks | {state.warning_checks:,} emitted warning checks | latest {state.candidates} candidate conditions','warn')
-    if state.warned:
-        for row in list(state.warned)[-(1 if compact else 2):]:
-            m = row['monitor']
-            lines += [theme.row(f"check {m['check']}: "+', '.join(m['alerts'][:4])+(f" (+{len(m['alerts'])-4})" if len(m['alerts'])>4 else ''))]
-    else: lines += [theme.row(theme.ink('No emitted distribution warnings captured yet.', 'muted'))]
-    lines += theme.wrapped('Reference change, not concept drift or predictive degradation. Novelty and recurrence do not confirm fraud.', 'muted')
-    if state.error: lines += theme.wrapped(state.error, 'bad')
-    lines += [theme.rule(last=True)] + controls(theme, 'o Overview | n/p High novelty | r Support | w Warnings | row INDEX | b Back | q Exit')
+    lines = [theme.rule('INTELLIGENT MONITORING  /  '+state.mode, first=True),
+             theme.row(theme.ink(state.core.release, bold=True), theme.ink(state.status,state.role,True))]
+    lines += theme.wrapped('Reference '+state.reference_kind, 'muted')
+    lines += [theme.row(theme.ink(bar(fraction,1,max(4,theme.width-35),theme.unicode),'accent')+'  '+progress+' finalized')]
+    prefix='' if state.complete else 'Pipeline snapshot | '
+    lines += theme.wrapped(prefix+f"Received {get('received')} | Finalized {get('finalized')} | Scored {get('scored')}")
+    lines += theme.wrapped(f"Clean {get('clean')} | Recovered {get('recovered')} | Failed {get('failed')}")
+    elapsed=state.elapsed
+    rate=f'{finalized/elapsed:.2f}' if elapsed>0 else '--'
+    lines += theme.wrapped(f"Elapsed {duration(elapsed)} | Observed {rate}/s | Ledger "+('CLOSED | Summary SAVED' if state.complete else 'LIVE | Summary pending'),'muted')
     return lines
+
+
+def risk_dashboard(state, theme, height=40):
+    compact=height<28
+    if compact:
+        c=state.core.counters
+        finalized=c['finalized'] if c else 0
+        total=f'{state.core.expected:,}' if state.core.expected is not None else '?'
+        rate=f'{finalized/state.elapsed:.2f}' if state.elapsed>0 else '--'
+        lines=[theme.rule('FRAUD RISK  /  '+state.mode,first=True),
+               theme.row(theme.ink(state.core.release,bold=True),theme.ink(state.status,state.role,True))]
+        lines += theme.wrapped(f"{finalized:,}/{total} done | Clean{c['clean'] if c else 0:,} Rec{c['recovered'] if c else 0:,} Failed{c['failed'] if c else 0:,}")
+        lines += theme.wrapped(duration(state.elapsed)+f' | {rate}/s | '+('CSV CLOSED | Summary SAVED' if state.complete else 'CSV LIVE | Summary pending'),'muted')
+    else: lines=operational_header(state,theme)
+    lines += risk_panel(state.core.risk,theme,final=state.complete,top=True,large=height>=36)
+    lines += theme.wrapped('Illustrative bands; uncalibrated scores. HIGH RISK can be CLEAN or RECOVERED.' if compact else 'Risk bands are illustrative; no calibrated fraud probability or confirmed fraud count. HIGH RISK can be CLEAN or RECOVERED.','muted')
+    if state.core.risk_error: lines += theme.wrapped('Risk capture incomplete: '+state.core.risk_error,'bad')
+    lines += [theme.rule(last=True)]+controls(theme,'o Monitoring | v Risk | b Back | q Exit' if compact else 'v Risk summary | o Novelty / recurrence / distribution | n/p High novelty | b Back | q Exit')
+    return lines
+
+
+def monitoring_dashboard(state, theme, height=40):
+    compact = height < 38 or theme.width < 80
+    lines=operational_header(state,theme)
+    lines += risk_panel(state.core.risk,theme)
+    if state.core.risk_error: lines += theme.wrapped('Risk capture incomplete: '+state.core.risk_error,'bad')
+    if height>=40 and state.core.risk.recent:
+        row=state.core.risk.recent[-1]
+        lines += theme.wrapped(f'NEW HIGH RISK | row {row.index} | {risk(row.score)}/100 | {row.session_id} | {row.status.upper()}','bad')
+    lines += [theme.rule('01  GROUP-BALANCED NOVELTY  /  ADVISORY')]
+    if not compact:
+        lines += theme.wrapped('Canonical -> deviations -> 6 group MEANS -> novelty -> calibration rank','accent')
+    rate=state.high/state.evaluated if state.evaluated else 0
+    lines += theme.wrapped(f'High novelty {state.high:,}/{state.evaluated:,} evaluated ({rate:.2%}) | upper-tail <= 1%','warn')
+    if compact:
+        lines += theme.wrapped('Drivers: '+' | '.join(f'{LABELS[g]} {state.drivers[g]}' for g in GROUPS),'muted')
+    else:
+        lines += driver_rows(state,theme)
+    lines += [theme.rule('02  RECURRING PATTERNS  /  AFTER HIGH NOVELTY')]
+    lines += theme.wrapped('Matching dominant group | >=3 sessions + >=2 accounts | history 256 high-novelty observations','muted')
+    lines += theme.wrapped(f'{state.recurring:,} recurring | {state.high-state.recurring:,} non-recurring high-novelty observations','warn')
+    if state.recent and not compact:
+        row=state.recurring_recent[-1] if state.recurring_recent else state.recent[-1]
+        p=row.get('pattern')
+        if p: lines += theme.wrapped(f"Latest: {LABELS[p['signature']]} | {p['sessions']} sessions / {p['accounts']} accounts | "+('RECURRING' if p['recurring'] else 'BUILDING SUPPORT'))
+    lines += [theme.rule('03  DISTRIBUTION MONITORING  /  POPULATION LEVEL')]
+    lines += theme.wrapped('Window 512 | Min 128 | Stride 128 | Consecutive 2 | Cooldown 4','muted')
+    lines += theme.wrapped(f'{state.checks:,} checks | {state.warning_checks:,} emitted warning checks | {state.candidates} latest candidates','warn')
+    if state.warned and not compact:
+        m=state.warned[-1]['monitor']
+        lines += theme.wrapped(f"Latest check {m['check']}: "+', '.join(m['alerts'][:3]))
+    lines += theme.wrapped('Illustrative risk bands. Novelty and recurring signatures do not confirm fraud; distribution change does not establish predictive degradation.','muted')
+    if state.error: lines += theme.wrapped(state.error,'bad')
+    return lines+[theme.rule(last=True)]+controls(theme,'v Risk summary | o Overview | n/p High novelty | r Support | w Warnings | row INDEX | b Back | q Exit')
 
 
 def observation_detail(row, theme, delivered=None):
     lines = [theme.rule('OBSERVATION '+str(row['record_index'])+'  /  NOVELTY -> RECURRENCE', first=True)]
-    lines += theme.wrapped(f"Input quality {row['quality']} | Fraud-risk score {risk(row['risk_score'])}")
+    lines += theme.wrapped(f"Input quality {row['quality']}")
+    lines += theme.wrapped(f"Risk {risk(row['risk_score'])}/100 | "+('HIGH RISK' if risk_display.level(row['risk_score'])=='HIGH' else risk_display.level(row['risk_score'])),risk_display.role(row['risk_score']))
     n, d = row.get('novelty'), row.get('novelty_diagnostic')
     if n and d:
         lines += theme.wrapped(f"Novelty percentile {n['percentile']:.3%} | Upper-tail rank {d['upper_tail_rank']:.4%}",'warn')
